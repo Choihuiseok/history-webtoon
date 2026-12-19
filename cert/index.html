@@ -1,151 +1,93 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>자격증 가점 계산기 — 공기업 88곳 | 금융 AI·전산직 준비 코알라</title>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자격증 가점 계산기 — 금융 AI·전산직 준비 코알라</title>
 <style>
-:root{--navy:#0b1f3a;--navy2:#122c52;--gold:#d4a017;--gold2:#f2c94c;--bg:#f4f6fb;--card:#fff;--text:#1a2333;--muted:#667085;--line:#e3e8f2;--green:#12805c}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
-header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:28px 20px 22px;text-align:center}
-header .koala{font-size:40px}header h1{font-size:22px;margin:6px 0 4px}header h1 span{color:var(--gold2)}
-header p{font-size:13px;color:#c7d2e8}
-main{max-width:760px;margin:0 auto;padding:16px 14px 48px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(11,31,58,.05)}
-.card h2{font-size:15px;margin-bottom:10px}
-.card h2 .num{display:inline-block;background:var(--gold);color:var(--navy);border-radius:50%;width:20px;height:20px;line-height:20px;text-align:center;font-size:12px;font-weight:800;margin-right:6px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer}
-.chip.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}.chip.on::before{content:"✓ "}
-.hint{font-size:12px;color:var(--muted);margin-top:10px}
-.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-select,input[type=search]{border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;font-size:14px;background:#fff}
-input[type=search]{flex:1;min-width:120px}
-.summary{font-size:14px;margin:12px 0 10px}.summary b{color:var(--navy)}
-.org{border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:10px;background:#fff}
-.org-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.org-name{font-weight:800;font-size:16px}.org-group{font-size:11px;color:var(--muted);font-weight:600}
-.score{text-align:right;flex-shrink:0}.score .pct{font-size:19px;font-weight:900;color:var(--green)}
-.score .pct.none{color:var(--muted);font-size:14px}.score .sub{font-size:11px;color:var(--muted);max-width:170px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.tag{font-size:12px;border-radius:7px;padding:3px 8px;background:#eef2f9}
-.tag.hit{background:#e6f4ec;color:var(--green);font-weight:700}
-.tag.woo{background:#fdf3d7;color:#8a6508;font-weight:700}.tag.miss,.tag.unknown{color:#98a2b3}
-.entry{font-size:12.5px;background:#f8fafc;border-radius:8px;padding:8px 10px;margin-top:7px;color:#344054}
-.entry b{color:var(--navy)}.entry .src{color:var(--muted);font-size:11.5px}
-.note{display:none;font-size:12.5px;color:#475467;background:#f8fafc;border-radius:8px;padding:10px;margin-top:10px;white-space:pre-wrap}
-.org.open .note{display:block}
-.note-btn{border:0;background:none;color:var(--navy);font-size:12.5px;font-weight:700;cursor:pointer;margin-top:8px;padding:0}
-.legend{font-size:12.5px;color:#475467}.legend li{margin-left:16px;margin-bottom:4px}
-footer{text-align:center;font-size:12px;color:var(--muted);padding:0 20px 32px}footer a{color:var(--navy);font-weight:700}
-@media(max-width:480px){header h1{font-size:19px}.score .pct{font-size:16px}}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Malgun Gothic',sans-serif;background:#0a1633;color:#eef2ff}
+header{padding:20px 16px 8px;max-width:900px;margin:auto}h1{font-size:22px;margin:0;color:#f5c542}.sub{color:#aebadd;font-size:13px;margin-top:6px;line-height:1.5}
+main{padding:12px 16px 40px;max-width:900px;margin:auto}
+.panel{background:#12204d;border:1px solid #26397a;border-radius:14px;padding:14px;margin-bottom:14px}
+label{font-size:13px;color:#f5c542;font-weight:700;display:block;margin:10px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid #3a4f96;background:#0d1a42;color:#dbe4ff;border-radius:999px;padding:6px 11px;font-size:13px;cursor:pointer}
+.chip.on{background:#f5c542;color:#0a1633;font-weight:700;border-color:#f5c542}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>div{flex:1;min-width:130px}
+input,select{width:100%;padding:10px;border-radius:10px;border:1px solid #3a4f96;background:#0d1a42;color:#fff;font-size:15px}
+.card{background:#101e49;border:1px solid #26397a;border-radius:14px;padding:14px;margin-bottom:10px}
+.card h3{margin:0 0 4px;font-size:17px}.meta{font-size:12px;color:#9fb0dd}
+.badge{display:inline-block;border-radius:6px;padding:2px 7px;font-size:12px;font-weight:700;margin:2px 2px 2px 0}
+.ok{background:#14532d;color:#86efac}.no{background:#5b1a1a;color:#fca5a5}.na{background:#334155;color:#cbd5e1}.warn{background:#713f12;color:#fde68a}
+.score{color:#f5c542;font-weight:800;font-size:15px}
+details{margin-top:8px;font-size:13px;line-height:1.6;color:#c9d5f7}summary{cursor:pointer;color:#f5c542}
+li{margin-bottom:4px}.src{color:#8ea3d8;font-size:12px}
+footer{font-size:12px;color:#8ea3d8;line-height:1.6;padding:0 16px 30px;max-width:900px;margin:auto}
+a{color:#f5c542}
 </style></head><body>
-<header><div class="koala">🐨</div>
-<h1>자격증 <span>가점 계산기</span></h1>
-<p>금융 29곳 + 에너지·교통·복지·IT 등 59곳 = 총 88곳 · 공고 원문 기준 (조사일 2026-12-19)</p></header>
+<header><h1>🐨 자격증 가점 계산기</h1>
+<div class="sub">금융공기업·은행·에너지·교통·복지·IT 등 <b>88개 기관</b>의 IT 자격증 가점과 영어 조건을 알리오 공고 원문·붙임파일 기준으로 검증했어요. 보유 자격증과 토익·오픽을 넣으면 기업별로 바로 계산됩니다.</div></header>
 <main>
-<section class="card"><h2><span class="num">1</span>보유 자격증을 선택하세요</h2>
-<div class="chips" id="chips"></div>
-<p class="hint">복수 보유 시 대부분 <b>최고 가점 1개만</b> 반영돼요(택1). 기업별 대표 가점은 매칭된 항목 중 가장 큰 값으로 표시하고, 합산·상한 규칙은 각 항목 원문을 함께 보여줍니다. %와 점수는 기관마다 기준이 달라 직접 비교하면 안 돼요.</p></section>
-
-<section class="card"><h2><span class="num">2</span>희망 기관 유형 · 연도</h2>
-<div class="controls">
-<select id="groupSel">
-<option value="전체">전체 유형 (88곳)</option><option>금융공기업</option><option>은행권</option>
-<option>에너지</option><option>교통·SOC</option><option>복지·고용</option><option>IT·산업</option><option>공기업·기타</option>
-</select>
-<select id="yearSel"><option value="">전체 연도</option></select>
-<select id="sortSel"><option value="score">가점 높은 순</option><option value="woo">우대 많은 순</option><option value="name">이름 순</option></select>
-<input type="search" id="search" placeholder="기업 검색">
+<div class="panel">
+<label>보유 자격증 (복수 선택)</label><div class="chips" id="certs"></div>
+<div class="row">
+<div><label>토익 점수</label><input id="toeic" type="number" min="0" max="990" placeholder="예: 850"></div>
+<div><label>오픽 등급</label><select id="opic"><option value="">없음</option></select></div>
+<div><label>기관 유형</label><select id="group"><option value="">전체</option></select></div>
+<div><label>공고 연도</label><select id="year"><option value="">전체</option></select></div>
 </div>
-<p class="summary" id="summary"></p><div id="results"></div></section>
-
-<section class="card legend"><h2>표 읽는 법</h2><ul>
-<li><b>%·점수</b> — 공고 원문 등에서 확인된 가점. 적용 전형·합산 상한은 항목 원문 참조</li>
-<li><b>우대</b> — 점수 비공개지만 우대 목록에 이름이 있음</li>
-<li><b>×</b> — 가점·우대 없음 확인 (금융 29곳) / <b>—</b> — 미확인, "없음"과 다름</li>
-<li><b>연도</b> — 해당 연도 공고·변화이력이 확인된 기관만 표시. 금융 29곳은 2025~2026년 공고 기준</li>
-<li>확장 59곳은 자격증명이 묶음 표기(예: "정보처리·정보보안 기사")라 선택 자격증명으로 매칭했어요. 세부 인정 범위는 원문 확인 필수</li>
-<li>지원 전 반드시 해당 연도 공고 원문을 확인하세요. 가점표는 해마다 바뀝니다.</li>
-</ul></section>
+<div class="row"><div><label>기업 검색</label><input id="q" placeholder="기업명"></div>
+<div><label>정렬</label><select id="sort"><option value="score">가점 높은 순</option><option value="match">보유 자격증 매칭 많은 순</option><option value="name">이름 순</option></select></div></div>
+</div>
+<div id="count" class="sub"></div><div id="list"></div>
 </main>
-<footer>금융 AI·전산직 준비 코알라 · <a href="https://cafe.naver.com/red9fpwu">네이버 카페</a> · <a href="https://www.instagram.com/history_of_coala">인스타그램 @history_of_coala</a></footer>
+<footer id="foot"></footer>
 <script src="data.js"></script>
 <script>
-const selected=new Set();
-const chipsEl=document.getElementById('chips');
-CERTS.forEach((c,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=c;
- b.onclick=()=>{selected.has(i)?selected.delete(i):selected.add(i);b.classList.toggle('on');render();};chipsEl.appendChild(b);});
-const years=[...new Set(ORGS.flatMap(o=>o.years))].sort((a,b)=>b-a);
-const yearSel=document.getElementById('yearSel');
-years.forEach(y=>{const o=document.createElement('option');o.value=y;o.textContent=y+'년';yearSel.appendChild(o);});
-['groupSel','yearSel','sortSel'].forEach(id=>document.getElementById(id).onchange=render);
-document.getElementById('search').oninput=render;
-
-// 선택 자격증 -> 확장 데이터 묶음 표기 매칭 패턴
-const PATTERNS={
- '정보처리기사':/정보처리(?!산업)/,'정보보안기사':/정보보안/,'SQLD':/SQLD/,'SQLP':/SQLP/,
- 'ADsP':/ADsP/,'ADP':/(?<![A-Za-z])ADP/,'빅데이터분석기사':/빅데이터분석/,'AICE':/AICE/,
- '정보통신기사':/정보통신(?!산업)/,'정보처리산업기사':/정보처리산업기사|정보처리\(산업\)/,
- '리눅스마스터':/리눅스마스터/,'네트워크관리사':/네트워크관리사/,'CCNA':/CCNA/,'AWS':/AWS/,
- '기술사':/기술사/,'DAP':/(?<![A-Za-z])DAP/,'컴퓨터활용능력1급':/컴퓨터활용능력 ?1급|컴활 ?1급/,
- 'CISA':/CISA/,'CISSP':/CISSP/,'COS Pro':/COS ?Pro/i,'PCCP':/PCCP/,'사무자동화산업기사':/사무자동화/
-};
-function numOf(s){ // 대표 수치와 단위 추출 (범위·복수 수치는 가장 큰 값)
-  const pct=[...s.matchAll(/(\d+(?:\.\d+)?)\s*%/g)].map(m=>parseFloat(m[1]));
-  if(pct.length)return{val:Math.max(...pct),unit:'%'};
-  const pts=[...s.matchAll(/(\d+(?:\.\d+)?)\s*점/g)].map(m=>parseFloat(m[1]));
-  if(pts.length)return{val:Math.max(...pts),unit:'점'};
-  return null;
-}
-function calc(org){
-  let best=null,woo=0;const matched=[];
-  if(org.values){ // 금융 29곳: 자격증별 값 배열
-    selected.forEach(i=>{
-      if(i>=BASE_CERT_COUNT)return;
-      const v=org.values[i],n=numOf(v);
-      if(v==='×'||v==='—')return;
-      matched.push({cert:CERTS[i],score:v,stage:'',source:'공고 원문 2025~2026'});
-      if(n){if(!best||n.val>best.val)best={...n,cert:CERTS[i],raw:v};}else woo++;
-    });
-  }else{ // 확장 59곳: 묶음 표기 항목 매칭
-    org.entries.forEach(e=>{
-      const hit=[...selected].filter(i=>PATTERNS[CERTS[i]]&&PATTERNS[CERTS[i]].test(e.cert));
-      if(!hit.length)return;
-      matched.push({...e,cert:e.cert+'  ← '+hit.map(i=>CERTS[i]).join(', ')});
-      const n=numOf(e.score);
-      if(n){if(!best||n.val>best.val)best={...n,cert:hit.map(i=>CERTS[i]).join(', '),raw:e.score};}
-      else if(!/없음|미확인/.test(e.score))woo++;
-    });
-  }
-  return{best,woo,matched};
-}
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+const GRADES=["NL","NM","NH","IL","IM1","IM2","IM3","IH","AL"];
+const sel=new Set();const $=id=>document.getElementById(id);
+CERTS.forEach(c=>{const b=document.createElement('button');b.className='chip';b.textContent=c;
+ b.onclick=()=>{sel.has(c)?sel.delete(c):sel.add(c);b.classList.toggle('on');render()};$('certs').appendChild(b)});
+GRADES.forEach(g=>$('opic').insertAdjacentHTML('beforeend','<option>'+g+'</option>'));
+[...new Set(ORGS.map(o=>o.group))].forEach(g=>$('group').insertAdjacentHTML('beforeend','<option>'+g+'</option>'));
+[...new Set(ORGS.map(o=>o.year))].sort().reverse().forEach(y=>$('year').insertAdjacentHTML('beforeend','<option>'+y+'</option>'));
+['toeic','opic','group','year','q','sort'].forEach(id=>$(id).addEventListener('input',render));
+function matches(o){return o.certs.filter(e=>[...sel].some(c=>e.name.includes(c)))}
+function num(s){const m=s.replace(/,/g,'').match(/(\d+(?:\.\d+)?)\s*(%|점)/);return m?parseFloat(m[1])+(m[2]==='%'?1000:0):0}
+function engBadge(o){
+ const toeic=+$('toeic').value||null,opic=$('opic').value,types=o.english.map(e=>e.type);let out='';
+ if(o.toeicMin)out+=toeic===null?'<span class="badge warn">토익 '+o.toeicMin+'점 이상 기준</span>'
+  :toeic>=o.toeicMin?'<span class="badge ok">토익 기준 충족 ('+o.toeicMin+'↑)</span>'
+  :'<span class="badge no">토익 기준 미달 ('+o.toeicMin+'↑ 필요)</span>';
+ if(o.opicMin)out+=!opic?'<span class="badge warn">오픽 '+o.opicMin+' 이상 기준</span>'
+  :GRADES.indexOf(opic)>=GRADES.indexOf(o.opicMin)?'<span class="badge ok">오픽 기준 충족 ('+o.opicMin+'↑)</span>'
+  :'<span class="badge no">오픽 기준 미달 ('+o.opicMin+'↑ 필요)</span>';
+ if(!o.toeicMin&&!o.opicMin){
+  if(types.includes('미확인'))out+='<span class="badge warn">영어 조건 부분 미확인</span>';
+  else if(types.every(t=>t==='없음'))out+='<span class="badge na">영어 기준 없음</span>';
+  else out+='<span class="badge na">영어 우대·기준점수 없음</span>';}
+ return out;}
 function render(){
-  const group=document.getElementById('groupSel').value;
-  const year=document.getElementById('yearSel').value;
-  const sort=document.getElementById('sortSel').value;
-  const q=document.getElementById('search').value.trim();
-  let list=ORGS.filter(o=>(group==='전체'||o.group===group)&&(!year||o.years.includes(+year))&&(!q||o.name.includes(q)))
-    .map(o=>({org:o,...calc(o)}));
-  if(sort==='score')list.sort((a,b)=>(b.best?b.best.val:-1)-(a.best?a.best.val:-1)||b.woo-a.woo);
-  else if(sort==='woo')list.sort((a,b)=>b.woo-a.woo||(b.best?b.best.val:-1)-(a.best?a.best.val:-1));
-  else list.sort((a,b)=>a.org.name.localeCompare(b.org.name,'ko'));
-  const withScore=list.filter(x=>x.best).length;
-  const withWoo=list.filter(x=>!x.best&&x.woo>0).length;
-  document.getElementById('summary').innerHTML=selected.size===0
-    ?`자격증을 선택하면 기업별 가점이 계산돼요. 아래는 <b>${list.length}곳</b> 전체 목록입니다.`
-    :`선택 자격증 <b>${selected.size}개</b> 기준 — 가점 확인 <b>${withScore}곳</b>, 우대만 <b>${withWoo}곳</b> (표시 ${list.length}곳)`;
-  document.getElementById('results').innerHTML=list.map(({org,best,woo,matched})=>{
-    const score=best?`<div class="pct">${best.val}${best.unit}</div><div class="sub">${esc(best.cert)} · ${esc(best.raw)}</div>`
-      :woo>0?`<div class="pct none">우대 ${woo}건</div><div class="sub">배점 비공개</div>`
-      :`<div class="pct none">—</div><div class="sub">${selected.size?'해당 없음/미확인':'자격증 선택 시 계산'}</div>`;
-    const entries=(selected.size?matched:org.entries).map(e=>
-      `<div class="entry"><b>${esc(e.cert)}</b> — ${esc(e.score)}${e.stage?' · '+esc(e.stage):''}<br><span class="src">출처: ${esc(e.source||'미확인')}</span></div>`).join('')
-      ||(selected.size?'<div class="entry">선택한 자격증으로 확인된 가점·우대가 없어요 (미확인 포함).</div>':'<div class="entry">확인된 가점·우대 항목이 없어요.</div>');
-    const hist=(org.history||[]).map(h=>`${h['연도']}: ${h['내용']} (${h['출처']})`).join('\n');
-    const note=[org.note,hist?'[변화이력]\n'+hist:''].filter(Boolean).join('\n');
-    return`<div class="org"><div class="org-top"><div><div class="org-name">${esc(org.name)}</div><div class="org-group">${esc(org.group)}${org.years.length?' · '+org.years.join(', ')+'년 자료':''}</div></div><div class="score">${score}</div></div>${entries}${note?`<button class="note-btn" onclick="this.parentElement.classList.toggle('open')">비고·변화이력 보기 ▾</button><div class="note">${esc(note)}</div>`:''}</div>`;
-  }).join('')||'<p class="hint">조건에 맞는 기업이 없어요.</p>';
-}
+ let list=ORGS.filter(o=>(!$('group').value||o.group===$('group').value)
+  &&(!$('year').value||o.year==+$('year').value)
+  &&(!$('q').value||o.name.includes($('q').value)));
+ list=list.map(o=>{const m=matches(o);return{o,m,best:m.length?Math.max(...m.map(e=>num(e.score))):0}});
+ if(sel.size)list=list.filter(x=>x.m.length);
+ const s=$('sort').value;
+ list.sort((a,b)=>s==='name'?a.o.name.localeCompare(b.o.name,'ko'):s==='match'?b.m.length-a.m.length||b.best-a.best:b.best-a.best||b.m.length-a.m.length);
+ $('count').textContent=list.length+'개 기관'+(sel.size?' · 선택 자격증이 인정되는 곳만 표시':'');
+ $('list').innerHTML=list.map(({o,m})=>{
+  const best=m.length?m.reduce((a,e)=>num(e.score)>num(a.score)?e:a):null;
+  return '<div class="card"><h3>'+o.name+'</h3>'
+  +'<div class="meta">'+o.group+' · '+o.year+'년 공고 · '+o.notice+'</div>'
+  +'<div style="margin:8px 0">'+engBadge(o)+(o.partialUnverified?'<span class="badge warn">세부 항목 부분 미확인</span>':'')+'</div>'
+  +(best?'<div class="score">내 자격증 대표 가점: '+best.score+'</div><div class="meta">'+best.name+' · '+best.stage+'</div>'
+    :sel.size?'':'<div class="meta">자격증을 선택하면 가점이 계산돼요</div>')
+  +'<details><summary>자격증 가점·영어 조건 전체 보기</summary><b>자격증</b><ul>'
+  +(o.certs.map(e=>'<li>'+e.name+' — '+e.score+' ('+e.stage+') <span class="src">['+e.source+']</span></li>').join('')||'<li>확인된 가점 없음</li>')
+  +'</ul><b>영어</b><ul>'
+  +o.english.map(e=>'<li>'+e.test+' · '+e.type+': '+e.criteria+' <span class="src">['+e.source+']</span></li>').join('')
+  +'</ul>'+(o.note?'<div class="src">비고: '+o.note+'</div>':'')+'</details></div>'}).join('')
+  ||'<div class="card">조건에 맞는 기관이 없어요.</div>';}
+$('foot').innerHTML='조사일 '+META.조사일+' · '+META.설명
+ +'<br>토익·오픽 충족 판정은 공고에 적힌 대표 기준(첫 번째로 제시된 기준)으로 계산해요. 전형·분야별 세부 기준이 다를 수 있으니 지원 전 공고 원문을 꼭 확인하세요. %와 점수는 기관마다 기준이 달라 직접 비교하면 안 돼요.'
+ +'<br><a href="https://cafe.naver.com/red9fpwu">금융 AI·전산직 준비 코알라 카페</a>';
 render();
 </script></body></html>
