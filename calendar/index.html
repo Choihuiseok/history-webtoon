@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>금융 AI·전산직 채용일정 캘린더 2027</title>
+<meta name="description" content="금융공기업·은행권 IT·디지털 직렬 2027년 예상 접수 시기를 월별로 정리한 캘린더">
+<style>
+:root{--navy:#0b1f3a;--navy2:#122c52;--gold:#c9a227;--gold2:#e6c65c;--bg:#f4f6fa;--card:#fff;--text:#1a2433;--muted:#5b6b82;--line:#dde4ee}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+header{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:28px 18px 22px;text-align:center}
+header .badge{display:inline-block;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:2px 12px;font-size:12px;letter-spacing:.08em;margin-bottom:10px}
+header h1{font-size:24px;line-height:1.3}
+header h1 .gold{color:var(--gold2)}
+header p{color:#b9c6da;font-size:13px;margin-top:8px}
+.wrap{max-width:880px;margin:0 auto;padding:16px 14px 48px}
+.notice{background:#fff8e1;border:1px solid #ecd27a;border-radius:12px;padding:12px 14px;font-size:13px;color:#6b5510;margin-bottom:16px}
+.controls{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:10}
+.filters{display:flex;gap:8px;margin-bottom:10px}
+.filters button{flex:1;padding:10px 4px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
+.filters button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+#search{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff}
+.month{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.month h2{font-size:18px;color:var(--navy);display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.month h2 .cnt{font-size:12px;background:var(--navy);color:var(--gold2);border-radius:999px;padding:1px 9px;font-weight:700}
+.month.empty{opacity:.55}
+.month.empty .none{font-size:13px;color:var(--muted)}
+.item{border-top:1px solid var(--line);padding:11px 2px;cursor:pointer}
+.item:first-of-type{border-top:none}
+.item .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.item .name{font-weight:700;font-size:15px}
+.tag{font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px}
+.tag.pub{background:#e3ebf7;color:var(--navy2)}
+.tag.bank{background:#f7ecd0;color:#7a5c00}
+.tag.est{background:#fff3d6;color:#8a6d00;border:1px dashed var(--gold)}
+.tag.unk{background:#eee;color:#666}
+.tag.any{background:#e6f4ea;color:#1e6b34}
+.item .when{font-size:13px;color:var(--navy2);font-weight:600;margin-top:2px}
+.item .note{font-size:13px;color:var(--muted);margin-top:4px;display:none}
+.item.open .note{display:block}
+.item .chev{margin-left:auto;color:var(--muted);font-size:12px}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:8px 18px 36px;line-height:1.7}
+footer a{color:var(--navy2)}
+@media(min-width:640px){header h1{font-size:30px}.month{padding:20px}}
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">금융 AI·전산직 준비 코알라</span>
+  <h1>2027 채용일정 <span class="gold">캘린더</span></h1>
+  <p>금융공기업 14곳 · 은행권 15곳 IT·디지털 직렬 예상 접수 시기</p>
+</header>
+<div class="wrap">
+  <div class="notice">⚠️ 아래 일정은 대부분 <b>전년도 패턴 기준 예상</b>입니다. 공식 발표가 아니니, 지원 전 반드시 해당 연도 공고 원문을 확인하세요. (기준일 2026-12-19)</div>
+  <div class="controls">
+    <div class="filters">
+      <button data-f="all" class="on">전체</button>
+      <button data-f="pub">금융공기업</button>
+      <button data-f="bank">은행권</button>
+    </div>
+    <input id="search" type="search" placeholder="기업명 검색 (예: 기업은행, 카카오)">
+  </div>
+  <div id="cal"></div>
+</div>
+<footer>
+  출처: 기관 공고 원문·잡알리오·보도·전년도 패턴 예상 (항목별 표기)<br>
+  더 자세한 기업별 정리는 <a href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">금융 AI·전산직 준비 코알라 카페</a>에서 확인하세요.
+</footer>
+<script>
+// months: [시작월, 끝월] 배열 (접수 예상 구간이 걸치는 달)
+const DATA=[
+ // 금융공기업 14
+ {n:"IBK기업은행",t:"pub",w:[[2,3],[8,9]],when:"상반기 2월 말~3월 중순 · 하반기 8월 말~9월 중순",note:"연 2회 규칙적. 2026년 하반기 접수 8.28~9.14, 175명. 채용대행 입찰 단서상 2027년도 연 2회 가능성."},
+ {n:"예금보험공사",t:"pub",w:[[8,9]],when:"8월 말~9월 중순",note:"연 1회 하반기. 2026년 접수 8.28~9.11, 35명 이내(디지털 2명)."},
+ {n:"신용보증기금",t:"pub",w:[[3,4],[8,9]],when:"상반기 3월 중순~4월 중순 · 하반기 8월 말~9월 중순",note:"2026년은 연 2회였으나, 채용대행 입찰 단서상 2027년은 신입 연 1회·하반기 가능성 — 상반기 공채가 없을 수도 있음(확정 아님)."},
+ {n:"기술보증기금",t:"pub",w:[[6,6]],when:"6월 중순~말",note:"연 1회, 매년 6월 접수 패턴. 2026년 6.12~6.30, 117명. 입찰 단서상 정규직 약 125명·2회 가능성(확정 아님)."},
+ {n:"주택금융공사",t:"pub",w:[[7,9]],when:"7월 말~9월 초",note:"연 1회 하반기, 연도별 시기 변동 큼. 2026년 접수 7.31~8.20, 68명(IT 9명)."},
+ {n:"한국자산관리공사(캠코)",t:"pub",w:[[4,4]],when:"4월 초~중순",note:"연 1회, 매년 4월 접수 패턴. 2026년 4.3~4.17, 103명(IT 12명)."},
+ {n:"한국은행",t:"pub",w:[[7,8]],when:"7월 말~8월 초 (2028년도 공고)",note:"2027년도 채용은 2026년 7.23~8.5 접수로 이미 완료(70명 이내, 컴퓨터공학 8명 이내). 다음은 2028년도 공고 예상."},
+ {n:"금융감독원",t:"pub",w:[[8,9]],when:"8월 말~9월 초 (2028년도 공고)",note:"2027년도 채용은 2026년 8.19~9.7 접수로 이미 완료(95명, IT 17명). 다음은 2028년도 공고 예상."},
+ {n:"한국예탁결제원",t:"pub",w:[[8,9]],when:"8월 중하순~9월 초",note:"연 1회. 2025년 8.19~9.2, 2026년 8.18~9.1 패턴."},
+ {n:"한국거래소",t:"pub",w:[[5,7]],when:"5~7월 여름 1회",note:"매년 앞당겨지는 추세(2024년 7.23 → 2025년 6.24 → 2026년 5.19 접수 시작)."},
+ {n:"한국산업은행",t:"pub",w:[[3,3],[9,9]],when:"3월 중순 · 9월 초",note:"연 2회 패턴. 2027년 5급 공고는 2026년 8.31~9.14 접수 완료(90명 내외, IT 10명·AI 8명). 3월 공고를 '하반기 5급'이라 부르는 경우가 있어 접수월 기준 확인."},
+ {n:"한국수출입은행",t:"pub",w:[[2,3],[9,10]],when:"2~3월 · 9~10월",note:"연 2회. 상반기 2~3월, 하반기 9월 패턴(2026년 하반기는 10월로 늦어짐)."},
+ {n:"서민금융진흥원",t:"pub",w:[[2,3]],when:"2월 말~3월 상반기 (+ 하반기 불규칙)",note:"하반기는 6~7월 또는 10~11월로 불규칙해 예측 주의. 2026년 상반기 접수 3.5~3.19."},
+ {n:"신용회복위원회",t:"pub",w:[[3,4],[9,10]],when:"3~4월 상반기 · 9월 말~10월 중순 하반기",note:"연 2회. 2026년 상반기 3.23~4.2, 하반기 10.6~10.16 접수."},
+ // 은행권 15
+ {n:"KB국민은행",t:"bank",w:[[3,4],[8,9]],when:"3월 말~4월 중순 상반기 · 8월 말~9월 중순 하반기",note:"연 2회. 부문별 접수 시작일이 1~2일 다를 수 있음."},
+ {n:"NH농협은행",t:"bank",w:[[9,10]],when:"9월 말~10월 초 하반기",note:"최근 회차는 하반기 중심. 2025년 하반기 5급 9.24~9.30, 6급 9.24~10.10 접수."},
+ {n:"SC제일은행",t:"bank",w:[[3,4],[11,11]],when:"3월 말~4월 초 · 11월 말 (미확인)",note:"2027년 예상 시기 미확인. 2026년 패턴은 상반기 3.20~4.5, 하반기 11.23~11.30 접수였음 — 참고만 할 것.",unk:true},
+ {n:"iM뱅크",t:"bank",w:[[4,4],[9,10]],when:"4월 하순 상반기 · 9월 중순~10월 하반기",note:"과거 접수 패턴 기준 예상."},
+ {n:"경남은행",t:"bank",w:[[8,9]],when:"8월 말~9월 중순 하반기",note:"BNK 공동채용(부산은행·경남은행 동시), 하반기 연 1회. 2026년 실제 접수는 9.21~10.2로 패턴보다 늦었음."},
+ {n:"광주은행",t:"bank",w:[[3,3],[9,10]],when:"3월 중순 상반기 · 9월 말~10월 중순 하반기",note:"상반기 7급 + 하반기 패턴. 2026년 하반기 실제 접수 9.21~9.30."},
+ {n:"부산은행",t:"bank",w:[[8,9]],when:"8월 말~9월 중순 하반기",note:"BNK 공동채용, 하반기 연 1회. IT직군 별도 채용은 2026년 4월 접수였고 다음 시기 미공개."},
+ {n:"신한은행",t:"bank",w:[[3,4],[9,9]],when:"3월 중순~4월 초 상반기 · 9월 초~중순 하반기",note:"연 2회. 디지털·ICT는 정기공채와 별도로 수시채용이 열리므로 상시 확인 필요."},
+ {n:"우리은행",t:"bank",w:[[2,3],[8,8]],when:"2월 말~3월 중순 상반기 · 8월 중순~말 하반기",note:"연 2회. 하반기 접수가 4대 은행 중 빠른 편이라 일정 확인을 앞당길 것."},
+ {n:"전북은행",t:"bank",w:[[9,10]],when:"9월 하순~10월 초 하반기",note:"하반기 연 1회, 상반기 신입공채는 발견되지 않음. 2026년 하반기 9.18~9.26 접수."},
+ {n:"제주은행",t:"bank",w:[],when:"정기 공채 시기 미확인 · 인턴십 수시",note:"2025~2026년 정기 공채 자체가 없었음. 채용연계형 인턴십은 시기 없이 진행(2025년 ICT&AI 8월, 2026년 ICT 4월) — 채용 홈페이지 상시 확인 필요.",unk:true},
+ {n:"카카오뱅크",t:"bank",w:[[9,9]],when:"수시채용 상시 + 9월 그룹 신입크루 가능성",note:"2025년 9월 카카오그룹 공채 패턴 기준 예상. 확정 일정은 채용사이트 공고 확인.",any:true},
+ {n:"케이뱅크",t:"bank",w:[[4,4],[10,10]],when:"채용연계형 인턴십 4월 · 10월",note:"연 2회 인턴십 접수 패턴 기준 예상."},
+ {n:"토스뱅크",t:"bank",w:[[3,3]],when:"수시채용 상시 + 3월 집중채용 주간 가능성",note:"과거 3월 집중채용 패턴 기준 예상. 확정 일정은 채용사이트 공고 확인.",any:true},
+ {n:"하나은행",t:"bank",w:[[2,3],[8,9]],when:"2월 말~3월 중순 상반기 · 8월 말~9월 중순 하반기",note:"연 2회. 2026년 상반기 2.27~3.16, 하반기 9.14~9.28 접수."}
+];
+let filter="all",query="";
+const cal=document.getElementById("cal");
+function tagHTML(d){
+  let h=`<span class="tag ${d.t}">${d.t==="pub"?"금융공기업":"은행권"}</span>`;
+  if(d.unk)h+=`<span class="tag unk">미확인</span>`;
+  else if(d.any)h+=`<span class="tag any">수시+예상</span>`;
+  else h+=`<span class="tag est">예상</span>`;
+  return h;
+}
+function render(){
+  cal.innerHTML="";
+  for(let m=1;m<=12;m++){
+    const items=DATA.filter(d=>(filter==="all"||d.t===filter)
+      &&(!query||d.n.includes(query))
+      &&d.w.some(([a,b])=>m>=a&&m<=b));
+    const sec=document.createElement("section");
+    sec.className="month"+(items.length?"":" empty");
+    sec.innerHTML=`<h2>${m}월 ${items.length?`<span class="cnt">${items.length}곳</span>`:""}</h2>`
+      +(items.length?items.map(d=>`
+        <div class="item" onclick="this.classList.toggle('open')">
+          <div class="top"><span class="name">${d.n}</span>${tagHTML(d)}<span class="chev">자세히 ▾</span></div>
+          <div class="when">${d.when}</div>
+          <div class="note">${d.note}</div>
+        </div>`).join("")
+        :`<div class="none">예상 접수 없음</div>`);
+    cal.appendChild(sec);
+  }
+  // 시기 미확인/수시 기업은 검색·필터에 걸리면 맨 아래 별도 표시
+  const rest=DATA.filter(d=>d.w.length===0&&(filter==="all"||d.t===filter)&&(!query||d.n.includes(query)));
+  if(rest.length){
+    const sec=document.createElement("section");
+    sec.className="month";
+    sec.innerHTML=`<h2>시기 미정 · 수시 <span class="cnt">${rest.length}곳</span></h2>`
+      +rest.map(d=>`
+        <div class="item" onclick="this.classList.toggle('open')">
+          <div class="top"><span class="name">${d.n}</span>${tagHTML(d)}<span class="chev">자세히 ▾</span></div>
+          <div class="when">${d.when}</div>
+          <div class="note">${d.note}</div>
+        </div>`).join("");
+    cal.appendChild(sec);
+  }
+}
+document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");filter=b.dataset.f;render();
+});
+document.getElementById("search").oninput=e=>{query=e.target.value.trim();render();};
+render();
+</script>
+</body>
+</html>
