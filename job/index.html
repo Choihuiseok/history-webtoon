@@ -121,6 +121,11 @@ details.cert-fold>summary .cert-nm{font-size:18px}
 .gbar.deadline{background:var(--bad);font-size:11px}
 .gname .badge{margin-left:3px;font-size:10px;padding:0 4px}
 .gname .gsub{display:block;font-size:11.5px;font-weight:600;color:var(--mut)}
+.gantt th.cur{background:var(--gold);color:var(--navy)}
+.gantt td.cur{background:#fff3d6!important;box-shadow:inset 2px 0 0 var(--gold),inset -2px 0 0 var(--gold)}
+.cert-next{display:block;width:100%;font-size:13.5px;color:var(--navy2);font-weight:700;margin-top:2px}
+tr.next-row td{background:#fff3d6!important;font-weight:700}
+details.fold>summary .src{font-weight:600}
 </style></head><body>
 <header><h1>🐨 금융공기업 취업 <b>코알라</b></h1>
 <p>내 조건을 넣으면 금융공기업 14곳의 서류 합격 가능성과 필기·면접 준비법을 한눈에 보여줘요.<br>2018~2026년 공고와 경쟁률 데이터를 모아서 만들었어요.</p><div class="hero-pills"><span>🏦 금융공기업 <b>14곳</b></span><span>📅 2027 채용일정표</span><span>🎓 자격증·토익 일정표 <b>7종</b></span><span>✅ 공식 공고는 <b>확정</b> 표시</span></div></header>
@@ -150,7 +155,7 @@ details.cert-fold>summary .cert-nm{font-size:18px}
 <div id="upcomingOut"></div>
 <p class="small">금융공기업 14곳 · 은행권 15곳의 접수 시기를 월별로 정리했어요. <b>기준일 2026-12-20.</b></p>
 <div class="legend"><span class="badge b-confirmed">✅ 확정 · 공식 공고</span><span class="badge b-expected">🟡 예상 · 전년도 패턴</span><span class="badge b-anytime">🟢 수시+예상</span><span class="badge b-unknown">⚪ 미확인</span></div>
-<p class="small"><b>확정으로 바뀌는 방식:</b> 기관 공식 채용공고(잡알리오·기관 채용 홈페이지)가 확인되면 해당 항목의 상태가 <b>예상 → 확정</b>으로 바뀌고, 정확한 접수 기간·마감 D-day·공고 원문 링크가 붙어요. 확정 항목은 아래 초록 박스에 따로 모아서 보여줘요. 예상 일정은 확정 발표가 아니니 지원 전 공고 원문을 꼭 확인하세요.</p>
+<details class="fold"><summary>확정 표시 방식 읽어보기</summary><p class="small">기관 공식 채용공고(잡알리오·기관 채용 홈페이지)가 확인되면 해당 항목의 상태가 <b>예상 → 확정</b>으로 바뀌고, 정확한 접수 기간·마감 D-day·공고 원문 링크가 붙어요. 확정 항목은 아래 초록 박스에 따로 모아서 보여줘요. 예상 일정은 확정 발표가 아니니 지원 전 공고 원문을 꼭 확인하세요.</p></details>
 <div id="confirmedOut"></div>
 <div class="filter-row" id="schedFilters">
 <button class="chip on" data-f="all" onclick="pickSchedFilter(this)">전체</button>
@@ -167,10 +172,10 @@ details.cert-fold>summary .cert-nm{font-size:18px}
 </div>
 
 <div class="card"><h2>🎓 2027 자격증 일정표</h2>
-<p class="small">금융 IT 취준생이 많이 따는 자격증 6종과 토익의 <b>공식 시행계획 기준 확정 일정</b>이에요. 접수 기간이 4~5일로 짧으니 첫날 알람을 맞춰 두세요. 일정은 시행기관 사정으로 바뀔 수 있어 접수 전 공식 공고를 재확인하세요.</p>
+<details class="fold"><summary>자격증 일정 안내 읽어보기</summary><p class="small">금융 IT 취준생이 많이 따는 자격증 6종과 토익의 <b>공식 시행계획 기준 확정 일정</b>이에요. 접수 기간이 4~5일로 짧으니 첫날 알람을 맞춰 두세요. 일정은 시행기관 사정으로 바뀔 수 있어 접수 전 공식 공고를 재확인하세요.</p></details>
 <div class="filter-row" id="certFilters"></div>
 <div id="certSchedOut"></div>
-<p class="src">출처: 한국산업인력공단 큐넷 2027년도 국가기술자격검정 시행계획 공고(제2026-195호) · 한국방송통신전파진흥원(KCA) 연간시험일정 · 한국데이터산업진흥원 2027년 데이터자격검정 시행계획(2026-11-27 공고) · 국사편찬위원회 2027년도 한국사능력검정시험 시행 일정(2026-11-03 공지) · YBM 한국TOEIC위원회 2027년 TOEIC 정기시험 일정 안내(2026-11-02 공지)</p>
+<details class="fold"><summary>출처 보기</summary><p class="src">출처: 한국산업인력공단 큐넷 2027년도 국가기술자격검정 시행계획 공고(제2026-195호) · 한국방송통신전파진흥원(KCA) 연간시험일정 · 한국데이터산업진흥원 2027년 데이터자격검정 시행계획(2026-11-27 공고) · 국사편찬위원회 2027년도 한국사능력검정시험 시행 일정(2026-11-03 공지) · YBM 한국TOEIC위원회 2027년 TOEIC 정기시험 일정 안내(2026-11-02 공지)</p></details>
 </div>
 </section>
 
@@ -283,18 +288,23 @@ function renderUpcoming(){
    }
   }
  }
- for(const c of CERT_SCHEDULE)for(const r of c.rows){
-  const p=parseCertApply(r[1]);if(!p)continue;
-  if(p.start>=today&&p.start<=limit)list.push({date:p.start,key:c.cert,html:`<span class="nm">🎓 ${esc(c.cert)} ${esc(r[0])}</span><span class="badge b-confirmed">✅ 확정</span><span class="dday soon">접수 시작 D-${days(p.start)}</span><div class="when">${esc(r[1])}</div>`});
-  else if(p.end&&p.start<=today&&today<=p.end&&p.end<=limit)list.push({date:p.end,key:c.cert,html:`<span class="nm">🎓 ${esc(c.cert)} ${esc(r[0])}</span><span class="badge b-confirmed">✅ 확정</span><span class="dday">접수 중 · 마감 D-${days(p.end)}</span><div class="when">${esc(r[1])}</div>`});
+ for(const c of CERT_SCHEDULE){
+  // 토익처럼 접수 기간이 겹치는 자격증은 접수 중인 가장 가까운 마감 회차 1건만, 없으면 다음 시작 회차 1건만 선택
+  let open=null,next=null;
+  for(const r of c.rows){const p=parseCertApply(r[1]);if(!p)continue;
+   if(p.end&&p.start<=today&&today<=p.end&&p.end<=limit){if(!open||p.end<open.p.end)open={r,p}}
+   else if(p.start>=today&&p.start<=limit){if(!next||p.start<next.p.start)next={r,p}}}
+  const pick=open||next;if(!pick)continue;const{r,p}=pick;
+  if(open)list.push({date:p.end,html:`<span class="nm">🎓 ${esc(c.cert)} ${esc(r[0])}</span><span class="badge b-confirmed">✅ 확정</span><span class="dday">접수 중 · 마감 D-${days(p.end)}</span><div class="when">${esc(r[1])}</div>`});
+  else list.push({date:p.start,html:`<span class="nm">🎓 ${esc(c.cert)} ${esc(r[0])}</span><span class="badge b-confirmed">✅ 확정</span><span class="dday soon">접수 시작 D-${days(p.start)}</span><div class="when">${esc(r[1])}</div>`});
  }
  list.sort((a,b)=>a.date-b.date);
- const perKey={};const capped=list.filter(x=>!x.key||(perKey[x.key]=(perKey[x.key]||0)+1)<=2); // 토익처럼 회차가 겹치는 자격증은 가까운 2건만
+ const capped=list;
  const shown=capped.slice(0,12);
  el.innerHTML=`<div class="upcoming-box"><h3>⏰ 다가오는 접수 — 30일 이내 (${capped.length}건)</h3>`+
   (shown.length?shown.map(x=>`<div class="sched-item">${x.html}</div>`).join('')+(capped.length>shown.length?`<p class="small">외 ${capped.length-shown.length}건은 아래 일정표에서 확인하세요.</p>`:'')
    :'<p class="small" style="margin:4px 0 0">30일 이내에 시작하거나 마감되는 접수가 없어요. 아래 일정표에서 다음 시기를 확인하세요.</p>')+
-  `<p class="src" style="margin:8px 0 0">오늘(${fmt(today)}) 기준 · 채용 예상 일정은 월 단위 근사라 정확한 날짜가 아니에요. 자격증은 공식 시행계획 접수일 기준이고, 토익처럼 회차가 겹치면 가까운 2건만 보여줘요.</p></div>`}
+  `<p class="src" style="margin:8px 0 0">오늘(${fmt(today)}) 기준 · 채용 예상 일정은 월 단위 근사라 정확한 날짜가 아니에요. 자격증은 공식 시행계획 접수일 기준이고, 토익처럼 회차가 겹치면 접수 중인 가장 가까운 회차 1건만 보여줘요.</p></div>`}
 try{renderUpcoming();renderSchedule();renderCertSchedule()}catch(e){} if(tab==='detail')try{renderDetail()}catch(e){} if(tab==='bbang')try{renderBbang()}catch(e){}
 if((tab==='rec'||tab==='doc')&&!document.getElementById(tab==='rec'?'recOut':'docOut').innerHTML.trim()){
  try{analyze(false)}catch(e){const el=document.getElementById(tab==='rec'?'recOut':'docOut');
@@ -695,24 +705,23 @@ function ddayBadge(end){if(!end)return'';const today=new Date();today.setHours(0
  return '<span class="dday'+(d<=7?'':d<=30?' soon':' far')+'">마감 D-'+d+'</span>'}
 function schedItemHTML(d){
  const when=d.status==='confirmed'&&d.applyStart?('접수 '+d.applyStart+' ~ '+(d.applyEnd||'')):d.when;
- return `<div class="sched-item"><span class="nm">${esc(d.n)}</span><span class="badge ${d.t==='pub'?'b-gray':'b-gold'}">${d.t==='pub'?'금융공기업':'은행권'}</span>${d.kind?'<span class="badge b-intern">🎒 '+esc(d.kind)+'</span>':''}${statusBadge(d.status)}${d.status==='confirmed'?ddayBadge(d.applyEnd):''}
+ return `<div class="sched-item"><span class="nm">${esc(d.n)}</span>${d.kind?'':`<span class="badge ${d.t==='pub'?'b-gray':'b-gold'}">${d.t==='pub'?'금융공기업':'은행권'}</span>`}${d.kind?'<span class="badge b-intern">🎒 '+esc(d.kind)+'</span>':''}${statusBadge(d.status)}${d.status==='confirmed'?ddayBadge(d.applyEnd):''}
  <div class="when">${esc(when)}${d.exam?' · 필기 '+esc(d.exam):''}</div>
  <div class="note">${esc(d.note||'')}${d.source?' <span class="src">출처: '+esc(d.source)+'</span>':''}${d.url?' · <a href="'+esc(d.url)+'" target="_blank" rel="noopener">공고 원문 ↗</a>':''}</div></div>`}
 function pickSchedFilter(el){document.querySelectorAll('#schedFilters .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');schedFilter=el.dataset.f;renderSchedule()}
 function isExpired(d){if(!d.applyEnd)return false;const end=new Date(d.applyEnd+'T'+(d.applyEndTime||'23:59')+':00');return new Date()>end}
 const GANTT_SHORT={"우체국금융개발원 체험형 청년인턴":"우체국 인턴","IBK기업은행":"IBK","예금보험공사":"예보","신용보증기금":"신보","기술보증기금":"기보","주택금융공사":"주금공","한국자산관리공사(캠코)":"캠코","한국은행":"한국은행","금융감독원":"금감원","한국예탁결제원":"예탁원","한국거래소":"거래소","한국산업은행":"산은","한국수출입은행":"수은","서민금융진흥원":"서금원","신용회복위원회":"신복위","KB국민은행":"KB국민","NH농협은행":"NH농협","SC제일은행":"SC제일","iM뱅크":"iM뱅크","경남은행":"경남","광주은행":"광주","부산은행":"부산","신한은행":"신한","우리은행":"우리","전북은행":"전북","제주은행":"제주","카카오뱅크":"카카오","케이뱅크":"케이뱅크","토스뱅크":"토스","하나은행":"하나"};
+function curGanttMonth(){const n=new Date();if(n.getFullYear()<2027)return 1;if(n.getFullYear()>2027)return 0;return n.getMonth()+1}
 function ganttRow(d){
+ const cur=curGanttMonth();
  let cells='',m=1;
  const ranges=[...d.w].sort((a,b)=>a[0]-b[0]);
  for(const [a,b] of ranges){
-  while(m<a){cells+='<td></td>';m++}
+  while(m<a){cells+='<td'+(m===cur?' class="cur"':'')+'></td>';m++}
   const span=b-a+1;
-  cells+=`<td colspan="${span}"><div class="gbar ${d.status}" title="${esc(d.n)} · ${esc(d.when)}">${span>=2?esc(a+'~'+b):''}</div></td>`;
+  cells+=`<td colspan="${span}"${cur>=a&&cur<=b?' class="cur"':''}><div class="gbar ${d.status}" title="${esc(d.n)} · ${esc(d.when)}">${span>=2?esc(a+'~'+b):''}</div></td>`;
   m=b+1}
- while(m<=12){cells+='<td></td>';m++}
- if(!ranges.length&&d.status==='confirmed'&&d.applyEnd){
-  // 2027 막대표 밖(2026년 마감 등) 확정 공고는 마지막 칸에 마감 마커로 표시
-  cells=cells.replace(/<td><\/td>$/,'<td><div class="gbar deadline" title="'+esc(d.when)+'">'+esc(d.applyEnd.slice(5).replace('-','/'))+'</div></td>')}
+ while(m<=12){cells+='<td'+(m===cur?' class="cur"':'')+'></td>';m++}
  return `<tr><td class="gname" title="${esc(d.n)} · ${esc(d.when)}">${esc(GANTT_SHORT[d.n]||d.n)}${d.kind?'<span class="badge b-intern">🎒</span>':''}</td>${cells}</tr>`}
 function renderSchedule(){
  const q=(document.getElementById('schedSearch')?.value||'').trim();
@@ -727,21 +736,39 @@ function renderSchedule(){
  if(!items.length){
   document.getElementById('schedOut').innerHTML='<p class="small">조건에 맞는 일정이 없어요.'+(schedFilter==='confirmed'?' 확정 공고가 나오면 여기에 표시돼요.':'')+'</p>';
   return}
- const sorted=[...items].sort((a,b)=>(a.t===b.t?0:a.t==='pub'?-1:1));
- let html=`<p class="small"><b>기관 × 월 막대표</b> — 숫자는 월, 막대는 예상 접수 시기예요. 12개월이 한 화면에 보여요. 기관 전체 이름과 자세한 시기는 아래 기관별 상세에서 확인하세요. (${items.length}곳)</p>
- <div class="gantt-wrap"><table class="gantt"><colgroup><col class="gcol-name">${'<col>'.repeat(12)}</colgroup><thead><tr><th class="gname">기관</th>${Array.from({length:12},(_,i)=>'<th>'+(i+1)+'</th>').join('')}</tr></thead><tbody>
+ const chartItems=items.filter(d=>d.status!=='confirmed'); // 확정 공고는 위 확정 박스에만 표시해 중복 제거
+ if(!chartItems.length){
+  document.getElementById('schedOut').innerHTML='<p class="small">확정 공고는 위 초록 박스에 표시돼요. 예상 일정은 전체·예상만 필터에서 볼 수 있어요.</p>';
+  return}
+ const sorted=[...chartItems].sort((a,b)=>(a.t===b.t?0:a.t==='pub'?-1:1));
+ const cur=curGanttMonth();
+ let html=`<p class="small"><b>기관 × 월 막대표</b> — 숫자는 월, 막대는 예상 접수 시기예요. 노란 세로줄은 ${cur?cur+'월(가장 가까운 달)':'올해'}이에요. 기관 전체 이름과 자세한 시기는 아래 기관별 상세에서 확인하세요. (${chartItems.length}곳)</p>
+ <div class="gantt-wrap"><table class="gantt"><colgroup><col class="gcol-name">${'<col>'.repeat(12)}</colgroup><thead><tr><th class="gname">기관</th>${Array.from({length:12},(_,i)=>'<th'+(i+1===cur?' class="cur" title="가장 가까운 달"':'')+'>'+(i+1)+'</th>').join('')}</tr></thead><tbody>
  ${sorted.map(ganttRow).join('')}</tbody></table></div>
- <details class="fold"${q?' open':''}><summary>기관별 상세 (${items.length}곳) — 접수 시기·설명 펼쳐보기</summary>${items.map(schedItemHTML).join('')}</details>`;
+ <details class="fold"${q?' open':''}><summary>기관별 상세 (${chartItems.length}곳) — 접수 시기·설명 펼쳐보기</summary>${chartItems.map(schedItemHTML).join('')}</details>`;
  document.getElementById('schedOut').innerHTML=html}
+function nextCertApply(c){
+ const today=new Date();today.setHours(0,0,0,0);
+ let open=null,next=null;
+ c.rows.forEach((r,i)=>{const p=parseCertApply(r[1]);if(!p)return;
+  if(p.end&&p.start<=today&&today<=p.end){if(!open||p.end<open.p.end)open={r,p,i}}
+  else if(p.start>=today){if(!next||p.start<next.p.start)next={r,p,i}}});
+ const pick=open||next;if(!pick)return null;
+ const days=d=>Math.round((d-today)/86400000);
+ const fmt=d=>(d.getMonth()+1)+'/'+d.getDate();
+ return {...pick,open:!!open,
+  line:open?`접수 중 · ${pick.r[0]} 마감 ${fmt(pick.p.end)} (D-${days(pick.p.end)}) · ${pick.r[1]}`
+           :`다음 접수 · ${pick.r[0]} ${fmt(pick.p.start)} 시작 (D-${days(pick.p.start)}) · ${pick.r[1]}`}}
 function renderCertSchedule(){
  const names=['전체',...CERT_SCHEDULE.map(c=>c.cert)];
  document.getElementById('certFilters').innerHTML=names.map(n=>`<button class="chip${certFilter===n?' on':''}" onclick="certFilter='${n}';renderCertSchedule()">${n}</button>`).join('');
- document.getElementById('certSchedOut').innerHTML=CERT_SCHEDULE.filter(c=>certFilter==='전체'||c.cert===certFilter).map(c=>
-  `<details class="fold cert-fold"${certFilter!=='전체'?' open':''}><summary><span class="cert-nm">🎓 ${esc(c.cert)}</span><span class="badge b-confirmed">✅ 확정 · 공식 시행계획</span><span class="src">${esc(c.rows.length)}회 일정 펼쳐보기</span></summary>
+ document.getElementById('certSchedOut').innerHTML=CERT_SCHEDULE.filter(c=>certFilter==='전체'||c.cert===certFilter).map(c=>{
+  const nx=nextCertApply(c);
+  return `<details class="fold cert-fold"${certFilter!=='전체'?' open':''}><summary><span class="cert-nm">🎓 ${esc(c.cert)}</span><span class="badge b-confirmed">✅ 확정 · 공식 시행계획</span><span class="src">${esc(c.rows.length)}회 일정 펼쳐보기</span>${nx?'<span class="cert-next">⏰ '+esc(nx.line)+'</span>':''}</summary>
    <p class="small" style="margin:6px 0">${esc(c.org)} · ${esc(c.note)}${c.url?' · <a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.urlLabel||'원문 ↗')+'</a>':''}</p>
    <div class="tbl-wrap"><table><thead><tr><th>회차</th><th>접수</th><th>시험</th><th>발표·기타</th></tr></thead><tbody>
-   ${c.rows.map(r=>`<tr><td class="year">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}
-   </tbody></table></div></details>`).join('')}
+   ${c.rows.map((r,i)=>`<tr${nx&&i===nx.i?' class="next-row"':''}><td class="year">${esc(r[0])}${nx&&i===nx.i?' ⏰':''}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}
+   </tbody></table></div></details>`}).join('')}
 
 // 다가오는 접수 30일 목록: 확정 공고 마감/시작, 예상 접수 시기(월 단위 근사), 자격증 접수 시작/진행 중
 function parseCertApply(text){
@@ -770,18 +797,23 @@ function renderUpcoming(){
    }
   }
  }
- for(const c of CERT_SCHEDULE)for(const r of c.rows){
-  const p=parseCertApply(r[1]);if(!p)continue;
-  if(p.start>=today&&p.start<=limit)list.push({date:p.start,key:c.cert,html:`<span class="nm">🎓 ${esc(c.cert)} ${esc(r[0])}</span><span class="badge b-confirmed">✅ 확정</span><span class="dday soon">접수 시작 D-${days(p.start)}</span><div class="when">${esc(r[1])}</div>`});
-  else if(p.end&&p.start<=today&&today<=p.end&&p.end<=limit)list.push({date:p.end,key:c.cert,html:`<span class="nm">🎓 ${esc(c.cert)} ${esc(r[0])}</span><span class="badge b-confirmed">✅ 확정</span><span class="dday">접수 중 · 마감 D-${days(p.end)}</span><div class="when">${esc(r[1])}</div>`});
+ for(const c of CERT_SCHEDULE){
+  // 토익처럼 접수 기간이 겹치는 자격증은 접수 중인 가장 가까운 마감 회차 1건만, 없으면 다음 시작 회차 1건만 선택
+  let open=null,next=null;
+  for(const r of c.rows){const p=parseCertApply(r[1]);if(!p)continue;
+   if(p.end&&p.start<=today&&today<=p.end&&p.end<=limit){if(!open||p.end<open.p.end)open={r,p}}
+   else if(p.start>=today&&p.start<=limit){if(!next||p.start<next.p.start)next={r,p}}}
+  const pick=open||next;if(!pick)continue;const{r,p}=pick;
+  if(open)list.push({date:p.end,html:`<span class="nm">🎓 ${esc(c.cert)} ${esc(r[0])}</span><span class="badge b-confirmed">✅ 확정</span><span class="dday">접수 중 · 마감 D-${days(p.end)}</span><div class="when">${esc(r[1])}</div>`});
+  else list.push({date:p.start,html:`<span class="nm">🎓 ${esc(c.cert)} ${esc(r[0])}</span><span class="badge b-confirmed">✅ 확정</span><span class="dday soon">접수 시작 D-${days(p.start)}</span><div class="when">${esc(r[1])}</div>`});
  }
  list.sort((a,b)=>a.date-b.date);
- const perKey={};const capped=list.filter(x=>!x.key||(perKey[x.key]=(perKey[x.key]||0)+1)<=2); // 토익처럼 회차가 겹치는 자격증은 가까운 2건만
+ const capped=list;
  const shown=capped.slice(0,12);
  el.innerHTML=`<div class="upcoming-box"><h3>⏰ 다가오는 접수 — 30일 이내 (${capped.length}건)</h3>`+
   (shown.length?shown.map(x=>`<div class="sched-item">${x.html}</div>`).join('')+(capped.length>shown.length?`<p class="small">외 ${capped.length-shown.length}건은 아래 일정표에서 확인하세요.</p>`:'')
    :'<p class="small" style="margin:4px 0 0">30일 이내에 시작하거나 마감되는 접수가 없어요. 아래 일정표에서 다음 시기를 확인하세요.</p>')+
-  `<p class="src" style="margin:8px 0 0">오늘(${fmt(today)}) 기준 · 채용 예상 일정은 월 단위 근사라 정확한 날짜가 아니에요. 자격증은 공식 시행계획 접수일 기준이고, 토익처럼 회차가 겹치면 가까운 2건만 보여줘요.</p></div>`}
+  `<p class="src" style="margin:8px 0 0">오늘(${fmt(today)}) 기준 · 채용 예상 일정은 월 단위 근사라 정확한 날짜가 아니에요. 자격증은 공식 시행계획 접수일 기준이고, 토익처럼 회차가 겹치면 접수 중인 가장 가까운 회차 1건만 보여줘요.</p></div>`}
 try{renderUpcoming();renderSchedule();renderCertSchedule()}catch(e){}
 
 </script></body></html>
