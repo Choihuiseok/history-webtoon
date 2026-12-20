@@ -140,6 +140,8 @@ details.fold>summary .src{font-weight:600}
 .cert-none input{width:22px;height:22px;flex:none;accent-color:var(--navy)}
 .shared-banner{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#fff7e8;border:2px solid var(--gold);border-radius:16px;padding:16px 18px;margin-bottom:22px;font-weight:700}
 .shared-banner .chip{background:#fff}
+.shared-banner.dirty{background:#fde2e2;border-color:var(--bad);color:#7f1d1d}
+.shared-banner.dirty .shared-save{background:var(--bad);border-color:var(--bad);color:#fff;font-weight:800}
 .ics-grid{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0}
 .ics-check{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:var(--ink);margin:0;cursor:pointer}
 .ics-check input{width:20px;height:20px;flex:none;accent-color:var(--navy)}
@@ -152,7 +154,7 @@ details.fold>summary .src{font-weight:600}
 <button data-tab="detail">기업별 준비</button><button data-tab="bbang">빵꾸 예측</button><button data-tab="study">면접스터디</button>
 </nav><span class="nav-more" id="navMore" aria-hidden="true">›</span></div>
 <main>
-<div id="sharedBanner" class="shared-banner hidden"><span>🔗 공유받은 조건으로 보는 중이에요. 저장된 내 조건은 바뀌지 않았어요.</span><button class="chip" onclick="sharedBack()">내 조건으로 돌아가기</button><button class="chip" onclick="sharedSave()">이 조건 저장하기</button></div>
+<div id="sharedBanner" class="shared-banner hidden"><span id="sharedBannerText">🔗 공유받은 조건으로 보는 중이에요. 저장된 내 조건은 바뀌지 않았어요.</span><button class="chip" onclick="sharedBack()">내 조건으로 돌아가기</button><button class="chip shared-save" onclick="sharedSave()">이 조건 저장하기</button></div>
 <section id="tab-cond"><p class="sched-line"><a href="#" onclick="show('schedule');return false">📅 2027 채용일정표 + 자격증·토익 일정표 보기 →</a></p><div class="card"><h2>내 조건 입력</h2>
 <p class="small"><b>처음이면 이렇게 하세요:</b> ① 지원 직렬 고르기 → ② 토익·학점·한능검 넣기 → ③ 보유 자격증 체크 → ④ 분석하기. 모르는 항목은 비워도 돼요. 입력값은 이 기기에만 자동 저장돼요.</p>
 <details class="fold"><summary>ⓘ 시중은행 안내</summary><p class="small">시중은행(KB·신한·우리·하나·NH)은 아직 분석 대상이 아니에요. 지금은 금융공기업 14곳만 다뤄요.</p></details>
@@ -223,7 +225,7 @@ details.fold>summary .src{font-weight:600}
 <tr><td class="year">② 지방이전·근무지</td><td>본사 소재지, 이전 완료/논의/후보 거론 여부</td><td>비서울 근무·이전 확정/논의면 지원 감소 쪽. 단 부산 기관도 최근 몰려 단독으론 약함</td><td>이전 완료·본사 위치는 확인 가능. 2차 이전 대상은 12/23 발표 후 갱신 예정 (발표 전이라 결과 단정 금지, 확정 전 보도는 확정 아님으로 표기)</td></tr>
 <tr><td class="year">③ 일정 겹침</td><td>접수 기간 겹치는 기관 수, 필기일 겹침, 접수 기간 길이, 시즌/비시즌</td><td>겹침 많으면 자소서 분산, 비시즌 채용은 풀 자체가 작아 안 몰리는 쪽</td><td>2026 하반기 일부 기관만 산출 가능. 전 연도·전 기관 겹침은 접수일 데이터 불완전으로 산출 불가</td></tr>
 <tr><td class="year">④ 전형 장벽</td><td>논술 유무·비중, 코테, 필기 과목 수, 자소서 분량, 영어·한능검 요건, 서류 방식(적부/점수제/없음)</td><td>장벽 높으면 자기선별로 응시 감소 쪽. 적부·서류 없음은 반대</td><td>공고 원문으로 확보</td></tr>
-<tr><td class="year">⑤ 추세·시장</td><td>전년 경쟁률·응시인원 증감, 금융권 전체 채용 규모</td><td>응시 급증 추세면 반대, 꺾이면 빵꾸 쪽. 시장 전체가 줄면 기관당 응시 증가</td><td>직렬 경쟁률 공시는 6곳뿐. 금감원·거래소·예탁·신복위와 민간은행은 전 연도 미공개라 추세 검증 불가</td></tr>
+<tr><td class="year">⑤ 추세·시장</td><td>전년 경쟁률·응시인원 증감, 금융권 전체 채용 규모</td><td>응시 급증 추세면 반대, 꺾이면 빵꾸 쪽. 시장 전체가 줄면 기관당 응시 증가</td><td>직렬 경쟁률 공시는 6곳뿐. 금감원·거래소·예탁·신복위와 민간은행은 전 연도 미공개라 추세 검증 불가. 경쟁률 출처·계산 기준이 다른 해끼리는 증감 비교를 하지 않음</td></tr>
 </tbody></table></div>
 <p class="small">인지도는 정량 지표(설문·검색량)가 없어 변수로 못 써요. 지원자수 자체가 인지도+매력도의 대리변수예요. 연봉도 단독 설명력이 약해요 — 초봉 최저권인 주택금융공사가 응시 급증한 반례가 있어요.</p>
 <h3>지방이전 현황 (후보 판단에 반영)</h3>
@@ -391,7 +393,19 @@ function matchedStageLabel(org){const st=[...new Set(matchedCertRows(org).filter
 const roundRank=r=>/하반기/.test(r||'')?2:/상반기/.test(r||'')?1:0;
 function trackDocRate(org){const rows=(DATA[org].docRates||[]).filter(x=>trackMatch(x.track,selTrack)).sort((a,b)=>(b.year-a.year)||(roundRank(b.round)-roundRank(a.round)));return rows[0]||null}
 const halfOf=x=>{const m=String(x.round||'').match(/(상반기|하반기)$/);return m?m[1]:null};
-function finalRatioLabel(org){const yr=DATA[org]?.yearlyRatio||{};const ys=Object.keys(yr).map(Number).filter(y=>yr[y]!=null);if(!ys.length)return '최종 경쟁률 미공개';const y=Math.max(...ys);return '최종 경쟁률 '+y+'년 '+yr[y]+':1 (전 직렬 합산 응시÷최종선발, 계산값)'}
+// yearlyRatio 출처·기준: data.js에 출처 정보가 있는 값만 정확히 표기하고, 없으면 '기준 미확인'으로 둔다 (계산값 단정 금지).
+// IBK: 2026 106.6=보도·2차 집계(계산 기준 미확인), 2025 85.1=알리오 공시 응시÷최종선발, 2024 65.0=보도(계산 기준 미확인) — 수집_2026-12-20_저녁3.md 근거.
+const RATIO_SRC={"IBK기업은행":{"2026":{short:"보도·2차 집계",full:"보도·2차 집계, 계산 기준 미확인"},"2025":{short:"알리오 공시",full:"알리오 공시 응시÷최종선발"},"2024":{short:"보도",full:"보도, 계산 기준 미확인"}}};
+function ratioSrc(org,y){return RATIO_SRC[org]?.[y]||{short:"기준 미확인",full:"기준 미확인"}}
+function latestRatio(org){const yr=DATA[org]?.yearlyRatio||{};const ys=Object.keys(yr).map(Number).filter(y=>yr[y]!=null);if(!ys.length)return null;const y=Math.max(...ys);return{y,v:yr[y]}}
+// 카드 안 표시: 계산 기준까지 전부. 기준 연도가 2024년 이전(<=2024)이면 오래된 자료임을 표시.
+function finalRatioLabel(org){const r=latestRatio(org);if(!r)return '최종 경쟁률 미공개';
+ const old=r.y<=2024?r.y+'년 자료, 최근 미공개 · ':'';
+ return '최종 경쟁률 '+r.y+'년 '+r.v+':1 ('+old+ratioSrc(org,r.y).full+')'}
+// 요약 한 줄 표시: 짧은 출처만, 계산 기준은 카드 안에서만.
+function finalRatioShort(org){const r=latestRatio(org);if(!r)return '경쟁률 미공개';
+ if(r.y<=2024)return '경쟁률 '+r.v+':1 ('+r.y+'년 자료, 최근 미공개)';
+ return '경쟁률 '+r.v+':1 ('+r.y+'년, '+ratioSrc(org,r.y).short+')'}
 function passLabel(r){return r.pct==null?'적부심사 · 통과율 공시 없음':'적부 통과율 '+r.pct+'%'+(r.scope?'('+r.scope+')':'')}
 function josa(word,withBatchim,without){const c=word.charCodeAt(word.length-1);return word+((c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?withBatchim:without)}
 function trackRecruit(org){const rows=(DATA[org].latestTracks||[]).filter(x=>trackMatch(x.track,selTrack)&&!isSpecialTrack(x.track)&&!/^(전체|전 직렬 합산)/.test(x.track));const names=[...new Set(rows.map(x=>x.track))];return{names,seats:rows.reduce((a,x)=>a+(x.sel||0),0),found:names.length>0}}
@@ -437,7 +451,7 @@ function analyze(goDoc=true){
   const guide=t=>'<div class="card"><h2>'+t+'</h2><p class="small"><b>조건을 먼저 넣어 주세요.</b> 토익·학점·한능검·자격증(없으면 보유 자격증 없음 체크) 중 하나라도 입력해야 분석할 수 있어요. 입력 전에는 보정 확률을 계산하지 않아요.</p><button class="btn" onclick="show(\'cond\')">내 조건 입력하러 가기</button></div>';
   document.getElementById('docOut').innerHTML=guide('서류 분석');
   const burdenList=type=>Object.keys(DOC).filter(o=>DOC[o].type===type).map(o=>`<div class="org"><b>${o}</b> <span class="badge b-ok">${type==='none'?'서류전형 없음':'적부심사'}</span> <span class="badge b-gray">${finalRatioLabel(o)}</span><p class="small">${esc(DOC[o].note||'')}</p><button class="chip" onclick="goDetail('${o}')">필기·면접 준비 보기</button></div>`).join('');
-  document.getElementById('recOut').innerHTML='<div class="card"><h2>서류 부담 적은 기업</h2><p class="small">조건을 넣지 않아도 서류 부담이 적은 곳부터 볼 수 있어요. <b>확률·추천 순위는 조건 입력 후</b>에 보여줘요.</p><p class="small"><b>서류 부담이 적다고 쉬운 곳은 아니에요.</b> 금융감독원·한국수출입은행은 서류전형이 없어 전원 필기를 보지만, 필기·논술 경쟁이 그만큼 치열해요. 최종 경쟁률(최근 연도, 전 직렬 합산)을 같이 보고 판단하세요. 미공개 기관은 미공개로 표시해요.</p><h3>서류전형 없음 — 전원 필기</h3>'+burdenList('none')+'<h3>적부심사 — 자격 충족 여부만 확인</h3>'+burdenList('pass')+'<p class="small">내 조건을 넣으면 보정 확률과 내 상태에 맞는 기업 추천까지 계산해요.</p><button class="btn" onclick="show(\'cond\')">내 조건 입력하러 가기</button></div>';
+  document.getElementById('recOut').innerHTML='<div class="card"><h2>서류 부담 적은 기업</h2><p class="small">조건을 넣지 않아도 서류 부담이 적은 곳부터 볼 수 있어요. <b>확률·추천 순위는 조건 입력 후</b>에 보여줘요.</p><p class="small"><b>서류 부담이 적다고 쉬운 곳은 아니에요.</b> 금융감독원·한국수출입은행은 서류전형이 없어 전원 필기를 보지만, 필기·논술 경쟁이 그만큼 치열해요. 최종 경쟁률(최근 연도 · 출처·기준은 카드에 표시)을 같이 보고 판단하세요. 미공개 기관은 미공개로 표시해요.</p><h3>서류전형 없음 — 전원 필기</h3>'+burdenList('none')+'<h3>적부심사 — 자격 충족 여부만 확인</h3>'+burdenList('pass')+'<p class="small">내 조건을 넣으면 보정 확률과 내 상태에 맞는 기업 추천까지 계산해요.</p><button class="btn" onclick="show(\'cond\')">내 조건 입력하러 가기</button></div>';
   if(goDoc)show('doc');
   return}
  const orgs=Object.keys(DATA);
@@ -454,12 +468,12 @@ function analyze(goDoc=true){
  const fitScore=x=>(x.r.ineligible?-1000:0)+x.m.length*30+(x.tr.found?25:0)+Math.min(x.tr.seats,50)*0.4+(x.r.pct!=null?Math.min(x.r.pct,60)*0.5:0);
  const fit=[...results].filter(x=>!x.r.ineligible).sort((a,b)=>fitScore(b)-fitScore(a)).slice(0,5);
  const summary3=[
-  top?`서류 통과가 가장 쉬운 곳은 <b>${top.o}</b> — ${DOC[top.o]?.type==='pass'?'적부심사라 스펙보다 자격 충족이 중요해요':'추정 서류합격 확률 약 '+top.r.pct+'%예요'}. ${finalRatioLabel(top.o)}예요. 서류가 쉽다고 최종 합격이 쉬운 건 아니니 최종 경쟁률도 같이 보세요.`:'확률을 계산할 수 있는 기관이 없어요.',
+  top?`서류 통과가 가장 쉬운 곳은 <b>${top.o}</b> — ${DOC[top.o]?.type==='pass'?'적부심사라 스펙보다 자격 충족이 중요해요':'추정 서류합격 확률 약 '+top.r.pct+'%예요'}. 최종 ${finalRatioShort(top.o)}예요. 서류가 쉽다고 최종 합격이 쉬운 건 아니니 최종 경쟁률도 같이 보세요.`:'확률을 계산할 수 있는 기관이 없어요.',
   (!isITTrack()?`자격증 검증 데이터는 IT·디지털 분야 공고 기준이라 선택 직렬(${selTrack})에는 자격증 보정을 적용하지 않았어요.`:(bestCert&&bestCert.m.length?`내 자격증이 가장 많이 인정되는 곳은 <b>${bestCert.o}</b> — ${matchedStageLabel(bestCert.o)} ${bestCert.m.length}개 (${bestCert.m.join(', ')})예요.`:(certEntered?'선택한 자격증이 인정되는 기관이 없어요. 자격증을 더 골라 보세요.':'자격증을 고르면 기관별 인정 여부를 보여줘요. 지금은 자격증 보정을 적용하지 않았어요.')))+(hankukState==='grade'?' 한능검은 자격증 개수에서 빼고 기관별로 따로 표시해요.':''),
   (noDoc.length?`서류전형이 없는 곳: ${noDoc.join(', ')}. `:'')+(inelig.length?`지원 자격 미충족: ${inelig.join(', ')} (한능검 확인). `:'')+(hankukCheckOrgs.length?`한능검 확인 필요: ${hankukCheckOrgs.join(', ')} (2급 이상 필요).`:(inelig.length?'':'아래에서 기업별 근거를 확인하세요.'))];
  const missing=[]; if(!toeic)missing.push('토익 점수'); if(hankukState==='unknown')missing.push('한능검'); if(certState==='unknown')missing.push('자격증');
  const fitTop=fit[0];
- summary3.push(`<b>지금 할 일:</b> ${(inelig.length||hankukCheckOrgs.length)?'한능검부터 확인하세요. ':''}${fitTop?'내 상태에 맞는 기업 추천 1위인 <b>'+fitTop.o+'</b>의 기업별 준비에서 필기 과목·기출부터 보세요 (인정 자격증 '+fitTop.m.length+'개 · '+finalRatioLabel(fitTop.o)+'). ':(top?'서류 통과가 가장 쉬운 '+top.o+'의 기업별 준비부터 보세요 ('+finalRatioLabel(top.o)+'). ':'')}${missing.length?'비어 있는 '+josa(missing.join('·'),'을','를')+' 채우면 분석이 더 정확해져요.':''}`);
+ summary3.push(`<b>지금 할 일:</b> ${(inelig.length||hankukCheckOrgs.length)?'한능검부터 확인하세요. ':''}${fitTop?'내 상태에 맞는 기업 추천 1위인 <b>'+fitTop.o+'</b>의 기업별 준비에서 필기 과목·기출부터 보세요 (인정 자격증 '+fitTop.m.length+'개 · '+finalRatioShort(fitTop.o)+'). ':(top?'서류 통과가 가장 쉬운 '+top.o+'의 기업별 준비부터 보세요 ('+finalRatioShort(top.o)+'). ':'')}${missing.length?'비어 있는 '+josa(missing.join('·'),'을','를')+' 채우면 분석이 더 정확해져요.':''}`);
  document.getElementById('docOut').innerHTML=`<div class="card"><h2>한눈에 요약</h2>`+
  summary3.map((t,i)=>`<p class="small" style="font-size:16.5px;margin:8px 0"><b>${i+1}.</b> ${t}</p>`).join('')+`<button class="btn" style="padding:15px;font-size:17px" onclick="shareCond()">🔗 이 조건 링크 복사</button></div>
  <div class="card"><h2>기업별 서류합격 분석</h2>
@@ -480,7 +494,7 @@ function analyze(goDoc=true){
   return `<details class="org-fold"><summary>${o} · ${num}${m.length?' · 인정 자격증 '+m.length+'개':''} <span class="src">펼쳐보기</span></summary>${card}</details>`}).join('')+(sorted.length>3?'<p class="small">상위 3곳만 펼쳐 보여줘요. 나머지는 기관명을 누르면 펼쳐져요.</p>':'');
  // 추천 (burden·high·fit은 요약 계산 때 이미 구함)
  document.getElementById('recOut').innerHTML=
- `<div class="card"><h2>서류 부담 적은 기업</h2><p class="small">현재 입력값(직렬 ${selTrack}) 기준이에요. 내 조건 탭에서 값을 바꾸고 분석하기를 누르면 순위가 갱신돼요.</p><p class="small">최종 합격률이 아니에요. 서류전형이 없거나 적부심사인 곳을 먼저, 그다음 실측 서류합격률이 높은 순으로 보여줘요. 보정 확률은 임의 가정이니 실측 기준값을 같이 보세요. <b>서류 부담이 적다고 쉬운 곳은 아니에요</b> — 금융감독원·한국수출입은행처럼 서류전형이 없는 곳은 전원 필기라 필기·논술 경쟁이 치열해요. 최종 경쟁률(최근 연도, 전 직렬 합산, 없으면 미공개)을 같이 표시하니 함께 보고 판단하세요.</p>`+
+ `<div class="card"><h2>서류 부담 적은 기업</h2><p class="small">현재 입력값(직렬 ${selTrack}) 기준이에요. 내 조건 탭에서 값을 바꾸고 분석하기를 누르면 순위가 갱신돼요.</p><p class="small">최종 합격률이 아니에요. 서류전형이 없거나 적부심사인 곳을 먼저, 그다음 실측 서류합격률이 높은 순으로 보여줘요. 보정 확률은 임의 가정이니 실측 기준값을 같이 보세요. <b>서류 부담이 적다고 쉬운 곳은 아니에요</b> — 금융감독원·한국수출입은행처럼 서류전형이 없는 곳은 전원 필기라 필기·논술 경쟁이 치열해요. 최종 경쟁률(최근 연도, 없으면 미공개 · 출처·기준은 카드에 표시)을 같이 표시하니 함께 보고 판단하세요.</p>`+
  high.map((x,i)=>`<div class="org"><span class="rank">${i+1}</span><b>${x.o}</b> ${DOC[x.o]?.type==='none'?'<span class="badge b-ok">서류전형 없음</span>':DOC[x.o]?.type==='pass'?'<span class="badge b-ok">'+passLabel(x.r)+'</span>':'<span class="badge b-gray">실측 기준 '+x.r.base+'%'+(x.r.corrected?' → 보정 추정 약 '+x.r.pct+'%':'')+'</span>'} <span class="badge b-gray">${finalRatioLabel(x.o)}</span><p class="small">${esc(x.r.basis)}</p></div>`).join('')+`</div>
  <div class="card"><h2>내 상태에 맞는 기업 추천</h2><p class="small">인정 자격증 개수(한능검 제외)만이 아니라 선택 직렬 모집 여부·선발 규모·추정 확률을 종합한 점수 순이에요. 지원 자격 미충족 기업은 제외했어요. 점수 가중치도 임의 가정이에요.</p>`+
  fit.map((x,i)=>`<div class="org"><span class="rank">${i+1}</span><b>${x.o}</b> <span class="badge b-gold">인정 자격증 ${x.m.length}개</span>${hankukBadgeHtml(x.o)}${x.tr.found?'<span class="badge b-ok">선택 직렬 모집</span>':'<span class="badge b-warn">직렬 미확인</span>'}${x.r.pct!=null?`<span class="badge b-gray">${DOC[x.o]?.type==='pass'?passLabel(x.r):x.r.corrected?'보정 추정 약 '+x.r.pct+'%':'실측 기준 '+x.r.pct+'%'}</span>`:''}<p class="small">${x.m.join(', ')||'매칭 자격증 없음'} · ${finalRatioLabel(x.o)}${x.tr.found?' · 최근 공고: '+esc(x.tr.names.slice(0,3).join(', ')):''}</p></div>`).join('')+
@@ -573,6 +587,9 @@ function sourceHtml(x){const srcs=x.sources&&x.sources.length?x.sources:(x.sourc
  return /^https?:\/\//.test(srcs[0])?'출처: <a href="'+esc(srcs[0])+'" target="_blank">원문 링크</a>':'출처: '+esc(srcs[0])}
 const isNondisclosed=x=>/^공식/.test(x.content)&&/비공개|미공개/.test(x.content);
 const yearBadge=x=>(x.year||x.yearLabel)?'':(/공부전략|키워드|필기 범위|가이드/.test(x.item)?'<span class="badge b-gray">정리 가이드</span>':'<span class="badge b-gray">연도 미확인</span>');
+function toggleDetailMore(btn){const rest=btn.previousElementSibling;if(!rest)return;
+ const open=rest.classList.toggle('hidden')===false;rest.dataset.expanded=open?'1':'';
+ btn.textContent=open?'접기':'더 보기 ('+rest.dataset.count+'건)'}
 function renderDetail(){try{renderDetailInner()}catch(e){document.getElementById('detailOut').innerHTML='<p class="small">내용을 불러오지 못했어요. 페이지를 새로고침해 주세요. ('+esc(e&&e.message||e)+')</p>'}}
 // 최근 응시 인원: data.js의 docRates(연도별 직렬 응시)와 latestTracks(최근 공고 직렬 응시)에 있는 값만 합산.
 // 같은 연도가 양쪽에 있으면 더 많이 수집된 쪽 합계를 쓰고, 일부 직렬만 있는 연도는 실제보다 적을 수 있음을 표시한다.
@@ -595,25 +612,34 @@ function renderDetailInner(){
  let h=`<h3>${o}</h3>`+recentAttHtml(o)+`<p class="small">최근 공고 ${d.latestYear}년 · 수집 공고 ${d.notices}건 · 선택 직렬: ${selT}</p>`;
  const filtered=d.details.filter(x=>trackMatch(x.track,selT));
  h+=`<p class="small">${selT} 세부내용 ${filtered.length}건 (전체 ${d.details.length}건 중) · 같은 내용은 연도 범위로 합쳐 표시해요</p>`;
- let firstGroup=true;
+ // 기본 펼침은 필기 과목 묶음 하나만. 그 안에서도 최근 5건만 먼저 보여주고 나머지는 '더 보기'로 펼친다.
  for(const title of DETAIL_GROUPS){const g=filtered.filter(x=>groupOf(x.item)===title).sort((a,b)=>(isNondisclosed(a)-isNondisclosed(b))||((a.year?0:1)-(b.year?0:1))||byYearDesc(a,b));if(!g.length)continue;
-  h+=`<details${firstGroup&&!g.every(isNondisclosed)?' open':''}><summary>${title} (${g.length}건 · 최신순)</summary>`;firstGroup=false;h+=g.slice(0,20).map(x=>
-  isNondisclosed(x)
+  const isExam=title==='필기 과목·형식';
+  const itemHtml=x=>isNondisclosed(x)
   ?`<div class="detail">• <b>${esc(x.yearLabel||x.year||'')} ${esc(x.track||'')} · ${esc(x.item)}</b>${yearBadge(x)} — ${esc(x.content)}</div>`
-  :`<div class="detail"><b>${esc(x.yearLabel||x.year||'')} ${esc(x.track||'')} · ${esc(x.item)}</b>${yearBadge(x)}\n${esc(x.content)}\n<span class="src">${sourceHtml(x)}${x.reviews?' · 후기 '+x.reviews+'건':''}</span></div>`).join('<hr class="sep">')+
-  (g.length>20?`<p class="small">최신 20건만 표시 (전체 ${g.length}건)</p>`:'')+`</details>`}
- h+=`<details open><summary>기관별 교재·공부법 (${o})</summary><div class="detail">`+
+  :`<div class="detail"><b>${esc(x.yearLabel||x.year||'')} ${esc(x.track||'')} · ${esc(x.item)}</b>${yearBadge(x)}\n${esc(x.content)}\n<span class="src">${sourceHtml(x)}${x.reviews?' · 후기 '+x.reviews+'건':''}</span></div>`;
+  h+=`<details${isExam&&!g.every(isNondisclosed)?' open':''}><summary>${title} (${g.length}건 · 최신순${isExam&&g.length>5?' · 최근 5건 먼저 표시':''})</summary>`;
+  if(isExam&&g.length>5){
+   h+=g.slice(0,5).map(itemHtml).join('<hr class="sep">');
+   h+=`<div class="detail-rest hidden" data-count="${g.length-5}"><hr class="sep">`+g.slice(5).map(itemHtml).join('<hr class="sep">')+`</div>`;
+   h+=`<button class="chip detail-more-btn" onclick="toggleDetailMore(this)">더 보기 (${g.length-5}건)</button>`;
+  }else{
+   h+=g.slice(0,20).map(itemHtml).join('<hr class="sep">')+(g.length>20?`<p class="small">최신 20건만 표시 (전체 ${g.length}건)</p>`:'');
+  }
+  h+=`</details>`}
+ h+=`<details><summary>기관별 교재·공부법 (${o})</summary><div class="detail">`+
  (ORG_BOOKS[o]||[]).map(b=>`• <b>${b[0]}</b>${bookBadge(b[1])}: ${b[1]}`).join('\n')+`\n<hr class="sep">`+booksFor(selT).map(b=>`• <b>${b[0]}</b><span class="badge b-gray">일반 추천</span>: ${b[1]}`).join('\n')+`\n<span class="src">기관 공식 추천이 아니에요. 후기에서 언급된 교재는 건수를 적었고, 나머지는 시험 과목·형식에 맞춘 일반 가이드예요. 교재 순위는 단정하지 않아요.</span></div></details>`;
  if(d.verified){const v=d.verified;
-  h+=`<details open><summary>자격증 가점·영어 조건 (검증 데이터 · IT·디지털 분야 공고 기준)</summary><div class="detail">`+
+  h+=`<details><summary>자격증 가점·영어 조건 (검증 데이터 · IT·디지털 분야 공고 기준)</summary><div class="detail">`+
   (v.자격증||[]).map(c=>`• ${esc(c.자격증명)} — ${esc(c.가점)} [${esc(c.적용단계)}] <span class="src">${esc(c.출처)}</span>`).join('\n')+
   `\n`+(v.영어||[]).map(e=>`• 영어(${esc(e.시험)}): ${esc(e.기준)} <span class="src">${esc(e.출처)}</span>`).join('\n')+`</div></details>`}
- h+=`<h3>연도별 경쟁률 <span class="src">(최신순 · 전 직렬 합산 · 응시÷최종선발, 계산값)</span></h3>`;
- h+=yrRows.length?`<div class="tbl-wrap"><table><thead><tr><th>연도</th><th class="num">경쟁률</th></tr></thead><tbody>`+
-  yrRows.map(([y,r])=>`<tr><td class="year">${y}년</td><td class="num">${r}:1</td></tr>`).join('')+`</tbody></table></div>`
-  :`<p class="small">경쟁률 미공개 (전 직렬 합산 포함)</p>`;
+ const latestYr=yrRows.length?+yrRows[0][0]:null;
+ h+=`<h3>연도별 경쟁률 <span class="src">(최신순 · 값마다 출처·기준 표시, 출처 정보가 없으면 기준 미확인${latestYr&&latestYr<=2024?' · '+latestYr+'년 자료, 최근 미공개':''})</span></h3>`;
+ h+=yrRows.length?`<div class="tbl-wrap"><table><thead><tr><th>연도</th><th class="num">경쟁률</th><th>출처·기준</th></tr></thead><tbody>`+
+  yrRows.map(([y,r])=>`<tr><td class="year">${y}년</td><td class="num">${r}:1</td><td>${esc(ratioSrc(o,y).full)}</td></tr>`).join('')+`</tbody></table></div>`
+  :`<p class="small">경쟁률 미공개</p>`;
  const lt=(d.latestTracks||[]).filter(x=>trackMatch(x.track,selT)).sort((a,b)=>String(b.round||'').localeCompare(String(a.round||''),'ko'));
- if(lt.length)h+=`<h3>직렬별 모집·경쟁률 <span class="src">(최근 공고 기준 · 회차는 공고 제목 기준 · 미공개는 - 표시)</span></h3><div class="tbl-wrap"><table><thead><tr><th>회차</th><th>직렬</th><th class="num">응시</th><th class="num">선발</th><th class="num">경쟁률</th></tr></thead><tbody>`+
+ if(lt.length)h+=`<h3>직렬별 모집·경쟁률 <span class="src">(최근 공고 기준 · 회차는 공고 제목 기준 · 미공개는 - 표시 · 경쟁률 출처·기준 미확인)</span></h3><div class="tbl-wrap"><table><thead><tr><th>회차</th><th>직렬</th><th class="num">응시</th><th class="num">선발</th><th class="num">경쟁률</th></tr></thead><tbody>`+
   lt.map(x=>`<tr><td class="year">${esc(x.round||'회차 미확인')}</td><td>${esc(x.track)}${/전 직렬 합산|^전체/.test(x.track)?'<span class="badge b-warn">직렬별 아님</span>':''}</td><td class="num">${x.att!=null?Number(x.att).toLocaleString()+'명':'-'}</td><td class="num">${x.sel!=null?Number(x.sel).toLocaleString()+'명':'-'}</td><td class="num">${x.ratio!=null?x.ratio+':1':'-'}</td></tr>`).join('')+`</tbody></table></div>`;
  if(docRows.length)h+=`<h3>서류 단계 실측 <span class="src">(최신순 · 알리오 공시 기반 계산값)</span></h3><div class="tbl-wrap"><table><thead><tr><th>연도</th><th>회차</th><th>직렬</th><th class="num">응시</th><th class="num">합격</th><th class="num">합격률</th></tr></thead><tbody>`+
   docRows.map(x=>`<tr><td class="year">${x.year}</td><td>${esc(halfOf(x)||'-')}</td><td>${esc(x.track||'')}${/전 직렬 합산|^전체/.test(x.track||'')?'<span class="badge b-warn">직렬별 아님</span>':''}</td><td class="num">${Number(x.att).toLocaleString()}명</td><td class="num">${Number(x.sel).toLocaleString()}명</td><td class="num">${x.rate}%</td></tr>`).join('')+`</tbody></table></div>`;
@@ -670,7 +696,7 @@ const BBANG=[
  "응시 절대값은 적을 구조지만 인원이 작아 경쟁률은 높게 나올 수 있음. 응시 빵꾸와 경쟁률 빵꾸 구분 필요"]];
 const BBANG_WATCH=[
 ["한국거래소","부산 본사 + 5~6월 비시즌 접수 + 논술 — 시기·근무지 요인은 빵꾸 쪽. IT 인원 8~9명 정체, 경쟁률 미공개라 관찰 후보"],
-["한국산업은행","AI 직렬 신설·확대(8명)와 부산 이전 논의 보도(확정 아님)는 빵꾸 쪽, 접수 8.31~9.14 은행과 정면 겹침도 분산 요인. 단 전 직렬 합산 경쟁률 상승 추세(62.47:1, 알리오 공시·보도)는 반대"]];
+["한국산업은행","AI 직렬 신설·확대(8명)와 부산 이전 논의 보도(확정 아님)는 빵꾸 쪽, 접수 8.31~9.14 은행과 정면 겹침도 분산 요인. 단 전 직렬 합산 경쟁률 62.47:1(알리오 공시·보도) 수준은 반대 — 계산 기준이 해마다 다를 수 있어 상승 추세로 단정하지 않음"]];
 const DIR={down:['빵꾸 쪽','b-ok'],up:['반대쪽','b-warn'],na:['검증 불가','b-gray']};
 function renderBbang(){
  document.getElementById('bbangOut').innerHTML=BBANG.map((b,i)=>`<div class="org"><b>${b[0]}</b><span class="badge b-gray">상대 후보 · 순위 아님</span>`+
@@ -700,6 +726,15 @@ function copyStudyForm(){const org=document.getElementById('stOrg').value.trim()
 renderStudy();
 // 입력값 자동 저장/복원 (이 기기만)
 let sharedMode=false; // 공유 링크(#cond)로 보는 중에는 자동 저장을 멈춰 저장된 내 조건을 덮지 않음
+let sharedDirty=false; // 공유 보기 상태에서 조건을 바꾸면 배너를 '아직 저장되지 않았어요'로 바꿔 알림
+function markSharedDirty(){if(!sharedMode||sharedDirty)return;sharedDirty=true;
+ const b=document.getElementById('sharedBanner'),t=document.getElementById('sharedBannerText');
+ if(b)b.classList.add('dirty');
+ if(t)t.textContent='⚠️ 수정한 값은 아직 저장되지 않았어요. 저장하려면 오른쪽 버튼을 눌러 주세요.'}
+function resetSharedBanner(){sharedDirty=false;
+ const b=document.getElementById('sharedBanner'),t=document.getElementById('sharedBannerText');
+ if(b)b.classList.remove('dirty');
+ if(t)t.textContent='🔗 공유받은 조건으로 보는 중이에요. 저장된 내 조건은 바뀌지 않았어요.'}
 function saveCond(){if(sharedMode)return;try{localStorage.setItem('koalaCond',JSON.stringify({toeic:document.getElementById('toeic').value,opic:document.getElementById('opic').value,gpa:document.getElementById('gpa').value,hankuk:document.getElementById('hankuk').value,track:selTrack,region:selRegion,certs:[...selCerts],certNone:!!document.getElementById('certNone')?.checked}))}catch(e){}}
 function applyCond(c){if(!c)return;
  ['toeic','opic','gpa','hankuk'].forEach(k=>{if(c[k]!=null&&c[k]!=='')document.getElementById(k).value=c[k]});
@@ -723,7 +758,7 @@ function shareCond(){const url=location.origin+location.pathname+condHash();
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(()=>done(true),fallback);else fallback()}
 function openCondFromHash(){const m=String(location.hash||'').match(/^#cond\?(.+)$/);if(!m)return false;
  try{const p=new URLSearchParams(m[1]);
-  sharedMode=true; // 화면에만 적용하고 저장된 내 조건은 건드리지 않음
+  sharedMode=true;resetSharedBanner(); // 화면에만 적용하고 저장된 내 조건은 건드리지 않음
   applyCond({track:p.get('track'),toeic:p.get('toeic'),opic:p.get('opic'),gpa:p.get('gpa'),hankuk:p.get('hankuk'),region:p.get('region'),certs:(p.get('certs')||'').split(',').filter(Boolean),certNone:p.get('certNone')==='1'});
   document.getElementById('sharedBanner')?.classList.remove('hidden');
   analyze(true);return true}catch(e){sharedMode=false;return false}}
@@ -731,17 +766,20 @@ function clearCond(){['toeic','gpa'].forEach(k=>document.getElementById(k).value
  selCerts.clear();const cn=document.getElementById('certNone');if(cn)cn.checked=false;
  selTrack='IT·전산·디지털';document.querySelectorAll('#tracks .chip').forEach(x=>x.classList.toggle('on',x.dataset.v===selTrack));document.getElementById('detailTrack').value=selTrack;
  selRegion='해당 없음';document.querySelectorAll('#region .chip').forEach(x=>x.classList.toggle('on',x.dataset.v===selRegion));renderCerts()}
-function sharedBack(){sharedMode=false;document.getElementById('sharedBanner')?.classList.add('hidden');
+function sharedBack(){sharedMode=false;resetSharedBanner();document.getElementById('sharedBanner')?.classList.add('hidden');
  let saved=null;try{saved=JSON.parse(localStorage.getItem('koalaCond')||'null')}catch(e){}
  clearCond();if(saved)applyCond(saved);try{history.replaceState(null,'',location.pathname)}catch(e){}
  try{analyze(false)}catch(e){}show('cond')}
-function sharedSave(){sharedMode=false;saveCond();document.getElementById('sharedBanner')?.classList.add('hidden');
+function sharedSave(){sharedMode=false;saveCond();resetSharedBanner();document.getElementById('sharedBanner')?.classList.add('hidden');
  alert('공유받은 조건을 내 조건으로 저장했어요.')}
 (function(){try{const all=Object.values(DATA).flatMap(d=>d.details||[]);const kw=all.filter(x=>/기출|키워드|질문|주제/.test(x.item||'')).length;
  document.querySelectorAll('.prep-count').forEach(el=>el.textContent='📚 준비 정보 '+all.length+'건 (기출·질문·주제 키워드 '+kw+'건)')}catch(e){}})();
 if(!openCondFromHash()){restoreCond();try{analyze(false)}catch(e){}try{openDetailFromHash()}catch(e){}}
-document.addEventListener('input',saveCond);document.addEventListener('change',saveCond);
-document.addEventListener('click',e=>{if(e.target.closest('.chip'))setTimeout(saveCond,0)});
+const COND_INPUT_IDS=new Set(['toeic','opic','gpa','hankuk','certNone','detailTrack']);
+const onCondInput=e=>{saveCond();if(COND_INPUT_IDS.has(e.target?.id))markSharedDirty()};
+document.addEventListener('input',onCondInput);document.addEventListener('change',onCondInput);
+document.addEventListener('click',e=>{if(e.target.closest('#tracks,#region,#certs'))markSharedDirty();
+ if(e.target.closest('.chip'))setTimeout(saveCond,0)});
 // 빵꾸: 후보 결과를 판단 기준보다 위로
 (function(){const out=document.getElementById('bbangOut');if(!out)return;const heads=[...document.querySelectorAll('#tab-bbang h3')];
  const cand=heads.find(h=>h.textContent.includes('빵꾸 후보'));const crit=heads.find(h=>h.textContent.includes('판단 기준'));
@@ -752,6 +790,8 @@ document.addEventListener('click',e=>{if(e.target.closest('.chip'))setTimeout(sa
   crit.parentNode.insertBefore(d,crit);nodes.forEach(x=>d.appendChild(x))}})();
 // 기업별 준비 검색: 맞는 항목만 표시하고 펼치기
 function filterDetail(q){q=q.trim().toLowerCase();const out=document.getElementById('detailOut');if(!out)return;
+ out.querySelectorAll('.detail-rest').forEach(r=>{if(q)r.classList.remove('hidden');else if(!r.dataset.expanded)r.classList.add('hidden')});
+ out.querySelectorAll('.detail-more-btn').forEach(b=>{b.style.display=q?'none':''});
  out.querySelectorAll('details').forEach(d=>{if(!q){d.style.display='';return}
   const hit=d.textContent.toLowerCase().includes(q);d.style.display=hit?'':'none';if(hit)d.open=true})}
 // ===== 채용·자격증 일정표 (2026-12-20 추가) =====
