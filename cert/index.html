@@ -26,7 +26,7 @@ a{color:#f5c542}
 <div class="sub">금융공기업·은행·에너지·교통·복지·IT 등 <b>88개 기관</b>의 IT 자격증 가점과 영어 조건을 알리오 공고 원문·붙임파일 기준으로 검증했어요. 보유 자격증과 토익·오픽을 넣으면 기업별로 바로 계산됩니다.</div></header>
 <main>
 <div class="panel">
-<label>가점 단계</label><div class="chips" id="stageFilter"><button class="chip on" data-stage="doc">서류 가점</button><button class="chip" data-stage="written">필기 가점</button><button class="chip" data-stage="all">전체</button></div><div class="sub">서류 가점과 필기 가점은 단계가 달라 같은 숫자로 비교하면 안 돼요. 기본은 서류 가점만 보여줘요.</div>
+<label>가점 단계</label><div class="chips" id="stageFilter"><button class="chip" data-stage="doc">서류 가점</button><button class="chip" data-stage="written">필기 가점</button><button class="chip on" data-stage="all">전체</button></div><div class="sub">서류 가점과 필기 가점은 단계가 달라 같은 숫자로 비교하면 안 돼요. 자격증을 고르면 서류 가점만 먼저 보여줘요.</div>
 <label>보유 자격증 (복수 선택)</label><div class="chips" id="certs"></div>
 <div class="row">
 <div><label>토익 점수</label><input id="toeic" type="number" min="0" max="990" placeholder="예: 850"></div>
@@ -40,16 +40,16 @@ a{color:#f5c542}
 <div id="count" class="sub"></div><div id="list"></div>
 </main>
 <footer id="foot"></footer>
-<script src="data.js?v=20261221fix16"></script>
+<script src="data.js?v=20261221fix17"></script>
 <script>
 const GRADES=["NL","NM","NH","IL","IM1","IM2","IM3","IH","AL"];
-const sel=new Set();const $=id=>document.getElementById(id);let stageF='doc';
+const sel=new Set();const $=id=>document.getElementById(id);let stageF='all',stageTouched=false;
 const JOB14={'한국자산관리공사(캠코)':'한국자산관리공사'};const JOB_ORGS=['IBK기업은행','금융감독원','기술보증기금','서민금융진흥원','신용보증기금','신용회복위원회','예금보험공사','주택금융공사','한국거래소','한국산업은행','한국수출입은행','한국예탁결제원','한국은행','한국자산관리공사'];
 const stageOf=e=>{const t=e.stage||'';const d=t.includes('서류'),w=t.includes('필기');return d&&w?'both':d?'doc':w?'written':'other'};
 const stageLabel={doc:'서류 가점',written:'필기 가점',both:'서류·필기 가점',other:'기타 단계'};
-document.querySelectorAll('#stageFilter .chip').forEach(b=>b.onclick=()=>{stageF=b.dataset.stage;document.querySelectorAll('#stageFilter .chip').forEach(x=>x.classList.toggle('on',x===b));render()});
+document.querySelectorAll('#stageFilter .chip').forEach(b=>b.onclick=()=>{stageTouched=true;stageF=b.dataset.stage;document.querySelectorAll('#stageFilter .chip').forEach(x=>x.classList.toggle('on',x===b));render()});
 CERTS.forEach(c=>{const b=document.createElement('button');b.className='chip';b.textContent=c;
- b.onclick=()=>{sel.has(c)?sel.delete(c):sel.add(c);b.classList.toggle('on');render()};$('certs').appendChild(b)});
+ b.onclick=()=>{sel.has(c)?sel.delete(c):sel.add(c);b.classList.toggle('on');if(sel.size&&!stageTouched&&stageF==='all'){stageF='doc';document.querySelectorAll('#stageFilter .chip').forEach(x=>x.classList.toggle('on',x.dataset.stage==='doc'))}render()};$('certs').appendChild(b)});
 GRADES.forEach(g=>$('opic').insertAdjacentHTML('beforeend','<option>'+g+'</option>'));
 [...new Set(ORGS.map(o=>o.group))].forEach(g=>$('group').insertAdjacentHTML('beforeend','<option>'+g+'</option>'));
 [...new Set(ORGS.map(o=>o.year))].sort().reverse().forEach(y=>$('year').insertAdjacentHTML('beforeend','<option>'+y+'</option>'));
@@ -78,7 +78,7 @@ function render(){
  if(sel.size||stageF!=='all')list=list.filter(x=>x.m.length); // 전체+미선택이면 가점 없음 확인 기관까지 88곳 전부 표시
  const s=$('sort').value;
  list.sort((a,b)=>s==='name'?a.o.name.localeCompare(b.o.name,'ko'):s==='match'?b.m.length-a.m.length||b.best-a.best:b.best-a.best||b.m.length-a.m.length);
- $('count').textContent=list.length+'개 기관'+(stageF==='doc'?' · 서류 가점 있는 곳만 표시 (전체는 위 필터에서)':stageF==='written'?' · 필기 가점 있는 곳만 표시 (전체는 위 필터에서)':'')+(sel.size?' · 선택 자격증이 인정되는 곳만 표시':'');
+ $('count').textContent=list.length+'개 기관'+(stageF==='doc'?' · 전체 '+ORGS.length+'곳 중 서류 가점 있는 곳만 표시 (필기 가점·가점 없음 기관은 \'전체\'에서 보기)':stageF==='written'?' · 전체 '+ORGS.length+'곳 중 필기 가점 있는 곳만 표시 (서류 가점·가점 없음 기관은 \'전체\'에서 보기)':'')+(sel.size?' · 선택 자격증이 인정되는 곳만 표시':'');
  $('list').innerHTML=list.map(({o,m})=>{
   const best=m.length?m.reduce((a,e)=>num(e.score)>num(a.score)?e:a):null;
   const stages=[...new Set(m.map(stageOf))];const jobName=JOB14[o.name]||o.name;
@@ -98,5 +98,5 @@ $('foot').innerHTML='조사일 '+META.조사일+' · '+META.설명
  +'<br>토익·오픽 충족 판정은 공고에 적힌 대표 기준(첫 번째로 제시된 기준)으로 계산해요. 전형·분야별 세부 기준이 다를 수 있으니 지원 전 공고 원문을 꼭 확인하세요. %와 점수는 기관마다 기준이 달라 직접 비교하면 안 돼요.'
  +'<br><a href="https://cafe.naver.com/red9fpwu">금융 AI·전산직 준비 코알라 카페</a>';
 render();
-const PAGE_VERSION='2026-12-21-fix16';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.version&&v.version!==PAGE_VERSION&&sessionStorage.getItem('koalaReloaded')!==v.version){sessionStorage.setItem('koalaReloaded',v.version);location.reload()}}).catch(()=>{});
+const PAGE_VERSION='2026-12-21-fix17';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{if(!v.version||v.version===PAGE_VERSION)return;const k='koalaReloaded_cert';if(sessionStorage.getItem(k)!==v.version){sessionStorage.setItem(k,v.version);location.replace(location.pathname+'?v='+encodeURIComponent(v.version)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;color:#172033;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});
 </script></body></html>
