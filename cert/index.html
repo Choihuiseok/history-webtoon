@@ -22,10 +22,11 @@ li{margin-bottom:4px}.src{color:#8ea3d8;font-size:12px}
 footer{font-size:12px;color:#8ea3d8;line-height:1.6;padding:0 16px 30px;max-width:900px;margin:auto}
 a{color:#f5c542}
 </style></head><body>
-<header><h1>🐨 자격증 가점 계산기</h1>
+<header><div style="margin-bottom:10px"><a href="../job/" style="font-weight:800;text-decoration:none">← 금융공기업 취업 코알라 (서류 분석·기업별 준비)</a></div><h1>🐨 자격증 가점 계산기</h1>
 <div class="sub">금융공기업·은행·에너지·교통·복지·IT 등 <b>88개 기관</b>의 IT 자격증 가점과 영어 조건을 알리오 공고 원문·붙임파일 기준으로 검증했어요. 보유 자격증과 토익·오픽을 넣으면 기업별로 바로 계산됩니다.</div></header>
 <main>
 <div class="panel">
+<label>가점 단계</label><div class="chips" id="stageFilter"><button class="chip on" data-stage="doc">서류 가점</button><button class="chip" data-stage="written">필기 가점</button><button class="chip" data-stage="all">전체</button></div><div class="sub">서류 가점과 필기 가점은 단계가 달라 같은 숫자로 비교하면 안 돼요. 기본은 서류 가점만 보여줘요.</div>
 <label>보유 자격증 (복수 선택)</label><div class="chips" id="certs"></div>
 <div class="row">
 <div><label>토익 점수</label><input id="toeic" type="number" min="0" max="990" placeholder="예: 850"></div>
@@ -39,10 +40,14 @@ a{color:#f5c542}
 <div id="count" class="sub"></div><div id="list"></div>
 </main>
 <footer id="foot"></footer>
-<script src="data.js"></script>
+<script src="data.js?v=20261221fix16"></script>
 <script>
 const GRADES=["NL","NM","NH","IL","IM1","IM2","IM3","IH","AL"];
-const sel=new Set();const $=id=>document.getElementById(id);
+const sel=new Set();const $=id=>document.getElementById(id);let stageF='doc';
+const JOB14={'한국자산관리공사(캠코)':'한국자산관리공사'};const JOB_ORGS=['IBK기업은행','금융감독원','기술보증기금','서민금융진흥원','신용보증기금','신용회복위원회','예금보험공사','주택금융공사','한국거래소','한국산업은행','한국수출입은행','한국예탁결제원','한국은행','한국자산관리공사'];
+const stageOf=e=>{const t=e.stage||'';const d=t.includes('서류'),w=t.includes('필기');return d&&w?'both':d?'doc':w?'written':'other'};
+const stageLabel={doc:'서류 가점',written:'필기 가점',both:'서류·필기 가점',other:'기타 단계'};
+document.querySelectorAll('#stageFilter .chip').forEach(b=>b.onclick=()=>{stageF=b.dataset.stage;document.querySelectorAll('#stageFilter .chip').forEach(x=>x.classList.toggle('on',x===b));render()});
 CERTS.forEach(c=>{const b=document.createElement('button');b.className='chip';b.textContent=c;
  b.onclick=()=>{sel.has(c)?sel.delete(c):sel.add(c);b.classList.toggle('on');render()};$('certs').appendChild(b)});
 GRADES.forEach(g=>$('opic').insertAdjacentHTML('beforeend','<option>'+g+'</option>'));
@@ -50,6 +55,7 @@ GRADES.forEach(g=>$('opic').insertAdjacentHTML('beforeend','<option>'+g+'</optio
 [...new Set(ORGS.map(o=>o.year))].sort().reverse().forEach(y=>$('year').insertAdjacentHTML('beforeend','<option>'+y+'</option>'));
 ['toeic','opic','group','year','q','sort'].forEach(id=>$(id).addEventListener('input',render));
 function matches(o){return o.certs.filter(e=>[...sel].some(c=>e.name.includes(c))).filter(e=>!/없음|미반영|미적용/.test((e.score||'')+' '+(e.stage||'')))} // "우대·가점 없음/목록에 없음" 줄은 인정이 아니므로 매칭 제외 (job 사이트 certRowNegative와 동일 기준)
+function stageRows(o,m){const rows=sel.size?m:o.certs.filter(e=>!/없음|미반영|미적용/.test((e.score||'')+' '+(e.stage||'')));if(stageF==='all')return rows;return rows.filter(e=>stageOf(e)===stageF||stageOf(e)==='both')}
 function num(s){const m=s.replace(/,/g,'').match(/(\d+(?:\.\d+)?)\s*(%|점)/);return m?parseFloat(m[1])+(m[2]==='%'?1000:0):0}
 function engBadge(o){
  const toeic=+$('toeic').value||null,opic=$('opic').value,types=o.english.map(e=>e.type);let out='';
@@ -68,16 +74,18 @@ function render(){
  let list=ORGS.filter(o=>(!$('group').value||o.group===$('group').value)
   &&(!$('year').value||o.year==+$('year').value)
   &&(!$('q').value||o.name.includes($('q').value)));
- list=list.map(o=>{const m=matches(o);return{o,m,best:m.length?Math.max(...m.map(e=>num(e.score))):0}});
- if(sel.size)list=list.filter(x=>x.m.length);
+ list=list.map(o=>{const m=stageRows(o,matches(o));return{o,m,best:(sel.size&&m.length)?Math.max(...m.map(e=>num(e.score))):0}});
+ if(sel.size||stageF!=='all')list=list.filter(x=>x.m.length); // 전체+미선택이면 가점 없음 확인 기관까지 88곳 전부 표시
  const s=$('sort').value;
  list.sort((a,b)=>s==='name'?a.o.name.localeCompare(b.o.name,'ko'):s==='match'?b.m.length-a.m.length||b.best-a.best:b.best-a.best||b.m.length-a.m.length);
- $('count').textContent=list.length+'개 기관'+(sel.size?' · 선택 자격증이 인정되는 곳만 표시':'');
+ $('count').textContent=list.length+'개 기관'+(stageF==='doc'?' · 서류 가점 있는 곳만 표시 (전체는 위 필터에서)':stageF==='written'?' · 필기 가점 있는 곳만 표시 (전체는 위 필터에서)':'')+(sel.size?' · 선택 자격증이 인정되는 곳만 표시':'');
  $('list').innerHTML=list.map(({o,m})=>{
   const best=m.length?m.reduce((a,e)=>num(e.score)>num(a.score)?e:a):null;
-  return '<div class="card"><h3>'+o.name+'</h3>'
+  const stages=[...new Set(m.map(stageOf))];const jobName=JOB14[o.name]||o.name;
+  return '<div class="card"><h3>'+o.name+(sel.size?stages.map(st=>'<span class="badge '+(st==='doc'?'ok':st==='written'?'warn':'na')+'" style="font-size:13px;margin-left:6px">'+stageLabel[st]+'</span>').join(''):'')+'</h3>'
   +'<div class="meta">'+o.group+' · '+o.year+'년 공고 · '+o.notice+'</div>'
   +'<div style="margin:8px 0">'+engBadge(o)+(o.partialUnverified?'<span class="badge warn">세부 항목 부분 미확인</span>':'')+'</div>'
+  +(JOB_ORGS.includes(jobName)?'<div style="margin:6px 0"><a href="../job/#detail/'+encodeURIComponent(jobName)+'" style="font-weight:800">이 기관 필기·면접 준비 보기 →</a></div>':'')
   +(best?'<div class="score">내 자격증 대표 가점: '+best.score+'</div><div class="meta">'+best.name+' · '+best.stage+'</div>'
     :sel.size?'':'<div class="meta">자격증을 선택하면 가점이 계산돼요</div>')
   +'<details><summary>자격증 가점·영어 조건 전체 보기</summary><b>자격증</b><ul>'
@@ -90,4 +98,5 @@ $('foot').innerHTML='조사일 '+META.조사일+' · '+META.설명
  +'<br>토익·오픽 충족 판정은 공고에 적힌 대표 기준(첫 번째로 제시된 기준)으로 계산해요. 전형·분야별 세부 기준이 다를 수 있으니 지원 전 공고 원문을 꼭 확인하세요. %와 점수는 기관마다 기준이 달라 직접 비교하면 안 돼요.'
  +'<br><a href="https://cafe.naver.com/red9fpwu">금융 AI·전산직 준비 코알라 카페</a>';
 render();
+const PAGE_VERSION='2026-12-21-fix16';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.version&&v.version!==PAGE_VERSION&&sessionStorage.getItem('koalaReloaded')!==v.version){sessionStorage.setItem('koalaReloaded',v.version);location.reload()}}).catch(()=>{});
 </script></body></html>

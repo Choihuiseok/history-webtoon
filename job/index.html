@@ -266,7 +266,7 @@ details.fold>summary .src{font-weight:600}
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
 <a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a></footer>
-<script src="data.js?v=20261220k"></script>
+<script src="data.js?v=20261221fix16"></script>
 <script>
 const CERT_GROUPS=[
 ["IT·데이터",["정보처리기사","정보처리산업기사","정보보안기사","정보보안산업기사","정보통신기사","정보통신산업기사","SQLD","SQLP","ADsP","ADP","DAP","DAsP","빅데이터분석기사","CISA","CISSP","CCNA","CCNP","CCIE","AICE","리눅스마스터","네트워크관리사","정보관리기술사","컴퓨터시스템응용기술사","정보통신기술사"]],
@@ -1111,4 +1111,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-21-fix16';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.version&&v.version!==PAGE_VERSION&&sessionStorage.getItem('koalaReloaded')!==v.version){sessionStorage.setItem('koalaReloaded',v.version);location.reload()}}).catch(()=>{});</script></body></html>
