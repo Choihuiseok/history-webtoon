@@ -4,9 +4,9 @@
 :root{--navy:#0b1f4d;--navy2:#14306e;--gold:#c9a227;--bg:#eef1f8;--card:#fff;--ink:#172033;--mut:#3d4759;--line:#d5ddef;--ok:#0a7a42;--warn:#b45309;--bad:#b91c1c}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
-header{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:28px 20px 20px}
-header h1{margin:0;font-size:30px;line-height:1.3;letter-spacing:-.02em}header h1 b{color:var(--gold)}
-header p{margin:12px 0 0;font-size:15.5px;opacity:.9;line-height:1.65;max-width:760px}
+header{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:16px 20px 14px}
+header h1{margin:0;font-size:26px;line-height:1.3;letter-spacing:-.02em}header h1 b{color:var(--gold)}
+header p{margin:6px 0 0;font-size:15.5px;opacity:.9;line-height:1.65;max-width:760px}
 .nav-wrap{position:sticky;top:0;z-index:5}
 nav{background:var(--navy);display:flex;overflow-x:auto;box-shadow:0 2px 10px rgba(11,31,77,.25);scrollbar-width:none}
 .nav-more{position:absolute;right:0;top:0;bottom:0;width:52px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-size:30px;font-weight:800;color:var(--gold);background:linear-gradient(90deg,rgba(11,31,77,0),var(--navy) 55%);pointer-events:none;opacity:0;transition:opacity .2s}
@@ -70,9 +70,11 @@ details[open]>summary{border-bottom:2px solid var(--gold);margin-bottom:10px}
 /* 일정표·꾸미기 (2026-12-20) */
 header{position:relative;overflow:hidden}
 header::after{content:"🐨";position:absolute;right:18px;top:14px;font-size:64px;opacity:.16;line-height:1}
-.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:1}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;position:relative;z-index:1}
 .hero-pills span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:700}
 .hero-pills span b{color:var(--gold)}
+.sched-line{margin:0 0 14px;font-size:16px;font-weight:800}.sched-line a{text-decoration:none}
+details.org-fold{border:1.5px solid var(--line);border-radius:14px;padding:2px 14px;margin-bottom:10px;background:#fff}details.org-fold>summary{font-size:16.5px;padding:12px 2px}details.org-fold .org{border:0;box-shadow:none;margin:0;padding:6px 2px 14px}
 .sched-banner{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:18px;padding:20px;margin-bottom:22px;cursor:pointer;border:2px solid var(--gold)}
 .sched-banner .ic{font-size:34px}.sched-banner b{font-size:19px}.sched-banner p{margin:2px 0 0;font-size:14.5px;opacity:.92}
 .sched-banner .go{margin-left:auto;background:var(--gold);color:#171200;font-weight:800;border-radius:999px;padding:9px 16px;white-space:nowrap}
@@ -138,13 +140,13 @@ details.fold>summary .src{font-weight:600}
 .cert-none input{width:22px;height:22px;flex:none;accent-color:var(--navy)}
 </style></head><body>
 <header><h1>🐨 금융공기업 취업 <b>코알라</b></h1>
-<p>내 조건을 넣으면 금융공기업 14곳의 서류 합격 가능성과 필기·면접 준비법을 한눈에 보여줘요.<br>2018~2026년 공고와 경쟁률 데이터를 모아서 만들었어요.<br><span style="font-size:13.5px;opacity:.85">기관과 무관한 비공식 정리예요. 최종 확인은 공고 원문에서 해 주세요.</span></p><div class="hero-pills"><span>🏦 금융공기업 <b>14곳</b></span><span>📅 2027 채용일정표</span><span>🎓 자격증·토익 일정표 <b>7종</b></span><span>✅ 공식 공고는 <b>확정</b> 표시</span></div></header>
+<p>내 조건을 넣으면 금융공기업 14곳의 서류 합격 가능성과 필기·면접 준비법을 보여줘요. <span style="font-size:13.5px;opacity:.85">기관과 무관한 비공식 정리예요. 최종 확인은 공고 원문에서 해 주세요.</span></p><div class="hero-pills"><span>🏦 금융공기업 <b>14곳</b></span><span>📅 2027 채용일정표</span><span>🎓 자격증·토익 일정표 <b>7종</b></span><span class="prep-count">📚 준비 정보 집계 중</span></div></header>
 <div class="nav-wrap"><nav id="mainNav">
 <button data-tab="cond" class="on">내 조건</button><button data-tab="schedule">📅 채용·자격증 일정</button><button data-tab="doc">서류 분석</button><button data-tab="rec">서류 부담 적은 기업</button>
 <button data-tab="detail">기업별 준비</button><button data-tab="bbang">빵꾸 예측</button><button data-tab="study">면접스터디</button>
 </nav><span class="nav-more" id="navMore" aria-hidden="true">›</span></div>
 <main>
-<section id="tab-cond"><div class="sched-banner" onclick="show('schedule')"><div class="ic">📅</div><div><b>2027 채용일정표 + 자격증·토익 일정표</b><p>금융공기업·은행권 예상 접수 시기와 자격증 접수·시험일을 한곳에서 봐요. 공식 공고가 나오면 예상이 확정으로 바뀌어요.</p></div><span class="go">일정 보기 →</span></div><div class="card"><h2>내 조건 입력</h2>
+<section id="tab-cond"><p class="sched-line"><a href="#" onclick="show('schedule');return false">📅 2027 채용일정표 + 자격증·토익 일정표 보기 →</a></p><div class="card"><h2>내 조건 입력</h2>
 <p class="small"><b>처음이면 이렇게 하세요:</b> ① 지원 직렬 고르기 → ② 토익·학점·한능검 넣기 → ③ 보유 자격증 체크 → ④ 분석하기. 모르는 항목은 비워도 돼요. 입력값은 이 기기에만 자동 저장돼요.</p>
 <p class="small">시중은행(KB·신한·우리·하나·NH)은 아직 분석 대상이 아니에요. 지금은 금융공기업 14곳만 다뤄요.</p>
 <div class="row"><div><label>토익 점수</label><input id="toeic" type="number" placeholder="예: 850"></div>
@@ -152,7 +154,7 @@ details.fold>summary .src{font-weight:600}
 <div class="row"><div><label>학점 (4.5 만점)</label><input id="gpa" type="number" step="0.01" placeholder="예: 3.8"></div>
 <div><label>한능검 급수 <span class="src">(자격증 선택과 통합 입력)</span></label><select id="hankuk"><option value="">선택 안 함</option><option value="none">없음</option><option value="1">1급</option><option value="2">2급</option><option value="3">3급</option><option value="4">4급</option><option value="5">5급</option><option value="6">6급</option></select></div></div>
 <label>지원 직렬</label><div class="chips" id="tracks"></div>
-<label>보유 자격증 (복수 선택)</label><p class="small">IT뿐 아니라 금융·회계·법률·사무·기술 자격증까지 골라요. 검색하거나 분야를 펼쳐서 선택하세요. 인정 여부는 수집된 공고 검증 데이터에 있는 것만 매칭돼요.</p><input id="certSearch" type="search" placeholder="자격증 검색 (예: 정보처리, 회계사, SQL)" oninput="filterCerts(this.value)" style="margin-bottom:10px"><div id="certs"></div><label class="cert-none"><input type="checkbox" id="certNone" onchange="toggleCertNone(this)">보유 자격증 없음 <span class="src">(한능검 제외 · 체크해야 자격증 없음으로 계산해요. 체크도 선택도 안 하면 보정을 적용하지 않아요)</span></label><p class="small" id="certSelInfo"></p>
+<label>보유 자격증 (복수 선택)</label><p class="small">IT뿐 아니라 금융·회계·법률·사무·기술 자격증까지 골라요. 검색하거나 분야를 펼쳐서 선택하세요. 인정 여부는 수집된 공고 검증 데이터에 있는 것만 매칭돼요. <b>검증 데이터 14곳은 모두 IT·디지털 분야 공고 기준</b>이라, 비IT 직렬을 고르면 자격증 보정은 적용하지 않아요.</p><input id="certSearch" type="search" placeholder="자격증 검색 (예: 정보처리, 회계사, SQL)" oninput="filterCerts(this.value)" style="margin-bottom:10px"><div id="certs"></div><label class="cert-none"><input type="checkbox" id="certNone" onchange="toggleCertNone(this)">보유 자격증 없음 <span class="src">(한능검 제외 · 체크해야 자격증 없음으로 계산해요. 체크도 선택도 안 하면 보정을 적용하지 않아요)</span></label><p class="small" id="certSelInfo"></p>
 <label>지역인재 가점 해당 여부 <span class="src">(참고용 · 확률 미반영)</span></label><div class="chips" id="region"></div>
 <p class="small">지역인재(참고용, 확률 미반영): 이전공공기관은 혁신도시법상 지역인재 30% 채용목표제가 적용될 수 있어요. 기관·공고마다 적용 방식이 달라 아래 분석에서는 가점 보유 사실만 표시하고, 실제 반영은 공고 원문 확인이 필요해요.</p>
 <p class="small"><b>확률 보정 계수는 임의 가정입니다.</b> 실측 서류합격률에 인정 자격증 개수(+50%/+25%/−30%), 토익 기준 충족 여부(±15%), 학점(±10%)을 곱하는 방식은 통계로 검증된 모형이 아니라 방향성만 보여주는 임의 가정이에요. 오픽·지역인재는 참고용으로만 표시하고 확률에는 반영하지 않아요.</p>
@@ -195,7 +197,7 @@ details.fold>summary .src{font-weight:600}
 <section id="tab-rec" class="hidden"><div id="recOut"></div></section>
 
 <section id="tab-detail" class="hidden"><div class="card"><h2>기업별 준비 가이드</h2>
-<label>기업 선택</label><select id="orgSel" onchange="renderDetail();updateDetailHash()"></select><label>직렬 선택</label><select id="detailTrack" onchange="syncTrackFromDetail();renderDetail()"><option>전체 직렬</option><option>IT·전산·디지털</option><option>금융·경영</option><option>경제</option><option>법률</option><option>통계·데이터</option><option>기타</option></select><p class="small">IT뿐 아니라 경영·경제·법률·통계 등 수집된 전 직렬 세부내용을 보여줘요. 전 직렬 공통 항목은 어느 직렬을 골라도 함께 나와요.</p><label>준비 내용 검색</label><input id="detailSearch" type="search" placeholder="예: 논술 주제, 코딩, 면접 질문" oninput="filterDetail(this.value)"><div id="detailOut"></div></div></section>
+<label>기업 선택</label><select id="orgSel" onchange="renderDetail();updateDetailHash()"></select><label>직렬 선택</label><select id="detailTrack" onchange="syncTrackFromDetail();renderDetail()"><option>전체 직렬</option><option>IT·전산·디지털</option><option>금융·경영</option><option>경제</option><option>법률</option><option>통계·데이터</option><option>기타</option></select><p class="small">IT뿐 아니라 경영·경제·법률·통계 등 수집된 전 직렬 세부내용을 보여줘요. 전 직렬 공통 항목은 어느 직렬을 골라도 함께 나와요. <span class="prep-count"></span></p><details class="fold"><summary>14곳 필기 한눈 비교표 (NCS·전공·논술·코테·영어)</summary><div class="tbl-wrap"><table><thead><tr><th>기관</th><th>NCS 유형</th><th>전공</th><th>논술</th><th>코테</th><th>영어·기타</th></tr></thead><tbody><tr><td class="year">IBK기업은행</td><td>PSAT형 60점</td><td>전공 객관식+주관식 (금융일반·디지털/IT)</td><td>미확인</td><td>디지털/IT 실기 코테</td><td>미확인</td></tr><tr><td class="year">금융감독원</td><td>1차 NCS 객관식 90점</td><td>2차 전공 주관식 200점</td><td>일반논술 200점 (2문항 택1)</td><td>없음</td><td>영어 10점 (토익 730 이상 만점 구간)</td></tr><tr><td class="year">기술보증기금</td><td>NCS 객관식 40점</td><td>직무수행 60점 (객관식·단답·약술)</td><td>직무상황 논술 부문 있음</td><td>미확인</td><td>전산 부문 영어 최저기준 없음</td></tr><tr><td class="year">서민금융진흥원</td><td>NCS (피듈·PSAT형 후기)</td><td>직무수행 전공</td><td>미확인</td><td>별도 코테 없음 (객관식 내 코딩 문항)</td><td>미확인</td></tr><tr><td class="year">신용보증기금</td><td>피듈형 NCS 25점</td><td>직무전공 75점</td><td>논술 약술+서술</td><td>별도 코테 없음 (약술 코드·SQL 사례)</td><td>미확인</td></tr><tr><td class="year">신용회복위원회</td><td>NCS 50문항</td><td>전공 50문항</td><td>공통논술+직무논술</td><td>전산개발 1차면접 대체 코테</td><td>미확인</td></tr><tr><td class="year">예금보험공사</td><td>NCS 45점</td><td>전공 255점 (객관식·약술·논술)</td><td>논술 1문항 포함</td><td>디지털 1차면접 단계 코테</td><td>미확인</td></tr><tr><td class="year">주택금융공사</td><td>NCS 직업기초 객관식</td><td>전공 객관식+단답</td><td>논술·약술 (연도별 확인 필요)</td><td>IT 온라인 코딩시험</td><td>미확인</td></tr><tr><td class="year">한국거래소</td><td>없음</td><td>전공 택1 60점 (객관식·단답·서술)</td><td>일반논술 40점</td><td>없음</td><td>토익 800/900 구간 반영</td></tr><tr><td class="year">한국산업은행</td><td>NCS 직업기초</td><td>직무지식 서술형</td><td>일반시사논술 (연도별 상이)</td><td>별도 코테 없음 (면접 내 코딩역량평가)</td><td>토익 750 구간</td></tr><tr><td class="year">한국수출입은행</td><td>1차 NCS</td><td>2차 전공지식 주관식+금융기초(IT·기술)</td><td>일반논술</td><td>미확인 (2026 하반기 공고 표기 없음)</td><td>TOEIC S&W 별도 필수</td></tr><tr><td class="year">한국예탁결제원</td><td>직무적성 객관식</td><td>전공 택1 50점 (객관식·단답·약술·논술)</td><td>자본시장 논술 (IT는 코테 대체 연도 있음)</td><td>IT 코테 25점</td><td>미확인</td></tr><tr><td class="year">한국은행</td><td>없음 (전공학술+논술)</td><td>전공학술 300점 주관식</td><td>논술 100점</td><td>없음</td><td>서류에서 영어성적 종합평가</td></tr><tr><td class="year">한국자산관리공사</td><td>NCS 20점 (6급 100문항)</td><td>전공 객관식 80점</td><td>없음</td><td>IT 필기합격자 온라인 코테 (면접 참고용)</td><td>한능검 2급 이상 필수</td></tr></tbody></table></div><p class="src">아래 기관별 세부내용·검증 데이터에 적힌 내용만 요약했어요. 미확인은 수집 데이터에서 확인되지 않은 항목이라 공고 원문 확인이 필요해요. 연도·직렬에 따라 달라질 수 있어요.</p></details><label>준비 내용 검색</label><input id="detailSearch" type="search" placeholder="예: 논술 주제, 코딩, 면접 질문" oninput="filterDetail(this.value)"><div id="detailOut"></div></div></section>
 
 <section id="tab-bbang" class="hidden"><div class="card"><h2>빵꾸날 기업 예측</h2>
 <p class="small"><b>후보 판단은 주로 IT·전산 직렬 기준이에요.</b> 다른 직렬은 채용인원·경쟁률이 달라 그대로 적용되지 않아요. · 데이터 기준일 2026-12-20 (마지막 갱신)</p>
@@ -203,7 +205,7 @@ details.fold>summary .src{font-weight:600}
 <h3>판단 기준 — 뭘 보고 판단하나</h3>
 <div class="tbl-wrap"><table><thead><tr><th>축</th><th>보는 것</th><th>빵꾸 방향</th><th>데이터 상태</th></tr></thead><tbody>
 <tr><td class="year">① 채용 규모</td><td>IT 채용인원 증감률, 신설 직렬, 미모집 회차 뒤 재개</td><td>인원 급증·신설 직렬이면 경쟁률 하락 쪽. 9개년에서 가장 강한 신호</td><td>공고 원문·알리오 공시로 확보</td></tr>
-<tr><td class="year">② 지방이전·근무지</td><td>본사 소재지, 이전 완료/논의/후보 거론 여부</td><td>비서울 근무·이전 확정/논의면 지원 감소 쪽. 단 부산 기관도 최근 몰려 단독으론 약함</td><td>이전 완료·본사 위치는 확인 가능. 2차 이전 대상은 2026-12-23 발표 예정, 확정 전 보도는 확정 아님으로 표기</td></tr>
+<tr><td class="year">② 지방이전·근무지</td><td>본사 소재지, 이전 완료/논의/후보 거론 여부</td><td>비서울 근무·이전 확정/논의면 지원 감소 쪽. 단 부산 기관도 최근 몰려 단독으론 약함</td><td>이전 완료·본사 위치는 확인 가능. 2차 이전 대상은 12/23 발표 후 갱신 예정 (발표 전이라 결과 단정 금지, 확정 전 보도는 확정 아님으로 표기)</td></tr>
 <tr><td class="year">③ 일정 겹침</td><td>접수 기간 겹치는 기관 수, 필기일 겹침, 접수 기간 길이, 시즌/비시즌</td><td>겹침 많으면 자소서 분산, 비시즌 채용은 풀 자체가 작아 안 몰리는 쪽</td><td>2026 하반기 일부 기관만 산출 가능. 전 연도·전 기관 겹침은 접수일 데이터 불완전으로 산출 불가</td></tr>
 <tr><td class="year">④ 전형 장벽</td><td>논술 유무·비중, 코테, 필기 과목 수, 자소서 분량, 영어·한능검 요건, 서류 방식(적부/점수제/없음)</td><td>장벽 높으면 자기선별로 응시 감소 쪽. 적부·서류 없음은 반대</td><td>공고 원문으로 확보</td></tr>
 <tr><td class="year">⑤ 추세·시장</td><td>전년 경쟁률·응시인원 증감, 금융권 전체 채용 규모</td><td>응시 급증 추세면 반대, 꺾이면 빵꾸 쪽. 시장 전체가 줄면 기관당 응시 증가</td><td>직렬 경쟁률 공시는 6곳뿐. 금감원·거래소·예탁·신복위와 민간은행은 전 연도 미공개라 추세 검증 불가</td></tr>
@@ -212,7 +214,7 @@ details.fold>summary .src{font-weight:600}
 <h3>지방이전 현황 (후보 판단에 반영)</h3>
 <div class="tbl-wrap"><table><thead><tr><th>구분</th><th>기관</th><th>판단 반영</th></tr></thead><tbody>
 <tr><td class="year">이미 지방 본사</td><td>신용보증기금(대구), 기술보증기금·주택금융공사·한국자산관리공사·한국예탁결제원·한국거래소(부산)</td><td>비서울 근무 요인 이미 가격에 반영된 상태. 그래도 기보·주금공은 응시 급증 — 근무지만으로 빵꾸 판단 금지</td></tr>
-<tr><td class="year">서울 잔류 가닥 (보도, 확정 아님)</td><td>금융감독원, 국책은행 3곳(IBK·산업은행·수출입은행)</td><td>이전 리스크가 낮으면 지원 유지 요인(빵꾸 반대쪽). 12-23 발표로 확정 여부 확인 필요</td></tr>
+<tr><td class="year">서울 잔류 가닥 (보도, 확정 아님)</td><td>금융감독원, 국책은행 3곳(IBK·산업은행·수출입은행)</td><td>이전 리스크가 낮으면 지원 유지 요인(빵꾸 반대쪽). 12/23 발표 후 갱신 예정</td></tr>
 <tr><td class="year">이전 거론·후보 (보도, 확정 아님)</td><td>한국은행(세종 거론, 노조 반발), 예금보험공사·서민금융진흥원·신용회복위원회(후보 거론), 산업은행(부산 이전 논의 보도)</td><td>확정되면 지원 감소 요인. 지금은 확정 전이라 약하게만 반영</td></tr>
 <tr><td class="year">지역인재</td><td>이전공공기관 지역인재 30% 채용목표제</td><td>해당 지역 인재에게는 경쟁 풀 축소 요인. 기관·공고마다 적용 방식 다름</td></tr>
 </tbody></table></div>
@@ -244,7 +246,7 @@ details.fold>summary .src{font-weight:600}
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(자격증·토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
 <a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기</a> · <a href="../calendar/">채용일정 캘린더</a> · <a href="../docpass/">서류합격 분석</a></footer>
-<script src="data.js?v=20261220h"></script>
+<script src="data.js?v=20261220i"></script>
 <script>
 const CERT_GROUPS=[
 ["IT·데이터",["정보처리기사","정보처리산업기사","정보보안기사","정보보안산업기사","정보통신기사","정보통신산업기사","SQLD","SQLP","ADsP","ADP","DAP","DAsP","빅데이터분석기사","CISA","CISSP","CCNA","CCNP","CCIE","AICE","리눅스마스터","네트워크관리사","정보관리기술사","컴퓨터시스템응용기술사","정보통신기술사"]],
@@ -345,14 +347,23 @@ const DOC={
 "한국거래소":{type:"score",note:"토익 800/900 구간 반영. 서류 합격률 미공개.",toeic:800},
 "한국예탁결제원":{type:"score",note:"서류 합격률·경쟁률 미공개. IT 인원 5→13명 증가."}};
 function effectiveCerts(){const set=new Set(selCerts);const hk=+document.getElementById('hankuk').value||null;if(hk)set.add('한국사능력검정');return set}
-function matchedCerts(org){const v=DATA[org].verified;if(!v)return[];const txt=(v.자격증||[]).map(c=>c.자격증명+' '+c.가점).join(' ');
-return [...effectiveCerts()].filter(c=>(CERT_ALIAS[c]||[c]).some(a=>txt.includes(a)))}
+const isITTrack=()=>selTrack==='IT·전산·디지털';
+// 검증 자격증 데이터는 14곳 모두 IT·디지털 분야 공고 기준. "가점 없음/목록에 없음/미적용" 줄은 인정이 아니므로 매칭에서 제외한다.
+function certRowNegative(c){const t=(c.가점||'')+' '+(c.적용단계||'');return /없음|목록에 없|미반영|미적용/.test(t)}
+function matchedCertRows(org){const v=DATA[org].verified;if(!v||!isITTrack())return[];
+ const rows=(v.자격증||[]).filter(c=>!certRowNegative(c));
+ return [...effectiveCerts()].map(c=>({cert:c,rows:rows.filter(r=>(CERT_ALIAS[c]||[c]).some(a=>(r.자격증명||'').includes(a)))})).filter(x=>x.rows.length)}
+function matchedCerts(org){return matchedCertRows(org).map(x=>x.cert)}
+function matchedStageLabel(org){const st=[...new Set(matchedCertRows(org).flatMap(x=>x.rows.map(r=>r.적용단계)))];
+ if(st.length&&st.every(x=>/필기/.test(x)&&!/서류/.test(x)))return '디지털·IT 필기 가점 인정';
+ if(st.some(x=>/서류/.test(x)))return 'IT 분야 공고 기준 서류 단계 인정';
+ return 'IT 분야 공고 기준 인정'}
 const roundRank=r=>/하반기/.test(r||'')?2:/상반기/.test(r||'')?1:0;
 function trackDocRate(org){const rows=(DATA[org].docRates||[]).filter(x=>trackMatch(x.track,selTrack)).sort((a,b)=>(b.year-a.year)||(roundRank(b.round)-roundRank(a.round)));return rows[0]||null}
 const halfOf=x=>{const m=String(x.round||'').match(/(상반기|하반기)$/);return m?m[1]:null};
 function passLabel(r){return r.pct==null?'적부심사 · 통과율 공시 없음':'적부 통과율 '+r.pct+'%'+(r.scope?'('+r.scope+')':'')}
 function josa(word,withBatchim,without){const c=word.charCodeAt(word.length-1);return word+((c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?withBatchim:without)}
-function trackRecruit(org){const rows=(DATA[org].latestTracks||[]).filter(x=>trackMatch(x.track,selTrack)&&!/^(전체|전 직렬 합산)/.test(x.track));const names=[...new Set(rows.map(x=>x.track))];return{names,seats:rows.reduce((a,x)=>a+(x.sel||0),0),found:names.length>0}}
+function trackRecruit(org){const rows=(DATA[org].latestTracks||[]).filter(x=>trackMatch(x.track,selTrack)&&!isSpecialTrack(x.track)&&!/^(전체|전 직렬 합산)/.test(x.track));const names=[...new Set(rows.map(x=>x.track))];return{names,seats:rows.reduce((a,x)=>a+(x.sel||0),0),found:names.length>0}}
 function prob(org,toeic,gpa,hankuk,certState,hankukState){
  const d=DOC[org];if(!d)return null;
  if(d.type==='none')return{pct:null,label:'서류 없음',basis:d.note};
@@ -365,7 +376,8 @@ function prob(org,toeic,gpa,hankuk,certState,hankukState){
  if(base==null)return{pct:null,label:'미공개',basis:'선택 직렬('+selTrack+') 지원자·합격자 수 비공개로 계산 불가. '+d.note};
  let p=base,f=[];
  if(d.type==='score'){const m=matchedCerts(org).length;
-  if(certState==='unknown'){f.push('자격증 미선택·없음 미체크라 자격증 보정 미적용')}
+  if(!isITTrack()){f.push('자격증 검증 데이터는 IT 분야 공고 기준이라 이 직렬엔 미적용 (자격증 보정 미적용)')}
+  else if(certState==='unknown'){f.push('자격증 미선택·없음 미체크라 자격증 보정 미적용')}
   else if(m>=2){p*=1.5;f.push('인정 자격증 2개 이상 +50%')}else if(m===1){p*=1.25;f.push('인정 자격증 1개 +25%')}else{p*=0.7;f.push(certState==='none'?'보유 자격증 없음(체크) −30%':'선택한 자격증 중 인정 없음 −30%')}
   if(d.toeic&&toeic){if(toeic>=d.toeic){p*=1.15;f.push('토익 기준 충족 +15%')}else{p*=0.85;f.push('토익 기준 미달 −15%')}}
   if(gpa>=3.8){p*=1.1;f.push('학점 3.8 이상 +10%')}else if(gpa&&gpa<3.0){p*=0.9;f.push('학점 3.0 미만 −10%')}}
@@ -397,7 +409,7 @@ function analyze(goDoc=true){
  const hankukCheckOrgs=results.filter(x=>x.r.hankukCheck).map(x=>x.o);
  const summary3=[
   top?`가장 유리한 곳은 <b>${top.o}</b> — ${DOC[top.o]?.type==='pass'?'적부심사라 스펙보다 자격 충족이 중요해요':'추정 서류합격 확률 약 '+top.r.pct+'%예요'}.`:'확률을 계산할 수 있는 기관이 없어요.',
-  bestCert&&bestCert.m.length?`내 자격증이 가장 많이 인정되는 곳은 <b>${bestCert.o}</b> (${bestCert.m.length}개: ${bestCert.m.join(', ')})예요.`:(certEntered?'선택한 자격증이 인정되는 기관이 없어요. 자격증을 더 골라 보세요.':'자격증을 고르면 기관별 인정 여부를 보여줘요. 지금은 자격증 보정을 적용하지 않았어요.'),
+  !isITTrack()?`자격증 검증 데이터는 IT·디지털 분야 공고 기준이라 선택 직렬(${selTrack})에는 자격증 보정을 적용하지 않았어요.`:(bestCert&&bestCert.m.length?`내 자격증이 가장 많이 인정되는 곳은 <b>${bestCert.o}</b> — ${matchedStageLabel(bestCert.o)} ${bestCert.m.length}개 (${bestCert.m.join(', ')})예요.`:(certEntered?'선택한 자격증이 인정되는 기관이 없어요. 자격증을 더 골라 보세요.':'자격증을 고르면 기관별 인정 여부를 보여줘요. 지금은 자격증 보정을 적용하지 않았어요.')),
   (noDoc.length?`서류전형이 없는 곳: ${noDoc.join(', ')}. `:'')+(inelig.length?`지원 자격 미충족: ${inelig.join(', ')} (한능검 확인). `:'')+(hankukCheckOrgs.length?`한능검 확인 필요: ${hankukCheckOrgs.join(', ')} (2급 이상 필요).`:(inelig.length?'':'아래에서 기업별 근거를 확인하세요.'))];
  const missing=[]; if(!toeic)missing.push('토익 점수'); if(hankukState==='unknown')missing.push('한능검'); if(certState==='unknown')missing.push('자격증');
  summary3.push(`<b>지금 할 일:</b> ${(inelig.length||hankukCheckOrgs.length)?'한능검부터 확인하세요. ':''}${top?'가장 유리한 '+top.o+'의 기업별 준비에서 필기 과목·기출부터 보세요. ':''}${missing.length?'비어 있는 '+josa(missing.join('·'),'을','를')+' 채우면 분석이 더 정확해져요.':''}`);
@@ -406,7 +418,8 @@ function analyze(goDoc=true){
  <div class="card"><h2>기업별 서류합격 분석</h2>
  <p class="small">조건: ${selTrack} · 토익 ${toeic||'미입력'} · 오픽 ${opic===''?'선택 안 함':opic==='none'?'없음':opic} (참고용·확률 미반영) · 학점 ${gpa||'미입력'} · 한능검 ${hankukState==='unknown'?'선택 안 함':hankukState==='none'?'없음':hankuk+'급'} · 자격증 ${certState==='unknown'?'선택 안 함(보정 미적용)':certState==='none'?'없음(보유 자격증 없음 체크'+(hankuk?' · 한능검 제외':'')+')':[...effectiveCerts()].join(', ')} · ${selRegion} (참고용·확률 미반영)</p>
  <p class="small"><b>확률 보정 계수는 임의 가정입니다</b> (인정 자격증 +50%/+25%/−30%, 토익 ±15%, 학점 ±10%). 실측 합격률은 선택 직렬 실측이 있으면 그 값을, 없으면 기존 기준을 참고용으로 써요.</p></div>`+
- sorted.map(({o,r,m,tr})=>`<div class="org"><h3>${o}${m.length?`<span class="badge b-gold">인정 자격증 ${m.length}개</span>`:''}${tr.found?`<span class="badge b-ok">${selTrack} 모집 확인</span>`:'<span class="badge b-warn">최근 공고에 선택 직렬 미확인</span>'}${selRegion!=='해당 없음'?'<span class="badge b-gray">지역인재 참고용·공고 확인 필요</span>':''}</h3>
+ sorted.map((x,idx)=>{const{o,r,m,tr}=x;
+  const card=`<div class="org"><h3>${o}${m.length?`<span class="badge b-gold">${matchedStageLabel(o)} ${m.length}개</span>`:(isITTrack()?'':'<span class="badge b-gray">자격증 IT 기준·이 직렬 미적용</span>')}${tr.found?`<span class="badge b-ok">${selTrack} 모집 확인</span>`:'<span class="badge b-warn">최근 공고에 선택 직렬 미확인</span>'}${selRegion!=='해당 없음'?'<span class="badge b-gray">지역인재 참고용·공고 확인 필요</span>':''}</h3>
  ${(r.ineligible||r.hankukCheck)
   ?`<div class="prob"><span class="pct">${r.label}</span><span class="basis">${esc(r.basis)}</span></div>`
   :DOC[o]?.type==='pass'
@@ -414,7 +427,10 @@ function analyze(goDoc=true){
   :`<div class="prob">${r.pct==null?`<span class="pct">${r.label}</span>`:`<span class="basis" style="flex:none"><span class="src">실측 기준 ${r.base}%${r.corrected?' → 보정 추정 (임의 가정)':''}</span><br><span class="pct">약 ${r.pct}%</span></span>`}<span class="basis">${esc(r.basis)}</span></div>
  ${r.pct!=null?`<div class="bar"><i style="width:${r.pct}%"></i></div>`:''}`}
  <p class="small">${esc(DOC[o]?.note||'')} ${m.length?'· 매칭: '+m.join(', '):''}${tr.found?' · 최근 공고 직렬: '+esc(tr.names.slice(0,4).join(', '))+(tr.seats?' (선발 합계 표기 '+tr.seats+'명, 공고 중복 가능)':''):''}</p>
- <button class="chip" onclick="goDetail('${o}')">필기·면접 준비 보기</button></div>`).join('');
+ <button class="chip" onclick="goDetail('${o}')">필기·면접 준비 보기</button></div>`;
+  if(idx<3)return card;
+  const num=r.ineligible||r.hankukCheck?r.label:(DOC[o]?.type==='pass'?'적부심사':(r.pct==null?r.label:'약 '+r.pct+'%'));
+  return `<details class="org-fold"><summary>${o} · ${num}${m.length?' · 인정 자격증 '+m.length+'개':''} <span class="src">펼쳐보기</span></summary>${card}</details>`}).join('')+(sorted.length>3?'<p class="small">상위 3곳만 펼쳐 보여줘요. 나머지는 기관명을 누르면 펼쳐져요.</p>':'');
  // 추천
  const burden=x=>DOC[x.o]?.type==='none'?0:DOC[x.o]?.type==='pass'?1:2;
  const high=[...results].filter(x=>!x.r.ineligible&&(x.r.pct!=null||DOC[x.o]?.type==='none')).sort((a,b)=>burden(a)-burden(b)||((b.r.pct??0)-(a.r.pct??0))).slice(0,5);
@@ -486,6 +502,7 @@ const ORG_BOOKS={
 "한국자산관리공사":[["전공 80점 (객관식)","합격후기 1건(2023 경영) 언급: 김윤상 CPA 기출·객관식 경영학 OX, 최중락 생산파트·객관식 경영학 1800제, 김재호 중급회계·기출베스트, 김민환 재무관리 CPA 기출. 계산기 없는 계산 대비 7급 공무원 기출 활용"],
 ["NCS 20점","의사소통·수리·문제해결 PSAT형 기출. 6급은 NCS 100문항이라 통합 기본서+봉투모의고사"],
 ["기관 전용 문제집","시대에듀 한국자산관리공사 통합기본서(NCS+전공+모의고사) 등 기관별 기본서 존재(출판사 소개). 전공 난이도는 CPA 수준 체감 후기 다수"]]};
+function bookBadge(t){const m=String(t).match(/(?:합격)?후기\s*(\d+)건/);if(m)return '<span class="badge b-ok">후기 '+m[1]+'건 언급</span>';if(/후기[^.]*언급|후기·2차 정리/.test(t))return '<span class="badge b-ok">후기 언급</span>';return '<span class="badge b-gray">일반 추천</span>'}
 function booksFor(track){if(track==='전체 직렬')return Object.entries(BOOKS_BY_TRACK).flatMap(([t,bs])=>bs.map(b=>[t+' · '+b[0],b[1]])).concat(BOOKS_COMMON);
  return (BOOKS_BY_TRACK[track]||[]).concat(BOOKS_COMMON)}
 // 세부내용 그룹 (item 키워드 첫 매칭) — 정의가 빠져 있어 기업별 준비가 중단되던 버그 수정
@@ -503,7 +520,8 @@ function trackCats(t){t=String(t||'');const c=new Set();
  if(/통계|데이터|금융공학|수리/.test(t))c.add('통계·데이터');
  if(!c.size||/건축|고교|고졸|보훈|소비자|지역전문|해외전문|이공계|공학|에너지|화학|바이오|글로벌|박사|장애/.test(t))c.add('기타');
  return c}
-function trackMatch(t,sel){if(sel==='전체 직렬')return true;const c=trackCats(t);return c.has('공통')||c.has(sel)}
+function isSpecialTrack(t){return /고졸|고교|장애|보훈/.test(String(t||''))}
+function trackMatch(t,sel){if(sel==='전체 직렬')return true;if(isSpecialTrack(t)&&sel!=='기타')return false;const c=trackCats(t);return c.has('공통')||c.has(sel)}
 function detailGroup(ds,keys){return ds.filter(d=>keys.some(k=>d.item.includes(k)))}
 const byYearDesc=(a,b)=>(b.year||0)-(a.year||0);
 function sourceHtml(x){const srcs=x.sources&&x.sources.length?x.sources:(x.source?[x.source]:[]);
@@ -531,9 +549,9 @@ function renderDetailInner(){
   :`<div class="detail"><b>${esc(x.yearLabel||x.year||'')} ${esc(x.track||'')} · ${esc(x.item)}</b>${yearBadge(x)}\n${esc(x.content)}\n<span class="src">${sourceHtml(x)}${x.reviews?' · 후기 '+x.reviews+'건':''}</span></div>`).join('<hr class="sep">')+
   (g.length>20?`<p class="small">최신 20건만 표시 (전체 ${g.length}건)</p>`:'')+`</details>`}
  h+=`<details open><summary>기관별 교재·공부법 (${o})</summary><div class="detail">`+
- (ORG_BOOKS[o]||[]).map(b=>`• <b>${b[0]}</b>: ${b[1]}`).join('\n')+`\n<hr class="sep">`+booksFor(selT).map(b=>`• <b>${b[0]}</b>: ${b[1]}`).join('\n')+`\n<span class="src">기관 공식 추천이 아니에요. 후기에서 언급된 교재는 건수를 적었고, 나머지는 시험 과목·형식에 맞춘 일반 가이드예요. 교재 순위는 단정하지 않아요.</span></div></details>`;
+ (ORG_BOOKS[o]||[]).map(b=>`• <b>${b[0]}</b>${bookBadge(b[1])}: ${b[1]}`).join('\n')+`\n<hr class="sep">`+booksFor(selT).map(b=>`• <b>${b[0]}</b><span class="badge b-gray">일반 추천</span>: ${b[1]}`).join('\n')+`\n<span class="src">기관 공식 추천이 아니에요. 후기에서 언급된 교재는 건수를 적었고, 나머지는 시험 과목·형식에 맞춘 일반 가이드예요. 교재 순위는 단정하지 않아요.</span></div></details>`;
  if(d.verified){const v=d.verified;
-  h+=`<details open><summary>자격증 가점·영어 조건 (검증 데이터)</summary><div class="detail">`+
+  h+=`<details open><summary>자격증 가점·영어 조건 (검증 데이터 · IT·디지털 분야 공고 기준)</summary><div class="detail">`+
   (v.자격증||[]).map(c=>`• ${esc(c.자격증명)} — ${esc(c.가점)} [${esc(c.적용단계)}] <span class="src">${esc(c.출처)}</span>`).join('\n')+
   `\n`+(v.영어||[]).map(e=>`• 영어(${esc(e.시험)}): ${esc(e.기준)} <span class="src">${esc(e.출처)}</span>`).join('\n')+`</div></details>`}
  h+=`<h3>연도별 경쟁률 <span class="src">(최신순 · 전 직렬 합산 · 응시÷최종선발, 계산값)</span></h3>`;
@@ -633,6 +651,8 @@ function restoreCond(){try{const c=JSON.parse(localStorage.getItem('koalaCond')|
  if(c.track&&TRACKS.includes(c.track)){selTrack=c.track;document.querySelectorAll('#tracks .chip').forEach(x=>x.classList.toggle('on',x.dataset.v===c.track));document.getElementById('detailTrack').value=c.track}
  if(c.region){selRegion=c.region;document.querySelectorAll('#region .chip').forEach(x=>x.classList.toggle('on',x.dataset.v===c.region))}
  (c.certs||[]).forEach(x=>{if(CERTS.includes(x))selCerts.add(x)});const cn=document.getElementById('certNone');if(cn)cn.checked=!!c.certNone&&!selCerts.size;renderCerts()}catch(e){}}
+(function(){try{const all=Object.values(DATA).flatMap(d=>d.details||[]);const kw=all.filter(x=>/기출|키워드|질문/.test(x.item||'')).length;
+ document.querySelectorAll('.prep-count').forEach(el=>el.textContent='📚 준비 정보 '+all.length+'건 (기출·질문 키워드 '+kw+'건)')}catch(e){}})();
 restoreCond();
 try{analyze(false)}catch(e){}
 try{openDetailFromHash()}catch(e){}
@@ -764,7 +784,7 @@ function examDates(d){if(!d.exam||/필기 전형 없음|필기 없음/.test(d.ex
  return [...String(d.exam).matchAll(/(\d{1,2})\.(\d{1,2})/g)].map(m=>({m:+m[1],label:m[1]+'.'+m[2]}))}
 function ganttRow(d){
  const cur=curGanttMonth(),exams=examDates(d),examMonths=new Set(exams.map(x=>x.m));
- const examLabel=exams.length?'● 전년 필기 '+exams.map(x=>x.label).join('·'):(d.exam&&/필기 전형 없음|필기 없음/.test(d.exam)?'필기 없음':'');
+ const examLabel=exams.length?'● '+exams.map(x=>x.label.replace('.','/')).join('·'):(d.exam&&/필기 전형 없음|필기 없음/.test(d.exam)?'필기 없음':'');
  const nameCell=`<td class="gname" title="${esc(d.n)} · ${esc(d.when)}${d.exam?' · '+esc(d.exam):''}">${esc(GANTT_SHORT[d.n]||d.n)}${d.kind?'<span class="badge b-intern">🎒</span>':''}${examLabel?`<span class="gsub exam">${esc(examLabel)}</span>`:''}</td>`;
  if(!d.w||!d.w.length)return `<tr>${nameCell}<td colspan="12"><div class="gbar anytime" title="${esc(d.n)} · ${esc(d.when)}">수시 · 정기공채 시기 미확인</div></td></tr>`;
  const ranges=[...d.w].sort((a,b)=>a[0]-b[0]);
@@ -794,7 +814,7 @@ function renderSchedule(){
   return}
  const sorted=[...chartItems].sort((a,b)=>(a.t===b.t?0:a.t==='pub'?-1:1));
  const cur=curGanttMonth();
- let html=`<p class="small"><b>기관 × 월 막대표</b> — 숫자는 월, 막대는 예상 접수 시기, <b style="color:var(--bad)">●는 전년 필기일이 있던 달</b>이에요(정확한 날짜는 기관명 아래 라벨·툴팁·기관별 상세). 노란 세로줄은 ${cur?cur+'월(가장 가까운 달)':'올해'}이에요. 기관 전체 이름과 자세한 시기는 아래 기관별 상세에서 확인하세요. (${chartItems.length}곳)</p>
+ let html=`<p class="small"><b>기관 × 월 막대표</b> — 숫자는 월, 막대는 예상 접수 시기, <b style="color:var(--bad)">●는 전년 필기일</b>이에요(기관명 아래 ● 월/일, 달 칸의 ●는 그 달에 필기가 있었다는 표시). 노란 세로줄은 ${cur?cur+'월(가장 가까운 달)':'올해'}이에요. 기관 전체 이름과 자세한 시기는 아래 기관별 상세에서 확인하세요. (${chartItems.length}곳)</p>
  <div class="gantt-wrap"><table class="gantt"><colgroup><col class="gcol-name">${'<col>'.repeat(12)}</colgroup><thead><tr><th class="gname">기관</th>${Array.from({length:12},(_,i)=>'<th'+(i+1===cur?' class="cur" title="가장 가까운 달"':'')+'>'+(i+1)+'</th>').join('')}</tr></thead><tbody>
  ${sorted.map(ganttRow).join('')}</tbody></table></div>
  <details class="fold"${q?' open':''}><summary>기관별 상세 (${chartItems.length}곳) — 접수 시기·설명 펼쳐보기</summary>${chartItems.map(schedItemHTML).join('')}</details>`;
