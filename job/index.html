@@ -167,6 +167,9 @@ function pickTrack(el){document.querySelectorAll('#tracks .chip').forEach(c=>c.c
 function syncTrackFromDetail(){const v=document.getElementById('detailTrack').value;if(v&&v!=='전체 직렬'){selTrack=v;document.querySelectorAll('#tracks .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===v))}}
 function pickRegion(el){document.querySelectorAll('#region .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');selRegion=el.dataset.v}
 function show(tab){if(tab==='detail')try{renderDetail()}catch(e){} if(tab==='bbang')try{renderBbang()}catch(e){}
+if((tab==='rec'||tab==='doc')&&!document.getElementById(tab==='rec'?'recOut':'docOut').innerHTML.trim()){
+ try{analyze(false)}catch(e){const el=document.getElementById(tab==='rec'?'recOut':'docOut');
+  el.innerHTML='<div class="card"><h2>'+(tab==='rec'?'서류 부담 적은 기업':'서류 분석')+'</h2><p class="small">내용을 불러오지 못했어요. 새로고침하거나 내 조건 탭에서 분석하기를 눌러 주세요.</p><button class="btn" onclick="show(\'cond\')">내 조건 입력하러 가기</button></div>'}}
 document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
 ['cond','doc','rec','detail','bbang','study'].forEach(t=>document.getElementById('tab-'+t).classList.toggle('hidden',t!==tab));window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
@@ -208,7 +211,7 @@ function prob(org,toeic,gpa,hankuk){
   if(gpa>=3.8){p*=1.1;f.push('학점 3.8 이상 +10%')}else if(gpa&&gpa<3.0){p*=0.9;f.push('학점 3.0 미만 −10%')}}
  return{pct:Math.min(99,Math.round(p*10)/10),base:base,corrected:f.length>0,type:d.type,label:'보정 추정 서류합격 확률 (임의 가정)',basis:basis+trackNote+(f.length?' · 보정(임의 가정): '+f.join(', '):'')};
 }
-function analyze(){
+function analyze(goDoc=true){
  const toeic=+document.getElementById('toeic').value||null,gpa=+document.getElementById('gpa').value||null;
  const hankuk=+document.getElementById('hankuk').value||null,opic=document.getElementById('opic').value;
  const orgs=Object.keys(DATA);
@@ -242,12 +245,12 @@ function analyze(){
  const fitScore=x=>(x.r.ineligible?-1000:0)+x.m.length*30+(x.tr.found?25:0)+Math.min(x.tr.seats,50)*0.4+(x.r.pct!=null?Math.min(x.r.pct,60)*0.5:0);
  const fit=[...results].filter(x=>!x.r.ineligible).sort((a,b)=>fitScore(b)-fitScore(a)).slice(0,5);
  document.getElementById('recOut').innerHTML=
- `<div class="card"><h2>서류 부담 적은 기업</h2><p class="small">최종 합격률이 아니에요. 서류전형이 없거나 적부심사인 곳을 먼저, 그다음 실측 서류합격률이 높은 순으로 보여줘요. 보정 확률은 임의 가정이니 실측 기준값을 같이 보세요.</p>`+
+ `<div class="card"><h2>서류 부담 적은 기업</h2><p class="small">현재 입력값(직렬 ${selTrack}) 기준이에요. 내 조건 탭에서 값을 바꾸고 분석하기를 누르면 순위가 갱신돼요.</p><p class="small">최종 합격률이 아니에요. 서류전형이 없거나 적부심사인 곳을 먼저, 그다음 실측 서류합격률이 높은 순으로 보여줘요. 보정 확률은 임의 가정이니 실측 기준값을 같이 보세요.</p>`+
  high.map((x,i)=>`<div class="org"><span class="rank">${i+1}</span><b>${x.o}</b> ${DOC[x.o]?.type==='none'?'<span class="badge b-ok">서류전형 없음</span>':DOC[x.o]?.type==='pass'?'<span class="badge b-ok">적부심사 · 실측 통과율 약 '+x.r.pct+'%</span>':'<span class="badge b-gray">실측 기준 '+x.r.base+'% → 보정 추정 약 '+x.r.pct+'%</span>'}<p class="small">${esc(x.r.basis)}</p></div>`).join('')+`</div>
  <div class="card"><h2>내 상태에 맞는 기업 추천</h2><p class="small">인정 자격증 개수만이 아니라 선택 직렬 모집 여부·선발 규모·추정 확률을 종합한 점수 순이에요. 지원 자격 미충족 기업은 제외했어요. 점수 가중치도 임의 가정이에요.</p>`+
  fit.map((x,i)=>`<div class="org"><span class="rank">${i+1}</span><b>${x.o}</b> <span class="badge b-gold">인정 ${x.m.length}개</span>${x.tr.found?'<span class="badge b-ok">선택 직렬 모집</span>':'<span class="badge b-warn">직렬 미확인</span>'}${x.r.pct!=null?`<span class="badge b-gray">보정 추정 약 ${x.r.pct}%</span>`:''}<p class="small">${x.m.join(', ')||'매칭 자격증 없음'}${x.tr.found?' · 최근 공고: '+esc(x.tr.names.slice(0,3).join(', ')):''}</p></div>`).join('')+
  `<p class="small">빵꾸 후보는 <a href="#" onclick="show('bbang');return false">빵꾸 예측 탭</a>에서 확인하세요.</p></div>`;
- show('doc');
+ if(goDoc)show('doc');
 }
 function goDetail(o){document.getElementById('orgSel').value=o;document.getElementById('detailTrack').value=selTrack;renderDetail();show('detail')}
 // 기업별 준비
@@ -445,6 +448,7 @@ function restoreCond(){try{const c=JSON.parse(localStorage.getItem('koalaCond')|
  if(c.region){selRegion=c.region;document.querySelectorAll('#region .chip').forEach(x=>x.classList.toggle('on',x.dataset.v===c.region))}
  (c.certs||[]).forEach(x=>{if(CERTS.includes(x))selCerts.add(x)});renderCerts()}catch(e){}}
 restoreCond();
+try{analyze(false)}catch(e){}
 document.addEventListener('input',saveCond);document.addEventListener('change',saveCond);
 document.addEventListener('click',e=>{if(e.target.closest('.chip'))setTimeout(saveCond,0)});
 // 빵꾸: 후보 결과를 판단 기준보다 위로
