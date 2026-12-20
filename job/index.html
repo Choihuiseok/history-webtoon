@@ -149,6 +149,7 @@ details.fold>summary .src{font-weight:600}
 .ics-check{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:var(--ink);margin:0;cursor:pointer}
 .ics-check input{width:20px;height:20px;flex:none;accent-color:var(--navy)}
 .btn.sticky-btn{position:sticky;bottom:12px;z-index:4}
+#tab-cond{padding-bottom:96px}.ev{font-size:11px;padding:2px 7px;border-radius:99px;background:#eef}.ev-a{background:#e6f4ea}.ev-c{background:#fdecea}.diag td,.diag th{padding:6px 8px;text-align:left}
 </style></head><body>
 <header><h1>🐨 금융공기업 취업 <b>코알라</b></h1>
 <p>내 조건을 넣으면 금융공기업 14곳의 서류 합격 가능성과 필기·면접 준비법을 보여줘요. <span style="font-size:13.5px;opacity:.85">기관과 무관한 비공식 정리예요. 최종 확인은 공고 원문에서 해 주세요.</span></p><div class="hero-pills"><span>🏦 금융공기업 <b>14곳</b></span><span>📅 2027 채용일정표</span><span>🎓 자격증·토익 일정표 <b>7종</b></span><span class="prep-count">📚 준비 정보 집계 중</span></div></header>
@@ -466,6 +467,35 @@ function prob(org,toeic,gpa,hankuk,certState,hankukState){
  const scope=tr&&/전 직렬 합산|^전체/.test(tr.track)?'전 직렬 합산':(/IT/.test(d.basis||'')&&!tr?'IT 실측':null);
  return{pct:Math.min(99,Math.round(p*10)/10),base:base,corrected:f.some(x=>/[+−]\d+%/.test(x)),type:d.type,scope:scope,label:'보정 추정 서류합격 확률 (임의 가정)',basis:basis+trackNote+(f.length?' · 보정(임의 가정): '+f.join(', '):'')};
 }
+
+function diagnosisHtml(toeic,gpa,hankuk,hankukState,fit){
+ const rows=[];
+ if(toeic){const met=Object.keys(DOC).filter(o=>DOC[o].toeic&&toeic>=DOC[o].toeic),miss=Object.keys(DOC).filter(o=>DOC[o].toeic&&toeic<DOC[o].toeic);
+  rows.push(['영어 토익 '+toeic,(met.length?'기준 충족: '+met.join('·'):'')+(miss.length?' / 미달: '+miss.join('·')+' (거래소는 800·900 구간 반영, 수은은 TOEIC S&W 별도 필수)':'')+' / 그 외 기관은 영어 미반영이라 토익을 더 올려도 이득 없음','A'])}
+ else rows.push(['영어','토익 미입력 — 금감원 730·산은 750·거래소 800/900 구간 판정 불가','A']);
+ if(hankukState==='grade')rows.push(['한능검 '+hankuk+'급',hankuk<=2?'캠코 지원자격 충족'+(hankuk===1?' · IBK 필기 3% 구간':'')+' · 신보 서류 2%·산은 우대 해당':'캠코 지원자격 미충족(2급 이상 필수)','A']);
+ else rows.push(['한능검','미입력/없음 — 캠코는 2급 이상 필수라 지원 가능 여부부터 확인','A']);
+ rows.push(['학점 '+(gpa||'미입력'),'기관별 학점 반영 여부·배점 데이터가 아직 없어 진단 근거 약함 — 확률 보정(±10%)도 임의 가정','C']);
+ const certOrgs=Object.keys(DOC).filter(o=>docMatchedCount(o)>0);
+ rows.push(['자격증 서류 반영',isITTrack()?(certOrgs.length?certOrgs.length+'곳에서 서류 반영: '+certOrgs.join('·'):'서류에 반영되는 자격증 없음'):'IT 직렬만 판정 가능','A']);
+ return '<div class="card"><h2>내 상태 진단</h2><table class="diag"><tr><th>항목</th><th>판정</th><th>근거</th></tr>'+rows.map(r=>'<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td><span class="ev ev-'+r[2].toLowerCase()+'">근거 '+r[2]+'</span></td></tr>').join('')+'</table><p class="small">근거 A=공고 원문·공시, B=합격후기, C=추정·임의 가정(근거 약함). 목표는 추천 상위 기관을 상향·적정·안정으로 나눠 보고, 전년 필기일 겹침(일정 탭)을 확인해 지원 묶음을 정하세요. <span class="ev ev-c">근거 C</span> 추천 점수 가중치는 임의 가정입니다.</p></div>'}
+function nextCertHtml(){
+ if(!isITTrack())return '';
+ const base={};Object.keys(DOC).forEach(o=>base[o]=docMatchedCount(o)+matchedCerts(o).length);
+ const gains=[];
+ CERTS.filter(c=>!selCerts.has(c)).forEach(c=>{selCerts.add(c);const orgs=Object.keys(DOC).filter(o=>docMatchedCount(o)+matchedCerts(o).length>base[o]);selCerts.delete(c);if(orgs.length)gains.push({c,orgs})});
+ gains.sort((a,b)=>b.orgs.length-a.orgs.length);
+ if(!gains.length)return '<div class="card"><h2>다음 자격증 하나를 따면</h2><p class="small">지금 조건에서 추가로 서류·필기 반영이 늘어나는 자격증이 없어요. <span class="ev ev-a">근거 A</span></p></div>';
+ return '<div class="card"><h2>다음 자격증 하나를 따면 어디서 이득인가</h2>'+gains.slice(0,5).map(g=>'<p class="small" style="font-size:16px"><b>'+esc(g.c)+'</b> — '+g.orgs.length+'곳 이득: '+g.orgs.join('·')+'</p>').join('')+'<p class="small">반영 상한(최고 1개 등) 때문에 실제 점수 이득은 기관마다 달라요. 시험 접수 일정은 <a href="#" onclick="show(\'schedule\');return false">채용·자격증 일정 탭</a>에서 확인하세요. <span class="ev ev-a">근거 A</span> 공고 인정 목록 기준 계산입니다.</p></div>'}
+function weeklyHtml(missing,fitTop,nextCert){
+ const items=[];
+ if(missing.length)items.push('비어 있는 '+missing.join('·')+' 입력/확인해 진단 정확도 올리기');
+ if(fitTop)items.push('추천 1위 '+fitTop.o+' 기업별 준비에서 필기 과목·기출 키워드 확인하고 첫 과목 시작');
+ if(nextCert)items.push('다음 자격증 후보 '+nextCert+' 시험 일정 확인하고 접수 여부 결정');
+ items.push('일정 탭에서 30일 내 접수와 전년 필기일 겹침 확인해 지원 묶음(상향·적정·안정) 정하기');
+ items.push('목표 기관 자소서 문항은 아직 데이터가 없어요 — 공고 원문에서 직접 확인 (수집 예정)');
+ return '<div class="card"><h2>이번 주 할 일</h2>'+items.slice(0,5).map((t,i)=>'<p class="small" style="font-size:16px"><label><input type="checkbox" onchange="try{localStorage.setItem(\'koalaWeek'+i+'\',this.checked?1:0)}catch(e){}"> '+esc(t)+'</label></p>').join('')+'<p class="small">주당 공부 시간 같은 양은 데이터가 없어 제시하지 않아요. <span class="ev ev-c">근거 C</span> 우선순위 자체는 임의 가정입니다.</p></div>'}
+
 function analyze(goDoc=true){
  const toeic=+document.getElementById('toeic').value||null,gpa=+document.getElementById('gpa').value||null;
  const hankukRaw=document.getElementById('hankuk').value,opic=document.getElementById('opic').value;
@@ -476,7 +506,8 @@ function analyze(goDoc=true){
  const hasInput=!!(toeic||gpa||hankukState!=='unknown'||opic||selCerts.size||certNone);
  if(!hasInput){
   const guide=t=>'<div class="card"><h2>'+t+'</h2><p class="small"><b>조건을 먼저 넣어 주세요.</b> 토익·학점·한능검·자격증(없으면 보유 자격증 없음 체크) 중 하나라도 입력해야 분석할 수 있어요. 입력 전에는 보정 확률을 계산하지 않아요.</p><button class="btn" onclick="show(\'cond\')">내 조건 입력하러 가기</button></div>';
-  document.getElementById('docOut').innerHTML=guide('서류 분석');
+  const _nc=(()=>{if(!isITTrack())return null;const b={};Object.keys(DOC).forEach(o=>b[o]=docMatchedCount(o)+matchedCerts(o).length);let best=null;CERTS.filter(c=>!selCerts.has(c)).forEach(c=>{selCerts.add(c);const n=Object.keys(DOC).filter(o=>docMatchedCount(o)+matchedCerts(o).length>b[o]).length;selCerts.delete(c);if(n&&(!best||n>best.n))best={c,n}});return best?best.c:null})();
+ document.getElementById('docOut').innerHTML=guide('서류 분석');
   const burdenList=type=>Object.keys(DOC).filter(o=>DOC[o].type===type).map(o=>`<div class="org"><b>${o}</b> <span class="badge b-ok">${type==='none'?'서류전형 없음':'적부심사'}</span> <span class="badge b-gray">${finalRatioLabel(o)}</span><p class="small">${esc(DOC[o].note||'')}</p><button class="chip" onclick="goDetail('${o}')">필기·면접 준비 보기</button></div>`).join('');
   document.getElementById('recOut').innerHTML='<div class="card"><h2>서류 부담 적은 기업</h2><p class="small">조건을 넣지 않아도 서류 부담이 적은 곳부터 볼 수 있어요. <b>확률·추천 순위는 조건 입력 후</b>에 보여줘요.</p><p class="small"><b>서류 부담이 적다고 쉬운 곳은 아니에요.</b> 금융감독원·한국수출입은행은 서류전형이 없어 전원 필기를 보지만, 필기·논술 경쟁이 그만큼 치열해요. 경쟁률(최근 연도 · 출처·기준은 카드에 표시)을 같이 보고 판단하세요. 미공개 기관은 미공개로 표시해요.</p><h3>서류전형 없음 — 전원 필기</h3>'+burdenList('none')+'<h3>적부심사 — 자격 충족 여부만 확인</h3>'+burdenList('pass')+'<p class="small">내 조건을 넣으면 보정 확률과 내 상태에 맞는 기업 추천까지 계산해요.</p><button class="btn" onclick="show(\'cond\')">내 조건 입력하러 가기</button></div>';
   if(goDoc)show('doc');
@@ -506,6 +537,7 @@ function analyze(goDoc=true){
  document.getElementById('docOut').innerHTML=`<div class="card"><h2>한눈에 요약</h2>`+
  summary3.map((t,i)=>`<p class="small" style="font-size:16.5px;margin:8px 0"><b>${i+1}.</b> ${t}</p>`).join('')+`<p class="small" style="color:#888">경쟁률 뒤 ※는 집계 범위가 다르거나(하반기만 등) 최종 선발 미확정 잠정값이라 다른 기관·연도와 바로 비교하기 어렵다는 표시예요.</p><button class="btn" style="padding:15px;font-size:17px" onclick="shareCond()">🔗 이 조건 링크 복사</button></div>
  <a class="cafe-cta" href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">☕ 금융 AI·전산직 준비 코알라 카페에서 같이 준비하기 →<span>기관별 공고 분석·자격증 일정·질문게시판이 있어요</span></a>
+ `+diagnosisHtml(toeic,gpa,hankuk,hankukState,fit)+nextCertHtml()+weeklyHtml(missing,fitTop,_nc)+`
  <div class="card"><h2>기업별 서류합격 분석</h2>
  <p class="small">조건: ${selTrack} · 토익 ${toeic||'미입력'} · 오픽 ${opic===''?'선택 안 함':opic==='none'?'없음':opic} (참고용·확률 미반영) · 학점 ${gpa||'미입력'} · 한능검 ${hankukState==='unknown'?'선택 안 함':hankukState==='none'?'없음':hankuk+'급'} · 자격증 ${certState==='unknown'?'선택 안 함(자격증 보정 미적용 · 한능검은 인정 기관에서만 따로 매칭)':certState==='none'?'없음(보유 자격증 없음 체크'+(hankuk?' · 한능검 제외':'')+')':[...selCerts].join(', ')} · ${selRegion} (참고용·확률 미반영)</p>
  <p class="small"><b>확률 보정 계수는 임의 가정입니다</b> (서류 자격 점수가 큰 기관 +50%/+25%/−30%, 가점 비중이 작은 기관 ±10%, 서류에 IT 자격증 점수가 없거나 인정 목록 미공개 기관은 보정 없음, 토익 ±15%, 학점 ±10%). 실측 합격률은 선택 직렬 실측이 있으면 그 값을, 없으면 기존 기준을 참고용으로 써요.</p></div>`+
@@ -747,7 +779,8 @@ function addStudy(){const org=document.getElementById('stOrg').value.trim(),body
  const l=loadStudy();l.unshift({org,body,contact,date:new Date().toLocaleDateString('ko-KR')});
  localStorage.setItem('studyPosts',JSON.stringify(l));renderStudy()}
 function delStudy(i){const l=loadStudy();l.splice(i,1);localStorage.setItem('studyPosts',JSON.stringify(l));renderStudy()}
-function copyText(text){const done=ok=>alert(ok?'복사했어요. 카페에 붙여넣어 주세요':'복사에 실패했어요. 내용을 직접 선택해 복사해 주세요');
+function toast(msg){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:#222;color:#fff;padding:12px 18px;border-radius:12px;z-index:99;max-width:90vw;font-size:15px';document.body.appendChild(t)}t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',3500)}
+function copyText(text){const done=ok=>toast(ok?'복사했어요. 카페에 붙여넣어 주세요':'복사에 실패했어요. 내용을 직접 선택해 복사해 주세요');
  const fallback=()=>{try{const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();const ok=document.execCommand('copy');ta.remove();done(ok)}catch(e){done(false)}};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(()=>done(true),fallback);else fallback()}
 function copyStudy(i){const s=loadStudy()[i];copyText(`[면접스터디 모집] ${s.org}\n${s.body}\n연락: ${s.contact}`)}
@@ -784,7 +817,7 @@ function condHash(){const p=new URLSearchParams();
  return '#cond?'+p.toString()}
 function shareCond(){const url=location.origin+location.pathname+condHash();
  try{localStorage.setItem('koalaOwnCondHash',condHash())}catch(e){} // 내가 만든 링크는 새로고침해도 '공유받은 조건' 배너를 띄우지 않음
- const done=ok=>alert(ok?'내 조건이 담긴 링크를 복사했어요. 링크를 열면 조건이 복원되고 결과가 바로 보여요. (이름·연락처 같은 개인정보는 담기지 않아요)':'복사에 실패했어요. 주소창에 이 링크를 직접 복사해 주세요:\n'+url);
+ const done=ok=>toast(ok?'내 조건이 담긴 링크를 복사했어요. 링크를 열면 조건이 복원되고 결과가 바로 보여요. (이름·연락처 같은 개인정보는 담기지 않아요)':'복사에 실패했어요. 주소창에 이 링크를 직접 복사해 주세요:\n'+url);
  const fallback=()=>{try{const ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();const ok=document.execCommand('copy');ta.remove();done(ok)}catch(e){done(false)}};
  try{history.replaceState(null,'',condHash())}catch(e){}
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(()=>done(true),fallback);else fallback()}
