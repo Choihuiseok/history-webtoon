@@ -18,7 +18,7 @@ label{font-size:15px;font-weight:700;color:var(--mut);display:block;margin:18px 
 input,select,textarea{width:100%;padding:15px 16px;border:2px solid #c3cee6;border-radius:13px;font-size:17px;background:#fff;color:var(--ink)}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:560px){.row{grid-template-columns:1fr}.card{padding:18px 16px}header h1{font-size:23px}}
+@media(max-width:560px){.row{grid-template-columns:1fr}.card{padding:18px 16px}header h1{font-size:23px}table{min-width:520px;font-size:14px}th,td{padding:10px 11px}.prob .pct{font-size:34px}}
 .chips{display:flex;flex-wrap:wrap;gap:9px}
 .chip{border:2px solid #c3cee6;background:#fff;border-radius:999px;padding:11px 18px;font-size:15.5px;font-weight:600;cursor:pointer;color:var(--ink);line-height:1.4}
 .chip:hover{border-color:var(--navy2)}
@@ -41,10 +41,10 @@ summary{cursor:pointer;font-weight:800;font-size:17px;padding:15px 4px;color:var
 summary:hover{color:var(--navy2)}
 .detail{font-size:15.5px;line-height:1.85;white-space:pre-wrap;margin:4px 0 14px;word-break:keep-all;overflow-wrap:anywhere}
 .detail b{color:var(--navy)}
-.tbl-wrap{overflow-x:auto;margin:10px 0 16px;border:1px solid var(--line);border-radius:12px}
-table{width:100%;border-collapse:collapse;font-size:15px;background:#fff}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 16px;border:1px solid var(--line);border-radius:12px}
+table{width:100%;min-width:560px;border-collapse:collapse;font-size:15px;background:#fff}
 th{background:var(--navy);color:#fff;font-weight:800;text-align:left;padding:14px 14px;font-size:15px;border-bottom:2px solid var(--line);white-space:nowrap}
-td{border-bottom:1px solid var(--line);padding:13px 14px;text-align:left;vertical-align:top;line-height:1.6}
+td{border-bottom:1px solid var(--line);padding:13px 14px;text-align:left;vertical-align:top;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;min-width:110px}
 tbody tr:nth-child(even){background:#eef3ff}tbody tr:hover{background:#fff6d8}
 tbody tr:last-child td{border-bottom:0}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -63,7 +63,7 @@ details[open]>summary{border-bottom:2px solid var(--gold);margin-bottom:10px}
 ::selection{background:#f7ecc8}
 </style></head><body>
 <header><h1>🐨 금융공기업 취업 <b>코알라</b></h1>
-<p>금융공기업 14곳 · 2018~2026 9개년 공고 174건, 직렬별 경쟁률 964건, 전형 단계 1,649행, 전형 세부 528행 기반 (잡알리오·알리오 공시 + 공고 원문 + 합격후기 복원)</p></header>
+<p>내 조건을 넣으면 금융공기업 14곳의 서류 합격 가능성과 필기·면접 준비법을 한눈에 보여줘요.<br>2018~2026년 공고와 경쟁률 데이터를 모아서 만들었어요.</p></header>
 <nav>
 <button data-tab="cond" class="on">내 조건</button><button data-tab="doc">서류 분석</button><button data-tab="rec">기업 추천</button>
 <button data-tab="detail">기업별 준비</button><button data-tab="bbang">빵꾸 예측</button><button data-tab="study">면접스터디</button>
@@ -75,7 +75,7 @@ details[open]>summary{border-bottom:2px solid var(--gold);margin-bottom:10px}
 <div class="row"><div><label>학점 (4.5 만점)</label><input id="gpa" type="number" step="0.01" placeholder="예: 3.8"></div>
 <div><label>한능검 급수 <span class="src">(자격증 선택과 통합 입력)</span></label><select id="hankuk"><option value="">없음</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div></div>
 <label>지원 직렬</label><div class="chips" id="tracks"></div>
-<label>보유 자격증 (복수 선택)</label><p class="small">IT뿐 아니라 금융·회계·법률·사무·기술 자격증까지 골라요. 인정 여부는 수집된 공고 검증 데이터에 있는 것만 매칭돼요.</p><div class="chips" id="certs"></div>
+<label>보유 자격증 (복수 선택)</label><p class="small">IT뿐 아니라 금융·회계·법률·사무·기술 자격증까지 골라요. 검색하거나 분야를 펼쳐서 선택하세요. 인정 여부는 수집된 공고 검증 데이터에 있는 것만 매칭돼요.</p><input id="certSearch" type="search" placeholder="자격증 검색 (예: 정보처리, 회계사, SQL)" oninput="filterCerts(this.value)" style="margin-bottom:10px"><div id="certs"></div><p class="small" id="certSelInfo"></p>
 <label>지역인재 가점 해당 여부 <span class="src">(참고용 · 확률 미반영)</span></label><div class="chips" id="region"></div>
 <p class="small">지역인재(참고용, 확률 미반영): 이전공공기관은 혁신도시법상 지역인재 30% 채용목표제가 적용될 수 있어요. 기관·공고마다 적용 방식이 달라 아래 분석에서는 가점 보유 사실만 표시하고, 실제 반영은 공고 원문 확인이 필요해요.</p>
 <p class="small"><b>확률 보정 계수는 임의 가정입니다.</b> 실측 서류합격률에 인정 자격증 개수(+50%/+25%/−30%), 토익 기준 충족 여부(±15%), 학점(±10%)을 곱하는 방식은 통계로 검증된 모형이 아니라 방향성만 보여주는 임의 가정이에요. 오픽·지역인재는 참고용으로만 표시하고 확률에는 반영하지 않아요.</p>
@@ -147,9 +147,19 @@ const TRACKS=["IT·전산·디지털","금융·경영","경제","법률","통계
 const REGIONS=["해당 없음","수도권 외 지역인재","이전지역 지역인재"];
 let selCerts=new Set(),selTrack="IT·전산·디지털",selRegion="해당 없음";
 function chips(id,arr,fn){document.getElementById(id).innerHTML=arr.map(x=>`<button class="chip" data-v="${x}" onclick="${fn}(this)">${x}</button>`).join('')}
-document.getElementById('certs').innerHTML=CERT_GROUPS.map(g=>`<div style="width:100%;font-weight:700;margin:8px 0 2px">${g[0]}</div>`+g[1].map(x=>`<button class="chip" data-v="${x}" onclick="toggleCert(this)">${x}</button>`).join('')).join('');chips('tracks',TRACKS,'pickTrack');chips('region',REGIONS,'pickRegion');
+function renderCerts(q=''){q=q.trim().toLowerCase();
+ document.getElementById('certs').innerHTML=CERT_GROUPS.map((g,gi)=>{
+  const items=g[1].filter(x=>!q||x.toLowerCase().includes(q));
+  if(!items.length)return'';
+  const selN=g[1].filter(x=>selCerts.has(x)).length;
+  return `<details class="cert-group"${q||gi===0?' open':''}><summary>${g[0]} <span class="src">(${items.length}종${selN?' · 선택 '+selN+'개':''})</span></summary><div class="chips">`+
+   items.map(x=>`<button class="chip${selCerts.has(x)?' on':''}" data-v="${x}" onclick="toggleCert(this)">${x}</button>`).join('')+`</div></details>`}).join('')
+  ||'<p class="small">검색 결과가 없어요.</p>';
+ document.getElementById('certSelInfo').textContent=selCerts.size?'선택한 자격증: '+[...selCerts].join(', '):''}
+function filterCerts(q){renderCerts(q)}
+renderCerts();chips('tracks',TRACKS,'pickTrack');chips('region',REGIONS,'pickRegion');
 document.querySelector('#tracks .chip').classList.add('on');document.querySelector('#region .chip').classList.add('on');
-function toggleCert(el){el.classList.toggle('on');el.classList.contains('on')?selCerts.add(el.dataset.v):selCerts.delete(el.dataset.v)}
+function toggleCert(el){el.classList.toggle('on');el.classList.contains('on')?selCerts.add(el.dataset.v):selCerts.delete(el.dataset.v);renderCerts(document.getElementById('certSearch').value)}
 function pickTrack(el){document.querySelectorAll('#tracks .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');selTrack=el.dataset.v;const dt=document.getElementById('detailTrack');if(dt)dt.value=selTrack}
 function syncTrackFromDetail(){const v=document.getElementById('detailTrack').value;if(v&&v!=='전체 직렬'){selTrack=v;document.querySelectorAll('#tracks .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===v))}}
 function pickRegion(el){document.querySelectorAll('#region .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');selRegion=el.dataset.v}
@@ -193,7 +203,7 @@ function prob(org,toeic,gpa,hankuk){
   if(m>=2){p*=1.5;f.push('인정 자격증 2개 이상 +50%')}else if(m===1){p*=1.25;f.push('인정 자격증 1개 +25%')}else{p*=0.7;f.push('인정 자격증 없음 −30%')}
   if(d.toeic&&toeic){if(toeic>=d.toeic){p*=1.15;f.push('토익 기준 충족 +15%')}else{p*=0.85;f.push('토익 기준 미달 −15%')}}
   if(gpa>=3.8){p*=1.1;f.push('학점 3.8 이상 +10%')}else if(gpa&&gpa<3.0){p*=0.9;f.push('학점 3.0 미만 −10%')}}
- return{pct:Math.min(99,Math.round(p*10)/10),label:'추정 서류합격 확률',basis:basis+trackNote+(f.length?' · 보정(임의 가정): '+f.join(', '):'')};
+ return{pct:Math.min(99,Math.round(p*10)/10),type:d.type,label:'추정 서류합격 확률',basis:basis+trackNote+(f.length?' · 보정(임의 가정): '+f.join(', '):'')};
 }
 function analyze(){
  const toeic=+document.getElementById('toeic').value||null,gpa=+document.getElementById('gpa').value||null;
@@ -201,12 +211,24 @@ function analyze(){
  const orgs=Object.keys(DATA);
  const results=orgs.map(o=>({o,r:prob(o,toeic,gpa,hankuk),m:matchedCerts(o),tr:trackRecruit(o)}));
  const sorted=[...results].sort((a,b)=>(b.r?.pct??-1)-(a.r?.pct??-1));
- document.getElementById('docOut').innerHTML=`<div class="card"><h2>기업별 서류합격 분석</h2>
+ const top=sorted.find(x=>x.r.pct!=null);
+ const bestCert=[...results].sort((a,b)=>b.m.length-a.m.length)[0];
+ const noDoc=results.filter(x=>DOC[x.o]?.type==='none').map(x=>x.o);
+ const inelig=results.filter(x=>x.r.ineligible).map(x=>x.o);
+ const summary3=[
+  top?`가장 유리한 곳은 <b>${top.o}</b> — ${DOC[top.o]?.type==='pass'?'적부심사라 스펙보다 자격 충족이 중요해요':'추정 서류합격 확률 약 '+top.r.pct+'%예요'}.`:'확률을 계산할 수 있는 기관이 없어요.',
+  bestCert&&bestCert.m.length?`내 자격증이 가장 많이 인정되는 곳은 <b>${bestCert.o}</b> (${bestCert.m.length}개: ${bestCert.m.join(', ')})예요.`:'선택한 자격증이 인정되는 기관이 없어요. 자격증을 더 골라 보세요.',
+  (noDoc.length?`서류전형이 없는 곳: ${noDoc.join(', ')}. `:'')+(inelig.length?`지원 자격 미충족: ${inelig.join(', ')} (한능검 확인).`:'아래에서 기업별 근거를 확인하세요.')];
+ document.getElementById('docOut').innerHTML=`<div class="card"><h2>한눈에 요약</h2>`+
+ summary3.map((t,i)=>`<p class="small" style="font-size:16.5px;margin:8px 0"><b>${i+1}.</b> ${t}</p>`).join('')+`</div>
+ <div class="card"><h2>기업별 서류합격 분석</h2>
  <p class="small">조건: ${selTrack} · 토익 ${toeic||'미입력'} · 오픽 ${opic||'없음'} (참고용·확률 미반영) · 학점 ${gpa||'미입력'} · 한능검 ${hankuk?hankuk+'급':'없음'} · 자격증 ${[...effectiveCerts()].join(', ')||'없음'} · ${selRegion} (참고용·확률 미반영)</p>
  <p class="small"><b>확률 보정 계수는 임의 가정입니다</b> (인정 자격증 +50%/+25%/−30%, 토익 ±15%, 학점 ±10%). 실측 합격률은 선택 직렬 실측이 있으면 그 값을, 없으면 기존 기준을 참고용으로 써요.</p></div>`+
  sorted.map(({o,r,m,tr})=>`<div class="org"><h3>${o}${m.length?`<span class="badge b-gold">인정 자격증 ${m.length}개</span>`:''}${tr.found?`<span class="badge b-ok">${selTrack} 모집 확인</span>`:'<span class="badge b-warn">최근 공고에 선택 직렬 미확인</span>'}${selRegion!=='해당 없음'?'<span class="badge b-gray">지역인재 참고용·공고 확인 필요</span>':''}</h3>
- <div class="prob"><span class="pct">${r.pct==null?r.label:r.pct+'%'}</span><span class="basis">${esc(r.basis)}</span></div>
- ${r.pct!=null?`<div class="bar"><i style="width:${r.pct}%"></i></div>`:''}
+ ${DOC[o]?.type==='pass'
+  ?`<div class="prob"><span class="badge b-ok" style="font-size:16px;padding:8px 14px;margin:0">적부심사</span><span class="basis">스펙 점수가 아니라 자격 충족 여부만 봐요. 실측 통과율 약 ${r.pct}% · ${esc(r.basis)}</span></div>`
+  :`<div class="prob"><span class="pct">${r.pct==null?r.label:r.pct+'%'}</span><span class="basis">${esc(r.basis)}</span></div>
+ ${r.pct!=null?`<div class="bar"><i style="width:${r.pct}%"></i></div>`:''}`}
  <p class="small">${esc(DOC[o]?.note||'')} ${m.length?'· 매칭: '+m.join(', '):''}${tr.found?' · 최근 공고 직렬: '+esc(tr.names.slice(0,4).join(', '))+(tr.seats?' (선발 합계 표기 '+tr.seats+'명, 공고 중복 가능)':''):''}</p>
  <button class="chip" onclick="goDetail('${o}')">필기·면접 준비 보기</button></div>`).join('');
  // 추천
@@ -215,7 +237,7 @@ function analyze(){
  const fit=[...results].filter(x=>!x.r.ineligible).sort((a,b)=>fitScore(b)-fitScore(a)).slice(0,5);
  document.getElementById('recOut').innerHTML=
  `<div class="card"><h2>합격률 높은 기업 추천</h2><p class="small">실측 서류합격률에 내 조건을 보정한 추정 확률 순이에요. 적부 기관은 스펙과 무관하게 통과율이 높아요.</p>`+
- high.map((x,i)=>`<div class="org"><span class="rank">${i+1}</span><b>${x.o}</b> <span class="badge b-ok">약 ${x.r.pct}%</span><p class="small">${esc(x.r.basis)}</p></div>`).join('')+`</div>
+ high.map((x,i)=>`<div class="org"><span class="rank">${i+1}</span><b>${x.o}</b> ${DOC[x.o]?.type==='pass'?'<span class="badge b-ok">적부심사 · 통과율 약 '+x.r.pct+'%</span>':'<span class="badge b-ok">약 '+x.r.pct+'%</span>'}<p class="small">${esc(x.r.basis)}</p></div>`).join('')+`</div>
  <div class="card"><h2>내 상태에 맞는 기업 추천</h2><p class="small">인정 자격증 개수만이 아니라 선택 직렬 모집 여부·선발 규모·추정 확률을 종합한 점수 순이에요. 지원 자격 미충족 기업은 제외했어요. 점수 가중치도 임의 가정이에요.</p>`+
  fit.map((x,i)=>`<div class="org"><span class="rank">${i+1}</span><b>${x.o}</b> <span class="badge b-gold">인정 ${x.m.length}개</span>${x.tr.found?'<span class="badge b-ok">선택 직렬 모집</span>':'<span class="badge b-warn">직렬 미확인</span>'}${x.r.pct!=null?`<span class="badge b-gray">추정 ${x.r.pct}%</span>`:''}<p class="small">${x.m.join(', ')||'매칭 자격증 없음'}${x.tr.found?' · 최근 공고: '+esc(x.tr.names.slice(0,3).join(', ')):''}</p></div>`).join('')+
  `<p class="small">빵꾸 후보는 <a href="#" onclick="show('bbang');return false">빵꾸 예측 탭</a>에서 확인하세요.</p></div>`;
@@ -245,12 +267,12 @@ function booksFor(track){if(track==='전체 직렬')return Object.entries(BOOKS_
  return (BOOKS_BY_TRACK[track]||[]).concat(BOOKS_COMMON)}
 // 세부내용 그룹 (item 키워드 첫 매칭) — 정의가 빠져 있어 기업별 준비가 중단되던 버그 수정
 const DETAIL_GROUPS=[
-["필기 커트라인 복원",["커트라인"]],
-["공부전략·합격후기",["공부전략","후기","스펙"]],
+["필기 과목·형식",["필기","전공","공부 과목"]],
 ["논술·코딩테스트",["논술","코딩","코테"]],
 ["면접·실기",["면접","실기","AI역량"]],
+["공부전략·합격후기",["공부전략","후기","스펙"]],
+["필기 커트라인 복원",["커트라인"]],
 ["서류·자기소개서",["서류","자소서","자기소개서","정량평가"]],
-["필기 과목·형식",["필기","전공","공부 과목"]],
 ["자격증·영어·가점",["자격","영어","가점"]],
 ["전형 절차·배수",["전형","배수","일정"]],
 ["기타 세부내용",[""]]];
@@ -282,19 +304,6 @@ function renderDetailInner(){
  const salRows=[...d.salary].sort(byYearDesc);
  const titleRows=[...d.latestTitles].sort((a,b)=>(b.year-a.year)||String(b.period||'').localeCompare(String(a.period||'')));
  let h=`<h3>${o}</h3><p class="small">최근 공고 ${d.latestYear}년 · 수집 공고 ${d.notices}건 · 선택 직렬: ${selT}</p>`;
- h+=`<h3>연도별 경쟁률 <span class="src">(최신순 · 전 직렬 합산 · 응시÷최종선발, 계산값)</span></h3>`;
- h+=yrRows.length?`<div class="tbl-wrap"><table><thead><tr><th>연도</th><th class="num">경쟁률</th></tr></thead><tbody>`+
-  yrRows.map(([y,r])=>`<tr><td class="year">${y}년</td><td class="num">${r}:1</td></tr>`).join('')+`</tbody></table></div>`
-  :`<p class="small">경쟁률 미공개 (전 직렬 합산 포함)</p>`;
- const lt=(d.latestTracks||[]).filter(x=>trackMatch(x.track,selT));
- if(lt.length)h+=`<h3>직렬별 모집·경쟁률 <span class="src">(최근 공고 기준 · 미공개는 - 표시)</span></h3><div class="tbl-wrap"><table><thead><tr><th>직렬</th><th class="num">응시</th><th class="num">선발</th><th class="num">경쟁률</th></tr></thead><tbody>`+
-  lt.map(x=>`<tr><td>${esc(x.track)}</td><td class="num">${x.att!=null?Number(x.att).toLocaleString()+'명':'-'}</td><td class="num">${x.sel!=null?Number(x.sel).toLocaleString()+'명':'-'}</td><td class="num">${x.ratio!=null?x.ratio+':1':'-'}</td></tr>`).join('')+`</tbody></table></div>`;
- if(docRows.length)h+=`<h3>서류 단계 실측 <span class="src">(최신순 · 알리오 공시 기반 계산값)</span></h3><div class="tbl-wrap"><table><thead><tr><th>연도</th><th>직렬</th><th class="num">응시</th><th class="num">합격</th><th class="num">합격률</th></tr></thead><tbody>`+
-  docRows.map(x=>`<tr><td class="year">${x.year}</td><td>${esc(x.track||'')}</td><td class="num">${Number(x.att).toLocaleString()}명</td><td class="num">${Number(x.sel).toLocaleString()}명</td><td class="num">${x.rate}%</td></tr>`).join('')+`</tbody></table></div>`;
- if(d.verified){const v=d.verified;
-  h+=`<details open><summary>자격증 가점·영어 조건 (검증 데이터)</summary><div class="detail">`+
-  (v.자격증||[]).map(c=>`• ${esc(c.자격증명)} — ${esc(c.가점)} [${esc(c.적용단계)}] <span class="src">${esc(c.출처)}</span>`).join('\n')+
-  `\n`+(v.영어||[]).map(e=>`• 영어(${esc(e.시험)}): ${esc(e.기준)} <span class="src">${esc(e.출처)}</span>`).join('\n')+`</div></details>`}
  const filtered=d.details.filter(x=>trackMatch(x.track,selT));
  h+=`<p class="small">${selT} 세부내용 ${filtered.length}건 (전체 ${d.details.length}건 중) · 같은 내용은 연도 범위로 합쳐 표시해요</p>`;
  let firstGroup=true;
@@ -306,6 +315,19 @@ function renderDetailInner(){
   (g.length>20?`<p class="small">최신 20건만 표시 (전체 ${g.length}건)</p>`:'')+`</details>`}
  h+=`<details><summary>추천 책·공부법 (일반 가이드)</summary><div class="detail">`+
  booksFor(selT).map(b=>`• <b>${b[0]}</b>: ${b[1]}`).join('\n')+`\n<span class="src">특정 교재 순위는 기관·연도마다 달라 단정하지 않아요. 위 전형 세부내용의 과목·형식을 먼저 확인하세요.</span></div></details>`;
+ if(d.verified){const v=d.verified;
+  h+=`<details open><summary>자격증 가점·영어 조건 (검증 데이터)</summary><div class="detail">`+
+  (v.자격증||[]).map(c=>`• ${esc(c.자격증명)} — ${esc(c.가점)} [${esc(c.적용단계)}] <span class="src">${esc(c.출처)}</span>`).join('\n')+
+  `\n`+(v.영어||[]).map(e=>`• 영어(${esc(e.시험)}): ${esc(e.기준)} <span class="src">${esc(e.출처)}</span>`).join('\n')+`</div></details>`}
+ h+=`<h3>연도별 경쟁률 <span class="src">(최신순 · 전 직렬 합산 · 응시÷최종선발, 계산값)</span></h3>`;
+ h+=yrRows.length?`<div class="tbl-wrap"><table><thead><tr><th>연도</th><th class="num">경쟁률</th></tr></thead><tbody>`+
+  yrRows.map(([y,r])=>`<tr><td class="year">${y}년</td><td class="num">${r}:1</td></tr>`).join('')+`</tbody></table></div>`
+  :`<p class="small">경쟁률 미공개 (전 직렬 합산 포함)</p>`;
+ const lt=(d.latestTracks||[]).filter(x=>trackMatch(x.track,selT));
+ if(lt.length)h+=`<h3>직렬별 모집·경쟁률 <span class="src">(최근 공고 기준 · 미공개는 - 표시)</span></h3><div class="tbl-wrap"><table><thead><tr><th>직렬</th><th class="num">응시</th><th class="num">선발</th><th class="num">경쟁률</th></tr></thead><tbody>`+
+  lt.map(x=>`<tr><td>${esc(x.track)}</td><td class="num">${x.att!=null?Number(x.att).toLocaleString()+'명':'-'}</td><td class="num">${x.sel!=null?Number(x.sel).toLocaleString()+'명':'-'}</td><td class="num">${x.ratio!=null?x.ratio+':1':'-'}</td></tr>`).join('')+`</tbody></table></div>`;
+ if(docRows.length)h+=`<h3>서류 단계 실측 <span class="src">(최신순 · 알리오 공시 기반 계산값)</span></h3><div class="tbl-wrap"><table><thead><tr><th>연도</th><th>직렬</th><th class="num">응시</th><th class="num">합격</th><th class="num">합격률</th></tr></thead><tbody>`+
+  docRows.map(x=>`<tr><td class="year">${x.year}</td><td>${esc(x.track||'')}</td><td class="num">${Number(x.att).toLocaleString()}명</td><td class="num">${Number(x.sel).toLocaleString()}명</td><td class="num">${x.rate}%</td></tr>`).join('')+`</tbody></table></div>`;
  if(salRows.length)h+=`<h3>보수 자료 <span class="src">(최신순 · 알리오 보수 공시, 기관 평균·초임 구분 주의)</span></h3><div class="tbl-wrap"><table><thead><tr><th>연도</th><th>구분</th><th class="num">금액</th></tr></thead><tbody>`+
   salRows.map(x=>`<tr><td class="year">${x.year}</td><td>${esc(x.type||'')}</td><td class="num">${x.value?Number(x.value).toLocaleString()+'천원':'-'}</td></tr>`).join('')+`</tbody></table></div>`;
  if(titleRows.length)h+=`<h3>최근 공고 <span class="src">(최신순)</span></h3><div class="tbl-wrap"><table><thead><tr><th>연도</th><th>공고</th></tr></thead><tbody>`+
