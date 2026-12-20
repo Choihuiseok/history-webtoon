@@ -94,21 +94,32 @@ header::after{content:"🐨";position:absolute;right:18px;top:14px;font-size:64p
 .cert-head h3{margin:0}
 .filter-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .b-intern{background:#f3e8ff;color:#6b21a8;border:1.5px solid #c4b5fd}
-.gantt-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;margin:10px 0 16px}
-.gantt{border-collapse:collapse;min-width:860px;width:100%;font-size:13.5px}
-.gantt th,.gantt td{border-bottom:1px solid var(--line);border-right:1px solid #e6ebf7;padding:7px 6px;text-align:center;vertical-align:middle}
-.gantt thead th{background:var(--navy);color:#fff;font-weight:800;white-space:nowrap}
-.gantt td.gname,.gantt th.gname{position:sticky;left:0;background:#fff;text-align:left;font-weight:800;color:var(--navy);min-width:168px;max-width:190px;z-index:1;box-shadow:2px 0 4px rgba(20,48,110,.08)}
-.gantt thead th.gname{background:var(--navy);color:#fff;z-index:2}
+.gantt-wrap{overflow-x:hidden;border:1px solid var(--line);border-radius:12px;margin:10px 0 16px}
+.gantt{border-collapse:collapse;table-layout:fixed;width:100%;font-size:12px}
+.gantt col.gcol-name{width:92px}
+.gantt th,.gantt td{border-bottom:1px solid var(--line);border-right:1px solid #e6ebf7;padding:5px 2px;text-align:center;vertical-align:middle;overflow:hidden}
+.gantt thead th{background:var(--navy);color:#fff;font-weight:800;white-space:nowrap;font-size:11.5px}
+.gantt td.gname,.gantt th.gname{background:#fff;text-align:left;font-weight:800;color:var(--navy);font-size:12.5px;white-space:nowrap;text-overflow:ellipsis;padding-left:8px;padding-right:4px}
+.gantt thead th.gname{background:var(--navy);color:#fff}
 .gantt tbody tr:nth-child(even) td{background:#f7f9ff}
 .gantt tbody tr:nth-child(even) td.gname{background:#f7f9ff}
-.gbar{height:20px;border-radius:99px;font-size:11.5px;font-weight:800;line-height:20px;color:#fff;white-space:nowrap;overflow:hidden;padding:0 8px}
+.gbar{height:16px;border-radius:99px;font-size:10px;font-weight:800;line-height:16px;color:#fff;white-space:nowrap;overflow:hidden;padding:0 2px}
+@media(max-width:560px){.gantt col.gcol-name{width:70px}.gantt td.gname,.gantt th.gname{font-size:11.5px;padding-left:6px}.gantt thead th{font-size:10.5px}.gantt th,.gantt td{padding:4px 1px}.gbar{height:14px;line-height:14px;font-size:9px}}
+.upcoming-box{border:2px solid var(--gold);background:#fffaf0;border-radius:16px;padding:16px 18px;margin:14px 0}
+.upcoming-box h3{margin:0 0 8px;font-size:18px}
+.upcoming-box .sched-item{padding:9px 2px}
+details.fold{border:1.5px solid var(--line);border-radius:14px;padding:2px 14px;margin:14px 0;background:#fbfcff}
+details.fold>summary{font-size:16.5px;padding:13px 2px}
+details.fold[open]{padding:2px 14px 12px}
+details.cert-fold{margin:10px 0}
+details.cert-fold>summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+details.cert-fold>summary .cert-nm{font-size:18px}
 .gbar.confirmed{background:var(--ok)}
 .gbar.expected{background:linear-gradient(90deg,var(--navy2),var(--gold));color:#fff}
 .gbar.anytime{background:#2e9e6b}
 .gbar.unknown{background:repeating-linear-gradient(45deg,#cbd5e1,#cbd5e1 6px,#e2e8f0 6px,#e2e8f0 12px);color:var(--mut)}
 .gbar.deadline{background:var(--bad);font-size:11px}
-.gname .badge{margin-left:4px;font-size:11px;padding:1px 6px}
+.gname .badge{margin-left:3px;font-size:10px;padding:0 4px}
 .gname .gsub{display:block;font-size:11.5px;font-weight:600;color:var(--mut)}
 </style></head><body>
 <header><h1>🐨 금융공기업 취업 <b>코알라</b></h1>
@@ -136,6 +147,7 @@ header::after{content:"🐨";position:absolute;right:18px;top:14px;font-size:64p
 
 <section id="tab-schedule" class="hidden">
 <div class="card"><h2>📅 2027 채용일정표</h2>
+<div id="upcomingOut"></div>
 <p class="small">금융공기업 14곳 · 은행권 15곳의 접수 시기를 월별로 정리했어요. <b>기준일 2026-12-20.</b></p>
 <div class="legend"><span class="badge b-confirmed">✅ 확정 · 공식 공고</span><span class="badge b-expected">🟡 예상 · 전년도 패턴</span><span class="badge b-anytime">🟢 수시+예상</span><span class="badge b-unknown">⚪ 미확인</span></div>
 <p class="small"><b>확정으로 바뀌는 방식:</b> 기관 공식 채용공고(잡알리오·기관 채용 홈페이지)가 확인되면 해당 항목의 상태가 <b>예상 → 확정</b>으로 바뀌고, 정확한 접수 기간·마감 D-day·공고 원문 링크가 붙어요. 확정 항목은 아래 초록 박스에 따로 모아서 보여줘요. 예상 일정은 확정 발표가 아니니 지원 전 공고 원문을 꼭 확인하세요.</p>
@@ -243,7 +255,47 @@ function toggleCert(el){el.classList.toggle('on');el.classList.contains('on')?se
 function pickTrack(el){document.querySelectorAll('#tracks .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');selTrack=el.dataset.v;const dt=document.getElementById('detailTrack');if(dt)dt.value=selTrack}
 function syncTrackFromDetail(){const v=document.getElementById('detailTrack').value;if(v&&v!=='전체 직렬'){selTrack=v;document.querySelectorAll('#tracks .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===v))}}
 function pickRegion(el){document.querySelectorAll('#region .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');selRegion=el.dataset.v}
-function show(tab){if(tab==='schedule')try{renderSchedule();renderCertSchedule()}catch(e){} if(tab==='detail')try{renderDetail()}catch(e){} if(tab==='bbang')try{renderBbang()}catch(e){}
+function show(tab){if(tab==='schedule')
+// 다가오는 접수 30일 목록: 확정 공고 마감/시작, 예상 접수 시기(월 단위 근사), 자격증 접수 시작/진행 중
+function parseCertApply(text){
+ const toks=[...String(text).matchAll(/(2026\.)?(\d{1,2})\.(\d{1,2})/g)];
+ if(!toks.length)return null;
+ const toDate=t=>new Date((t[1]?2026:2027),Number(t[2])-1,Number(t[3]));
+ return {start:toDate(toks[0]),end:toks[1]?toDate(toks[1]):null}}
+function renderUpcoming(){
+ const el=document.getElementById('upcomingOut');if(!el)return;
+ const today=new Date();today.setHours(0,0,0,0);
+ const limit=new Date(today);limit.setDate(limit.getDate()+30);
+ const days=d=>Math.round((d-today)/86400000);
+ const fmt=d=>(d.getMonth()+1)+'/'+d.getDate();
+ const list=[];
+ for(const d of SCHEDULE){
+  if(isExpired(d))continue;
+  if(d.status==='confirmed'){
+   const end=d.applyEnd?new Date(d.applyEnd+'T00:00:00'):null;
+   const start=d.applyStart?new Date(d.applyStart+'T00:00:00'):null;
+   if(end&&end>=today&&end<=limit)list.push({date:end,html:`<span class="nm">${esc(d.n)}</span>${d.kind?'<span class="badge b-intern">🎒 '+esc(d.kind)+'</span>':''}${statusBadge(d.status)}${ddayBadge(d.applyEnd)}<div class="when">접수 마감 ${fmt(end)}${d.applyEndTime?' '+esc(d.applyEndTime):''}</div>`});
+   else if(start&&start>=today&&start<=limit)list.push({date:start,html:`<span class="nm">${esc(d.n)}</span>${statusBadge(d.status)}<span class="dday soon">시작 D-${days(start)}</span><div class="when">접수 시작 ${fmt(start)}${d.applyEnd?' ~ 마감 '+esc(d.applyEnd):''}</div>`});
+  }else if(d.w&&d.w.length){
+   for(const [a,b] of d.w){
+    const approx=new Date(2027,a-1,1); // 예상 시기는 월 단위라 해당 월 1일로 근사
+    if(approx>=today&&approx<=limit){list.push({date:approx,html:`<span class="nm">${esc(d.n)}</span>${statusBadge(d.status)}<div class="when">${esc(d.when)} <span class="src">(예상 시기 · 정확한 접수일 아님)</span></div>`});break}
+   }
+  }
+ }
+ for(const c of CERT_SCHEDULE)for(const r of c.rows){
+  const p=parseCertApply(r[1]);if(!p)continue;
+  if(p.start>=today&&p.start<=limit)list.push({date:p.start,key:c.cert,html:`<span class="nm">🎓 ${esc(c.cert)} ${esc(r[0])}</span><span class="badge b-confirmed">✅ 확정</span><span class="dday soon">접수 시작 D-${days(p.start)}</span><div class="when">${esc(r[1])}</div>`});
+  else if(p.end&&p.start<=today&&today<=p.end&&p.end<=limit)list.push({date:p.end,key:c.cert,html:`<span class="nm">🎓 ${esc(c.cert)} ${esc(r[0])}</span><span class="badge b-confirmed">✅ 확정</span><span class="dday">접수 중 · 마감 D-${days(p.end)}</span><div class="when">${esc(r[1])}</div>`});
+ }
+ list.sort((a,b)=>a.date-b.date);
+ const perKey={};const capped=list.filter(x=>!x.key||(perKey[x.key]=(perKey[x.key]||0)+1)<=2); // 토익처럼 회차가 겹치는 자격증은 가까운 2건만
+ const shown=capped.slice(0,12);
+ el.innerHTML=`<div class="upcoming-box"><h3>⏰ 다가오는 접수 — 30일 이내 (${capped.length}건)</h3>`+
+  (shown.length?shown.map(x=>`<div class="sched-item">${x.html}</div>`).join('')+(capped.length>shown.length?`<p class="small">외 ${capped.length-shown.length}건은 아래 일정표에서 확인하세요.</p>`:'')
+   :'<p class="small" style="margin:4px 0 0">30일 이내에 시작하거나 마감되는 접수가 없어요. 아래 일정표에서 다음 시기를 확인하세요.</p>')+
+  `<p class="src" style="margin:8px 0 0">오늘(${fmt(today)}) 기준 · 채용 예상 일정은 월 단위 근사라 정확한 날짜가 아니에요. 자격증은 공식 시행계획 접수일 기준이고, 토익처럼 회차가 겹치면 가까운 2건만 보여줘요.</p></div>`}
+try{renderUpcoming();renderSchedule();renderCertSchedule()}catch(e){} if(tab==='detail')try{renderDetail()}catch(e){} if(tab==='bbang')try{renderBbang()}catch(e){}
 if((tab==='rec'||tab==='doc')&&!document.getElementById(tab==='rec'?'recOut':'docOut').innerHTML.trim()){
  try{analyze(false)}catch(e){const el=document.getElementById(tab==='rec'?'recOut':'docOut');
   el.innerHTML='<div class="card"><h2>'+(tab==='rec'?'서류 부담 적은 기업':'서류 분석')+'</h2><p class="small">내용을 불러오지 못했어요. 새로고침하거나 내 조건 탭에서 분석하기를 눌러 주세요.</p><button class="btn" onclick="show(\'cond\')">내 조건 입력하러 가기</button></div>'}}
@@ -648,19 +700,20 @@ function schedItemHTML(d){
  <div class="note">${esc(d.note||'')}${d.source?' <span class="src">출처: '+esc(d.source)+'</span>':''}${d.url?' · <a href="'+esc(d.url)+'" target="_blank" rel="noopener">공고 원문 ↗</a>':''}</div></div>`}
 function pickSchedFilter(el){document.querySelectorAll('#schedFilters .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');schedFilter=el.dataset.f;renderSchedule()}
 function isExpired(d){if(!d.applyEnd)return false;const end=new Date(d.applyEnd+'T'+(d.applyEndTime||'23:59')+':00');return new Date()>end}
+const GANTT_SHORT={"우체국금융개발원 체험형 청년인턴":"우체국 인턴","IBK기업은행":"IBK","예금보험공사":"예보","신용보증기금":"신보","기술보증기금":"기보","주택금융공사":"주금공","한국자산관리공사(캠코)":"캠코","한국은행":"한국은행","금융감독원":"금감원","한국예탁결제원":"예탁원","한국거래소":"거래소","한국산업은행":"산은","한국수출입은행":"수은","서민금융진흥원":"서금원","신용회복위원회":"신복위","KB국민은행":"KB국민","NH농협은행":"NH농협","SC제일은행":"SC제일","iM뱅크":"iM뱅크","경남은행":"경남","광주은행":"광주","부산은행":"부산","신한은행":"신한","우리은행":"우리","전북은행":"전북","제주은행":"제주","카카오뱅크":"카카오","케이뱅크":"케이뱅크","토스뱅크":"토스","하나은행":"하나"};
 function ganttRow(d){
  let cells='',m=1;
  const ranges=[...d.w].sort((a,b)=>a[0]-b[0]);
  for(const [a,b] of ranges){
   while(m<a){cells+='<td></td>';m++}
   const span=b-a+1;
-  cells+=`<td colspan="${span}"><div class="gbar ${d.status}" title="${esc(d.n)} · ${esc(d.when)}">${span>=2?esc(a===b?a+'월':a+'~'+b+'월'):''}</div></td>`;
+  cells+=`<td colspan="${span}"><div class="gbar ${d.status}" title="${esc(d.n)} · ${esc(d.when)}">${span>=2?esc(a+'~'+b):''}</div></td>`;
   m=b+1}
  while(m<=12){cells+='<td></td>';m++}
  if(!ranges.length&&d.status==='confirmed'&&d.applyEnd){
   // 2027 막대표 밖(2026년 마감 등) 확정 공고는 마지막 칸에 마감 마커로 표시
-  cells=cells.replace(/<td><\/td>$/,'<td><div class="gbar deadline" title="'+esc(d.when)+'">'+esc(d.applyEnd.slice(5).replace('-','/'))+' 마감</div></td>')}
- return `<tr><td class="gname">${esc(d.n)}${d.kind?'<span class="badge b-intern">🎒 '+esc(d.kind)+'</span>':''}<span class="gsub">${d.t==='pub'?'금융공기업':'은행권'} · ${esc(d.when)}</span></td>${cells}</tr>`}
+  cells=cells.replace(/<td><\/td>$/,'<td><div class="gbar deadline" title="'+esc(d.when)+'">'+esc(d.applyEnd.slice(5).replace('-','/'))+'</div></td>')}
+ return `<tr><td class="gname" title="${esc(d.n)} · ${esc(d.when)}">${esc(GANTT_SHORT[d.n]||d.n)}${d.kind?'<span class="badge b-intern">🎒</span>':''}</td>${cells}</tr>`}
 function renderSchedule(){
  const q=(document.getElementById('schedSearch')?.value||'').trim();
  const visible=SCHEDULE.filter(d=>!isExpired(d)); // 마감 지난 공고는 숨김
@@ -675,19 +728,60 @@ function renderSchedule(){
   document.getElementById('schedOut').innerHTML='<p class="small">조건에 맞는 일정이 없어요.'+(schedFilter==='confirmed'?' 확정 공고가 나오면 여기에 표시돼요.':'')+'</p>';
   return}
  const sorted=[...items].sort((a,b)=>(a.t===b.t?0:a.t==='pub'?-1:1));
- let html=`<p class="small"><b>기관 × 월 막대표</b> — 막대는 예상 접수 시기예요. 옆으로 밀어서 보세요. (${items.length}곳)</p>
- <div class="gantt-wrap"><table class="gantt"><thead><tr><th class="gname">기관</th>${Array.from({length:12},(_,i)=>'<th>'+(i+1)+'월</th>').join('')}</tr></thead><tbody>
+ let html=`<p class="small"><b>기관 × 월 막대표</b> — 숫자는 월, 막대는 예상 접수 시기예요. 12개월이 한 화면에 보여요. 기관 전체 이름과 자세한 시기는 아래 기관별 상세에서 확인하세요. (${items.length}곳)</p>
+ <div class="gantt-wrap"><table class="gantt"><colgroup><col class="gcol-name">${'<col>'.repeat(12)}</colgroup><thead><tr><th class="gname">기관</th>${Array.from({length:12},(_,i)=>'<th>'+(i+1)+'</th>').join('')}</tr></thead><tbody>
  ${sorted.map(ganttRow).join('')}</tbody></table></div>
- <h3>기관별 상세 (${items.length}곳)</h3>${items.map(schedItemHTML).join('')}`;
+ <details class="fold"${q?' open':''}><summary>기관별 상세 (${items.length}곳) — 접수 시기·설명 펼쳐보기</summary>${items.map(schedItemHTML).join('')}</details>`;
  document.getElementById('schedOut').innerHTML=html}
 function renderCertSchedule(){
  const names=['전체',...CERT_SCHEDULE.map(c=>c.cert)];
  document.getElementById('certFilters').innerHTML=names.map(n=>`<button class="chip${certFilter===n?' on':''}" onclick="certFilter='${n}';renderCertSchedule()">${n}</button>`).join('');
  document.getElementById('certSchedOut').innerHTML=CERT_SCHEDULE.filter(c=>certFilter==='전체'||c.cert===certFilter).map(c=>
-  `<div class="cert-head"><h3>🎓 ${esc(c.cert)}</h3><span class="badge b-confirmed">✅ 확정 · 공식 시행계획</span><span class="src">${esc(c.org)} · ${esc(c.note)}${c.url?' · <a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.urlLabel||'원문 ↗')+'</a>':''}</span></div>
+  `<details class="fold cert-fold"${certFilter!=='전체'?' open':''}><summary><span class="cert-nm">🎓 ${esc(c.cert)}</span><span class="badge b-confirmed">✅ 확정 · 공식 시행계획</span><span class="src">${esc(c.rows.length)}회 일정 펼쳐보기</span></summary>
+   <p class="small" style="margin:6px 0">${esc(c.org)} · ${esc(c.note)}${c.url?' · <a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.urlLabel||'원문 ↗')+'</a>':''}</p>
    <div class="tbl-wrap"><table><thead><tr><th>회차</th><th>접수</th><th>시험</th><th>발표·기타</th></tr></thead><tbody>
    ${c.rows.map(r=>`<tr><td class="year">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}
-   </tbody></table></div>`).join('')}
-try{renderSchedule();renderCertSchedule()}catch(e){}
+   </tbody></table></div></details>`).join('')}
+
+// 다가오는 접수 30일 목록: 확정 공고 마감/시작, 예상 접수 시기(월 단위 근사), 자격증 접수 시작/진행 중
+function parseCertApply(text){
+ const toks=[...String(text).matchAll(/(2026\.)?(\d{1,2})\.(\d{1,2})/g)];
+ if(!toks.length)return null;
+ const toDate=t=>new Date((t[1]?2026:2027),Number(t[2])-1,Number(t[3]));
+ return {start:toDate(toks[0]),end:toks[1]?toDate(toks[1]):null}}
+function renderUpcoming(){
+ const el=document.getElementById('upcomingOut');if(!el)return;
+ const today=new Date();today.setHours(0,0,0,0);
+ const limit=new Date(today);limit.setDate(limit.getDate()+30);
+ const days=d=>Math.round((d-today)/86400000);
+ const fmt=d=>(d.getMonth()+1)+'/'+d.getDate();
+ const list=[];
+ for(const d of SCHEDULE){
+  if(isExpired(d))continue;
+  if(d.status==='confirmed'){
+   const end=d.applyEnd?new Date(d.applyEnd+'T00:00:00'):null;
+   const start=d.applyStart?new Date(d.applyStart+'T00:00:00'):null;
+   if(end&&end>=today&&end<=limit)list.push({date:end,html:`<span class="nm">${esc(d.n)}</span>${d.kind?'<span class="badge b-intern">🎒 '+esc(d.kind)+'</span>':''}${statusBadge(d.status)}${ddayBadge(d.applyEnd)}<div class="when">접수 마감 ${fmt(end)}${d.applyEndTime?' '+esc(d.applyEndTime):''}</div>`});
+   else if(start&&start>=today&&start<=limit)list.push({date:start,html:`<span class="nm">${esc(d.n)}</span>${statusBadge(d.status)}<span class="dday soon">시작 D-${days(start)}</span><div class="when">접수 시작 ${fmt(start)}${d.applyEnd?' ~ 마감 '+esc(d.applyEnd):''}</div>`});
+  }else if(d.w&&d.w.length){
+   for(const [a,b] of d.w){
+    const approx=new Date(2027,a-1,1); // 예상 시기는 월 단위라 해당 월 1일로 근사
+    if(approx>=today&&approx<=limit){list.push({date:approx,html:`<span class="nm">${esc(d.n)}</span>${statusBadge(d.status)}<div class="when">${esc(d.when)} <span class="src">(예상 시기 · 정확한 접수일 아님)</span></div>`});break}
+   }
+  }
+ }
+ for(const c of CERT_SCHEDULE)for(const r of c.rows){
+  const p=parseCertApply(r[1]);if(!p)continue;
+  if(p.start>=today&&p.start<=limit)list.push({date:p.start,key:c.cert,html:`<span class="nm">🎓 ${esc(c.cert)} ${esc(r[0])}</span><span class="badge b-confirmed">✅ 확정</span><span class="dday soon">접수 시작 D-${days(p.start)}</span><div class="when">${esc(r[1])}</div>`});
+  else if(p.end&&p.start<=today&&today<=p.end&&p.end<=limit)list.push({date:p.end,key:c.cert,html:`<span class="nm">🎓 ${esc(c.cert)} ${esc(r[0])}</span><span class="badge b-confirmed">✅ 확정</span><span class="dday">접수 중 · 마감 D-${days(p.end)}</span><div class="when">${esc(r[1])}</div>`});
+ }
+ list.sort((a,b)=>a.date-b.date);
+ const perKey={};const capped=list.filter(x=>!x.key||(perKey[x.key]=(perKey[x.key]||0)+1)<=2); // 토익처럼 회차가 겹치는 자격증은 가까운 2건만
+ const shown=capped.slice(0,12);
+ el.innerHTML=`<div class="upcoming-box"><h3>⏰ 다가오는 접수 — 30일 이내 (${capped.length}건)</h3>`+
+  (shown.length?shown.map(x=>`<div class="sched-item">${x.html}</div>`).join('')+(capped.length>shown.length?`<p class="small">외 ${capped.length-shown.length}건은 아래 일정표에서 확인하세요.</p>`:'')
+   :'<p class="small" style="margin:4px 0 0">30일 이내에 시작하거나 마감되는 접수가 없어요. 아래 일정표에서 다음 시기를 확인하세요.</p>')+
+  `<p class="src" style="margin:8px 0 0">오늘(${fmt(today)}) 기준 · 채용 예상 일정은 월 단위 근사라 정확한 날짜가 아니에요. 자격증은 공식 시행계획 접수일 기준이고, 토익처럼 회차가 겹치면 가까운 2건만 보여줘요.</p></div>`}
+try{renderUpcoming();renderSchedule();renderCertSchedule()}catch(e){}
 
 </script></body></html>
