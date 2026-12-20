@@ -40,7 +40,7 @@ a{color:#f5c542}
 <div id="count" class="sub"></div><div id="list"></div>
 </main>
 <footer id="foot"></footer>
-<script src="data.js?v=20261221fix18"></script>
+<script src="data.js?v=20261221fix20"></script>
 <script>
 const GRADES=["NL","NM","NH","IL","IM1","IM2","IM3","IH","AL"];
 const sel=new Set();const $=id=>document.getElementById(id);let stageF='all',stageTouched=false;
@@ -98,5 +98,5 @@ $('foot').innerHTML='조사일 '+META.조사일+' · '+META.설명
  +'<br>토익·오픽 충족 판정은 공고에 적힌 대표 기준(첫 번째로 제시된 기준)으로 계산해요. 전형·분야별 세부 기준이 다를 수 있으니 지원 전 공고 원문을 꼭 확인하세요. %와 점수는 기관마다 기준이 달라 직접 비교하면 안 돼요.'
  +'<br><a href="https://cafe.naver.com/red9fpwu">금융 AI·전산직 준비 코알라 카페</a>';
 render();
-const PAGE_VERSION='2026-12-21-fix18';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{if(!v.version||v.version===PAGE_VERSION)return;const k='koalaReloaded_cert';if(sessionStorage.getItem(k)!==v.version){sessionStorage.setItem(k,v.version);location.replace(location.pathname+'?v='+encodeURIComponent(v.version)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;color:#172033;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});
+const PAGE_VERSION='2026-12-21-fix20';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{if(!v.version||v.version===PAGE_VERSION)return;const k='koalaReloaded_cert';if(sessionStorage.getItem(k)!==v.version){sessionStorage.setItem(k,v.version);location.replace(location.pathname+'?v='+encodeURIComponent(v.version)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;color:#172033;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});
 </script></body></html>
