@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache">
 <title>금융공기업 취업 코알라 — 내 조건 분석</title>
 <style>
 :root{--navy:#0b1f4d;--navy2:#14306e;--gold:#c9a227;--bg:#eef1f8;--card:#fff;--ink:#172033;--mut:#3d4759;--line:#d5ddef;--ok:#0a7a42;--warn:#b45309;--bad:#b91c1c}
@@ -88,7 +88,35 @@ details[open]>summary{border-bottom:2px solid var(--gold);margin-bottom:10px}
 <label>기업 선택</label><select id="orgSel" onchange="renderDetail()"></select><label>직렬 선택</label><select id="detailTrack" onchange="renderDetail()"><option>전체 직렬</option><option>IT·전산·디지털</option><option>금융·경영</option><option>경제</option><option>법률</option><option>통계·데이터</option><option>기타</option></select><p class="small">IT뿐 아니라 경영·경제·법률·통계 등 수집된 전 직렬 세부내용을 보여줘요. 전 직렬 공통 항목은 어느 직렬을 골라도 함께 나와요.</p><div id="detailOut"></div></div></section>
 
 <section id="tab-bbang" class="hidden"><div class="card"><h2>빵꾸날 기업 예측</h2>
-<p class="small">절대적 빵꾸는 없어요. 9개년 데이터에서 확인된 가장 강한 신호는 <b>채용인원 급증</b>이에요. 경쟁률 수치 예측이 아닌 상대 후보이며, 근거와 한계를 같이 표시해요.</p>
+<p class="small">절대적 빵꾸는 없어요. 인원수만이 아니라 <b>지방이전·근무지, 일정 겹침, 전형 장벽, 응시 추세</b>까지 같이 봐요. 경쟁률 수치 예측이 아닌 상대 후보이며, 후보마다 어떤 요인이 어느 방향으로 작용하는지 표시해요.</p>
+<h3>판단 기준 — 뭘 보고 판단하나</h3>
+<div class="tbl-wrap"><table><thead><tr><th>축</th><th>보는 것</th><th>빵꾸 방향</th><th>데이터 상태</th></tr></thead><tbody>
+<tr><td class="year">① 채용 규모</td><td>IT 채용인원 증감률, 신설 직렬, 미모집 회차 뒤 재개</td><td>인원 급증·신설 직렬이면 경쟁률 하락 쪽. 9개년에서 가장 강한 신호</td><td>공고 원문·알리오 공시로 확보</td></tr>
+<tr><td class="year">② 지방이전·근무지</td><td>본사 소재지, 이전 완료/논의/후보 거론 여부</td><td>비서울 근무·이전 확정/논의면 지원 감소 쪽. 단 부산 기관도 최근 몰려 단독으론 약함</td><td>이전 완료·본사 위치는 확인 가능. 2차 이전 대상은 2026-12-23 발표 예정, 확정 전 보도는 확정 아님으로 표기</td></tr>
+<tr><td class="year">③ 일정 겹침</td><td>접수 기간 겹치는 기관 수, 필기일 겹침, 접수 기간 길이, 시즌/비시즌</td><td>겹침 많으면 자소서 분산, 비시즌 채용은 풀 자체가 작아 안 몰리는 쪽</td><td>2026 하반기 일부 기관만 산출 가능. 전 연도·전 기관 겹침은 접수일 데이터 불완전으로 산출 불가</td></tr>
+<tr><td class="year">④ 전형 장벽</td><td>논술 유무·비중, 코테, 필기 과목 수, 자소서 분량, 영어·한능검 요건, 서류 방식(적부/점수제/없음)</td><td>장벽 높으면 자기선별로 응시 감소 쪽. 적부·서류 없음은 반대</td><td>공고 원문으로 확보</td></tr>
+<tr><td class="year">⑤ 추세·시장</td><td>전년 경쟁률·응시인원 증감, 금융권 전체 채용 규모</td><td>응시 급증 추세면 반대, 꺾이면 빵꾸 쪽. 시장 전체가 줄면 기관당 응시 증가</td><td>직렬 경쟁률 공시는 6곳뿐. 금감원·거래소·예탁·신복위와 민간은행은 전 연도 미공개라 추세 검증 불가</td></tr>
+</tbody></table></div>
+<p class="small">인지도는 정량 지표(설문·검색량)가 없어 변수로 못 써요. 지원자수 자체가 인지도+매력도의 대리변수예요. 연봉도 단독 설명력이 약해요 — 초봉 최저권인 주택금융공사가 응시 급증한 반례가 있어요.</p>
+<h3>지방이전 현황 (후보 판단에 반영)</h3>
+<div class="tbl-wrap"><table><thead><tr><th>구분</th><th>기관</th><th>판단 반영</th></tr></thead><tbody>
+<tr><td class="year">이미 지방 본사</td><td>신용보증기금(대구), 기술보증기금·주택금융공사·한국자산관리공사·한국예탁결제원·한국거래소(부산)</td><td>비서울 근무 요인 이미 가격에 반영된 상태. 그래도 기보·주금공은 응시 급증 — 근무지만으로 빵꾸 판단 금지</td></tr>
+<tr><td class="year">서울 잔류 가닥 (보도, 확정 아님)</td><td>금융감독원, 국책은행 3곳(IBK·산업은행·수출입은행)</td><td>이전 리스크가 낮으면 지원 유지 요인(빵꾸 반대쪽). 12-23 발표로 확정 여부 확인 필요</td></tr>
+<tr><td class="year">이전 거론·후보 (보도, 확정 아님)</td><td>한국은행(세종 거론, 노조 반발), 예금보험공사·서민금융진흥원·신용회복위원회(후보 거론), 산업은행(부산 이전 논의 보도)</td><td>확정되면 지원 감소 요인. 지금은 확정 전이라 약하게만 반영</td></tr>
+<tr><td class="year">지역인재</td><td>이전공공기관 지역인재 30% 채용목표제</td><td>해당 지역 인재에게는 경쟁 풀 축소 요인. 기관·공고마다 적용 방식 다름</td></tr>
+</tbody></table></div>
+<h3>일정 겹침 — 2026 하반기 접수 (공고 원문·2차 정리)</h3>
+<div class="tbl-wrap"><table><thead><tr><th>기관</th><th>접수 기간</th><th>겹치는 주요 기관</th></tr></thead><tbody>
+<tr><td>한국은행</td><td>7.23~8.5</td><td>없음 — 비시즌 차별화</td></tr>
+<tr><td>한국거래소</td><td>5.19~6.2 (상반기)</td><td>적음 — 비시즌</td></tr>
+<tr><td>금융감독원</td><td>8.19~9.7</td><td>우리·IBK·KB·예탁·NH·신한(부분)</td></tr>
+<tr><td>한국예탁결제원</td><td>8.18~9.1</td><td>금감원·우리·IBK·KB</td></tr>
+<tr><td>IBK기업은행</td><td>8.28~9.14</td><td>우리·KB·NH·신한·산은·금감원</td></tr>
+<tr><td>한국산업은행</td><td>8.31~9.14</td><td>IBK·KB·NH·신한 — 정면 겹침</td></tr>
+<tr><td>한국수출입은행</td><td>10.2~10.19</td><td>NH 6급·경남(부분) — 늦은 접수</td></tr>
+</tbody></table></div>
+<p class="small">하반기 공채는 접수 겹침이 구조적 상수라 변별력이 낮고, 필기일은 주말로 분산돼 실제 응시 포기는 제한적이에요. 시기 요인의 실체는 비시즌 채용 여부예요.</p>
+<h3>빵꾸 후보 — 요인별 신호</h3>
 <div id="bbangOut"></div></div></section>
 
 <section id="tab-study" class="hidden"><div class="card"><h2>면접스터디 모임 모집</h2>
@@ -104,7 +132,7 @@ details[open]>summary{border-bottom:2px solid var(--gold);margin-bottom:10px}
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률 기반 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
 <a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기</a> · <a href="../calendar/">채용일정 캘린더</a> · <a href="../docpass/">서류합격 분석</a></footer>
-<script src="data.js"></script>
+<script src="data.js?v=20261220c"></script>
 <script>
 const CERT_GROUPS=[
 ["IT·데이터",["정보처리기사","정보처리산업기사","정보보안기사","정보보안산업기사","정보통신기사","정보통신산업기사","SQLD","SQLP","ADsP","ADP","DAP","DAsP","빅데이터분석기사","CISA","CISSP","CCNA","CCNP","CCIE","AICE","리눅스마스터","네트워크관리사","정보관리기술사","컴퓨터시스템응용기술사","정보통신기술사"]],
@@ -123,7 +151,8 @@ document.querySelector('#tracks .chip').classList.add('on');document.querySelect
 function toggleCert(el){el.classList.toggle('on');el.classList.contains('on')?selCerts.add(el.dataset.v):selCerts.delete(el.dataset.v)}
 function pickTrack(el){document.querySelectorAll('#tracks .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');selTrack=el.dataset.v}
 function pickRegion(el){document.querySelectorAll('#region .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');selRegion=el.dataset.v}
-function show(tab){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+function show(tab){if(tab==='detail')try{renderDetail()}catch(e){} if(tab==='bbang')try{renderBbang()}catch(e){}
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
 ['cond','doc','rec','detail','bbang','study'].forEach(t=>document.getElementById('tab-'+t).classList.toggle('hidden',t!==tab));window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -228,7 +257,8 @@ function trackCats(t){t=String(t||'');const c=new Set();
 function trackMatch(t,sel){if(sel==='전체 직렬')return true;const c=trackCats(t);return c.has('공통')||c.has(sel)}
 function detailGroup(ds,keys){return ds.filter(d=>keys.some(k=>d.item.includes(k)))}
 const byYearDesc=(a,b)=>(b.year||0)-(a.year||0);
-function renderDetail(){
+function renderDetail(){try{renderDetailInner()}catch(e){document.getElementById('detailOut').innerHTML='<p class="small">내용을 불러오지 못했어요. 페이지를 새로고침해 주세요. ('+esc(e&&e.message||e)+')</p>'}}
+function renderDetailInner(){
  const o=orgSel.value,d=DATA[o],selT=document.getElementById('detailTrack').value;
  // 연도별 데이터는 최신년도 순으로 정렬해서 표시 (값 자체는 변경 없음)
  const yrRows=Object.entries(d.yearlyRatio).sort((a,b)=>+b[0]-+a[0]);
@@ -251,8 +281,9 @@ function renderDetail(){
   `\n`+(v.영어||[]).map(e=>`• 영어(${esc(e.시험)}): ${esc(e.기준)} <span class="src">${esc(e.출처)}</span>`).join('\n')+`</div></details>`}
  const filtered=d.details.filter(x=>trackMatch(x.track,selT));
  h+=`<p class="small">${selT} 세부내용 ${filtered.length}건 (전체 ${d.details.length}건 중)</p>`;
+ let firstGroup=true;
  for(const[title]of DETAIL_GROUPS){const g=filtered.filter(x=>groupOf(x.item)===title).sort(byYearDesc);if(!g.length)continue;
-  h+=`<details><summary>${title} (${g.length}건 · 최신순)</summary>`+g.slice(0,20).map(x=>
+  h+=`<details${firstGroup?' open':''}><summary>${title} (${g.length}건 · 최신순)</summary>`;firstGroup=false;+g.slice(0,20).map(x=>
   `<div class="detail"><b>${x.year||''} ${esc(x.track||'')} · ${esc(x.item)}</b>\n${esc(x.content)}\n<span class="src">출처: ${esc(x.source||'미표기')}${x.reviews?' · 후기 '+x.reviews+'건':''}</span></div>`).join('<hr class="sep">')+
   (g.length>20?`<p class="small">최신 20건만 표시 (전체 ${g.length}건)</p>`:'')+`</details>`}
  h+=`<details><summary>추천 책·공부법 (일반 가이드)</summary><div class="detail">`+
@@ -263,17 +294,62 @@ function renderDetail(){
   titleRows.slice(0,5).map(n=>`<tr><td class="year">${n.year}</td><td><a href="${esc(n.url)}" target="_blank">${esc(n.title)}</a></td></tr>`).join('')+`</tbody></table></div>`;
  document.getElementById('detailOut').innerHTML=h;
 }
-renderDetail();
+try{renderDetail()}catch(e){}
 // 빵꾸
 const BBANG=[
-["금융감독원","IT 인원 7→17명 급증 (+142.9%, 계산값)","경쟁률 전 연도 미공개, 검증 불가"],
-["한국자산관리공사","IT 인원 6→12명 증가, 실제 경쟁률 하락 확인. 공시 기관 중 최저 53.67:1 (2026, 알리오 공시)","한능검 2급 필수 진입장벽"],
-["한국예탁결제원","IT 인원 5→13명 지속 증가 (+160%, 계산값)","경쟁률 미공개"],
-["예금보험공사","디지털 인원 2명으로 급감해 경쟁률 폭등 — 인원 회복 시 가장 크게 떨어질 후보","조건부 예측, 인원 회복 전제"],
-["신용보증기금","2024 상반기 ICT 34:1로 최근 최저 사례","최근 경쟁률 상승 추세"],
-["신용회복위원회","전산 인원 극소수 + 논술 비중 50%로 응시 자체는 적을 수 있음","인원이 작아 경쟁률은 높게 나올 구조"]];
-document.getElementById('bbangOut').innerHTML=BBANG.map((b,i)=>`<div class="org"><span class="rank">${i+1}</span><b>${b[0]}</b>
-<p class="small">신호: ${b[1]}<br>한계: ${b[2]}</p><button class="chip" onclick="goDetail('${b[0]}')">준비 보기</button></div>`).join('');
+["금융감독원",[
+ ["채용 규모","IT 인원 7→17명 급증 (+142.9%, 계산값)","down"],
+ ["일정 겹침","접수 8.19~9.7, 은행 하반기 공채와 겹침 — 자소서 분산 요인","down"],
+ ["지방이전","서울 잔류 가닥 보도 (확정 아님) — 이전 리스크 낮으면 지원 유지","up"],
+ ["전형 장벽","서류 없음(진입 쉬움) vs 2차 전공+논술","up"],
+ ["추세","경쟁률 전 연도 미공개, 검증 불가","na"]],
+ "경쟁률 미공개라 인원 급증 효과가 실제로 나타나는지 확인 불가"],
+["한국자산관리공사",[
+ ["채용 규모","IT 인원 6→12명 증가, 실제 경쟁률 하락 확인. 공시 기관 중 최저 53.67:1 (2026, 알리오 공시)","down"],
+ ["지방이전·근무지","부산 본사, 이전 완료","down"],
+ ["전형 장벽","한능검 2급 이상 필수 — 진입장벽","down"],
+ ["전형 장벽","서류 적부 + 코테는 면접 참고용 — 부담 낮음","up"],
+ ["추세","응시 311→511→644명 증가 중 (알리오 공시)","up"]],
+ "응시 자체는 늘어나는 중이라 인원 증가가 멈추면 경쟁률 재상승 가능"],
+["한국예탁결제원",[
+ ["채용 규모","IT 인원 5→13명 지속 증가 (+160%, 계산값, 2023→2026)","down"],
+ ["지방이전·근무지","부산 본사. IT는 부산 근무 가능성 높음 (추정)","down"],
+ ["일정 겹침","접수 8.18~9.1, 금감원·우리·IBK·KB와 겹침","down"],
+ ["전형 장벽","논술+코테 둘 다 있음","down"],
+ ["전형 장벽","서류 50배수 — 서류 문턱 낮음","up"],
+ ["추세","경쟁률 전 연도 미공개","na"]],
+ "경쟁률 미공개, 근무지 추정 포함"],
+["예금보험공사",[
+ ["채용 규모","디지털 인원 8→2명 급감으로 경쟁률 폭등 (계산값 348.5:1) — 인원 회복 시 가장 크게 떨어질 후보","down"],
+ ["추세","응시 자체는 837→697명, -16.7% 감소 (알리오 공시, 계산값)","down"],
+ ["지방이전","이전 후보 거론 보도 (확정 아님) — 확정 시 지원 감소 요인","down"],
+ ["전형 장벽","약술+논술+코테, 필기 300점 — 최고 난이도급","down"],
+ ["근무지","서울 본사","up"]],
+ "조건부 예측. 인원 회복이 전제이고, 회복 안 되면 반대"],
+["신용보증기금",[
+ ["채용 규모","2026 하반기 인공지능 6명 신설 — ICT 응시 분산 가능","down"],
+ ["지방이전·근무지","대구 본사, 이전 완료","down"],
+ ["전형 장벽","논술 두 번 (서류 약식논술+필기 서술), 코테 없음","down"],
+ ["추세","ICT 미모집 회차 뒤 응시 +148.5% 급증 사례 — 수요 누적","up"],
+ ["추세","2024 상반기 ICT 34:1 최근 최저 사례 (알리오 공시)","down"]],
+ "최근 응시 급증 추세라 신설 분산 효과가 상쇄될 수 있음"],
+["신용회복위원회",[
+ ["채용 규모","전산 개발 1명·운영 1명 극소수 (공고 원문 2026 하반기)","down"],
+ ["전형 장벽","필기 논술 비중 50% (공통논술25+직무논술25), 자소서 총 4,200자+경험기술서 1,000자","down"],
+ ["지방이전","이전 후보 거론 보도 (확정 아님)","down"],
+ ["근무지","서울 본사 (공고 원문 전산 근무지 명시)","up"]],
+ "응시 절대값은 적을 구조지만 인원이 작아 경쟁률은 높게 나올 수 있음. 응시 빵꾸와 경쟁률 빵꾸 구분 필요"]];
+const BBANG_WATCH=[
+["한국거래소","부산 본사 + 5~6월 비시즌 접수 + 논술 — 시기·근무지 요인은 빵꾸 쪽. IT 인원 8~9명 정체, 경쟁률 미공개라 관찰 후보"],
+["한국산업은행","AI 직렬 신설·확대(8명)와 부산 이전 논의 보도(확정 아님)는 빵꾸 쪽, 접수 8.31~9.14 은행과 정면 겹침도 분산 요인. 단 전체 경쟁률 상승 추세(62.47:1, 알리오 공시·보도)는 반대"]];
+const DIR={down:['빵꾸 쪽','b-ok'],up:['반대쪽','b-warn'],na:['검증 불가','b-gray']};
+function renderBbang(){
+ document.getElementById('bbangOut').innerHTML=BBANG.map((b,i)=>`<div class="org"><span class="rank">${i+1}</span><b>${b[0]}</b>`+
+ b[1].map(f=>`<p class="small"><span class="badge b-gold">${f[0]}</span><span class="badge ${DIR[f[2]][1]}">${DIR[f[2]][0]}</span> ${f[1]}</p>`).join('')+
+ `<p class="small">한계: ${b[2]}</p><button class="chip" onclick="goDetail('${b[0]}')">준비 보기</button></div>`).join('')+
+ `<h3>관찰 후보</h3>`+BBANG_WATCH.map(b=>`<div class="org"><b>${b[0]}</b><p class="small">${b[1]}</p><button class="chip" onclick="goDetail('${b[0]}')">준비 보기</button></div>`).join('');
+}
+try{renderBbang()}catch(e){document.getElementById('bbangOut').innerHTML='<p class="small">후보를 불러오지 못했어요. 새로고침해 주세요.</p>'}
 // 스터디
 function loadStudy(){try{return JSON.parse(localStorage.getItem('studyPosts')||'[]')}catch(e){return[]}}
 function renderStudy(){const l=loadStudy();document.getElementById('studyList').innerHTML=l.length?l.map((s,i)=>
