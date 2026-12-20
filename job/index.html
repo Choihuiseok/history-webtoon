@@ -85,7 +85,7 @@ details[open]>summary{border-bottom:2px solid var(--gold);margin-bottom:10px}
 <section id="tab-rec" class="hidden"><div id="recOut"></div></section>
 
 <section id="tab-detail" class="hidden"><div class="card"><h2>기업별 준비 가이드</h2>
-<label>기업 선택</label><select id="orgSel" onchange="renderDetail()"></select><div id="detailOut"></div></div></section>
+<label>기업 선택</label><select id="orgSel" onchange="renderDetail()"></select><label>직렬 선택</label><select id="detailTrack" onchange="renderDetail()"><option>전체 직렬</option><option>IT·전산·디지털</option><option>금융·경영</option><option>경제</option><option>법률</option><option>통계·데이터</option><option>기타</option></select><p class="small">IT뿐 아니라 경영·경제·법률·통계 등 수집된 전 직렬 세부내용을 보여줘요. 전 직렬 공통 항목은 어느 직렬을 골라도 함께 나와요.</p><div id="detailOut"></div></div></section>
 
 <section id="tab-bbang" class="hidden"><div class="card"><h2>빵꾸날 기업 예측</h2>
 <p class="small">절대적 빵꾸는 없어요. 9개년 데이터에서 확인된 가장 강한 신호는 <b>채용인원 급증</b>이에요. 경쟁률 수치 예측이 아닌 상대 후보이며, 근거와 한계를 같이 표시해요.</p>
@@ -184,37 +184,79 @@ function analyze(){
 function goDetail(o){document.getElementById('orgSel').value=o;renderDetail();show('detail')}
 // 기업별 준비
 const orgSel=document.getElementById('orgSel');
-orgSel.innerHTML=Object.keys(DATA).map(o=>`<option>${o}</option>`).join('');
-const BOOKS=[["NCS 직업기초능력","모듈형·PSAT형 기출 문제집으로 시간 재고 풀기. 기관별 유형(모듈/PSAT/피듈형) 먼저 확인"],
-["전공 (컴퓨터일반·자료구조·DB·OS·네트워크)","정보처리기사 필기 교재 + 전공 기출 복원 문제. 약술·서술형 기관은 개념을 글로 쓰는 연습 병행"],
-["코딩테스트","프로그래머스 레벨2~3, SQL 고득점 Kit. 기관별 언어·문항수는 아래 세부내용 확인"],
-["논술·약술","금융·IT 시사 주제 개요 작성 연습. 아래 논술 주제 복원 참고"],
+orgSel.innerHTML=Object.keys(DATA).map(o=>`<option>${o}</option>`).join('');if(!orgSel.value)orgSel.value=Object.keys(DATA)[0];
+const BOOKS_COMMON=[["NCS 직업기초능력","모듈형·PSAT형 기출 문제집으로 시간 재고 풀기. 기관별 유형(모듈/PSAT/피듈형) 먼저 확인"],
+["논술·약술","금융 시사 주제 개요 작성 연습. 아래 논술 주제 복원 참고"],
 ["영어","토익 구간 기준이 있는 기관만 집중. 기준 충족 후엔 전공·NCS에 시간 배분"]];
+const BOOKS_BY_TRACK={
+"IT·전산·디지털":[["전공 (컴퓨터일반·자료구조·DB·OS·네트워크)","정보처리기사 필기 교재 + 전공 기출 복원 문제. 약술·서술형 기관은 개념을 글로 쓰는 연습 병행"],
+["코딩테스트","프로그래머스 레벨2~3, SQL 고득점 Kit. 기관별 언어·문항수는 아래 세부내용 확인"]],
+"금융·경영":[["경영학 전공","재무관리·회계·마케팅·조직행동 기본서 + 기관별 전공 기출 복원. 재무·회계 계산 문제 시간 재고 풀기"],
+["금융 상식·시사","금융시장·정책금리·기관 사업(보증·예금보험·주택금융 등) 관련 시사 정리"]],
+"경제":[["경제학 전공","미시·거시·계량 기본서 + 전공학술/논술형 답안 작성 연습. 그래프·수식 유도까지 손으로 써보기"],
+["금융·통화정책 시사","금리·환율·물가 지표와 한국은행·금융당국 정책 방향 정리"]],
+"법률":[["법학 전공","민법·상법·행정법 기본서 + 기관 관련 법령(예금자보호법·자본시장법 등) 조문 확인"],
+["법률 논술·약술","쟁점-법리-사안 적용 구조로 답안 개요 작성 연습"]],
+"통계·데이터":[["통계학 전공","수리통계·회귀분석 기본서 + 통계 패키지(R/Python) 실습"],
+["데이터 분석","SQL·Python 데이터 처리 연습, 빅데이터분석기사·ADsP 범위와 겹치는 부분 먼저"]],
+"기타":[["전공 과목","아래 전형 세부내용의 과목·범위를 먼저 확인하고 해당 전공 기본서로 준비"],
+["기관 사업 이해","기관 홈페이지 사업 소개와 최근 보도자료로 직무 이해 정리"]]};
+function booksFor(track){if(track==='전체 직렬')return Object.entries(BOOKS_BY_TRACK).flatMap(([t,bs])=>bs.map(b=>[t+' · '+b[0],b[1]])).concat(BOOKS_COMMON);
+ return (BOOKS_BY_TRACK[track]||[]).concat(BOOKS_COMMON)}
+// 세부내용 그룹 (item 키워드 첫 매칭) — 정의가 빠져 있어 기업별 준비가 중단되던 버그 수정
+const DETAIL_GROUPS=[
+["필기 커트라인 복원",["커트라인"]],
+["공부전략·합격후기",["공부전략","후기","스펙"]],
+["논술·코딩테스트",["논술","코딩","코테"]],
+["면접·실기",["면접","실기","AI역량"]],
+["서류·자기소개서",["서류","자소서","자기소개서","정량평가"]],
+["필기 과목·형식",["필기","전공","공부 과목"]],
+["자격증·영어·가점",["자격","영어","가점"]],
+["전형 절차·배수",["전형","배수","일정"]],
+["기타 세부내용",[""]]];
+function groupOf(item){for(const[title,keys]of DETAIL_GROUPS)if(keys.some(k=>item.includes(k)))return title;return "기타 세부내용"}
+// 직렬 분류: 한 항목이 여러 직렬에 걸칠 수 있음 (예: 경영·경제)
+function trackCats(t){t=String(t||'');const c=new Set();
+ if(/전 직렬|전직렬|^전체$|전체\(/.test(t))c.add('공통');
+ if(/IT|전산|디지털|ICT|컴퓨터|정보보호|인공지능|AI/.test(t))c.add('IT·전산·디지털');
+ if(/경영|금융일반|금융사무|상경계|행정|종합직|일반|회수조사|CPA|세무|전문자격/.test(t))c.add('금융·경영');
+ if(/경제|상경계/.test(t))c.add('경제');
+ if(/법|변호사|변리사/.test(t))c.add('법률');
+ if(/통계|데이터|금융공학|수리/.test(t))c.add('통계·데이터');
+ if(!c.size||/건축|고교|고졸|보훈|소비자|지역전문|해외전문|이공계|공학|에너지|화학|바이오|글로벌|박사|장애/.test(t))c.add('기타');
+ return c}
+function trackMatch(t,sel){if(sel==='전체 직렬')return true;const c=trackCats(t);return c.has('공통')||c.has(sel)}
 function detailGroup(ds,keys){return ds.filter(d=>keys.some(k=>d.item.includes(k)))}
 const byYearDesc=(a,b)=>(b.year||0)-(a.year||0);
 function renderDetail(){
- const o=orgSel.value,d=DATA[o];
+ const o=orgSel.value,d=DATA[o],selT=document.getElementById('detailTrack').value;
  // 연도별 데이터는 최신년도 순으로 정렬해서 표시 (값 자체는 변경 없음)
  const yrRows=Object.entries(d.yearlyRatio).sort((a,b)=>+b[0]-+a[0]);
- const docRows=[...d.docRates].sort(byYearDesc);
+ const docRows=[...d.docRates].filter(x=>trackMatch(x.track,selT)).sort(byYearDesc);
  const salRows=[...d.salary].sort(byYearDesc);
  const titleRows=[...d.latestTitles].sort((a,b)=>(b.year-a.year)||String(b.period||'').localeCompare(String(a.period||'')));
- let h=`<h3>${o}</h3><p class="small">최근 공고 ${d.latestYear}년 · 수집 공고 ${d.notices}건</p>`;
+ let h=`<h3>${o}</h3><p class="small">최근 공고 ${d.latestYear}년 · 수집 공고 ${d.notices}건 · 선택 직렬: ${selT}</p>`;
  h+=`<h3>연도별 경쟁률 <span class="src">(최신순 · 응시÷최종선발, 계산값)</span></h3>`;
  h+=yrRows.length?`<div class="tbl-wrap"><table><thead><tr><th>연도</th><th class="num">경쟁률</th></tr></thead><tbody>`+
   yrRows.map(([y,r])=>`<tr><td class="year">${y}년</td><td class="num">${r}:1</td></tr>`).join('')+`</tbody></table></div>`
   :`<p class="small">직렬별 경쟁률 미공개</p>`;
+ const lt=(d.latestTracks||[]).filter(x=>trackMatch(x.track,selT));
+ if(lt.length)h+=`<h3>직렬별 모집·경쟁률 <span class="src">(최근 공고 기준 · 미공개는 - 표시)</span></h3><div class="tbl-wrap"><table><thead><tr><th>직렬</th><th class="num">응시</th><th class="num">선발</th><th class="num">경쟁률</th></tr></thead><tbody>`+
+  lt.map(x=>`<tr><td>${esc(x.track)}</td><td class="num">${x.att!=null?Number(x.att).toLocaleString()+'명':'-'}</td><td class="num">${x.sel!=null?Number(x.sel).toLocaleString()+'명':'-'}</td><td class="num">${x.ratio!=null?x.ratio+':1':'-'}</td></tr>`).join('')+`</tbody></table></div>`;
  if(docRows.length)h+=`<h3>서류 단계 실측 <span class="src">(최신순 · 알리오 공시 기반 계산값)</span></h3><div class="tbl-wrap"><table><thead><tr><th>연도</th><th>직렬</th><th class="num">응시</th><th class="num">합격</th><th class="num">합격률</th></tr></thead><tbody>`+
   docRows.map(x=>`<tr><td class="year">${x.year}</td><td>${esc(x.track||'')}</td><td class="num">${Number(x.att).toLocaleString()}명</td><td class="num">${Number(x.sel).toLocaleString()}명</td><td class="num">${x.rate}%</td></tr>`).join('')+`</tbody></table></div>`;
  if(d.verified){const v=d.verified;
   h+=`<details open><summary>자격증 가점·영어 조건 (검증 데이터)</summary><div class="detail">`+
   (v.자격증||[]).map(c=>`• ${esc(c.자격증명)} — ${esc(c.가점)} [${esc(c.적용단계)}] <span class="src">${esc(c.출처)}</span>`).join('\n')+
   `\n`+(v.영어||[]).map(e=>`• 영어(${esc(e.시험)}): ${esc(e.기준)} <span class="src">${esc(e.출처)}</span>`).join('\n')+`</div></details>`}
- for(const[title,keys]of groups){const g=detailGroup(d.details,keys).sort(byYearDesc);if(!g.length)continue;
-  h+=`<details><summary>${title} (${g.length}건 · 최신순)</summary>`+g.slice(0,14).map(x=>
-  `<div class="detail"><b>${x.year||''} ${esc(x.track||'')} · ${esc(x.item)}</b>\n${esc(x.content)}\n<span class="src">출처: ${esc(x.source||'미표기')}${x.reviews?' · 후기 '+x.reviews+'건':''}</span></div>`).join('<hr class="sep">')+`</details>`}
+ const filtered=d.details.filter(x=>trackMatch(x.track,selT));
+ h+=`<p class="small">${selT} 세부내용 ${filtered.length}건 (전체 ${d.details.length}건 중)</p>`;
+ for(const[title]of DETAIL_GROUPS){const g=filtered.filter(x=>groupOf(x.item)===title).sort(byYearDesc);if(!g.length)continue;
+  h+=`<details><summary>${title} (${g.length}건 · 최신순)</summary>`+g.slice(0,20).map(x=>
+  `<div class="detail"><b>${x.year||''} ${esc(x.track||'')} · ${esc(x.item)}</b>\n${esc(x.content)}\n<span class="src">출처: ${esc(x.source||'미표기')}${x.reviews?' · 후기 '+x.reviews+'건':''}</span></div>`).join('<hr class="sep">')+
+  (g.length>20?`<p class="small">최신 20건만 표시 (전체 ${g.length}건)</p>`:'')+`</details>`}
  h+=`<details><summary>추천 책·공부법 (일반 가이드)</summary><div class="detail">`+
- BOOKS.map(b=>`• <b>${b[0]}</b>: ${b[1]}`).join('\n')+`\n<span class="src">특정 교재 순위는 기관·연도마다 달라 단정하지 않아요. 위 전형 세부내용의 과목·형식을 먼저 확인하세요.</span></div></details>`;
+ booksFor(selT).map(b=>`• <b>${b[0]}</b>: ${b[1]}`).join('\n')+`\n<span class="src">특정 교재 순위는 기관·연도마다 달라 단정하지 않아요. 위 전형 세부내용의 과목·형식을 먼저 확인하세요.</span></div></details>`;
  if(salRows.length)h+=`<h3>보수 자료 <span class="src">(최신순 · 알리오 보수 공시, 기관 평균·초임 구분 주의)</span></h3><div class="tbl-wrap"><table><thead><tr><th>연도</th><th>구분</th><th class="num">금액</th></tr></thead><tbody>`+
   salRows.map(x=>`<tr><td class="year">${x.year}</td><td>${esc(x.type||'')}</td><td class="num">${x.value?Number(x.value).toLocaleString()+'천원':'-'}</td></tr>`).join('')+`</tbody></table></div>`;
  if(titleRows.length)h+=`<h3>최근 공고 <span class="src">(최신순)</span></h3><div class="tbl-wrap"><table><thead><tr><th>연도</th><th>공고</th></tr></thead><tbody>`+
