@@ -406,24 +406,25 @@ const RATIO_SRC={
 "한국자산관리공사":{"2026":{short:"잡알리오 공고 원문",full:"잡알리오 1차 응시÷최종 선발 (연 1회 전 직렬 합산, 7,505÷104 · 최종 선발이 채용인원 103명보다 1명 많음 · 2026년 신설 금융일반(NCS일반) 직렬(응시 2,294·최종 12, 191.2:1) 포함이라 상승에 직렬 신설 효과가 섞여 있음)"},"2025":{short:"잡알리오 공고 원문",full:"잡알리오 1차 응시÷최종 선발 (연 1회 전 직렬 합산, 5,859÷111 · 최종 선발이 채용인원 110명보다 1명 많음)"}},
 "주택금융공사":{"2026":{short:"잡알리오 공고 원문",full:"잡알리오 1차 응시÷최종 선발 (연 1회 전 직렬(대졸+고졸+보훈 특별전형) 합산, 7,582÷68 · 최종 선발=채용인원)"},"2025":{short:"잡알리오 공고 원문",full:"잡알리오 1차 응시÷최종 선발 (연 1회 전 직렬(대졸+고졸+보훈 특별전형) 합산, 5,952÷52 · 최종 선발=채용인원)"}},
 "한국수출입은행":{"2026":{scope:true,short:"잡알리오·잠정",full:"잡알리오 상·하반기 합산 잠정값 (상반기 1차 응시÷최종 선발 + 하반기 최종 미공시라 채용예정 분모, (2,211+3,467)÷(45+68)=5,678÷113 · 하반기 최종 확정 후 변동 가능)"},"2025":{short:"잡알리오 공고 원문",full:"잡알리오 1차 응시÷최종 선발 (상·하반기 합산, (2,571+2,561)÷(37+43)=5,132÷80)"}},
-"한국산업은행":{"2026":{scope:true,short:"2차 정리·하반기",full:"알리오 전형단계별 기반 2차 정리, 1차 응시÷최종 선발 (하반기 회차만, 4,623÷74 · 연간 합산 미확정, 잡알리오 원문 대조 미완)"},"2025":{short:"2차 정리+보도 교차",full:"상·하반기 합산 약 45.0 (2차 정리+보도 교차, 잡알리오 원문 대조 미완 · (2,188+약 3,213)÷(60+60) · 기존 36.5는 상반기 회차 단독이라 교체)"},"2024":{scope:true,short:"잡알리오·하반기",full:"잡알리오 1차 응시÷최종 선발 (하반기 회차 단독, 2,334÷80 · 연간 합산 아님)"}}};
+"한국산업은행":{"2026":{scope:true,short:"2차 정리·하반기",full:"알리오 전형단계별 기반 2차 정리, 1차 응시÷최종 선발 (하반기 회차만, 4,623÷74 · 연간 합산 미확정, 잡알리오 원문 대조 미완)"},"2025":{approx:true,short:"2차 정리+보도 교차·추정",full:"상·하반기 합산 약 45.0 (추정) (2차 정리+보도 교차, 잡알리오 원문 대조 미완 · (2,188+약 3,213)÷(60+60) · 기존 36.5는 상반기 회차 단독이라 교체)"},"2024":{scope:true,short:"잡알리오·하반기",full:"잡알리오 1차 응시÷최종 선발 (하반기 회차 단독, 2,334÷80 · 연간 합산 아님)"}}};
 // 경쟁률 미확인 기관: 알리오 전형단계별 공시 대상이 아니고 2024~2026 공개 자료에서 지원자 수 미확인 — 정보공개청구/기관 문의 필요 (수집_2026-12-20_저녁4.md)
 const RATIO_UNCONFIRMED=new Set(["금융감독원","한국거래소","한국예탁결제원","신용회복위원회"]);
 function ratioSrc(org,y){return RATIO_SRC[org]?.[y]||{short:"기준 미확인",full:"기준 미확인"}}
 function latestRatio(org){const yr=DATA[org]?.yearlyRatio||{};const ys=Object.keys(yr).map(Number).filter(y=>yr[y]!=null);if(!ys.length)return null;const y=Math.max(...ys);return{y,v:yr[y]}}
 // 카드 안 표시: 계산 기준까지 전부. 기준 연도가 2024년 이전(<=2024)이면 오래된 자료임을 표시.
 function ratioKnown(org,y){return !!(RATIO_SRC[org]&&RATIO_SRC[org][y])}
-function ratioMark(s){return s&&s.scope?' ※':''} // 집계 범위 다름·잠정 값은 모든 표시 위치에서 ※ (fix12, Claude 검토)
+function ratioMark(s){return s&&s.scope?' ※':''}
+function ratioVal(s,v){return (s&&s.approx?'약 '+Number(v).toFixed(1):v)+':1'+(s&&s.approx?' (추정)':'')} // 집계 범위 다름·잠정 값은 모든 표시 위치에서 ※ (fix12, Claude 검토)
 function ratioKind(s,fallback){return s.kind||(/잠정/.test((s.short||'')+(s.full||''))?'잠정 경쟁률':fallback)}
 function finalRatioLabel(org){const r=latestRatio(org);if(!r)return RATIO_UNCONFIRMED.has(org)?'경쟁률 미확인 (공개 자료 없음 · 정보공개청구/기관 문의 필요)':'경쟁률 미공개';
  const s=ratioSrc(org,r.y),old=r.y<=2024?r.y+'년 자료, 최근 미공개':'';
  if(!ratioKnown(org,r.y))return '경쟁률(기준 미확인) '+r.y+'년 '+r.v+':1'+(old?' ('+old+')':'');
- return ratioKind(s,'최종 경쟁률')+' '+(s.yl||r.y+'년')+' '+r.v+':1'+ratioMark(s)+' ('+(old?old+' · ':'')+s.full+')'}
+ return ratioKind(s,'최종 경쟁률')+' '+(s.yl||r.y+'년')+' '+ratioVal(s,r.v)+ratioMark(s)+' ('+(old?old+' · ':'')+s.full+')'}
 // 요약 한 줄 표시: 짧은 출처만, 계산 기준은 카드 안에서만.
 // 요약 등 짧은 언급에서는 기준이 확인된 값만 쓴다. 기준 미확인 값은 null을 돌려 호출 쪽에서 문장째 뺀다.
 function finalRatioShort(org){const r=latestRatio(org);if(!r)return RATIO_UNCONFIRMED.has(org)?'경쟁률 미확인 (정보공개청구 필요)':'경쟁률 미공개';
  if(!ratioKnown(org,r.y))return null;
- const s=ratioSrc(org,r.y);return ratioKind(s,'경쟁률')+' '+r.v+':1'+ratioMark(s)+' ('+(s.yl||r.y+'년')+', '+s.short+')'}
+ const s=ratioSrc(org,r.y);return ratioKind(s,'경쟁률')+' '+ratioVal(s,r.v)+ratioMark(s)+' ('+(s.yl||r.y+'년')+', '+s.short+')'}
 function passLabel(r){return r.pct==null?'적부심사 · 통과율 공시 없음':'적부 통과율 '+r.pct+'%'+(r.scope?'('+r.scope+')':'')}
 function josa(word,withBatchim,without){const c=word.charCodeAt(word.length-1);return word+((c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?withBatchim:without)}
 function trackRecruit(org){const rows=(DATA[org].latestTracks||[]).filter(x=>trackMatch(x.track,selTrack)&&!isSpecialTrack(x.track)&&!/^(전체|전 직렬 합산)/.test(x.track));const names=[...new Set(rows.map(x=>x.track))];return{names,seats:rows.reduce((a,x)=>a+(x.sel||0),0),found:names.length>0}}
@@ -491,7 +492,7 @@ function analyze(goDoc=true){
   (noDoc.length?`서류전형이 없는 곳: ${noDoc.join(', ')}. `:'')+(inelig.length?`지원 자격 미충족: ${inelig.join(', ')} (한능검 확인). `:'')+(hankukCheckOrgs.length?`한능검 확인 필요: ${hankukCheckOrgs.join(', ')} (2급 이상 필요).`:(inelig.length?'':'아래에서 기업별 근거를 확인하세요.'))];
  const missing=[]; if(!toeic)missing.push('토익 점수'); if(hankukState==='unknown')missing.push('한능검'); if(certState==='unknown')missing.push('자격증');
  const fitTop=fit[0];
- summary3.push(`<b>지금 할 일:</b> ${(inelig.length||hankukCheckOrgs.length)?'한능검부터 확인하세요. ':''}${fitTop?'내 상태에 맞는 기업 추천 1위인 <b>'+fitTop.o+'</b>의 기업별 준비에서 필기 과목·기출부터 보세요. 인정 자격증 '+fitTop.m.length+'개'+(finalRatioShort(fitTop.o)?' · '+finalRatioShort(fitTop.o):'')+'예요. ':(top?'서류 통과가 가장 쉬운 '+top.o+'의 기업별 준비부터 보세요'+(finalRatioShort(top.o)?'. '+finalRatioShort(top.o)+'예요':'')+'. ':'')}${missing.length?'비어 있는 '+josa(missing.join('·'),'을','를')+' 채우면 분석이 더 정확해져요.':''}`);
+ summary3.push(`<b>지금 할 일:</b> ${(inelig.length||hankukCheckOrgs.length)?'한능검부터 확인하세요. ':''}${fitTop?'내 상태에 맞는 기업 추천 1위인 <b>'+fitTop.o+'</b>의 기업별 준비에서 필기 과목·기출부터 보세요.'+(isITTrack()?' 인정 자격증 '+fitTop.m.length+'개':' 자격증 판정은 IT 직렬만 지원해요')+(finalRatioShort(fitTop.o)?' · '+finalRatioShort(fitTop.o):'')+'예요. ':(top?'서류 통과가 가장 쉬운 '+top.o+'의 기업별 준비부터 보세요'+(finalRatioShort(top.o)?'. '+finalRatioShort(top.o)+'예요':'')+'. ':'')}${missing.length?'비어 있는 '+josa(missing.join('·'),'을','를')+' 채우면 분석이 더 정확해져요.':''}`);
  document.getElementById('docOut').innerHTML=`<div class="card"><h2>한눈에 요약</h2>`+
  summary3.map((t,i)=>`<p class="small" style="font-size:16.5px;margin:8px 0"><b>${i+1}.</b> ${t}</p>`).join('')+`<p class="small" style="color:#888">경쟁률 뒤 ※는 집계 범위가 다르거나(하반기만 등) 최종 선발 미확정 잠정값이라 다른 기관·연도와 바로 비교하기 어렵다는 표시예요.</p><button class="btn" style="padding:15px;font-size:17px" onclick="shareCond()">🔗 이 조건 링크 복사</button></div>
  <div class="card"><h2>기업별 서류합격 분석</h2>
@@ -514,8 +515,8 @@ function analyze(goDoc=true){
  document.getElementById('recOut').innerHTML=
  `<div class="card"><h2>서류 부담 적은 기업</h2><p class="small">현재 입력값(직렬 ${selTrack}) 기준이에요. 내 조건 탭에서 값을 바꾸고 분석하기를 누르면 순위가 갱신돼요.</p><p class="small">최종 합격률이 아니에요. 서류전형이 없거나 적부심사인 곳을 먼저, 그다음 실측 서류합격률이 높은 순으로 보여줘요. 보정 확률은 임의 가정이니 실측 기준값을 같이 보세요. <b>서류 부담이 적다고 쉬운 곳은 아니에요</b> — 금융감독원·한국수출입은행처럼 서류전형이 없는 곳은 전원 필기라 필기·논술 경쟁이 치열해요. 경쟁률(최근 연도, 없으면 미공개 · 출처·기준은 카드에 표시)을 같이 표시하니 함께 보고 판단하세요.</p>`+
  high.map((x,i)=>`<div class="org"><span class="rank">${i+1}</span><b>${x.o}</b> ${DOC[x.o]?.type==='none'?'<span class="badge b-ok">서류전형 없음</span>':DOC[x.o]?.type==='pass'?'<span class="badge b-ok">'+passLabel(x.r)+'</span>':'<span class="badge b-gray">실측 기준 '+x.r.base+'%'+(x.r.corrected?' → 보정 추정 약 '+x.r.pct+'%':'')+'</span>'} <span class="badge b-gray">${finalRatioLabel(x.o)}</span><p class="small">${esc(x.r.basis)}</p></div>`).join('')+`</div>
- <div class="card"><h2>내 상태에 맞는 기업 추천</h2><p class="small">인정 자격증 개수(한능검 제외)만이 아니라 선택 직렬 모집 여부·선발 규모·추정 확률을 종합한 점수 순이에요. 지원 자격 미충족 기업은 제외했어요. 점수 가중치도 임의 가정이에요.</p>`+
- fit.map((x,i)=>`<div class="org"><span class="rank">${i+1}</span><b>${x.o}</b> <span class="badge b-gold">인정 자격증 ${x.m.length}개</span>${hankukBadgeHtml(x.o)}${x.tr.found?'<span class="badge b-ok">선택 직렬 모집</span>':'<span class="badge b-warn">직렬 미확인</span>'}${x.r.pct!=null?`<span class="badge b-gray">${DOC[x.o]?.type==='pass'?passLabel(x.r):x.r.corrected?'보정 추정 약 '+x.r.pct+'%':'실측 기준 '+x.r.pct+'%'}</span>`:''}<p class="small">${x.m.join(', ')||'매칭 자격증 없음'} · ${finalRatioLabel(x.o)}${x.tr.found?' · 최근 공고: '+esc(x.tr.names.slice(0,3).join(', ')):''}</p></div>`).join('')+
+ <div class="card"><h2>내 상태에 맞는 기업 추천</h2><p class="small">${isITTrack()?'인정 자격증 개수(한능검 제외)만이 아니라':'자격증 판정은 IT 직렬만 지원해서 이 직렬에서는 빼고,'} 선택 직렬 모집 여부·선발 규모·추정 확률을 종합한 점수 순이에요. 지원 자격 미충족 기업은 제외했어요. 점수 가중치도 임의 가정이에요.</p>`+
+ fit.map((x,i)=>`<div class="org"><span class="rank">${i+1}</span><b>${x.o}</b> ${isITTrack()?`<span class="badge b-gold">인정 자격증 ${x.m.length}개</span>`:'<span class="badge b-gray">자격증 판정은 IT 직렬만 지원</span>'}${hankukBadgeHtml(x.o)}${x.tr.found?'<span class="badge b-ok">선택 직렬 모집</span>':'<span class="badge b-warn">직렬 미확인</span>'}${x.r.pct!=null?`<span class="badge b-gray">${DOC[x.o]?.type==='pass'?passLabel(x.r):x.r.corrected?'보정 추정 약 '+x.r.pct+'%':'실측 기준 '+x.r.pct+'%'}</span>`:''}<p class="small">${isITTrack()?(x.m.join(', ')||'매칭 자격증 없음')+' · ':''}${finalRatioLabel(x.o)}${x.tr.found?' · 최근 공고: '+esc(x.tr.names.slice(0,3).join(', ')):''}</p></div>`).join('')+
  `<p class="small">빵꾸 후보는 <a href="#" onclick="show('bbang');return false">빵꾸 예측 탭</a>에서 확인하세요.</p></div>`;
  if(goDoc)show('doc');
 }
@@ -654,7 +655,7 @@ function renderDetailInner(){
  const latestYr=yrRows.length?+yrRows[0][0]:null;
  h+=`<h3>연도별 경쟁률 <span class="src">(최신순 · 값마다 출처·기준 표시, 출처 정보가 없으면 기준 미확인${latestYr&&latestYr<=2024?' · '+latestYr+'년 자료, 최근 미공개':''})</span></h3>`;
  h+=yrRows.length?`<div class="tbl-wrap"><table><thead><tr><th>연도</th><th class="num">경쟁률</th><th>출처·기준</th></tr></thead><tbody>`+
-  yrRows.map(([y,r])=>`<tr><td class="year">${esc(ratioSrc(o,y).yl||y+'년')}</td><td class="num">${ratioSrc(o,y).scope?'<span style="color:#888">'+r+':1 ※</span>':r+':1'}</td><td>${esc(ratioSrc(o,y).full)}</td></tr>`).join('')+`</tbody></table></div>`+(yrRows.some(([y])=>ratioSrc(o,y).scope)?'<p class="small" style="color:#888">※ 표시는 집계 범위가 달라 바로 위·아래 해와 비교하기 어려워요</p>':'')
+  yrRows.map(([y,r])=>`<tr><td class="year">${esc(ratioSrc(o,y).yl||y+'년')}</td><td class="num">${ratioSrc(o,y).scope?'<span style="color:#888">'+ratioVal(ratioSrc(o,y),r)+' ※</span>':ratioVal(ratioSrc(o,y),r)}</td><td>${esc(ratioSrc(o,y).full)}</td></tr>`).join('')+`</tbody></table></div>`+(yrRows.some(([y])=>ratioSrc(o,y).scope)?'<p class="small" style="color:#888">※ 표시는 집계 범위가 달라 바로 위·아래 해와 비교하기 어려워요</p>':'')
   :`<p class="small">${RATIO_UNCONFIRMED.has(o)?'경쟁률 미확인 — 2024~2026년 공개 자료에서 지원자 수를 확인하지 못했어요. 알리오 전형단계별 공시 대상이 아니어서 정보공개청구나 기관 문의가 필요해요.':'경쟁률 미공개'}</p>`;
  const lt=(d.latestTracks||[]).filter(x=>trackMatch(x.track,selT)).sort((a,b)=>String(b.round||'').localeCompare(String(a.round||''),'ko'));
  if(lt.length)h+=`<h3>직렬별 모집·경쟁률 <span class="src">(최근 공고 기준 · 회차는 공고 제목 기준 · 미공개는 - 표시 · 경쟁률 출처·기준 미확인)</span></h3><div class="tbl-wrap"><table><thead><tr><th>회차</th><th>직렬</th><th class="num">응시</th><th class="num">선발</th><th class="num">경쟁률</th></tr></thead><tbody>`+
