@@ -139,6 +139,9 @@ details.fold>summary .src{font-weight:600}
 .cert-none{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;color:var(--ink);margin:12px 0 4px;cursor:pointer}
 .cert-none input{width:22px;height:22px;flex:none;accent-color:var(--navy)}
 .shared-banner{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#fff7e8;border:2px solid var(--gold);border-radius:16px;padding:16px 18px;margin-bottom:22px;font-weight:700}
+.shared-banner.hidden{display:none}
+.cafe-cta{display:block;text-align:center;background:var(--navy);color:#fff;text-decoration:none;border:2px solid var(--gold);border-radius:15px;padding:18px;font-size:18px;font-weight:800;line-height:1.5;margin:0 0 22px;box-shadow:0 4px 12px rgba(11,31,77,.25)}
+.cafe-cta span{display:block;font-size:14px;font-weight:600;opacity:.85;margin-top:2px}
 .shared-banner .chip{background:#fff}
 .shared-banner.dirty{background:#fde2e2;border-color:var(--bad);color:#7f1d1d}
 .shared-banner.dirty .shared-save{background:var(--bad);border-color:var(--bad);color:#fff;font-weight:800}
@@ -495,6 +498,7 @@ function analyze(goDoc=true){
  summary3.push(`<b>지금 할 일:</b> ${(inelig.length||hankukCheckOrgs.length)?'한능검부터 확인하세요. ':''}${fitTop?'내 상태에 맞는 기업 추천 1위인 <b>'+fitTop.o+'</b>의 기업별 준비에서 필기 과목·기출부터 보세요.'+(isITTrack()?' 인정 자격증 '+fitTop.m.length+'개':' 자격증 판정은 IT 직렬만 지원해요')+(finalRatioShort(fitTop.o)?' · '+finalRatioShort(fitTop.o):'')+'예요. ':(top?'서류 통과가 가장 쉬운 '+top.o+'의 기업별 준비부터 보세요'+(finalRatioShort(top.o)?'. '+finalRatioShort(top.o)+'예요':'')+'. ':'')}${missing.length?'비어 있는 '+josa(missing.join('·'),'을','를')+' 채우면 분석이 더 정확해져요.':''}`);
  document.getElementById('docOut').innerHTML=`<div class="card"><h2>한눈에 요약</h2>`+
  summary3.map((t,i)=>`<p class="small" style="font-size:16.5px;margin:8px 0"><b>${i+1}.</b> ${t}</p>`).join('')+`<p class="small" style="color:#888">경쟁률 뒤 ※는 집계 범위가 다르거나(하반기만 등) 최종 선발 미확정 잠정값이라 다른 기관·연도와 바로 비교하기 어렵다는 표시예요.</p><button class="btn" style="padding:15px;font-size:17px" onclick="shareCond()">🔗 이 조건 링크 복사</button></div>
+ <a class="cafe-cta" href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">☕ 금융 AI·전산직 준비 코알라 카페에서 같이 준비하기 →<span>기관별 공고 분석·자격증 일정·질문게시판이 있어요</span></a>
  <div class="card"><h2>기업별 서류합격 분석</h2>
  <p class="small">조건: ${selTrack} · 토익 ${toeic||'미입력'} · 오픽 ${opic===''?'선택 안 함':opic==='none'?'없음':opic} (참고용·확률 미반영) · 학점 ${gpa||'미입력'} · 한능검 ${hankukState==='unknown'?'선택 안 함':hankukState==='none'?'없음':hankuk+'급'} · 자격증 ${certState==='unknown'?'선택 안 함(자격증 보정 미적용 · 한능검은 인정 기관에서만 따로 매칭)':certState==='none'?'없음(보유 자격증 없음 체크'+(hankuk?' · 한능검 제외':'')+')':[...selCerts].join(', ')} · ${selRegion} (참고용·확률 미반영)</p>
  <p class="small"><b>확률 보정 계수는 임의 가정입니다</b> (서류 자격 점수가 큰 기관 +50%/+25%/−30%, 가점 비중이 작은 기관 ±10%, 서류에 IT 자격증 점수가 없거나 인정 목록 미공개 기관은 보정 없음, 토익 ±15%, 학점 ±10%). 실측 합격률은 선택 직렬 실측이 있으면 그 값을, 없으면 기존 기준을 참고용으로 써요.</p></div>`+
@@ -771,14 +775,22 @@ function condHash(){const p=new URLSearchParams();
  if(document.getElementById('certNone')?.checked)p.set('certNone','1');
  return '#cond?'+p.toString()}
 function shareCond(){const url=location.origin+location.pathname+condHash();
+ try{localStorage.setItem('koalaOwnCondHash',condHash())}catch(e){} // 내가 만든 링크는 새로고침해도 '공유받은 조건' 배너를 띄우지 않음
  const done=ok=>alert(ok?'내 조건이 담긴 링크를 복사했어요. 링크를 열면 조건이 복원되고 결과가 바로 보여요. (이름·연락처 같은 개인정보는 담기지 않아요)':'복사에 실패했어요. 주소창에 이 링크를 직접 복사해 주세요:\n'+url);
  const fallback=()=>{try{const ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();const ok=document.execCommand('copy');ta.remove();done(ok)}catch(e){done(false)}};
  try{history.replaceState(null,'',condHash())}catch(e){}
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(()=>done(true),fallback);else fallback()}
+function isOwnCond(p){try{if(localStorage.getItem('koalaOwnCondHash')===location.hash)return true;
+  const s=JSON.parse(localStorage.getItem('koalaCond')||'null');if(!s)return false;
+  const eq=(a,b)=>String(a??'')===String(b??'');
+  const certs=(p.get('certs')||'').split(',').filter(Boolean).sort().join(',');
+  return eq(p.get('track')||'IT·전산·디지털',s.track||'IT·전산·디지털')&&eq(p.get('toeic'),s.toeic)&&eq(p.get('opic'),s.opic)&&eq(p.get('gpa'),s.gpa)&&eq(p.get('hankuk'),s.hankuk)&&eq(p.get('region')||'해당 없음',s.region||'해당 없음')&&certs===[...(s.certs||[])].sort().join(',')&&(p.get('certNone')==='1')===!!s.certNone}catch(e){return false}}
 function openCondFromHash(){const m=String(location.hash||'').match(/^#cond\?(.+)$/);if(!m)return false;
  try{const p=new URLSearchParams(m[1]);
+  const cond={track:p.get('track'),toeic:p.get('toeic'),opic:p.get('opic'),gpa:p.get('gpa'),hankuk:p.get('hankuk'),region:p.get('region'),certs:(p.get('certs')||'').split(',').filter(Boolean),certNone:p.get('certNone')==='1'};
+  if(isOwnCond(p)){sharedMode=false;resetSharedBanner();document.getElementById('sharedBanner')?.classList.add('hidden');applyCond(cond);analyze(true);return true} // 본인 조건이면 배너 없이 내 조건으로 봄
   sharedMode=true;resetSharedBanner(); // 화면에만 적용하고 저장된 내 조건은 건드리지 않음
-  applyCond({track:p.get('track'),toeic:p.get('toeic'),opic:p.get('opic'),gpa:p.get('gpa'),hankuk:p.get('hankuk'),region:p.get('region'),certs:(p.get('certs')||'').split(',').filter(Boolean),certNone:p.get('certNone')==='1'});
+  applyCond(cond);
   document.getElementById('sharedBanner')?.classList.remove('hidden');
   analyze(true);return true}catch(e){sharedMode=false;return false}}
 function clearCond(){['toeic','gpa'].forEach(k=>document.getElementById(k).value='');['opic','hankuk'].forEach(k=>document.getElementById(k).value='');
@@ -793,7 +805,7 @@ function sharedSave(){sharedMode=false;saveCond();resetSharedBanner();document.g
  alert('공유받은 조건을 내 조건으로 저장했어요.')}
 (function(){try{const all=Object.values(DATA).flatMap(d=>d.details||[]);const kw=all.filter(x=>/기출|키워드|질문|주제/.test(x.item||'')).length;
  document.querySelectorAll('.prep-count').forEach(el=>el.textContent='📚 준비 정보 '+all.length+'건 (기출·질문·주제 키워드 '+kw+'건)')}catch(e){}})();
-if(!openCondFromHash()){restoreCond();try{analyze(false)}catch(e){}try{openDetailFromHash()}catch(e){}}
+if(!openCondFromHash()){document.getElementById('sharedBanner')?.classList.add('hidden');restoreCond();try{analyze(false)}catch(e){}try{openDetailFromHash()}catch(e){}}
 const COND_INPUT_IDS=new Set(['toeic','opic','gpa','hankuk','certNone','detailTrack']);
 const onCondInput=e=>{saveCond();if(COND_INPUT_IDS.has(e.target?.id))markSharedDirty()};
 document.addEventListener('input',onCondInput);document.addEventListener('change',onCondInput);
