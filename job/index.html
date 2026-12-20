@@ -265,7 +265,7 @@ details.fold>summary .src{font-weight:600}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기</a> · <a href="../calendar/">채용일정 캘린더</a> · <a href="../docpass/">서류합격 분석</a></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a></footer>
 <script src="data.js?v=20261220k"></script>
 <script>
 const CERT_GROUPS=[
@@ -527,7 +527,8 @@ function analyze(goDoc=true){
 function updateDetailHash(){const o=document.getElementById('orgSel').value;if(o&&DATA[o])try{history.replaceState(null,'','#detail/'+encodeURIComponent(o))}catch(e){}}
 function goDetail(o){document.getElementById('orgSel').value=o;document.getElementById('detailTrack').value=selTrack;renderDetail();updateDetailHash();show('detail')}
 function openDetailFromHash(){const m=String(location.hash||'').match(/^#detail\/(.+)$/);if(!m)return false;let o;try{o=decodeURIComponent(m[1])}catch(e){return false}if(!DATA[o])return false;document.getElementById('orgSel').value=o;renderDetail();show('detail');return true}
-window.addEventListener('hashchange',()=>{if(!openCondFromHash())openDetailFromHash()});
+function openTabFromHash(){const m=String(location.hash||'').match(/^#(schedule|doc|rec|detail|bbang|study)$/);if(!m)return false;show(m[1]);return true} // 구 docpass/·calendar/ 페이지가 ../job/#doc·#schedule로 연결됨
+window.addEventListener('hashchange',()=>{if(!openCondFromHash()&&!openTabFromHash())openDetailFromHash()});
 // 기업별 준비
 const orgSel=document.getElementById('orgSel');
 orgSel.innerHTML=Object.keys(DATA).map(o=>`<option>${o}</option>`).join('');if(!orgSel.value)orgSel.value=Object.keys(DATA)[0];
@@ -805,7 +806,7 @@ function sharedSave(){sharedMode=false;saveCond();resetSharedBanner();document.g
  alert('공유받은 조건을 내 조건으로 저장했어요.')}
 (function(){try{const all=Object.values(DATA).flatMap(d=>d.details||[]);const kw=all.filter(x=>/기출|키워드|질문|주제/.test(x.item||'')).length;
  document.querySelectorAll('.prep-count').forEach(el=>el.textContent='📚 준비 정보 '+all.length+'건 (기출·질문·주제 키워드 '+kw+'건)')}catch(e){}})();
-if(!openCondFromHash()){document.getElementById('sharedBanner')?.classList.add('hidden');restoreCond();try{analyze(false)}catch(e){}try{openDetailFromHash()}catch(e){}}
+if(!openCondFromHash()){document.getElementById('sharedBanner')?.classList.add('hidden');restoreCond();try{analyze(false)}catch(e){}try{if(!openTabFromHash())openDetailFromHash()}catch(e){}}
 const COND_INPUT_IDS=new Set(['toeic','opic','gpa','hankuk','certNone','detailTrack']);
 const onCondInput=e=>{saveCond();if(COND_INPUT_IDS.has(e.target?.id))markSharedDirty()};
 document.addEventListener('input',onCondInput);document.addEventListener('change',onCondInput);
