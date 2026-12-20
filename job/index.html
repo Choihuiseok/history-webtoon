@@ -360,7 +360,7 @@ const DOC={
 "서민금융진흥원":{type:"score",certInDoc:"unknown",certNote:"서류 직무자격 항목은 있으나 인정 목록·배점 미공개",base:16.6,basis:"2025 하반기 전산 서류 합격률 (계산값)",note:"서류 직무적합성평가, 직무자격 인정 목록·배점 미공개."},
 "주택금융공사":{type:"score",certInDoc:true,certWeight:"small",certNote:"서류·필기 가점 정보보안기사만 3% (정처기 등 그 외 IT 자격증 목록 없음)",base:20.1,basis:"2026 서류 합격률 (계산값)",note:"서류 종합평가 + 정보보안기사 가점 3%. 대졸 IT는 전공+코딩 필기 중심."},
 "한국산업은행":{type:"score",certInDoc:false,certNote:"IT 자격증 우대·가점 없음 · 한능검 2급 이상 우대 (수치 비공개)",base:51.6,basis:"2024 하반기 전 직렬 합산 서류 합격률 (계산값, IT 분리 불가)",note:"토익 750 구간, 한능검 2급 우대.",toeic:750},
-"한국은행":{type:"score",certInDoc:false,certNote:"IT 자격증 우대·가점 없음 (공고 원문)",base:1.7,basis:"서류 경쟁률 59:1 역산 근사 (보도)",note:"자소서+영어성적 종합평가, IT 자격증 가점 없음."},
+"한국은행":{type:"score",certInDoc:false,certNote:"IT 자격증 우대·가점 없음 (공고 원문)",basis:"서류 합격률 미공개 (59:1은 지원자÷채용 인원 근사값이라 서류 통과율이 아님)",note:"자소서+영어성적 종합평가, IT 자격증 가점 없음."},
 "한국거래소":{type:"score",certInDoc:false,certNote:"IT 자격증 우대·가점 없음 (변호사·회계사 우대만, 수치 비공개)",note:"토익 800/900 구간 반영. 서류 합격률 미공개.",toeic:800},
 "한국예탁결제원":{type:"score",certInDoc:false,certNote:"IT 자격증 우대·가점 없음 (전문자격증 10점 우대만)",note:"서류 합격률·경쟁률 미공개. IT 인원 5→13명 증가."}};
 function effectiveCerts(){return new Set(selCerts)} // 한능검은 자격증 선택과 분리 — 인정 기관에서만 따로 매칭
@@ -397,23 +397,26 @@ const halfOf=x=>{const m=String(x.round||'').match(/(상반기|하반기)$/);ret
 // 서민금융 2025 상담직 포함/2026 일반직만, 신보 2025 상하 합산/2026 상반기만, IBK 양년 하반기만, 예보 2026 최종 미확정 잠정, 기보 최종 0명 직렬 제외.
 // 한국은행은 공고연도 기준 보도 서류전형 경쟁률(입행연도=공고연도+1, 분모 정의 미확인)이라 kind/yl로 구분 표기한다.
 const RATIO_SRC={
-"서민금융진흥원":{"2026":{short:"잡알리오 공고 원문",full:"잡알리오 1차 응시÷최종 선발 (일반직만, 3,049÷17)"},"2025":{short:"잡알리오 공고 원문",full:"잡알리오 1차 응시÷최종 선발 (상담직(고졸) 별도 공고 포함, 4,319÷42 · 일반직만이면 104.4)"}},
-"예금보험공사":{"2026":{short:"잡알리오·잠정",full:"잡알리오 1차 응시÷채용예정 (최종 선발 미확정 잠정값, 3,708÷35 · 최종 확정 후 변동 가능)"},"2025":{short:"잡알리오 공고 원문",full:"잡알리오 1차 응시÷최종 선발 (2,904÷40)"}},
-"신용보증기금":{"2026":{short:"잡알리오·상반기만",full:"잡알리오 1차 응시÷최종 선발 (상반기만·하반기 미포함, 4,590÷60 · 채용예정 62명)"},"2025":{short:"잡알리오 공고 원문",full:"잡알리오 1차 응시÷최종 선발 (상·하반기 합산, 8,562÷192)"}},
-"기술보증기금":{"2026":{short:"잡알리오 공고 원문",full:"잡알리오 1차 응시÷최종 선발 (6,952÷115 · 채용예정 117명)"},"2025":{short:"잡알리오 공고 원문",full:"잡알리오 1차 응시÷최종 선발 (최종 선발 0명 직렬(변호사·변리사) 제외, 4,182÷112)"}},
-"IBK기업은행":{"2026":{short:"알리오 기반·하반기",full:"알리오 전형단계별 기반 집계, 1차 응시÷최종 선발 (하반기만, 18,653÷175)"},"2025":{short:"알리오 공시·하반기",full:"알리오 공시 1차 응시÷최종 선발 (하반기만, 15,317÷180)"},"2024":{short:"보도",full:"보도, 계산 기준 미확인"}},
+"서민금융진흥원":{"2026":{scope:true,short:"잡알리오 공고 원문",full:"잡알리오 1차 응시÷최종 선발 (일반직만, 3,049÷17)"},"2025":{scope:true,short:"잡알리오 공고 원문",full:"잡알리오 1차 응시÷최종 선발 (상담직(고졸) 별도 공고 포함, 4,319÷42 · 일반직만이면 104.4)"}},
+"예금보험공사":{"2026":{scope:true,short:"잡알리오·잠정",full:"잡알리오 1차 응시÷채용예정 (최종 선발 미확정 잠정값, 3,708÷35 · 최종 확정 후 변동 가능)"},"2025":{short:"잡알리오 공고 원문",full:"잡알리오 1차 응시÷최종 선발 (2,904÷40)"}},
+"신용보증기금":{"2026":{scope:true,short:"잡알리오·상반기만",full:"잡알리오 1차 응시÷최종 선발 (상반기만·하반기 미포함, 4,590÷60 · 채용예정 62명)"},"2025":{short:"잡알리오 공고 원문",full:"잡알리오 1차 응시÷최종 선발 (상·하반기 합산, 8,562÷192)"}},
+"기술보증기금":{"2026":{short:"잡알리오 공고 원문",full:"잡알리오 1차 응시÷최종 선발 (6,952÷115 · 채용예정 117명)"},"2025":{scope:true,short:"잡알리오 공고 원문",full:"잡알리오 1차 응시÷최종 선발 (최종 선발 0명 직렬(변호사·변리사) 제외, 4,182÷112)"}},
+"IBK기업은행":{"2026":{scope:true,short:"알리오 기반·하반기",full:"알리오 전형단계별 기반 집계, 1차 응시÷최종 선발 (하반기만, 18,653÷175)"},"2025":{scope:true,short:"알리오 공시·하반기",full:"알리오 공시 1차 응시÷최종 선발 (하반기만, 15,317÷180)"},"2024":{short:"보도",full:"보도, 계산 기준 미확인"}},
 "한국은행":{"2026":{short:"보도·공고연도",kind:"서류전형 경쟁률",yl:"2026년 공고(2027 입행)",full:"보도 서류전형/접수 경쟁률 (2026년 공고·2027년 입행 기준, 분모가 채용예정인지 최종 입행인지 미확인)"},"2025":{short:"보도·공고연도",kind:"서류전형 경쟁률",yl:"2025년 공고(2026 입행)",full:"보도 서류전형 경쟁률 (2025년 공고·2026년 입행 기준, 분모가 채용예정인지 최종 입행인지 미확인)"}}};
 // 경쟁률 미확인 기관: 알리오 전형단계별 공시 대상이 아니고 2024~2026 공개 자료에서 지원자 수 미확인 — 정보공개청구/기관 문의 필요 (수집_2026-12-20_저녁4.md)
 const RATIO_UNCONFIRMED=new Set(["금융감독원","한국거래소","한국예탁결제원","신용회복위원회"]);
 function ratioSrc(org,y){return RATIO_SRC[org]?.[y]||{short:"기준 미확인",full:"기준 미확인"}}
 function latestRatio(org){const yr=DATA[org]?.yearlyRatio||{};const ys=Object.keys(yr).map(Number).filter(y=>yr[y]!=null);if(!ys.length)return null;const y=Math.max(...ys);return{y,v:yr[y]}}
 // 카드 안 표시: 계산 기준까지 전부. 기준 연도가 2024년 이전(<=2024)이면 오래된 자료임을 표시.
-function finalRatioLabel(org){const r=latestRatio(org);if(!r)return RATIO_UNCONFIRMED.has(org)?'경쟁률 미확인 (공개 자료 없음 · 정보공개청구/기관 문의 필요)':'최종 경쟁률 미공개';
- const s=ratioSrc(org,r.y),old=r.y<=2024?r.y+'년 자료, 최근 미공개 · ':'';
- return (s.kind||'최종 경쟁률')+' '+(s.yl||r.y+'년')+' '+r.v+':1 ('+old+s.full+')'}
+function ratioKnown(org,y){return !!(RATIO_SRC[org]&&RATIO_SRC[org][y])}
+function finalRatioLabel(org){const r=latestRatio(org);if(!r)return RATIO_UNCONFIRMED.has(org)?'경쟁률 미확인 (공개 자료 없음 · 정보공개청구/기관 문의 필요)':'경쟁률 미공개';
+ const s=ratioSrc(org,r.y),old=r.y<=2024?r.y+'년 자료, 최근 미공개':'';
+ if(!ratioKnown(org,r.y))return '경쟁률(기준 미확인) '+r.y+'년 '+r.v+':1'+(old?' ('+old+')':'');
+ return (s.kind||'최종 경쟁률')+' '+(s.yl||r.y+'년')+' '+r.v+':1 ('+(old?old+' · ':'')+s.full+')'}
 // 요약 한 줄 표시: 짧은 출처만, 계산 기준은 카드 안에서만.
+// 요약 등 짧은 언급에서는 기준이 확인된 값만 쓴다. 기준 미확인 값은 null을 돌려 호출 쪽에서 문장째 뺀다.
 function finalRatioShort(org){const r=latestRatio(org);if(!r)return RATIO_UNCONFIRMED.has(org)?'경쟁률 미확인 (정보공개청구 필요)':'경쟁률 미공개';
- if(r.y<=2024)return '경쟁률 '+r.v+':1 ('+r.y+'년 자료, 최근 미공개)';
+ if(!ratioKnown(org,r.y))return null;
  const s=ratioSrc(org,r.y);return (s.kind||'경쟁률')+' '+r.v+':1 ('+(s.yl||r.y+'년')+', '+s.short+')'}
 function passLabel(r){return r.pct==null?'적부심사 · 통과율 공시 없음':'적부 통과율 '+r.pct+'%'+(r.scope?'('+r.scope+')':'')}
 function josa(word,withBatchim,without){const c=word.charCodeAt(word.length-1);return word+((c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?withBatchim:without)}
@@ -427,7 +430,7 @@ function prob(org,toeic,gpa,hankuk,certState,hankukState){
  let base=d.base,basis=d.basis,trackNote='';
  if(tr){base=tr.rate;basis=tr.year+(halfOf(tr)?' '+halfOf(tr):'')+' '+tr.track+' 서류 합격률 '+tr.rate+'% (알리오 공시 기반 계산값, '+(/전 직렬 합산|^전체/.test(tr.track)?'선택 직렬 분리 아님':'선택 직렬 실측')+')'}
  else if(base!=null){trackNote=' · 선택 직렬('+selTrack+') 실측이 없어 기존 기준(주로 IT·전 직렬 합산) 참고용'}
- if(base==null)return{pct:null,label:'미공개',basis:'선택 직렬('+selTrack+') 지원자·합격자 수 비공개로 계산 불가. '+d.note};
+ if(base==null)return{pct:null,label:'미공개',basis:(d.basis?d.basis+' · ':'')+'선택 직렬('+selTrack+') 지원자·합격자 수 비공개로 계산 불가. '+d.note};
  let p=base,f=[];
  if(d.type==='score'){const mRows=matchedCertRows(org);const mDoc=mRows.filter(x=>!x.hankuk&&x.rows.some(r=>/서류/.test(r.적용단계||''))).length;const hankukDoc=mRows.some(x=>x.hankuk&&x.rows.some(r=>/서류/.test(r.적용단계||'')));const hankukOnly=mDoc===0&&hankukDoc;
   if(!isITTrack()){f.push('자격증 검증 데이터는 IT 분야 공고 기준이라 이 직렬엔 미적용 (자격증 보정 미적용)')}
@@ -460,7 +463,7 @@ function analyze(goDoc=true){
   const guide=t=>'<div class="card"><h2>'+t+'</h2><p class="small"><b>조건을 먼저 넣어 주세요.</b> 토익·학점·한능검·자격증(없으면 보유 자격증 없음 체크) 중 하나라도 입력해야 분석할 수 있어요. 입력 전에는 보정 확률을 계산하지 않아요.</p><button class="btn" onclick="show(\'cond\')">내 조건 입력하러 가기</button></div>';
   document.getElementById('docOut').innerHTML=guide('서류 분석');
   const burdenList=type=>Object.keys(DOC).filter(o=>DOC[o].type===type).map(o=>`<div class="org"><b>${o}</b> <span class="badge b-ok">${type==='none'?'서류전형 없음':'적부심사'}</span> <span class="badge b-gray">${finalRatioLabel(o)}</span><p class="small">${esc(DOC[o].note||'')}</p><button class="chip" onclick="goDetail('${o}')">필기·면접 준비 보기</button></div>`).join('');
-  document.getElementById('recOut').innerHTML='<div class="card"><h2>서류 부담 적은 기업</h2><p class="small">조건을 넣지 않아도 서류 부담이 적은 곳부터 볼 수 있어요. <b>확률·추천 순위는 조건 입력 후</b>에 보여줘요.</p><p class="small"><b>서류 부담이 적다고 쉬운 곳은 아니에요.</b> 금융감독원·한국수출입은행은 서류전형이 없어 전원 필기를 보지만, 필기·논술 경쟁이 그만큼 치열해요. 최종 경쟁률(최근 연도 · 출처·기준은 카드에 표시)을 같이 보고 판단하세요. 미공개 기관은 미공개로 표시해요.</p><h3>서류전형 없음 — 전원 필기</h3>'+burdenList('none')+'<h3>적부심사 — 자격 충족 여부만 확인</h3>'+burdenList('pass')+'<p class="small">내 조건을 넣으면 보정 확률과 내 상태에 맞는 기업 추천까지 계산해요.</p><button class="btn" onclick="show(\'cond\')">내 조건 입력하러 가기</button></div>';
+  document.getElementById('recOut').innerHTML='<div class="card"><h2>서류 부담 적은 기업</h2><p class="small">조건을 넣지 않아도 서류 부담이 적은 곳부터 볼 수 있어요. <b>확률·추천 순위는 조건 입력 후</b>에 보여줘요.</p><p class="small"><b>서류 부담이 적다고 쉬운 곳은 아니에요.</b> 금융감독원·한국수출입은행은 서류전형이 없어 전원 필기를 보지만, 필기·논술 경쟁이 그만큼 치열해요. 경쟁률(최근 연도 · 출처·기준은 카드에 표시)을 같이 보고 판단하세요. 미공개 기관은 미공개로 표시해요.</p><h3>서류전형 없음 — 전원 필기</h3>'+burdenList('none')+'<h3>적부심사 — 자격 충족 여부만 확인</h3>'+burdenList('pass')+'<p class="small">내 조건을 넣으면 보정 확률과 내 상태에 맞는 기업 추천까지 계산해요.</p><button class="btn" onclick="show(\'cond\')">내 조건 입력하러 가기</button></div>';
   if(goDoc)show('doc');
   return}
  const orgs=Object.keys(DATA);
@@ -477,12 +480,12 @@ function analyze(goDoc=true){
  const fitScore=x=>(x.r.ineligible?-1000:0)+x.m.length*30+(x.tr.found?25:0)+Math.min(x.tr.seats,50)*0.4+(x.r.pct!=null?Math.min(x.r.pct,60)*0.5:0);
  const fit=[...results].filter(x=>!x.r.ineligible).sort((a,b)=>fitScore(b)-fitScore(a)).slice(0,5);
  const summary3=[
-  top?`서류 통과가 가장 쉬운 곳은 <b>${top.o}</b> — ${DOC[top.o]?.type==='pass'?'적부심사라 스펙보다 자격 충족이 중요해요':'추정 서류합격 확률 약 '+top.r.pct+'%예요'}. ${finalRatioShort(top.o)}예요. 서류가 쉽다고 최종 합격이 쉬운 건 아니니 최종 경쟁률도 같이 보세요.`:'확률을 계산할 수 있는 기관이 없어요.',
+  top?`서류 통과가 가장 쉬운 곳은 <b>${top.o}</b> — ${DOC[top.o]?.type==='pass'?'적부심사라 스펙보다 자격 충족이 중요해요':'추정 서류합격 확률 약 '+top.r.pct+'%예요'}. ${finalRatioShort(top.o)?finalRatioShort(top.o)+'예요. ':''}서류가 쉽다고 최종 합격이 쉬운 건 아니니 경쟁률도 같이 보세요.`:'확률을 계산할 수 있는 기관이 없어요.',
   (!isITTrack()?`자격증 검증 데이터는 IT·디지털 분야 공고 기준이라 선택 직렬(${selTrack})에는 자격증 보정을 적용하지 않았어요.`:(bestCert&&bestCert.m.length?`내 자격증이 가장 많이 인정되는 곳은 <b>${bestCert.o}</b> — ${matchedStageLabel(bestCert.o)} ${bestCert.m.length}개 (${bestCert.m.join(', ')})예요.`:(certEntered?'선택한 자격증이 인정되는 기관이 없어요. 자격증을 더 골라 보세요.':'자격증을 고르면 기관별 인정 여부를 보여줘요. 지금은 자격증 보정을 적용하지 않았어요.')))+(hankukState==='grade'?' 한능검은 자격증 개수에서 빼고 기관별로 따로 표시해요.':''),
   (noDoc.length?`서류전형이 없는 곳: ${noDoc.join(', ')}. `:'')+(inelig.length?`지원 자격 미충족: ${inelig.join(', ')} (한능검 확인). `:'')+(hankukCheckOrgs.length?`한능검 확인 필요: ${hankukCheckOrgs.join(', ')} (2급 이상 필요).`:(inelig.length?'':'아래에서 기업별 근거를 확인하세요.'))];
  const missing=[]; if(!toeic)missing.push('토익 점수'); if(hankukState==='unknown')missing.push('한능검'); if(certState==='unknown')missing.push('자격증');
  const fitTop=fit[0];
- summary3.push(`<b>지금 할 일:</b> ${(inelig.length||hankukCheckOrgs.length)?'한능검부터 확인하세요. ':''}${fitTop?'내 상태에 맞는 기업 추천 1위인 <b>'+fitTop.o+'</b>의 기업별 준비에서 필기 과목·기출부터 보세요 (인정 자격증 '+fitTop.m.length+'개 · '+finalRatioShort(fitTop.o)+'). ':(top?'서류 통과가 가장 쉬운 '+top.o+'의 기업별 준비부터 보세요 ('+finalRatioShort(top.o)+'). ':'')}${missing.length?'비어 있는 '+josa(missing.join('·'),'을','를')+' 채우면 분석이 더 정확해져요.':''}`);
+ summary3.push(`<b>지금 할 일:</b> ${(inelig.length||hankukCheckOrgs.length)?'한능검부터 확인하세요. ':''}${fitTop?'내 상태에 맞는 기업 추천 1위인 <b>'+fitTop.o+'</b>의 기업별 준비에서 필기 과목·기출부터 보세요 (인정 자격증 '+fitTop.m.length+'개'+(finalRatioShort(fitTop.o)?' · '+finalRatioShort(fitTop.o):'')+'). ':(top?'서류 통과가 가장 쉬운 '+top.o+'의 기업별 준비부터 보세요'+(finalRatioShort(top.o)?' ('+finalRatioShort(top.o)+')':'')+'. ':'')}${missing.length?'비어 있는 '+josa(missing.join('·'),'을','를')+' 채우면 분석이 더 정확해져요.':''}`);
  document.getElementById('docOut').innerHTML=`<div class="card"><h2>한눈에 요약</h2>`+
  summary3.map((t,i)=>`<p class="small" style="font-size:16.5px;margin:8px 0"><b>${i+1}.</b> ${t}</p>`).join('')+`<button class="btn" style="padding:15px;font-size:17px" onclick="shareCond()">🔗 이 조건 링크 복사</button></div>
  <div class="card"><h2>기업별 서류합격 분석</h2>
@@ -503,7 +506,7 @@ function analyze(goDoc=true){
   return `<details class="org-fold"><summary>${o} · ${num}${m.length?' · 인정 자격증 '+m.length+'개':''} <span class="src">펼쳐보기</span></summary>${card}</details>`}).join('')+(sorted.length>3?'<p class="small">상위 3곳만 펼쳐 보여줘요. 나머지는 기관명을 누르면 펼쳐져요.</p>':'');
  // 추천 (burden·high·fit은 요약 계산 때 이미 구함)
  document.getElementById('recOut').innerHTML=
- `<div class="card"><h2>서류 부담 적은 기업</h2><p class="small">현재 입력값(직렬 ${selTrack}) 기준이에요. 내 조건 탭에서 값을 바꾸고 분석하기를 누르면 순위가 갱신돼요.</p><p class="small">최종 합격률이 아니에요. 서류전형이 없거나 적부심사인 곳을 먼저, 그다음 실측 서류합격률이 높은 순으로 보여줘요. 보정 확률은 임의 가정이니 실측 기준값을 같이 보세요. <b>서류 부담이 적다고 쉬운 곳은 아니에요</b> — 금융감독원·한국수출입은행처럼 서류전형이 없는 곳은 전원 필기라 필기·논술 경쟁이 치열해요. 최종 경쟁률(최근 연도, 없으면 미공개 · 출처·기준은 카드에 표시)을 같이 표시하니 함께 보고 판단하세요.</p>`+
+ `<div class="card"><h2>서류 부담 적은 기업</h2><p class="small">현재 입력값(직렬 ${selTrack}) 기준이에요. 내 조건 탭에서 값을 바꾸고 분석하기를 누르면 순위가 갱신돼요.</p><p class="small">최종 합격률이 아니에요. 서류전형이 없거나 적부심사인 곳을 먼저, 그다음 실측 서류합격률이 높은 순으로 보여줘요. 보정 확률은 임의 가정이니 실측 기준값을 같이 보세요. <b>서류 부담이 적다고 쉬운 곳은 아니에요</b> — 금융감독원·한국수출입은행처럼 서류전형이 없는 곳은 전원 필기라 필기·논술 경쟁이 치열해요. 경쟁률(최근 연도, 없으면 미공개 · 출처·기준은 카드에 표시)을 같이 표시하니 함께 보고 판단하세요.</p>`+
  high.map((x,i)=>`<div class="org"><span class="rank">${i+1}</span><b>${x.o}</b> ${DOC[x.o]?.type==='none'?'<span class="badge b-ok">서류전형 없음</span>':DOC[x.o]?.type==='pass'?'<span class="badge b-ok">'+passLabel(x.r)+'</span>':'<span class="badge b-gray">실측 기준 '+x.r.base+'%'+(x.r.corrected?' → 보정 추정 약 '+x.r.pct+'%':'')+'</span>'} <span class="badge b-gray">${finalRatioLabel(x.o)}</span><p class="small">${esc(x.r.basis)}</p></div>`).join('')+`</div>
  <div class="card"><h2>내 상태에 맞는 기업 추천</h2><p class="small">인정 자격증 개수(한능검 제외)만이 아니라 선택 직렬 모집 여부·선발 규모·추정 확률을 종합한 점수 순이에요. 지원 자격 미충족 기업은 제외했어요. 점수 가중치도 임의 가정이에요.</p>`+
  fit.map((x,i)=>`<div class="org"><span class="rank">${i+1}</span><b>${x.o}</b> <span class="badge b-gold">인정 자격증 ${x.m.length}개</span>${hankukBadgeHtml(x.o)}${x.tr.found?'<span class="badge b-ok">선택 직렬 모집</span>':'<span class="badge b-warn">직렬 미확인</span>'}${x.r.pct!=null?`<span class="badge b-gray">${DOC[x.o]?.type==='pass'?passLabel(x.r):x.r.corrected?'보정 추정 약 '+x.r.pct+'%':'실측 기준 '+x.r.pct+'%'}</span>`:''}<p class="small">${x.m.join(', ')||'매칭 자격증 없음'} · ${finalRatioLabel(x.o)}${x.tr.found?' · 최근 공고: '+esc(x.tr.names.slice(0,3).join(', ')):''}</p></div>`).join('')+
@@ -645,7 +648,7 @@ function renderDetailInner(){
  const latestYr=yrRows.length?+yrRows[0][0]:null;
  h+=`<h3>연도별 경쟁률 <span class="src">(최신순 · 값마다 출처·기준 표시, 출처 정보가 없으면 기준 미확인${latestYr&&latestYr<=2024?' · '+latestYr+'년 자료, 최근 미공개':''})</span></h3>`;
  h+=yrRows.length?`<div class="tbl-wrap"><table><thead><tr><th>연도</th><th class="num">경쟁률</th><th>출처·기준</th></tr></thead><tbody>`+
-  yrRows.map(([y,r])=>`<tr><td class="year">${esc(ratioSrc(o,y).yl||y+'년')}</td><td class="num">${r}:1</td><td>${esc(ratioSrc(o,y).full)}</td></tr>`).join('')+`</tbody></table></div>`
+  yrRows.map(([y,r])=>`<tr><td class="year">${esc(ratioSrc(o,y).yl||y+'년')}</td><td class="num">${ratioSrc(o,y).scope?'<span style="color:#888">'+r+':1 ※</span>':r+':1'}</td><td>${esc(ratioSrc(o,y).full)}</td></tr>`).join('')+`</tbody></table></div>`+(yrRows.some(([y])=>ratioSrc(o,y).scope)?'<p class="small" style="color:#888">※ 표시는 집계 범위가 달라 바로 위·아래 해와 비교하기 어려워요</p>':'')
   :`<p class="small">${RATIO_UNCONFIRMED.has(o)?'경쟁률 미확인 — 2024~2026년 공개 자료에서 지원자 수를 확인하지 못했어요. 알리오 전형단계별 공시 대상이 아니어서 정보공개청구나 기관 문의가 필요해요.':'경쟁률 미공개'}</p>`;
  const lt=(d.latestTracks||[]).filter(x=>trackMatch(x.track,selT)).sort((a,b)=>String(b.round||'').localeCompare(String(a.round||''),'ko'));
  if(lt.length)h+=`<h3>직렬별 모집·경쟁률 <span class="src">(최근 공고 기준 · 회차는 공고 제목 기준 · 미공개는 - 표시 · 경쟁률 출처·기준 미확인)</span></h3><div class="tbl-wrap"><table><thead><tr><th>회차</th><th>직렬</th><th class="num">응시</th><th class="num">선발</th><th class="num">경쟁률</th></tr></thead><tbody>`+
