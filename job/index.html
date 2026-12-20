@@ -1,35 +1,66 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>금융공기업 취업 코알라 — 내 조건 분석</title>
 <style>
-:root{--navy:#0b1f4d;--navy2:#14306e;--gold:#c9a227;--bg:#f4f6fb;--card:#fff;--ink:#1a2233;--mut:#5b6577;--line:#dde3ef;--ok:#0a7a42;--warn:#b45309;--bad:#b91c1c}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:22px 16px 14px}
-header h1{margin:0;font-size:22px}header h1 b{color:var(--gold)}header p{margin:6px 0 0;font-size:13px;opacity:.85;line-height:1.5}
-nav{position:sticky;top:0;background:var(--navy);display:flex;overflow-x:auto;z-index:5}
-nav button{flex:1;white-space:nowrap;background:none;border:0;color:#cdd8f2;padding:12px 8px;font-size:14px;font-weight:700;cursor:pointer;border-bottom:3px solid transparent}
-nav button.on{color:#fff;border-color:var(--gold)}
-main{max-width:860px;margin:0 auto;padding:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
-h2{font-size:17px;margin:0 0 10px}h3{font-size:15px;margin:14px 0 6px}
-label{font-size:13px;font-weight:700;color:var(--mut);display:block;margin:12px 0 6px}
-input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:13.5px;cursor:pointer}
-.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.btn{width:100%;background:var(--gold);color:#1a1503;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:800;cursor:pointer;margin-top:16px}
-.org{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;background:#fff}
-.org h3{margin:0;font-size:16px}.badge{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+:root{--navy:#0b1f4d;--navy2:#14306e;--gold:#c9a227;--bg:#eef1f8;--card:#fff;--ink:#172033;--mut:#3d4759;--line:#d5ddef;--ok:#0a7a42;--warn:#b45309;--bad:#b91c1c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+header{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:28px 20px 20px}
+header h1{margin:0;font-size:30px;line-height:1.3;letter-spacing:-.02em}header h1 b{color:var(--gold)}
+header p{margin:12px 0 0;font-size:15.5px;opacity:.9;line-height:1.65;max-width:760px}
+nav{position:sticky;top:0;background:var(--navy);display:flex;overflow-x:auto;z-index:5;box-shadow:0 2px 10px rgba(11,31,77,.25);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:1;white-space:nowrap;background:none;border:0;color:#dbe4fa;padding:17px 12px;font-size:16px;font-weight:700;cursor:pointer;border-bottom:3px solid transparent}
+nav button.on{color:#fff;border-color:var(--gold);background:rgba(255,255,255,.06)}
+main{max-width:960px;margin:0 auto;padding:24px 18px 32px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:26px;margin-bottom:22px;box-shadow:0 6px 22px rgba(20,48,110,.10)}
+h2{font-size:23px;margin:0 0 16px;letter-spacing:-.01em}h3{font-size:19px;margin:24px 0 10px;color:var(--navy)}
+label{font-size:15px;font-weight:700;color:var(--mut);display:block;margin:18px 0 8px}
+input,select,textarea{width:100%;padding:15px 16px;border:2px solid #c3cee6;border-radius:13px;font-size:17px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.row{grid-template-columns:1fr}.card{padding:18px 16px}header h1{font-size:23px}}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:2px solid #c3cee6;background:#fff;border-radius:999px;padding:11px 18px;font-size:15.5px;font-weight:600;cursor:pointer;color:var(--ink);line-height:1.4}
+.chip:hover{border-color:var(--navy2)}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.btn{width:100%;background:var(--gold);color:#171200;border:0;border-radius:15px;padding:19px;font-size:19px;font-weight:800;cursor:pointer;margin-top:22px;box-shadow:0 4px 12px rgba(201,162,39,.35)}
+.btn:active{transform:translateY(1px)}
+.org{border:1.5px solid var(--line);border-left:6px solid var(--gold);border-radius:16px;padding:22px;margin-bottom:18px;background:#fff;box-shadow:0 4px 16px rgba(20,48,110,.09)}
+.org h3{margin:0 0 6px;font-size:21px}
+.badge{display:inline-block;font-size:13px;font-weight:800;border-radius:7px;padding:3px 8px;margin-left:7px;vertical-align:2px;line-height:1.4}
 .b-gold{background:#f7ecc8;color:#7a5d00}.b-ok{background:#dcf2e5;color:var(--ok)}.b-warn{background:#fdeeda;color:var(--warn)}.b-bad{background:#fde2e2;color:var(--bad)}.b-gray{background:#eceff5;color:var(--mut)}
-.prob{display:flex;align-items:baseline;gap:10px;background:#f7f9ff;border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin:10px 0}
-.prob .pct{font-size:30px;font-weight:800;color:var(--navy)}.prob .basis{font-size:12.5px;color:var(--mut);line-height:1.55}
-.bar{height:8px;background:#e8edf7;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--navy2),var(--gold))}
-.small{font-size:12.5px;color:var(--mut);line-height:1.6}.src{font-size:11.5px;color:#8a93a6}
-details{border-top:1px solid var(--line);padding:9px 0}summary{cursor:pointer;font-weight:700;font-size:14px}
-.detail{font-size:13.5px;line-height:1.65;white-space:pre-wrap;margin-top:6px}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:7px 4px;text-align:left}
-.hidden{display:none}footer{padding:20px 16px 40px;text-align:center;font-size:12.5px;color:var(--mut);line-height:1.7}
-a{color:var(--navy2)} .rank{font-size:20px;font-weight:900;color:var(--gold);margin-right:6px}
+.prob{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;background:#f4f7ff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.prob .pct{font-size:42px;font-weight:800;color:var(--navy);line-height:1.15;letter-spacing:-.02em}
+.prob .basis{flex:1;min-width:220px;font-size:14.5px;color:var(--mut);line-height:1.65}
+.bar{height:10px;background:#e8edf7;border-radius:99px;overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--navy2),var(--gold));border-radius:99px}
+.small{font-size:15px;color:var(--mut);line-height:1.8;margin:10px 0}
+.src{font-size:13px;color:#5b6779;font-weight:600}
+details{border-top:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:800;font-size:17px;padding:15px 4px;color:var(--navy);line-height:1.5}
+summary:hover{color:var(--navy2)}
+.detail{font-size:15.5px;line-height:1.85;white-space:pre-wrap;margin:4px 0 14px;word-break:keep-all;overflow-wrap:anywhere}
+.detail b{color:var(--navy)}
+.tbl-wrap{overflow-x:auto;margin:10px 0 16px;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:800;text-align:left;padding:14px 14px;font-size:15px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:13px 14px;text-align:left;vertical-align:top;line-height:1.6}
+tbody tr:nth-child(even){background:#eef3ff}tbody tr:hover{background:#fff6d8}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.year{font-weight:800;color:var(--navy);white-space:nowrap}
+.hidden{display:none}
+footer{padding:28px 16px 52px;text-align:center;font-size:14.5px;color:var(--mut);line-height:1.8}
+a{color:var(--navy2);text-underline-offset:2px}
+.rank{font-size:26px;font-weight:900;color:var(--gold);margin-right:8px}
+hr.sep{border:0;border-top:1px dashed var(--line);margin:14px 0}
+
+details[open]{background:#fbfcff;border-radius:12px;padding:4px 12px;margin-bottom:8px}
+details[open]>summary{border-bottom:2px solid var(--gold);margin-bottom:10px}
+.tbl-wrap{box-shadow:0 2px 10px rgba(20,48,110,.07)}
+#detailOut>h3:first-child{font-size:26px;margin-top:20px}
+.org .chip{margin-top:8px}
+::selection{background:#f7ecc8}
 </style></head><body>
 <header><h1>🐨 금융공기업 취업 <b>코알라</b></h1>
 <p>금융공기업 14곳 · 2018~2026 9개년 공고 174건, 직렬별 경쟁률 964건, 전형 단계 1,649행, 전형 세부 528행 기반 (잡알리오·알리오 공시 + 공고 원문 + 합격후기 복원)</p></header>
@@ -153,24 +184,34 @@ const BOOKS=[["NCS 직업기초능력","모듈형·PSAT형 기출 문제집으�
 ["논술·약술","금융·IT 시사 주제 개요 작성 연습. 아래 논술 주제 복원 참고"],
 ["영어","토익 구간 기준이 있는 기관만 집중. 기준 충족 후엔 전공·NCS에 시간 배분"]];
 function detailGroup(ds,keys){return ds.filter(d=>keys.some(k=>d.item.includes(k)))}
+const byYearDesc=(a,b)=>(b.year||0)-(a.year||0);
 function renderDetail(){
  const o=orgSel.value,d=DATA[o];
- const yr=Object.entries(d.yearlyRatio).map(([y,r])=>`${y}년 ${r}:1`).join(' · ')||'직렬별 경쟁률 미공개';
- const groups=[["전형 절차",["전형 절차","전형절차","논술·코테"]],["필기 과목·커트라인",["필기","공부 과목","전공 범위","전공 문항"]],
- ["공부전략",["공부전략"]],["논술·코테",["논술","코딩"]],["면접 준비",["면접","실기"]],["자소서",["자소서","자기소개서"]],["서류 배점",["서류"]]];
- let h=`<h3>${o}</h3><p class="small">최근 공고 ${d.latestYear}년 · 수집 공고 ${d.notices}건<br>연도별 경쟁률(응시÷최종선발, 계산값): ${yr}</p>`;
- if(d.docRates.length)h+=`<p class="small">서류 단계 실측: `+d.docRates.slice(0,3).map(x=>`${x.year} ${esc(x.track||'')} ${x.att}명 중 ${x.sel}명 (${x.rate}%)`).join(' · ')+` <span class="src">(알리오 공시 기반 계산값)</span></p>`;
+ // 연도별 데이터는 최신년도 순으로 정렬해서 표시 (값 자체는 변경 없음)
+ const yrRows=Object.entries(d.yearlyRatio).sort((a,b)=>+b[0]-+a[0]);
+ const docRows=[...d.docRates].sort(byYearDesc);
+ const salRows=[...d.salary].sort(byYearDesc);
+ const titleRows=[...d.latestTitles].sort((a,b)=>(b.year-a.year)||String(b.period||'').localeCompare(String(a.period||'')));
+ let h=`<h3>${o}</h3><p class="small">최근 공고 ${d.latestYear}년 · 수집 공고 ${d.notices}건</p>`;
+ h+=`<h3>연도별 경쟁률 <span class="src">(최신순 · 응시÷최종선발, 계산값)</span></h3>`;
+ h+=yrRows.length?`<div class="tbl-wrap"><table><thead><tr><th>연도</th><th class="num">경쟁률</th></tr></thead><tbody>`+
+  yrRows.map(([y,r])=>`<tr><td class="year">${y}년</td><td class="num">${r}:1</td></tr>`).join('')+`</tbody></table></div>`
+  :`<p class="small">직렬별 경쟁률 미공개</p>`;
+ if(docRows.length)h+=`<h3>서류 단계 실측 <span class="src">(최신순 · 알리오 공시 기반 계산값)</span></h3><div class="tbl-wrap"><table><thead><tr><th>연도</th><th>직렬</th><th class="num">응시</th><th class="num">합격</th><th class="num">합격률</th></tr></thead><tbody>`+
+  docRows.map(x=>`<tr><td class="year">${x.year}</td><td>${esc(x.track||'')}</td><td class="num">${Number(x.att).toLocaleString()}명</td><td class="num">${Number(x.sel).toLocaleString()}명</td><td class="num">${x.rate}%</td></tr>`).join('')+`</tbody></table></div>`;
  if(d.verified){const v=d.verified;
   h+=`<details open><summary>자격증 가점·영어 조건 (검증 데이터)</summary><div class="detail">`+
   (v.자격증||[]).map(c=>`• ${esc(c.자격증명)} — ${esc(c.가점)} [${esc(c.적용단계)}] <span class="src">${esc(c.출처)}</span>`).join('\n')+
   `\n`+(v.영어||[]).map(e=>`• 영어(${esc(e.시험)}): ${esc(e.기준)} <span class="src">${esc(e.출처)}</span>`).join('\n')+`</div></details>`}
- for(const[title,keys]of groups){const g=detailGroup(d.details,keys);if(!g.length)continue;
-  h+=`<details><summary>${title} (${g.length}건)</summary>`+g.slice(0,14).map(x=>
-  `<div class="detail"><b>${x.year||''} ${esc(x.track||'')} · ${esc(x.item)}</b>\n${esc(x.content)}\n<span class="src">출처: ${esc(x.source||'미표기')}${x.reviews?' · 후기 '+x.reviews+'건':''}</span></div>`).join('<hr style="border:0;border-top:1px dashed var(--line)">')+`</details>`}
+ for(const[title,keys]of groups){const g=detailGroup(d.details,keys).sort(byYearDesc);if(!g.length)continue;
+  h+=`<details><summary>${title} (${g.length}건 · 최신순)</summary>`+g.slice(0,14).map(x=>
+  `<div class="detail"><b>${x.year||''} ${esc(x.track||'')} · ${esc(x.item)}</b>\n${esc(x.content)}\n<span class="src">출처: ${esc(x.source||'미표기')}${x.reviews?' · 후기 '+x.reviews+'건':''}</span></div>`).join('<hr class="sep">')+`</details>`}
  h+=`<details><summary>추천 책·공부법 (일반 가이드)</summary><div class="detail">`+
  BOOKS.map(b=>`• <b>${b[0]}</b>: ${b[1]}`).join('\n')+`\n<span class="src">특정 교재 순위는 기관·연도마다 달라 단정하지 않아요. 위 전형 세부내용의 과목·형식을 먼저 확인하세요.</span></div></details>`;
- if(d.salary.length)h+=`<p class="small">보수 자료: `+d.salary.map(s=>`${s.year} ${esc(s.type||'')} ${s.value?Number(s.value).toLocaleString()+'천원':''}`).join(' · ')+` <span class="src">(알리오 보수 공시, 기관 평균·초임 구분 주의)</span></p>`;
- if(d.latestTitles.length)h+=`<p class="small">최근 공고: `+d.latestTitles.slice(0,3).map(n=>`<a href="${esc(n.url)}" target="_blank">${esc(n.title)}</a>`).join('<br>')+`</p>`;
+ if(salRows.length)h+=`<h3>보수 자료 <span class="src">(최신순 · 알리오 보수 공시, 기관 평균·초임 구분 주의)</span></h3><div class="tbl-wrap"><table><thead><tr><th>연도</th><th>구분</th><th class="num">금액</th></tr></thead><tbody>`+
+  salRows.map(x=>`<tr><td class="year">${x.year}</td><td>${esc(x.type||'')}</td><td class="num">${x.value?Number(x.value).toLocaleString()+'천원':'-'}</td></tr>`).join('')+`</tbody></table></div>`;
+ if(titleRows.length)h+=`<h3>최근 공고 <span class="src">(최신순)</span></h3><div class="tbl-wrap"><table><thead><tr><th>연도</th><th>공고</th></tr></thead><tbody>`+
+  titleRows.slice(0,5).map(n=>`<tr><td class="year">${n.year}</td><td><a href="${esc(n.url)}" target="_blank">${esc(n.title)}</a></td></tr>`).join('')+`</tbody></table></div>`;
  document.getElementById('detailOut').innerHTML=h;
 }
 renderDetail();
