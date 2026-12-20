@@ -93,15 +93,32 @@ header::after{content:"🐨";position:absolute;right:18px;top:14px;font-size:64p
 .cert-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:22px 0 8px}
 .cert-head h3{margin:0}
 .filter-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.b-intern{background:#f3e8ff;color:#6b21a8;border:1.5px solid #c4b5fd}
+.gantt-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;margin:10px 0 16px}
+.gantt{border-collapse:collapse;min-width:860px;width:100%;font-size:13.5px}
+.gantt th,.gantt td{border-bottom:1px solid var(--line);border-right:1px solid #e6ebf7;padding:7px 6px;text-align:center;vertical-align:middle}
+.gantt thead th{background:var(--navy);color:#fff;font-weight:800;white-space:nowrap}
+.gantt td.gname,.gantt th.gname{position:sticky;left:0;background:#fff;text-align:left;font-weight:800;color:var(--navy);min-width:168px;max-width:190px;z-index:1;box-shadow:2px 0 4px rgba(20,48,110,.08)}
+.gantt thead th.gname{background:var(--navy);color:#fff;z-index:2}
+.gantt tbody tr:nth-child(even) td{background:#f7f9ff}
+.gantt tbody tr:nth-child(even) td.gname{background:#f7f9ff}
+.gbar{height:20px;border-radius:99px;font-size:11.5px;font-weight:800;line-height:20px;color:#fff;white-space:nowrap;overflow:hidden;padding:0 8px}
+.gbar.confirmed{background:var(--ok)}
+.gbar.expected{background:linear-gradient(90deg,var(--navy2),var(--gold));color:#fff}
+.gbar.anytime{background:#2e9e6b}
+.gbar.unknown{background:repeating-linear-gradient(45deg,#cbd5e1,#cbd5e1 6px,#e2e8f0 6px,#e2e8f0 12px);color:var(--mut)}
+.gbar.deadline{background:var(--bad);font-size:11px}
+.gname .badge{margin-left:4px;font-size:11px;padding:1px 6px}
+.gname .gsub{display:block;font-size:11.5px;font-weight:600;color:var(--mut)}
 </style></head><body>
 <header><h1>🐨 금융공기업 취업 <b>코알라</b></h1>
-<p>내 조건을 넣으면 금융공기업 14곳의 서류 합격 가능성과 필기·면접 준비법을 한눈에 보여줘요.<br>2018~2026년 공고와 경쟁률 데이터를 모아서 만들었어요.</p><div class="hero-pills"><span>🏦 금융공기업 <b>14곳</b></span><span>📅 2027 채용일정표</span><span>🎓 자격증 일정표 <b>6종</b></span><span>✅ 공식 공고는 <b>확정</b> 표시</span></div></header>
+<p>내 조건을 넣으면 금융공기업 14곳의 서류 합격 가능성과 필기·면접 준비법을 한눈에 보여줘요.<br>2018~2026년 공고와 경쟁률 데이터를 모아서 만들었어요.</p><div class="hero-pills"><span>🏦 금융공기업 <b>14곳</b></span><span>📅 2027 채용일정표</span><span>🎓 자격증·토익 일정표 <b>7종</b></span><span>✅ 공식 공고는 <b>확정</b> 표시</span></div></header>
 <nav>
 <button data-tab="cond" class="on">내 조건</button><button data-tab="schedule">📅 채용·자격증 일정</button><button data-tab="doc">서류 분석</button><button data-tab="rec">서류 부담 적은 기업</button>
 <button data-tab="detail">기업별 준비</button><button data-tab="bbang">빵꾸 예측</button><button data-tab="study">면접스터디</button>
 </nav>
 <main>
-<section id="tab-cond"><div class="sched-banner" onclick="show('schedule')"><div class="ic">📅</div><div><b>2027 채용일정표 + 자격증 일정표</b><p>금융공기업·은행권 예상 접수 시기와 자격증 접수·시험일을 한곳에서 봐요. 공식 공고가 나오면 예상이 확정으로 바뀌어요.</p></div><span class="go">일정 보기 →</span></div><div class="card"><h2>내 조건 입력</h2>
+<section id="tab-cond"><div class="sched-banner" onclick="show('schedule')"><div class="ic">📅</div><div><b>2027 채용일정표 + 자격증·토익 일정표</b><p>금융공기업·은행권 예상 접수 시기와 자격증 접수·시험일을 한곳에서 봐요. 공식 공고가 나오면 예상이 확정으로 바뀌어요.</p></div><span class="go">일정 보기 →</span></div><div class="card"><h2>내 조건 입력</h2>
 <p class="small"><b>처음이면 이렇게 하세요:</b> ① 지원 직렬 고르기 → ② 토익·학점·한능검 넣기 → ③ 보유 자격증 체크 → ④ 분석하기. 모르는 항목은 비워도 돼요. 입력값은 이 기기에만 자동 저장돼요.</p>
 <p class="small">시중은행(KB·신한·우리·하나·NH)은 아직 분석 대상이 아니에요. 지금은 금융공기업 14곳만 다뤄요.</p>
 <div class="row"><div><label>토익 점수</label><input id="toeic" type="number" placeholder="예: 850"></div>
@@ -129,6 +146,8 @@ header::after{content:"🐨";position:absolute;right:18px;top:14px;font-size:64p
 <button class="chip" data-f="bank" onclick="pickSchedFilter(this)">은행권</button>
 <button class="chip" data-f="confirmed" onclick="pickSchedFilter(this)">✅ 확정만</button>
 <button class="chip" data-f="expected" onclick="pickSchedFilter(this)">🟡 예상만</button>
+<button class="chip" data-f="anytime" onclick="pickSchedFilter(this)">🟢 수시+예상</button>
+<button class="chip" data-f="unknown" onclick="pickSchedFilter(this)">⚪ 미확인</button>
 </div>
 <input id="schedSearch" type="search" placeholder="기업명 검색 (예: 기업은행, 카카오)" oninput="renderSchedule()">
 <div id="schedOut" style="margin-top:18px"></div>
@@ -136,10 +155,10 @@ header::after{content:"🐨";position:absolute;right:18px;top:14px;font-size:64p
 </div>
 
 <div class="card"><h2>🎓 2027 자격증 일정표</h2>
-<p class="small">금융 IT 취준생이 많이 따는 자격증 6종의 <b>공식 시행계획 기준 확정 일정</b>이에요. 접수 기간이 4~5일로 짧으니 첫날 알람을 맞춰 두세요. 일정은 시행기관 사정으로 바뀔 수 있어 접수 전 공식 공고를 재확인하세요.</p>
+<p class="small">금융 IT 취준생이 많이 따는 자격증 6종과 토익의 <b>공식 시행계획 기준 확정 일정</b>이에요. 접수 기간이 4~5일로 짧으니 첫날 알람을 맞춰 두세요. 일정은 시행기관 사정으로 바뀔 수 있어 접수 전 공식 공고를 재확인하세요.</p>
 <div class="filter-row" id="certFilters"></div>
 <div id="certSchedOut"></div>
-<p class="src">출처: 한국산업인력공단 큐넷 2027년도 국가기술자격검정 시행계획 공고(제2026-195호) · 한국방송통신전파진흥원(KCA) 연간시험일정 · 한국데이터산업진흥원 2027년 데이터자격검정 시행계획(2026-11-27 공고) · 국사편찬위원회 2027년도 한국사능력검정시험 시행 일정(2026-11-03 공지)</p>
+<p class="src">출처: 한국산업인력공단 큐넷 2027년도 국가기술자격검정 시행계획 공고(제2026-195호) · 한국방송통신전파진흥원(KCA) 연간시험일정 · 한국데이터산업진흥원 2027년 데이터자격검정 시행계획(2026-11-27 공고) · 국사편찬위원회 2027년도 한국사능력검정시험 시행 일정(2026-11-03 공지) · YBM 한국TOEIC위원회 2027년 TOEIC 정기시험 일정 안내(2026-11-02 공지)</p>
 </div>
 </section>
 
@@ -527,7 +546,7 @@ function filterDetail(q){q=q.trim().toLowerCase();const out=document.getElementB
 // 화면에서 자동으로 ✅확정 배지 + 마감 D-day + 원문 링크가 붙고, 상단 확정 박스에도 모인다. 예상 문구(when)는 확정 기간으로 대체 표시된다.
 const SCHEDULE=[
  // 확정 공고 (공식 확인분)
- {n:"우체국금융개발원 체험형 청년인턴",t:"pub",status:"confirmed",w:[],when:"접수 마감 2026-12-24 18:00",applyEnd:"2026-12-24",note:"총 17명, IT·정보보호 직무 보조 1명(서울 본사). 자격증 배점 없음, 서류+면접. 계약 2027.1.13~7.12.",source:"잡알리오 공고 원문",url:"https://job.alio.go.kr/recruitview.do?idx=308007"},
+ {n:"우체국금융개발원 체험형 청년인턴",t:"pub",status:"confirmed",kind:"체험형 인턴",w:[],when:"접수 마감 2026-12-24 18:00",applyEnd:"2026-12-24",applyEndTime:"18:00",note:"총 17명, IT·정보보호 직무 보조 1명(서울 본사). 자격증 배점 없음, 서류+면접. 계약 2027.1.13~7.12.",source:"잡알리오 공고 원문",url:"https://job.alio.go.kr/recruitview.do?idx=308007"},
  // 금융공기업 14 (2027 예상)
  {n:"IBK기업은행",t:"pub",status:"expected",w:[[2,3],[8,9]],when:"상반기 2월 말~3월 중순 · 하반기 8월 말~9월 중순",note:"연 2회 규칙적. 2026년 하반기 접수 8.28~9.14, 175명."},
  {n:"예금보험공사",t:"pub",status:"expected",w:[[8,9]],when:"8월 말~9월 중순",note:"연 1회 하반기. 2026년 접수 8.28~9.11, 35명 이내(디지털 2명)."},
@@ -562,33 +581,60 @@ const SCHEDULE=[
 ];
 // 자격증 일정: 공식 시행계획 기준 확정 (status:'confirmed')
 const CERT_SCHEDULE=[
- {cert:"정보처리기사",org:"한국산업인력공단 큐넷",note:"2027년부터 필기 4과목 80문항·2시간 개편",rows:[
-  ["1회","필기 접수 1.18~1.21","필기 2.12~3.2 · 발표 3.10","실기 접수 3.22~3.25 · 실기 4.18 · 최종 발표 6.11"],
-  ["2회","필기 접수 4.12~4.15","필기 5.7~5.26 · 발표 6.2","실기 접수 6.15~6.18 · 실기 7.10 · 최종 발표 9.10"],
-  ["3회","필기 접수 7.20~7.23","필기 8.13~9.1 · 발표 9.8","실기 접수 9.21~9.24 · 실기 11.6 · 최종 발표 12.31"]]},
- {cert:"정보보안기사",org:"한국방송통신전파진흥원 KCA (큐넷 아님)",note:"2027년 새 출제기준 적용 · 1·2·4회 시행",rows:[
+ {cert:"정보처리기사",org:"한국산업인력공단 큐넷",url:"https://www.q-net.or.kr",urlLabel:"큐넷 원문 ↗",note:"2027년부터 필기 4과목 80문항·2시간 개편 · 실기 필답형 날짜는 큐넷 공고 제2026-195호(2026-11-27) 확인 · 3회 필답형은 종목별 11.6/11.14 중 정보처리기사는 11.6",rows:[
+  ["1회","필기 접수 1.18~1.21","필기 2.12~3.2 · 발표 3.10","실기 접수 3.22~3.25 · 실기 필답형 4.18(일) · 최종 발표 6.4(1차)/6.11(2차) 종목별"],
+  ["2회","필기 접수 4.12~4.15","필기 5.7~5.26 · 발표 6.2","실기 접수 6.15~6.18 · 실기 필답형 7.10(토) · 최종 발표 9.3(1차)/9.10(2차) 종목별"],
+  ["3회","필기 접수 7.20~7.23","필기 8.13~9.1 · 발표 9.8","실기 접수 9.21~9.24 · 실기 필답형 11.6(토) · 최종 발표 12.24(1차)/12.31(2차) 종목별"]]},
+ {cert:"정보보안기사",org:"한국방송통신전파진흥원 KCA (큐넷 아님)",url:"https://www.cq.or.kr",urlLabel:"KCA 원문 ↗",note:"2027년 새 출제기준 적용 · 1·2·4회 시행",rows:[
   ["1회","필기 접수 1.25~1.28","필기 2.10~3.5 · 발표 3.12","실기 접수 3.15~3.18 · 실기 4.10~4.25 · 최종 발표 5.7"],
   ["2회","필기 접수 5.10~5.14","필기 5.24~6.14 · 발표 6.18","실기 접수 6.21~6.24 · 실기 7.24~8.6 · 최종 발표 8.27"],
   ["4회","필기 접수 8.30~9.2","필기 9.13~10.8 · 발표 10.15","실기 접수 10.18~10.21 · 실기 11.13~11.28 · 최종 발표 12.10"]]},
- {cert:"SQLD",org:"한국데이터산업진흥원 데이터자격검정",note:"연 4회",rows:[
+ {cert:"SQLD",org:"한국데이터산업진흥원 데이터자격검정",url:"https://www.dataq.or.kr/www/accept/schedule.do",urlLabel:"데이터자격검정 일정 원문 ↗",note:"연 4회",rows:[
   ["제64회","접수 2.1~2.5","시험 3.13(토)","발표 4.9"],
   ["제65회","접수 4.26~4.30","시험 5.29(토)","발표 6.25"],
   ["제66회","접수 7.26~7.30","시험 8.28(토)","발표 9.24"],
   ["제67회","접수 10.12~10.18","시험 11.14(일)","발표 12.10"]]},
- {cert:"ADsP",org:"한국데이터산업진흥원 데이터자격검정",note:"연 4회",rows:[
+ {cert:"ADsP",org:"한국데이터산업진흥원 데이터자격검정",url:"https://www.dataq.or.kr/www/accept/schedule.do",urlLabel:"데이터자격검정 일정 원문 ↗",note:"연 4회",rows:[
   ["제52회","접수 1.25~1.29","시험 2.27(토)","발표 3.26"],
   ["제53회","접수 4.12~4.16","시험 5.15(토)","발표 6.11"],
   ["제54회","접수 7.12~7.16","시험 8.14(토)","발표 9.10"],
   ["제55회","접수 9.27~10.1","시험 10.31(일)","발표 11.26"]]},
- {cert:"빅데이터분석기사",org:"한국데이터산업진흥원 데이터자격검정",note:"연 2회",rows:[
+ {cert:"빅데이터분석기사",org:"한국데이터산업진흥원 데이터자격검정",url:"https://www.dataq.or.kr/www/accept/schedule.do",urlLabel:"데이터자격검정 일정 원문 ↗",note:"연 2회",rows:[
   ["제14회","필기 접수 3.8~3.12","필기 4.10(토) · 발표 4.30","실기 접수 5.24~5.28 · 실기 6.26 · 발표 7.16"],
   ["제15회","필기 접수 8.2~8.6","필기 9.4(토) · 발표 9.24","실기 접수 10.25~10.29 · 실기 11.27 · 발표 12.17"]]},
- {cert:"한국사능력검정",org:"국사편찬위원회",note:"심화 5회 · 기본은 5월·8월만 · 캠코 지원 시 2급 이상 필수",rows:[
+ {cert:"한국사능력검정",org:"국사편찬위원회",url:"https://www.historyexam.go.kr/pageLink.do?link=examSchedule",urlLabel:"시험일정 원문 ↗",note:"심화 5회 · 기본은 5월·8월만 · 캠코 지원 시 2급 이상 필수",rows:[
   ["제82회","정기접수 1.12~1.19","시험 2.13(토) 심화","취소좌석 접수 1.26~1.29"],
   ["제83회","정기접수 4.20~4.27","시험 5.23(일) 기본·심화","취소좌석 접수 5.4~5.7"],
   ["제84회","정기접수 7.6~7.13","시험 8.7(토) 기본·심화","취소좌석 접수 7.20~7.23"],
   ["제85회","정기접수 9.6~9.13","시험 10.16(토) 심화","취소좌석 접수 9.28~10.1"],
-  ["제86회","정기접수 11.2~11.9","시험 11.27(토) 심화","취소좌석 접수 11.10~11.12"]]}
+  ["제86회","정기접수 11.2~11.9","시험 11.27(토) 심화","취소좌석 접수 11.10~11.12"]]},
+ {cert:"토익(TOEIC)",org:"YBM 한국TOEIC위원회",url:"https://www.toeic.co.kr",urlLabel:"TOEIC 공식 원문 ↗",note:"연 26회(제587~612회) · 시험일 09:20 입실 · 정기접수는 월요일 10:00 마감, 특별추가접수는 수요일 10:00 시작~목요일 13:00 마감(토요일 시험 회차는 수요일 13:00) · 성적 발표 12:00",rows:[
+  ["제587회","정기접수 2026.11.30~1.4(월 10시 마감)","시험 1.16(토) 09:20 입실","특별추가 1.6~1.13 · 성적 발표 1.26"],
+  ["제588회","정기접수 2026.12.14~1.18","시험 1.31(일)","특별추가 1.20~1.28 · 성적 발표 2.9"],
+  ["제589회","정기접수 2026.12.28~2.1","시험 2.14(일)","특별추가 2.3~2.11 · 성적 발표 2.25"],
+  ["제590회","정기접수 1.4~2.8","시험 2.21(일)","특별추가 2.10~2.18 · 성적 발표 3.2"],
+  ["제591회","정기접수 1.11~2.15","시험 2.28(일)","특별추가 2.17~2.25 · 성적 발표 3.9"],
+  ["제592회","정기접수 1.25~3.1","시험 3.14(일)","특별추가 3.3~3.11 · 성적 발표 3.23"],
+  ["제593회","정기접수 2.8~3.15","시험 3.28(일)","특별추가 3.17~3.25 · 성적 발표 4.6"],
+  ["제594회","정기접수 2.22~3.29","시험 4.11(일)","특별추가 3.31~4.8 · 성적 발표 4.20"],
+  ["제595회","정기접수 3.8~4.12","시험 4.25(일)","특별추가 4.14~4.22 · 성적 발표 5.4"],
+  ["제596회","정기접수 3.22~4.26","시험 5.9(일)","특별추가 4.28~5.6 · 성적 발표 5.18"],
+  ["제597회","정기접수 4.12~5.17","시험 5.30(일)","특별추가 5.19~5.27 · 성적 발표 6.8"],
+  ["제598회","정기접수 4.26~5.31","시험 6.12(토)","특별추가 6.2~6.9 · 성적 발표 6.22"],
+  ["제599회","정기접수 5.10~6.14","시험 6.27(일)","특별추가 6.16~6.24 · 성적 발표 7.6"],
+  ["제600회","정기접수 5.24~6.28","시험 7.11(일)","특별추가 6.30~7.8 · 성적 발표 7.20"],
+  ["제601회","정기접수 6.7~7.12","시험 7.25(일)","특별추가 7.14~7.22 · 성적 발표 8.3"],
+  ["제602회","정기접수 6.21~7.26","시험 8.8(일)","특별추가 7.28~8.5 · 성적 발표 8.17"],
+  ["제603회","정기접수 7.5~8.9","시험 8.22(일)","특별추가 8.11~8.19 · 성적 발표 9.2"],
+  ["제604회","정기접수 7.12~8.16","시험 8.29(일)","특별추가 8.18~8.26 · 성적 발표 9.7"],
+  ["제605회","정기접수 7.26~8.30","시험 9.12(일)","특별추가 9.1~9.9 · 성적 발표 9.21"],
+  ["제606회","정기접수 8.9~9.13","시험 9.26(일)","특별추가 9.15~9.23 · 성적 발표 10.5"],
+  ["제607회","정기접수 8.30~10.4","시험 10.17(일)","특별추가 10.6~10.14 · 성적 발표 10.26"],
+  ["제608회","정기접수 9.13~10.18","시험 10.31(일)","특별추가 10.20~10.28 · 성적 발표 11.9"],
+  ["제609회","정기접수 9.27~11.1","시험 11.14(일)","특별추가 11.3~11.11 · 성적 발표 11.23"],
+  ["제610회","정기접수 10.11~11.15","시험 11.28(일)","특별추가 11.17~11.25 · 성적 발표 12.7"],
+  ["제611회","정기접수 10.25~11.29","시험 12.12(일)","특별추가 12.1~12.9 · 성적 발표 12.21"],
+  ["제612회","정기접수 11.8~12.13","시험 12.25(토)","특별추가 12.15~12.22 · 성적 발표 2028.1.4"]]}
 ];
 let schedFilter='all',certFilter='전체';
 function statusBadge(s){return s==='confirmed'?'<span class="badge b-confirmed">✅ 확정</span>':s==='anytime'?'<span class="badge b-anytime">🟢 수시+예상</span>':s==='unknown'?'<span class="badge b-unknown">⚪ 미확인</span>':'<span class="badge b-expected">🟡 예상</span>'}
@@ -597,31 +643,48 @@ function ddayBadge(end){if(!end)return'';const today=new Date();today.setHours(0
  return '<span class="dday'+(d<=7?'':d<=30?' soon':' far')+'">마감 D-'+d+'</span>'}
 function schedItemHTML(d){
  const when=d.status==='confirmed'&&d.applyStart?('접수 '+d.applyStart+' ~ '+(d.applyEnd||'')):d.when;
- return `<div class="sched-item"><span class="nm">${esc(d.n)}</span><span class="badge ${d.t==='pub'?'b-gray':'b-gold'}">${d.t==='pub'?'금융공기업':'은행권'}</span>${statusBadge(d.status)}${d.status==='confirmed'?ddayBadge(d.applyEnd):''}
+ return `<div class="sched-item"><span class="nm">${esc(d.n)}</span><span class="badge ${d.t==='pub'?'b-gray':'b-gold'}">${d.t==='pub'?'금융공기업':'은행권'}</span>${d.kind?'<span class="badge b-intern">🎒 '+esc(d.kind)+'</span>':''}${statusBadge(d.status)}${d.status==='confirmed'?ddayBadge(d.applyEnd):''}
  <div class="when">${esc(when)}${d.exam?' · 필기 '+esc(d.exam):''}</div>
  <div class="note">${esc(d.note||'')}${d.source?' <span class="src">출처: '+esc(d.source)+'</span>':''}${d.url?' · <a href="'+esc(d.url)+'" target="_blank" rel="noopener">공고 원문 ↗</a>':''}</div></div>`}
 function pickSchedFilter(el){document.querySelectorAll('#schedFilters .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');schedFilter=el.dataset.f;renderSchedule()}
+function isExpired(d){if(!d.applyEnd)return false;const end=new Date(d.applyEnd+'T'+(d.applyEndTime||'23:59')+':00');return new Date()>end}
+function ganttRow(d){
+ let cells='',m=1;
+ const ranges=[...d.w].sort((a,b)=>a[0]-b[0]);
+ for(const [a,b] of ranges){
+  while(m<a){cells+='<td></td>';m++}
+  const span=b-a+1;
+  cells+=`<td colspan="${span}"><div class="gbar ${d.status}" title="${esc(d.n)} · ${esc(d.when)}">${span>=2?esc(a===b?a+'월':a+'~'+b+'월'):''}</div></td>`;
+  m=b+1}
+ while(m<=12){cells+='<td></td>';m++}
+ if(!ranges.length&&d.status==='confirmed'&&d.applyEnd){
+  // 2027 막대표 밖(2026년 마감 등) 확정 공고는 마지막 칸에 마감 마커로 표시
+  cells=cells.replace(/<td><\/td>$/,'<td><div class="gbar deadline" title="'+esc(d.when)+'">'+esc(d.applyEnd.slice(5).replace('-','/'))+' 마감</div></td>')}
+ return `<tr><td class="gname">${esc(d.n)}${d.kind?'<span class="badge b-intern">🎒 '+esc(d.kind)+'</span>':''}<span class="gsub">${d.t==='pub'?'금융공기업':'은행권'} · ${esc(d.when)}</span></td>${cells}</tr>`}
 function renderSchedule(){
  const q=(document.getElementById('schedSearch')?.value||'').trim();
- const match=d=>(!q||d.n.includes(q))&&(schedFilter==='all'||(schedFilter==='pub'||schedFilter==='bank'?d.t===schedFilter:schedFilter==='confirmed'?d.status==='confirmed':d.status!=='confirmed'));
- const confirmed=SCHEDULE.filter(d=>d.status==='confirmed'&&match(d));
- document.getElementById('confirmedOut').innerHTML=confirmed.length?
+ const visible=SCHEDULE.filter(d=>!isExpired(d)); // 마감 지난 공고는 숨김
+ const match=d=>(!q||d.n.includes(q))&&(schedFilter==='all'||(schedFilter==='pub'||schedFilter==='bank'?d.t===schedFilter:d.status===schedFilter));
+ const items=visible.filter(match);
+ const confirmed=items.filter(d=>d.status==='confirmed');
+ const showConfirmedBox=['all','pub','bank','confirmed'].includes(schedFilter);
+ document.getElementById('confirmedOut').innerHTML=!showConfirmedBox?'':confirmed.length?
   `<div class="confirmed-box"><b>✅ 지금 확정된 공식 공고 ${confirmed.length}건</b>${confirmed.map(schedItemHTML).join('')}</div>`:
-  `<div class="confirmed-box"><b>✅ 확정 공고</b><p class="small" style="margin:4px 0 0">현재 필터에 해당하는 확정 공고가 없어요. 공식 공고가 확인되면 여기에 확정으로 올라와요.</p></div>`;
- let html='<div class="month-grid">';
- for(let m=1;m<=12;m++){
-  const items=SCHEDULE.filter(d=>match(d)&&d.w.some(([a,b])=>m>=a&&m<=b));
-  html+=`<div class="month-card"><h3>${m}월 ${items.length?'<span class="cnt">'+items.length+'곳</span>':''}</h3>`+
-   (items.length?items.map(schedItemHTML).join(''):'<p class="small">예상 접수 없음</p>')+'</div>'}
- html+='</div>';
- const rest=SCHEDULE.filter(d=>match(d)&&d.w.length===0&&d.status!=='confirmed');
- if(rest.length)html+=`<div class="month-card" style="margin-top:16px"><h3>시기 미정 · 수시 <span class="cnt">${rest.length}곳</span></h3>${rest.map(schedItemHTML).join('')}</div>`;
+  `<div class="confirmed-box"><b>✅ 확정 공고</b><p class="small" style="margin:4px 0 0">현재 조건에 해당하는 확정 공고가 없어요. 공식 공고가 확인되면 여기에 확정으로 올라와요.</p></div>`;
+ if(!items.length){
+  document.getElementById('schedOut').innerHTML='<p class="small">조건에 맞는 일정이 없어요.'+(schedFilter==='confirmed'?' 확정 공고가 나오면 여기에 표시돼요.':'')+'</p>';
+  return}
+ const sorted=[...items].sort((a,b)=>(a.t===b.t?0:a.t==='pub'?-1:1));
+ let html=`<p class="small"><b>기관 × 월 막대표</b> — 막대는 예상 접수 시기예요. 옆으로 밀어서 보세요. (${items.length}곳)</p>
+ <div class="gantt-wrap"><table class="gantt"><thead><tr><th class="gname">기관</th>${Array.from({length:12},(_,i)=>'<th>'+(i+1)+'월</th>').join('')}</tr></thead><tbody>
+ ${sorted.map(ganttRow).join('')}</tbody></table></div>
+ <h3>기관별 상세 (${items.length}곳)</h3>${items.map(schedItemHTML).join('')}`;
  document.getElementById('schedOut').innerHTML=html}
 function renderCertSchedule(){
  const names=['전체',...CERT_SCHEDULE.map(c=>c.cert)];
  document.getElementById('certFilters').innerHTML=names.map(n=>`<button class="chip${certFilter===n?' on':''}" onclick="certFilter='${n}';renderCertSchedule()">${n}</button>`).join('');
  document.getElementById('certSchedOut').innerHTML=CERT_SCHEDULE.filter(c=>certFilter==='전체'||c.cert===certFilter).map(c=>
-  `<div class="cert-head"><h3>🎓 ${esc(c.cert)}</h3><span class="badge b-confirmed">✅ 확정 · 공식 시행계획</span><span class="src">${esc(c.org)} · ${esc(c.note)}</span></div>
+  `<div class="cert-head"><h3>🎓 ${esc(c.cert)}</h3><span class="badge b-confirmed">✅ 확정 · 공식 시행계획</span><span class="src">${esc(c.org)} · ${esc(c.note)}${c.url?' · <a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.urlLabel||'원문 ↗')+'</a>':''}</span></div>
    <div class="tbl-wrap"><table><thead><tr><th>회차</th><th>접수</th><th>시험</th><th>발표·기타</th></tr></thead><tbody>
    ${c.rows.map(r=>`<tr><td class="year">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}
    </tbody></table></div>`).join('')}
