@@ -75,7 +75,7 @@ details[open]>summary{border-bottom:2px solid var(--gold);margin-bottom:10px}
 <div class="row"><div><label>학점 (4.5 만점)</label><input id="gpa" type="number" step="0.01" placeholder="예: 3.8"></div>
 <div><label>한능검 급수</label><select id="hankuk"><option value="">없음</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div></div>
 <label>지원 직렬</label><div class="chips" id="tracks"></div>
-<label>보유 자격증 (복수 선택)</label><div class="chips" id="certs"></div>
+<label>보유 자격증 (복수 선택)</label><p class="small">IT뿐 아니라 금융·회계·법률·사무·기술 자격증까지 골라요. 인정 여부는 수집된 공고 검증 데이터에 있는 것만 매칭돼요.</p><div class="chips" id="certs"></div>
 <label>지역인재 가점 해당 여부</label><div class="chips" id="region"></div>
 <p class="small">지역인재: 이전공공기관은 혁신도시법상 지역인재 30% 채용목표제가 적용될 수 있어요. 기관·공고마다 적용 방식이 달라 아래 분석에서는 가점 보유 사실만 표시하고, 실제 반영은 공고 원문 확인이 필요해요.</p>
 <button class="btn" onclick="analyze()">내 조건으로 분석하기</button>
@@ -106,12 +106,19 @@ details[open]>summary{border-bottom:2px solid var(--gold);margin-bottom:10px}
 <a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기</a> · <a href="../calendar/">채용일정 캘린더</a> · <a href="../docpass/">서류합격 분석</a></footer>
 <script src="data.js"></script>
 <script>
-const CERTS=["정보처리기사","정보보안기사","정보통신기사","SQLD","SQLP","ADsP","ADP","DAP","빅데이터분석기사","CISA","CISSP","CCNA","AICE","정보관리기술사","컴퓨터시스템응용기술사","정보통신기술사","한국사능력검정"];
+const CERT_GROUPS=[
+["IT·데이터",["정보처리기사","정보처리산업기사","정보보안기사","정보보안산업기사","정보통신기사","정보통신산업기사","SQLD","SQLP","ADsP","ADP","DAP","DAsP","빅데이터분석기사","CISA","CISSP","CCNA","CCNP","CCIE","AICE","리눅스마스터","네트워크관리사","정보관리기술사","컴퓨터시스템응용기술사","정보통신기술사"]],
+["금융·회계",["공인회계사","AICPA","세무사","보험계리사","CFA","FRM","CDCS","투자자산운용사","금융투자분석사","재무위험관리사","신용분석사","여신심사역","외환전문역","펀드투자권유자문인력","증권투자권유자문인력","파생상품투자권유자문인력","재경관리사","전산세무","전산회계","회계관리","손해사정사"]],
+["법률·전문",["변호사","변리사","노무사","감정평가사","법무사"]],
+["사무·공통",["한국사능력검정","컴퓨터활용능력1급","컴퓨터활용능력2급","워드프로세서","MOS","GTQ","KBS한국어능력시험"]],
+["기술·기타 공기업",["전기기사","전기공사기사","일반기계기사","토목기사","건축기사","소방설비기사","산업안전기사","대기환경기사","화학분석기사","에너지관리기사","가스기사","승강기기사"]]];
+const CERTS=CERT_GROUPS.flatMap(g=>g[1]);
+const CERT_ALIAS={"공인회계사":["공인회계사","회계사(KICPA)","KICPA"],"한국사능력검정":["한국사"]};
 const TRACKS=["IT·전산·디지털","금융·경영","경제","법률","통계·데이터","기타"];
 const REGIONS=["해당 없음","수도권 외 지역인재","이전지역 지역인재"];
 let selCerts=new Set(),selTrack="IT·전산·디지털",selRegion="해당 없음";
 function chips(id,arr,fn){document.getElementById(id).innerHTML=arr.map(x=>`<button class="chip" data-v="${x}" onclick="${fn}(this)">${x}</button>`).join('')}
-chips('certs',CERTS,'toggleCert');chips('tracks',TRACKS,'pickTrack');chips('region',REGIONS,'pickRegion');
+document.getElementById('certs').innerHTML=CERT_GROUPS.map(g=>`<div style="width:100%;font-weight:700;margin:8px 0 2px">${g[0]}</div>`+g[1].map(x=>`<button class="chip" data-v="${x}" onclick="toggleCert(this)">${x}</button>`).join('')).join('');chips('tracks',TRACKS,'pickTrack');chips('region',REGIONS,'pickRegion');
 document.querySelector('#tracks .chip').classList.add('on');document.querySelector('#region .chip').classList.add('on');
 function toggleCert(el){el.classList.toggle('on');el.classList.contains('on')?selCerts.add(el.dataset.v):selCerts.delete(el.dataset.v)}
 function pickTrack(el){document.querySelectorAll('#tracks .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');selTrack=el.dataset.v}
@@ -137,7 +144,7 @@ const DOC={
 "한국거래소":{type:"score",note:"토익 800/900 구간 반영. 서류 합격률 미공개.",toeic:800},
 "한국예탁결제원":{type:"score",note:"서류 합격률·경쟁률 미공개. IT 인원 5→13명 증가."}};
 function matchedCerts(org){const v=DATA[org].verified;if(!v)return[];const txt=(v.자격증||[]).map(c=>c.자격증명+' '+c.가점).join(' ');
-return [...selCerts].filter(c=>txt.includes(c.replace('한국사능력검정','한국사')))}
+return [...selCerts].filter(c=>(CERT_ALIAS[c]||[c]).some(a=>txt.includes(a)))}
 function prob(org,toeic,gpa,hankuk){
  const d=DOC[org];if(!d)return null;
  if(d.type==='none')return{pct:null,label:'서류 없음',basis:d.note};
