@@ -522,7 +522,8 @@ function diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic){
  if(fit&&fit.length){const docCls=x=>DOC[x.o]?.type==='none'?'서류전형 없음':DOC[x.o]?.type==='pass'?'적부심사':x.r.pct==null?'서류확률 미공개':'서류 약 '+x.r.pct+'%';
   const finCls=x=>{const r=latestRatio(x.o);if(!r)return '최종경쟁 미공개';const src=ratioSrc(x.o,r.y);const mark=ratioMark(src);if(src.den&&src.den<5)return '최종경쟁 '+src.den+'명 선발에 '+(src.att||Math.round(r.v*src.den))+'명 응시'+mark+' (표본 작음, 근거 C · '+(src.yl||r.y+'년')+')';return '최종경쟁 '+r.v+':1'+mark+' '+(r.v>=80?'치열':r.v>=40?'보통':'상대적으로 낮음')+'('+(src.yl||r.y+'년')+(mark?', ※는 집계 범위 다름·잠정이라 참고만':'')+')'};
   const both=x=>{const r=latestRatio(x.o);const docOk=DOC[x.o]?.type==='pass'||DOC[x.o]?.type==='none'||(x.r.pct!=null&&x.r.pct>=40);return docOk&&r&&r.v<40?' · 두 축 모두 무난해 안정 후보':''};
-  bundle='<p class="small" style="font-size:16px"><b>추천 지원 묶음 (서류 난이도 / 최종 경쟁 두 축):</b><br>'+fit.map(x=>esc(x.o)+' — '+docCls(x)+' / '+finCls(x)+both(x)).join('<br>')+' <span class="ev ev-c">근거 C</span> 서류가 쉬워도 최종 경쟁이 치열하면 안정이 아니에요. 확률·구분 기준은 임의 가정입니다.</p>';
+  const tier=x=>{const r=latestRatio(x.o);if((x.tr.seats&&x.tr.seats<=3)||(r&&r.v>=100))return '도전';const docOk=DOC[x.o]?.type==='pass'||DOC[x.o]?.type==='none'||(x.r.pct!=null&&x.r.pct>=40);return docOk&&r&&r.v<60?'안정':'적정'};
+  bundle='<p class="small" style="font-size:16px"><b>추천 지원 묶음 (안정/적정/도전 구분은 임의 기준 · 근거 C):</b><br>'+fit.map(x=>'['+tier(x)+'] '+esc(x.o)+' — '+docCls(x)+' / '+finCls(x)+both(x)).join('<br>')+' <span class="ev ev-c">근거 C</span> 서류가 쉬워도 최종 경쟁이 치열하면 안정이 아니에요. 확률·구분 기준은 임의 가정입니다.</p>';
   try{const byDate={};fit.forEach(x=>{const sc=SCHEDULE.find(d=>d.n===x.o);const m=String(sc?.exam||'').match(/(\d{1,2})\.(\d{1,2})/g);(m||[]).forEach(dt=>{(byDate[dt]=byDate[dt]||[]).push(x.o)})});
    const overlaps=Object.entries(byDate).filter(([,v])=>new Set(v).size>1);
    if(overlaps.length)bundle+=overlaps.map(([dt,v])=>{const orgs=[...new Set(v)];
@@ -533,8 +534,11 @@ function diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic){
  const strong=[],weak=[],risk=[];
  if(toeic>=800)strong.push(['토익 '+toeic+'로 영어 기준 있는 기관 대부분 충족','A']);if(hankukState==='grade'&&hankuk<=2)strong.push(['한능검 '+hankuk+'급으로 캠코 자격·가점 충족','A']);
  const certOrgs2=Object.keys(DOC).filter(o=>docMatchedCount(o)>0);if(certOrgs2.length)strong.push(['자격증이 서류에 반영되는 곳 '+certOrgs2.length+'곳','A']);
- if(!toeic)weak.push(['토익 미입력이라 영어 기준 기관 판정 불가','A']);else if(toeic<800)weak.push(['토익 '+toeic+'는 거래소 800 구간 미달','A']);
- if(hankukState!=='grade')weak.push(['한능검 없음/미입력 — 캠코 지원자격부터 확인','A']);weak.push([gpa?'학점 반영 배점은 데이터가 없어 진단 근거 약함':'학점 미입력 — 입력하면 보정 추정에 반영되지만 기관별 배점 데이터는 없음','C']);
+ if(!toeic)weak.push(['토익 미입력이라 영어 기준 기관 판정 불가','A']);else if(toeic<800)weak.push(['토익 '+toeic+'는 거래소 800 구간 미달','A']);else if(toeic<900)weak.push(['토익 '+toeic+'는 거래소 900 구간 미달 (800 구간까지만 충족)','A']);
+ if(opic&&opic!=='none')weak.push(['말하기 성적이 오픽뿐 — 거래소 우대는 토익스피킹 기준이라 인정 미확인, 수출입은행은 TOEIC S&W 필수','C']);
+ try{if(isITTrack()&&!selCerts.has('정보보안기사'))weak.push(['정보보안 계열 자격증 없음 — 다음 자격증 이득 1순위와 연결해 보세요','A'])}catch(e){}
+ if(hankukState!=='grade')weak.push(['한능검 없음/미입력 — 캠코 지원자격부터 확인','A']);
+ if(!gpa)weak.push(['학점 미입력 — 입력하면 보정 추정에 반영돼요','C']);
  if(fit&&fit.length){const hot=fit.filter(x=>{const r=latestRatio(x.o);return r&&r.v>=80&&!(ratioSrc(x.o,r.y).den&&ratioSrc(x.o,r.y).den<5)});if(hot.length)risk.push(['추천 묶음 중 '+hot.map(x=>x.o+(ratioSrc(x.o,latestRatio(x.o).y).scope?' ※(집계 범위 다름)':'')).join('·')+'는 최종 경쟁 80:1 이상으로 치열 — 서류 통과만 보고 안정으로 착각 금지','B'])}
  risk.push(['2027 공고 시기는 전부 전년 패턴 추정이라 일정이 바뀔 수 있음','B']);
  const line=(label,arr)=>'<b>'+label+':</b> '+(arr.length?arr.map(x=>esc(x[0])+' <span class="ev ev-'+x[1].toLowerCase()+'">근거 '+x[1]+'</span>').join(' · '):'아직 뚜렷한 데이터 없음');
@@ -548,15 +552,26 @@ function nextCertHtml(){
  return '<div class="card"><h2>다음 자격증 하나를 따면 어디서 이득인가</h2><p class="small">이미 보유한 자격증은 빼고, 반영 상한(최고 1개 등)과 최고 가점률이 실제로 늘어나는 곳만 셉니다.</p>'+main.slice(0,5).map(g=>'<p class="small" style="font-size:16px"><b>'+esc(g.c)+'</b> — '+g.det.length+'곳 이득: '+g.det.join(' · ')+'</p>').join('')
  +(pro.length?'<details><summary>참고: 경력·전문 자격증 (신입 응시 어려움)</summary>'+pro.slice(0,5).map(g=>'<p class="small"><b>'+esc(g.c)+'</b> — '+g.det.length+'곳: '+g.det.join(' · ')+'</p>').join('')+'<p class="small">기술사는 실무 경력이 있어야 응시할 수 있고, 회계사·변호사 등은 IT 직렬과 무관해 기본 추천에서 뺐어요.</p></details>':'')
  +'<p class="small">시험 접수 일정은 <a href="#" onclick="show(\'schedule\');return false">채용·자격증 일정 탭</a>에서 확인하세요. <span class="ev ev-a">근거 A</span> 공고 인정 목록 기준 계산입니다.</p></div>'}
+function nextExamInfo(sc){const now=new Date();now.setHours(0,0,0,0);
+ const dates=String(sc?.exam||'').match(/\d{1,2}\.\d{1,2}/g)||[];let best=null;
+ dates.forEach(dt=>{const [mo,da]=dt.split('.').map(Number);
+  [now.getFullYear(),now.getFullYear()+1].forEach(y=>{let t=new Date(y,mo-1,da);
+   if(t.getDay()===0)t.setDate(t.getDate()-1); // 전년 같은 날짜가 일요일이면 토요일로
+   if(t>=now&&(!best||t<best.date))best={date:t,md:dt,half:mo<=6?'상반기':'하반기'}})});
+ return best}
 function weeklyHtml(missing,fitTop,nextCert,fit){
  const items=[];
- let overlapWith=null,overlapDate=null;
+ let overlapWith=null,overlapDate=null,laterOverlap=null;
  try{const byDate={};(fit||[]).forEach(x=>{const sc=SCHEDULE.find(d=>d.n===x.o);(String(sc?.exam||'').match(/\d{1,2}\.\d{1,2}/g)||[]).forEach(dt=>{(byDate[dt]=byDate[dt]||[]).push(x.o)})});
-  for(const [dt,v] of Object.entries(byDate)){const u=[...new Set(v)];if(fitTop&&u.includes(fitTop.o)&&u.length>1){overlapDate=dt;overlapWith=u.filter(o=>o!==fitTop.o);break}}}catch(e){}
+  const topNext=fitTop?nextExamInfo(SCHEDULE.find(d=>d.n===fitTop.o)):null;
+  for(const [dt,v] of Object.entries(byDate)){const u=[...new Set(v)];if(fitTop&&u.includes(fitTop.o)&&u.length>1){
+   if(topNext&&dt===topNext.md){overlapDate=dt;overlapWith=u.filter(o=>o!==fitTop.o)}
+   else if(!laterOverlap)laterOverlap=dt+' '+u.join(' vs ')}}}catch(e){}
  if(missing.length)items.push('비어 있는 '+missing.join('·')+' 입력/확인해 진단 정확도 올리기');
  if(fitTop){const ex=latestDetail(fitTop.o,'필기 과목');const sc=SCHEDULE.find(d=>d.n===fitTop.o);
   let dl='';try{const m=String(sc?.exam||'').match(/(\d{1,2})\.(\d{1,2})/);if(m){const now=new Date();let t=new Date(now.getFullYear(),+m[1]-1,+m[2]);if(t<now)t=new Date(now.getFullYear()+1,+m[1]-1,+m[2]);dl=' 전년 필기일 기준 다음 필기까지 약 D-'+Math.round((t-now)/86400000)+' (근거 B·전년 패턴).'}}catch(e){}
   items.push(overlapWith?overlapDate+' 필기 겹침 결정 전까지는 '+fitTop.o+'·'+overlapWith.join('·')+' 공통인 NCS(의사소통·수리·문제해결)부터 — 기관별 전공은 결정 후 (근거 C). 그다음 추천 1위 '+fitTop.o+' 필기':'추천 1위 '+fitTop.o+' 필기부터'+(sc?' — 예상 공고 '+sc.when+' (근거 B)':'')+'.'+dl+' 시작 순서 제안(근거 C): 전공 과목 개념 → 기출 키워드 → NCS 시간 재고 풀기.'+(ex?'<details><summary>필기 과목 원문 보기</summary>'+esc(String(ex.content).slice(0,300))+' ('+esc(ex.yearLabel||ex.year||'')+' '+esc(ex.track||'')+' '+esc(ex.item)+', 출처 '+esc(ex.source||'미표기')+')</details>':' 기업별 준비에서 필기 과목 확인'))}
+ if(laterOverlap&&!overlapWith)items.push('나중 회차 필기 겹침('+laterOverlap+')은 그 회차 공고 때 결정하면 돼요 — 지금 다음 회차 준비(전공 포함)를 미루지 마세요 (근거 B·전년 일정)');
  if(nextCert){let when='';try{const cs=CERT_SCHEDULE.find(c=>nextCert.startsWith(c.cert)||c.cert.startsWith(nextCert));if(cs){const today=new Date();today.setHours(0,0,0,0);for(const r of cs.rows){const p=parseCertApply(r[1]);if(p&&p.start>=today){when=' — '+r[0]+' '+r[1]+' (접수 시작 D-'+Math.round((p.start-today)/86400000)+')';break}}}}catch(e){}
   items.push('다음 자격증 후보 '+nextCert+' 접수 결정'+when)}
  try{const byDate={};(fit||[]).forEach(x=>{const sc=SCHEDULE.find(d=>d.n===x.o);(String(sc?.exam||'').match(/\d{1,2}\.\d{1,2}/g)||[]).forEach(dt=>{(byDate[dt]=byDate[dt]||[]).push(x.o)})});
@@ -572,26 +587,28 @@ function timelineHtml(fit){
  const fmt=d=>(d.getMonth()+1)+'/'+d.getDate();
  const rows=orgs.map(x=>{
   const sc=SCHEDULE.find(d=>d.n===x.o);
-  const m=String(sc?.exam||'').match(/(\d{1,2})\.(\d{1,2})/);
-  if(!sc||!m)return '<p class="small" style="font-size:16px"><b>'+esc(x.o)+'</b> — 예상 접수 '+esc(sc?.when||'미확인')+'. 전년 필기일 날짜 데이터가 없어 역산 타임라인을 만들 수 없어요. <span class="ev ev-c">근거 C · 데이터 부족</span></p>';
-  let exam=new Date(now.getFullYear(),+m[1]-1,+m[2]); if(exam<now)exam=new Date(now.getFullYear()+1,+m[1]-1,+m[2]);
-  const dday=Math.round((exam-now)/86400000);
-  const mile=[[90,'전공 개념 1회독 끝내기 + NCS 매일 소량 시작'],[60,'기출 키워드·유형 정리 (NCS 소량 병행)'],[30,'NCS 실전 모의·오답 정리'],[14,'실전 모의·약점 보완'],[0,'필기(전년 같은 주말 ±1주 예상)']];
+  const nx=nextExamInfo(sc);
+  if(!sc||!nx)return '<p class="small" style="font-size:16px"><b>'+esc(x.o)+'</b> — 예상 접수 '+esc(sc?.when||'미확인')+'. 전년 필기일 날짜 데이터가 없어 정확한 역산은 못 해요. 접수 시기로 보면 필기는 접수 뒤 약 1~2개월로 추정되니, 공고가 뜨면 그 날짜로 다시 계산하세요. <span class="ev ev-c">근거 C · 데이터 부족</span></p>';
+  const exam=nx.date, dday=Math.round((exam-now)/86400000);
+  const mile=[[90,'전공 개념 1회독 끝내기 + NCS 매일 소량 시작'],[60,'기출 키워드·유형 정리 (NCS 소량 병행)'],[30,'NCS 실전 모의·오답 정리'],[14,'실전 모의·약점 보완'],[0,'필기 (전년 같은 주 같은 요일 ±1주 예상)']];
   const steps=mile.map(([d,label])=>{const t=new Date(exam);t.setDate(t.getDate()-d);
-   const state=t<now?'이미 지난 단계 — 지금부터 압축해서 따라잡기':(d===0?'':'D-'+Math.round((t-now)/86400000)+'까지 ');
-   return fmt(t)+' '+label+(state?' ('+state.trim()+')':'')}).join(' → ');
-  return '<p class="small" style="font-size:16px"><b>'+esc(x.o)+'</b> — 예상 접수 '+esc(sc.when)+' · 전년 필기일 패턴 기준 다음 필기 약 '+fmt(exam)+' ±1주 (D-'+dday+')<br>공고가 뜨면 접수 마감 전 약 2주 자소서 구간 먼저 확보 → '+steps+' → 필기 다음 날부터 기업별 준비 탭의 면접 질문 데이터로 면접 준비 연결</p>'}).join('');
- return '<div class="card"><h2>필기일에서 거꾸로 짠 준비 타임라인 (추천 상위 3곳)</h2>'+rows+'<p class="small"><span class="ev ev-b">근거 B</span> 접수·필기 시기는 전년 패턴 추정이라 실제 공고와 다를 수 있어요. <span class="ev ev-c">근거 C</span> D-90·60·30·14 단계 나누기는 임의 가정이고, 공부량은 데이터가 없어 제시하지 않아요. 공고가 뜨면 실제 필기일로 다시 계산하세요.</p></div>'}
-
+   const left=Math.round((t-now)/86400000);
+   const state=t<now?'이미 지난 단계 — 지금부터 압축해서 따라잡기':(d===0?'':'오늘부터 '+left+'일 뒤까지');
+   return '<li>'+fmt(t)+'까지 · '+label+(state?' ('+state+')':'')+'</li>'}).join('');
+  const far=dday>150?'<br>필기까지 기간이 길어요. 첫 단계 전까지는 공통 과목(NCS·전공 개념)만 가볍게 유지하고, 자격증·어학 같은 다른 준비와 병행하세요 (근거 C).':'';
+  return '<div class="small" style="font-size:16px;margin:10px 0"><b>'+esc(x.o)+'</b> ('+nx.half+' 회차 기준) — 예상 접수 '+esc(sc.when)+' · 전년 필기일 패턴 기준 다음 필기 약 '+fmt(exam)+' ±1주 (오늘부터 '+dday+'일)<br>공고가 뜨면 접수 마감 전 약 2주 자소서 구간을 먼저 확보하세요 (기출 단계와 겹칠 수 있어요).<ul style="margin:6px 0;padding-left:20px">'+steps+'</ul>필기 다음 날부터 기업별 준비 탭의 면접 질문 데이터로 면접 준비를 연결하세요.'+far+'</div>'}).join('');
+ return '<div class="card"><h2>필기일에서 거꾸로 짠 준비 타임라인 (추천 상위 3곳)</h2>'+rows+'<p class="small"><span class="ev ev-b">근거 B</span> 접수·필기 시기는 전년 패턴 추정이라 실제 공고와 다를 수 있어요. 경쟁률 수치는 회차가 다를 수 있으니 진단 카드의 회차 표기를 같이 보세요. <span class="ev ev-c">근거 C</span> D-90·60·30·14 단계 나누기는 임의 가정이고, 공부량은 데이터가 없어 제시하지 않아요. 공고가 뜨면 실제 필기일로 다시 계산하세요.</p></div>'}
 function unknownHtml(fit){
- const items=[
-  ['한국거래소 오픽 인정 여부','오픽만으로 말하기 우대(토익스피킹 AL/IH 기준)를 받을 수 있는지 확인되면 거래소 서류 판정이 바뀔 수 있어요','다음 공고 원문의 어학 우대 항목 확인, 없으면 거래소 채용 문의'],
-  ['한국수출입은행 TOEIC S&W 기준등급','1차 면접 필수인데 기준등급이 공고에 없어, 등급을 알면 지금 응시해야 하는지 정할 수 있어요','다음 공고 원문 확인, 없으면 수출입은행 채용 문의'],
-  ['기관별 학점 반영 배점','학점이 서류 점수에서 차지하는 비중을 알면 확률 보정(지금은 ±10% 임의 가정)이 실제에 가까워져요','기관별 공고 원문의 서류 평가 항목 확인'],
-  ['미공개 기관 자격증 인정 상한','인정 목록·상한이 미공개라 반영 개수를 셀 수 없는 기관은 추천 순위가 바뀔 수 있어요','다음 공고 원문의 자격증 가점 표 확인']];
  const fitNames=(fit||[]).map(x=>x.o);
- return '<div class="card"><h2>확인하면 판단이 바뀌는 미확인 정보</h2><p class="small">근거 C(추정·미확인) 중에서도 추천 결과를 실제로 바꿀 수 있는 것만 골랐어요.'+(fitNames.length?' 지금 추천 묶음: '+fitNames.map(esc).join('·')+'.':'')+'</p>'+items.map(i=>'<p class="small" style="font-size:16px"><b>'+esc(i[0])+'</b> — '+esc(i[1])+'. <span class="src">확인 방법: '+esc(i[2])+'</span> <span class="ev ev-c">근거 C · 미확인</span></p>').join('')+'<p class="small">확인한 내용은 <a href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">카페 질문게시판</a>에 공유하면 다른 준비생에게도 도움이 돼요.</p></div>'}
-
+ const items=[];
+ if(fitNames.includes('한국조폐공사'))items.push(['한국조폐공사 전년 필기일','필기일 날짜가 없어 역산 타임라인을 못 만들어요. 날짜를 알면 준비 일정이 구체화돼요','조폐공사 채용 공고·알리오 공시에서 필기일 확인']);
+ if(fitNames.includes('신용보증재단중앙회'))items.push(['신용보증재단중앙회 접수 시기 변동','회차마다 접수 월과 분야가 바뀌어 다음 전산 공고 시기를 알 수 없어요','중앙회 채용 공고 수시 확인']);
+ if(fitNames.includes('IBK기업은행'))items.push(['IBK기업은행 상반기 디지털 경쟁률','지금 표시된 106.6:1은 하반기 수치라 상반기 회차 판단에 그대로 쓰면 안 돼요','알리오 공시에서 상반기 디지털 분야 수치 확인']);
+ if(fitNames.includes('한국거래소'))items.push(['한국거래소 오픽 인정 여부','오픽만으로 말하기 우대(토익스피킹 AL/IH 기준)를 받을 수 있는지 확인되면 거래소 서류 판정이 바뀔 수 있어요','다음 공고 원문의 어학 우대 항목 확인, 없으면 거래소 채용 문의']);
+ if(fitNames.includes('한국수출입은행'))items.push(['한국수출입은행 TOEIC S&W 기준등급','1차 면접 필수인데 기준등급이 공고에 없어, 등급을 알면 지금 응시해야 하는지 정할 수 있어요','다음 공고 원문 확인, 없으면 수출입은행 채용 문의']);
+ items.push(['기관별 학점 반영 배점','학점이 서류 점수에서 차지하는 비중을 알면 확률 보정(지금은 ±10% 임의 가정)이 실제에 가까워져요','기관별 공고 원문의 서류 평가 항목 확인']);
+ items.push(['미공개 기관 자격증 인정 상한','인정 목록·상한이 미공개라 반영 개수를 셀 수 없는 기관은 추천 순위가 바뀔 수 있어요','다음 공고 원문의 자격증 가점 표 확인']);
+ return '<div class="card"><h2>확인하면 판단이 바뀌는 미확인 정보</h2><p class="small">추천 묶음 기관과 관련된 것부터 보여줘요.'+(fitNames.length?' 지금 추천 묶음: '+fitNames.map(esc).join('·')+'.':'')+'</p>'+items.map(i=>'<p class="small" style="font-size:16px"><b>'+esc(i[0])+'</b> — '+esc(i[1])+'. <span class="src">확인 방법: '+esc(i[2])+'</span> <span class="ev ev-c">근거 C · 미확인</span></p>').join('')+'<p class="small">확인한 내용은 <a href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">카페 질문게시판</a>에 공유하면 다른 준비생에게도 도움이 돼요.</p></div>'}
 function analyze(goDoc=true){
  const toeic=+document.getElementById('toeic').value||null,gpa=+document.getElementById('gpa').value||null;
  const hankukRaw=document.getElementById('hankuk').value,opic=document.getElementById('opic').value;
@@ -620,7 +637,8 @@ function analyze(goDoc=true){
  // 추천 점수를 요약보다 먼저 계산해 "지금 할 일"에 추천 1위를 쓴다 (인정 자격증 개수는 한능검 제외)
  const burden=x=>DOC[x.o]?.type==='none'?0:DOC[x.o]?.type==='pass'?1:2;
  const high=[...results].filter(x=>!x.r.ineligible&&(x.r.pct!=null||DOC[x.o]?.type==='none')).sort((a,b)=>burden(a)-burden(b)||((b.r.pct??0)-(a.r.pct??0))).slice(0,5);
- const fitScore=x=>(x.r.ineligible?-1000:0)+effCertCount(x.o,x.m.length)*30+(x.tr.found?25:0)+Math.min(x.tr.seats,50)*0.4+(x.r.pct!=null?Math.min(x.r.pct,60)*0.5:0);
+ const fitScore=x=>{const r=latestRatio(x.o);const ratioPen=r?Math.min(r.v,150)*0.15:10;const smallPen=(x.tr.seats&&x.tr.seats<=3)?15:0;
+  return (x.r.ineligible?-1000:0)+effCertCount(x.o,x.m.length)*30+(x.tr.found?25:0)+Math.min(x.tr.seats,50)*0.4+(x.r.pct!=null?Math.min(x.r.pct,60)*0.5:0)-ratioPen-smallPen};
  const fit=[...results].filter(x=>!x.r.ineligible).sort((a,b)=>fitScore(b)-fitScore(a)).slice(0,5);
  const summary3=[
   top?`서류 통과가 가장 쉬운 곳은 <b>${top.o}</b> — ${DOC[top.o]?.type==='pass'?'적부심사라 스펙보다 자격 충족이 중요해요':'추정 서류합격 확률 약 '+top.r.pct+'%예요'}. ${finalRatioShort(top.o)?finalRatioShort(top.o)+'예요. ':''}서류가 쉽다고 최종 합격이 쉬운 건 아니니 경쟁률도 같이 보세요.`:'확률을 계산할 수 있는 기관이 없어요.',
@@ -1272,4 +1290,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-22-fix32';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-22-fix35';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
