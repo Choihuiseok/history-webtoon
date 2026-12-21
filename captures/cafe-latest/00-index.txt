@@ -1,24 +1,24 @@
-네이버 카페 금융 AI·전산직 준비 코알라 전 페이지 캡처 2026-12-21 16:05-16:25 KST
+네이버 카페 금융 AI·전산직 준비 코알라 전 페이지 캡처 2026-12-21 18:06-18:28 KST
 f1 home: 01-home-1.jpg 01-home-2.jpg 01-home-3.jpg
 f2 cafe-about: 02-cafe-about-1.jpg 02-cafe-about-2.jpg 02-cafe-about-3.jpg
 f3 all-posts-p1: 03-all-posts-p1-1.jpg 03-all-posts-p1-2.jpg
 f4 all-posts-p2: 04-all-posts-p2-1.jpg 04-all-posts-p2-2.jpg
 f5 all-posts-p3: 05-all-posts-p3-1.jpg 05-all-posts-p3-2.jpg
 f6 board-notice: 06-board-notice-1.jpg
-f7 board-question: 07-board-question-1.jpg 07-board-question-2.jpg
-f8 board-company-p1: 08-board-company-p1-1.jpg 08-board-company-p1-2.jpg
-f9 board-company-p2: 09-board-company-p2-1.jpg 09-board-company-p2-2.jpg
-f10 board-cert: 10-board-cert-1.jpg
-f11 board-schedule: 11-board-schedule-1.jpg
-f12 board-english: 12-board-english-1.jpg
+f7 board-company-p1: 07-board-company-p1-1.jpg 07-board-company-p1-2.jpg
+f8 board-company-p2: 08-board-company-p2-1.jpg 08-board-company-p2-2.jpg
+f9 board-cert: 09-board-cert-1.jpg
+f10 board-schedule: 10-board-schedule-1.jpg
+f11 board-english: 11-board-english-1.jpg
+f12 board-question: 12-board-question-1.jpg 12-board-question-2.jpg
 f13 board-free: 13-board-free-1.jpg
-f14 top-comments: 14-top-comments-1.jpg
-f15 top-likes: 15-top-likes-1.jpg
-f16 popular: 16-popular-1.jpg
+f14 popular: 14-popular-1.jpg
+f15 top-comments: 15-top-comments-1.jpg
+f16 top-likes: 16-top-likes-1.jpg
 f17 calendar-202612-view: 17-calendar-202612-view-1.jpg 17-calendar-202612-view-2.jpg
 f18 calendar-202612-list: 18-calendar-202612-list-1.jpg
-f19 calendar-202701-list: 19-calendar-202701-list-1.jpg
-f20 calendar-202701-view: 20-calendar-202701-view-1.jpg 20-calendar-202701-view-2.jpg
+f19 calendar-202701-view: 19-calendar-202701-view-1.jpg 19-calendar-202701-view-2.jpg
+f20 calendar-202701-list: 20-calendar-202701-list-1.jpg
 f21 post01: 21-post01-1.jpg 21-post01-2.jpg 21-post01-3.jpg 21-post01-4.jpg
 f22 post02: 22-post02-1.jpg 22-post02-2.jpg 22-post02-3.jpg
 f23 post03: 23-post03-1.jpg 23-post03-2.jpg 23-post03-3.jpg 23-post03-4.jpg 23-post03-5.jpg
