@@ -576,11 +576,11 @@ function timelineHtml(fit){
   if(!sc||!m)return '<p class="small" style="font-size:16px"><b>'+esc(x.o)+'</b> — 예상 접수 '+esc(sc?.when||'미확인')+'. 전년 필기일 날짜 데이터가 없어 역산 타임라인을 만들 수 없어요. <span class="ev ev-c">근거 C · 데이터 부족</span></p>';
   let exam=new Date(now.getFullYear(),+m[1]-1,+m[2]); if(exam<now)exam=new Date(now.getFullYear()+1,+m[1]-1,+m[2]);
   const dday=Math.round((exam-now)/86400000);
-  const mile=[[90,'전공 개념 1회독 끝내기'],[60,'기출 키워드·유형 정리'],[30,'NCS 시간 재고 풀기·오답 정리'],[14,'실전 모의·약점 보완'],[0,'필기(전년 패턴 예상일)']];
+  const mile=[[90,'전공 개념 1회독 끝내기 + NCS 매일 소량 시작'],[60,'기출 키워드·유형 정리 (NCS 소량 병행)'],[30,'NCS 실전 모의·오답 정리'],[14,'실전 모의·약점 보완'],[0,'필기(전년 같은 주말 ±1주 예상)']];
   const steps=mile.map(([d,label])=>{const t=new Date(exam);t.setDate(t.getDate()-d);
    const state=t<now?'이미 지난 단계 — 지금부터 압축해서 따라잡기':(d===0?'':'D-'+Math.round((t-now)/86400000)+'까지 ');
    return fmt(t)+' '+label+(state?' ('+state.trim()+')':'')}).join(' → ');
-  return '<p class="small" style="font-size:16px"><b>'+esc(x.o)+'</b> — 예상 접수 '+esc(sc.when)+' · 전년 필기일 패턴 기준 다음 필기 약 '+fmt(exam)+' (D-'+dday+')<br>'+steps+'</p>'}).join('');
+  return '<p class="small" style="font-size:16px"><b>'+esc(x.o)+'</b> — 예상 접수 '+esc(sc.when)+' · 전년 필기일 패턴 기준 다음 필기 약 '+fmt(exam)+' ±1주 (D-'+dday+')<br>공고가 뜨면 접수 마감 전 약 2주 자소서 구간 먼저 확보 → '+steps+' → 필기 다음 날부터 기업별 준비 탭의 면접 질문 데이터로 면접 준비 연결</p>'}).join('');
  return '<div class="card"><h2>필기일에서 거꾸로 짠 준비 타임라인 (추천 상위 3곳)</h2>'+rows+'<p class="small"><span class="ev ev-b">근거 B</span> 접수·필기 시기는 전년 패턴 추정이라 실제 공고와 다를 수 있어요. <span class="ev ev-c">근거 C</span> D-90·60·30·14 단계 나누기는 임의 가정이고, 공부량은 데이터가 없어 제시하지 않아요. 공고가 뜨면 실제 필기일로 다시 계산하세요.</p></div>'}
 
 function unknownHtml(fit){
