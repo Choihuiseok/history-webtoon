@@ -514,7 +514,7 @@ function diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic){
  rows.push(['말하기 '+(opic&&opic!=='none'?opic:'미입력/없음'),(opic&&opic!=='none'?'한국거래소 말하기 우대는 토익스피킹 AL/IH 구간 기준이라 오픽 인정 여부는 미확인':'한국거래소 말하기 우대는 토익스피킹 AL/IH 구간 기준')+' · 한국수출입은행은 TOEIC S&W 필수라 오픽으로 대체되는지 공고에 없음','C']);
  if(hankukState==='grade')rows.push(['한능검 '+hankuk+'급',hankuk<=2?'캠코 지원자격 충족'+(hankuk===1?' · IBK 필기 3% 구간':'')+' · 신보 서류 2%·산은 우대 해당':'캠코 지원자격 미충족(2급 이상 필수)','A']);
  else rows.push(['한능검','미입력/없음 — 캠코는 2급 이상 필수라 지원 가능 여부부터 확인','A']);
- rows.push(['학점 '+(gpa||'미입력'),'기관별 학점 반영 여부·배점 데이터가 아직 없어 진단 근거 약함 — 확률 보정(±10%)도 임의 가정','C']);
+ rows.push(['학점 '+(gpa||'미입력'),gpa?'기관별 학점 반영 여부·배점 데이터가 아직 없어 진단 근거 약함 — 확률 보정(±10%)도 임의 가정':'학점을 입력하지 않아 학점 보정(±10% 임의 가정)을 적용하지 않았어요. 입력해도 기관별 배점 데이터가 없어 진단 근거는 약해요','C']);
  const certOrgs=Object.keys(DOC).filter(o=>docMatchedCount(o)>0);
  rows.push(['자격증 서류 반영',isITTrack()?(certOrgs.length?certOrgs.length+'곳에서 서류 반영: '+certOrgs.join('·'):'서류에 반영되는 자격증 없음'):'IT 직렬만 판정 가능','A']);
  // 추천 상위 자동 묶음 (상향/적정/안정) + 전년 필기일 겹침
@@ -534,7 +534,7 @@ function diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic){
  if(toeic>=800)strong.push(['토익 '+toeic+'로 영어 기준 있는 기관 대부분 충족','A']);if(hankukState==='grade'&&hankuk<=2)strong.push(['한능검 '+hankuk+'급으로 캠코 자격·가점 충족','A']);
  const certOrgs2=Object.keys(DOC).filter(o=>docMatchedCount(o)>0);if(certOrgs2.length)strong.push(['자격증이 서류에 반영되는 곳 '+certOrgs2.length+'곳','A']);
  if(!toeic)weak.push(['토익 미입력이라 영어 기준 기관 판정 불가','A']);else if(toeic<800)weak.push(['토익 '+toeic+'는 거래소 800 구간 미달','A']);
- if(hankukState!=='grade')weak.push(['한능검 없음/미입력 — 캠코 지원자격부터 확인','A']);weak.push(['학점 반영 배점은 데이터가 없어 진단 근거 약함','C']);
+ if(hankukState!=='grade')weak.push(['한능검 없음/미입력 — 캠코 지원자격부터 확인','A']);weak.push([gpa?'학점 반영 배점은 데이터가 없어 진단 근거 약함':'학점 미입력 — 입력하면 보정 추정에 반영되지만 기관별 배점 데이터는 없음','C']);
  if(fit&&fit.length){const hot=fit.filter(x=>{const r=latestRatio(x.o);return r&&r.v>=80&&!(ratioSrc(x.o,r.y).den&&ratioSrc(x.o,r.y).den<5)});if(hot.length)risk.push(['추천 묶음 중 '+hot.map(x=>x.o+(ratioSrc(x.o,latestRatio(x.o).y).scope?' ※(집계 범위 다름)':'')).join('·')+'는 최종 경쟁 80:1 이상으로 치열 — 서류 통과만 보고 안정으로 착각 금지','B'])}
  risk.push(['2027 공고 시기는 전부 전년 패턴 추정이라 일정이 바뀔 수 있음','B']);
  const line=(label,arr)=>'<b>'+label+':</b> '+(arr.length?arr.map(x=>esc(x[0])+' <span class="ev ev-'+x[1].toLowerCase()+'">근거 '+x[1]+'</span>').join(' · '):'아직 뚜렷한 데이터 없음');
@@ -564,6 +564,15 @@ function weeklyHtml(missing,fitTop,nextCert,fit){
  if(ov.length)items.push('전년 필기일 겹침 결정하기: '+ov.map(([dt,v])=>dt+' '+[...new Set(v)].join(' vs ')).join(' / ')+' — 진단 카드의 비교표 보고 하나 고르기 (근거 B·전년 일정)')}catch(e){}
  if(fitTop){const es=latestDetail(fitTop.o,'자소서 문항');items.push(overlapWith?'자소서는 '+fitTop.o+'·'+overlapWith.join('·')+' 문항을 나란히 보고 겹치는 주제(지원 동기·강점과 성과·IT 역량)부터 쓰기 (근거 B) — 한쪽만 먼저 쓰지 마세요':es?'추천 1위 '+fitTop.o+' 자소서 문항('+ (es.yearLabel||es.year||'') +') 초안 쓰기: '+String(es.content).slice(0,180)+'…':'추천 1위 '+fitTop.o+' 자소서 문항은 기업별 준비 탭에서 확인')}
  return '<div class="card"><h2>이번 주 할 일</h2>'+items.slice(0,5).map((t,i)=>{const di=t.indexOf('<details>');const main=di>=0?t.slice(0,di):t,det=di>=0?t.slice(di):'';return '<label class="todo"><input type="checkbox" onchange="try{localStorage.setItem(\'koalaWeek'+i+'\',this.checked?1:0)}catch(e){}"> <span>'+esc(main)+det+'</span></label>'}).join('')+'<p class="small">주당 공부 시간 같은 양은 데이터가 없어 제시하지 않아요. <span class="ev ev-c">근거 C</span> 우선순위 자체는 임의 가정입니다.</p></div>'}
+
+function unknownHtml(fit){
+ const items=[
+  ['한국거래소 오픽 인정 여부','오픽만으로 말하기 우대(토익스피킹 AL/IH 기준)를 받을 수 있는지 확인되면 거래소 서류 판정이 바뀔 수 있어요','다음 공고 원문의 어학 우대 항목 확인, 없으면 거래소 채용 문의'],
+  ['한국수출입은행 TOEIC S&W 기준등급','1차 면접 필수인데 기준등급이 공고에 없어, 등급을 알면 지금 응시해야 하는지 정할 수 있어요','다음 공고 원문 확인, 없으면 수출입은행 채용 문의'],
+  ['기관별 학점 반영 배점','학점이 서류 점수에서 차지하는 비중을 알면 확률 보정(지금은 ±10% 임의 가정)이 실제에 가까워져요','기관별 공고 원문의 서류 평가 항목 확인'],
+  ['미공개 기관 자격증 인정 상한','인정 목록·상한이 미공개라 반영 개수를 셀 수 없는 기관은 추천 순위가 바뀔 수 있어요','다음 공고 원문의 자격증 가점 표 확인']];
+ const fitNames=(fit||[]).map(x=>x.o);
+ return '<div class="card"><h2>확인하면 판단이 바뀌는 미확인 정보</h2><p class="small">근거 C(추정·미확인) 중에서도 추천 결과를 실제로 바꿀 수 있는 것만 골랐어요.'+(fitNames.length?' 지금 추천 묶음: '+fitNames.map(esc).join('·')+'.':'')+'</p>'+items.map(i=>'<p class="small" style="font-size:16px"><b>'+esc(i[0])+'</b> — '+esc(i[1])+'. <span class="src">확인 방법: '+esc(i[2])+'</span> <span class="ev ev-c">근거 C · 미확인</span></p>').join('')+'<p class="small">확인한 내용은 <a href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">카페 질문게시판</a>에 공유하면 다른 준비생에게도 도움이 돼요.</p></div>'}
 
 function analyze(goDoc=true){
  const toeic=+document.getElementById('toeic').value||null,gpa=+document.getElementById('gpa').value||null;
@@ -608,7 +617,7 @@ function analyze(goDoc=true){
  document.getElementById('docOut').innerHTML=`<div class="card"><h2>한눈에 요약</h2>`+
  summary3.map((t,i)=>`<p class="small" style="font-size:16.5px;margin:8px 0"><b>${i+1}.</b> ${t}</p>`).join('')+`<p class="small" style="color:#888">경쟁률 뒤 ※는 집계 범위가 다르거나(하반기만 등) 최종 선발 미확정 잠정값이라 다른 기관·연도와 바로 비교하기 어렵다는 표시예요.</p><button class="btn" style="padding:15px;font-size:17px" onclick="shareCond()">🔗 이 조건 링크 복사</button></div>
  <a class="cafe-cta" href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">☕ 금융 AI·전산직 준비 코알라 카페에서 같이 준비하기 →<span>기관별 공고 분석·자격증 일정·질문게시판이 있어요</span></a>
- `+safeCard(()=>diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic))+safeCard(()=>nextCertHtml())+safeCard(()=>weeklyHtml(missing,fitTop,_nc,fit))+`
+ `+safeCard(()=>diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic))+safeCard(()=>nextCertHtml())+safeCard(()=>weeklyHtml(missing,fitTop,_nc,fit))+safeCard(()=>unknownHtml(fit))+`
  <div class="card"><h2>기업별 서류합격 분석</h2>
  <p class="small">조건: ${selTrack} · 토익 ${toeic||'미입력'} · 오픽 ${opic===''?'선택 안 함':opic==='none'?'없음':opic} (참고용·확률 미반영) · 학점 ${gpa||'미입력'} · 한능검 ${hankukState==='unknown'?'선택 안 함':hankukState==='none'?'없음':hankuk+'급'} · 자격증 ${certState==='unknown'?'선택 안 함(자격증 보정 미적용 · 한능검은 인정 기관에서만 따로 매칭)':certState==='none'?'없음(보유 자격증 없음 체크'+(hankuk?' · 한능검 제외':'')+')':[...selCerts].join(', ')} · ${selRegion} (참고용·확률 미반영)</p>
  <p class="small"><b>확률 보정 계수는 임의 가정입니다</b> (서류 자격 점수가 큰 기관 +50%/+25%/−30%, 가점 비중이 작은 기관 ±10%, 서류에 IT 자격증 점수가 없거나 인정 목록 미공개 기관은 보정 없음, 토익 ±15%, 학점 ±10%). 실측 합격률은 선택 직렬 실측이 있으면 그 값을, 없으면 기존 기준을 참고용으로 써요.</p></div>`+
@@ -1245,4 +1254,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-22-fix31';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-22-fix32';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
