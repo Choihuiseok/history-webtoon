@@ -196,7 +196,7 @@ details.bundle{scroll-margin-top:76px}
 <section id="tab-schedule" class="hidden">
 <div class="card"><h2>📅 2027 채용일정표</h2>
 <div class="overlap-box"><h3>⚠️ 전년 같은 날 필기 겹침 — 한 곳만 응시할 수 있어요</h3><p class="small" style="margin:4px 0"><b>2026-10-17</b> IBK기업은행(하반기) · 예금보험공사 · 신용보증기금(하반기) · 금융감독원 2차</p><p class="small" style="margin:4px 0"><b>2026-10-24</b> 한국산업은행 · 한국수출입은행(하반기 1차) · 신한은행</p><p class="small" style="margin:4px 0"><b>2026-04-11</b> IBK기업은행(상반기) · 한국수출입은행 1차 · 서민금융진흥원</p><p class="small" style="margin:4px 0"><b>2026-04-25</b> 한국산업은행(상반기) · 한국수출입은행 2차</p><p class="small" style="margin:4px 0"><b>2026-05-09</b> 신용보증기금(상반기) · 한국자산관리공사</p><p class="small" style="margin:4px 0"><b>2026-09-12</b> 한국은행 · 금융감독원 1차 · 주택금융공사 IT 코딩</p><p class="small" style="margin:4px 0"><b>2026-09-19</b> 주택금융공사 · 한국예탁결제원 IT 코딩 · iM뱅크</p><p class="small" style="margin:4px 0"><b>2026-10-11</b> 하나은행 · 광주은행</p><p class="small" style="margin:4px 0"><b>2026-10-18</b> 부산은행 · 경남은행 · 전북은행</p><p class="small" style="margin:4px 0"><b>2026-11-07</b> 한국수출입은행 2차 · 신용회복위원회(하반기)</p><p class="src" style="margin:6px 0 0">전년(2026년 실시) 필기일 기준이에요. 2027년에도 같은 주말에 몰릴 수 있으니, 겹치는 곳은 서류 준비 우선순위를 미리 정해 두세요. 확정 일정은 공고 원문 확인이 필요해요.</p></div>
-<div id="upcomingOut"></div>
+<div id="alioNowOut"></div><div id="upcomingOut"></div>
 <p class="small">금융공기업 21곳 · 은행권 15곳의 접수 시기를 월별로 정리했어요. <b>기준일 2026-12-22.</b> 2026년에 이미 마감된 일정이 함께 보이는 건 전년 패턴으로 2027년 예상 시기를 가늠하기 위해서예요 — 2027 공고가 확정되면 확정 표시로 바뀌어요.</p>
 <p class="small"><b>은행 15곳은 일정만 제공해요 (분석은 금융공기업 21곳).</b> 서류 분석·기업별 준비는 금융공기업 21곳만 다뤄요.</p>
 <div class="legend"><span class="badge b-confirmed">✅ 확정 · 공식 공고</span><span class="badge b-expected">🟡 예상 · 전년도 패턴</span><span class="badge b-anytime">🟢 수시+예상</span><span class="badge b-unknown">⚪ 미확인</span></div>
@@ -283,8 +283,8 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix65 · 데이터 기준일 2026-12-22</span></footer>
-<script src="data.js?v=20261221fix20"></script>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix66 · 데이터 기준일 2026-12-22</span></footer>
+<script src="data.js?v=20261221fix20"></script><script src="alio.js?v=20261223fix66"></script>
 <script>
 const CERT_GROUPS=[
 ["IT·데이터",["정보처리기사","정보처리산업기사","정보보안기사","정보보안산업기사","정보통신기사","정보통신산업기사","SQLD","SQLP","ADsP","ADP","DAP","DAsP","빅데이터분석기사","CISA","CISSP","CCNA","CCNP","CCIE","AICE","리눅스마스터","네트워크관리사","정보관리기술사","컴퓨터시스템응용기술사","정보통신기술사"]],
@@ -629,7 +629,7 @@ function timelineHtml(fit){
    const state=t<now?'이미 지난 단계 — 지금부터 압축해서 따라잡기':(d===0?'':'오늘부터 '+left+'일 뒤까지');
    return '<li>'+fmt(t)+'까지 · '+label+(state?' ('+state+')':'')+'</li>'}).join('');
   const far=dday>150?'<br>필기까지 기간이 길어요. 첫 단계 전까지는 공통 과목(NCS·전공 개념)만 가볍게 유지하고, 자격증·어학 같은 다른 준비와 병행하세요 (근거 C).':'';
-  const ovs=picksOverlaps(orgs).filter(o=>o.orgs.includes(x.o));const sameOv=ovs.find(o=>o.date.getTime()===exam.getTime());const otherOv=ovs.find(o=>o!==sameOv);const ovWarn=sameOv?'<br><span style="color:#b3261e;font-weight:700">⚠ '+(sameOv.date.getMonth()+1)+'/'+sameOv.date.getDate()+' '+esc(sameOv.orgs.join('·'))+' 필기 겹칠 수 있음 (전년 일정 기준)</span>':'';const ovNote=otherOv?'<br><span class="src">'+(otherOv.date.getMonth()>=6?'하반기':'상반기')+' 회차('+(otherOv.date.getMonth()+1)+'/'+otherOv.date.getDate()+' 예상)는 '+esc(otherOv.orgs.filter(o=>o!==x.o).join('·'))+'와 필기 겹칠 수 있음 — 그 회차 공고 때 결정하세요 (전년 일정 기준).</span>':'';
+  const ovs=picksOverlaps(orgs).filter(o=>o.orgs.includes(x.o));const sameOv=ovs.find(o=>o.date.getTime()===exam.getTime());const otherOv=ovs.find(o=>o!==sameOv);const ovWarn=sameOv?'<br><span style="color:#b3261e;font-weight:700">⚠ '+(sameOv.date.getMonth()+1)+'/'+sameOv.date.getDate()+' '+esc(sameOv.orgs.join('·'))+' 필기 겹칠 수 있음 (전년 일정 기준)</span>':'';const ovNote=otherOv?'<br><span class="src">'+(otherOv.date.getMonth()>=6?'하반기':'상반기')+' 회차('+(otherOv.date.getMonth()+1)+'/'+otherOv.date.getDate()+' 예상)는 '+josa(otherOv.orgs.filter(o=>o!==x.o).join('·'),'과','와')+' 필기 겹칠 수 있음 — 그 회차 공고 때 결정하세요 (전년 일정 기준).</span>':'';
   return '<div class="small" style="font-size:16px;margin:10px 0"><b>'+esc(x.o)+'</b> ('+nx.half+' 회차 기준)'+ovWarn+(x.o==='신용보증기금'&&nx.half==='상반기'?'<br><span style="color:#888">주의: 2027년은 신입 연 1회·하반기 가능성(입찰 단서, 확정 아님) — 상반기 공채가 없을 수도 있어요.</span>':'')+' — 예상 접수 '+esc(sc.when)+' · 전년 필기일 패턴 기준 다음 필기 약 '+fmt(exam)+' ±1주 (오늘부터 '+dday+'일)<br>공고가 뜨면 접수 마감 전 약 2주 자소서 구간을 먼저 확보하세요 (기출 단계와 겹칠 수 있어요).<ul style="margin:6px 0;padding-left:20px">'+steps+'</ul>필기 다음 날부터 기업별 준비 탭의 면접 질문 데이터로 면접 준비를 연결하세요.'+ovNote+far+'</div>'}).join('');
  return '<div class="card"><h2>필기일에서 거꾸로 짠 준비 타임라인 (노릴 곳 기준)</h2>'+rows+'<p class="small"><span class="ev ev-b">근거 B</span> 접수·필기 시기는 전년 패턴 추정이라 실제 공고와 다를 수 있어요. 경쟁률 수치는 회차가 다를 수 있으니 진단 카드의 회차 표기를 같이 보세요. <span class="ev ev-c">근거 C</span> D-90·60·30·14 단계 나누기는 임의 가정이고, 공부량은 데이터가 없어 제시하지 않아요. 공고가 뜨면 실제 필기일로 다시 계산하세요.</p></div>'}
 function unknownHtml(fit){
@@ -1057,6 +1057,7 @@ function renderDetailInner(){
  h+='<div class="card"><h3>내 조건 기준</h3><p class="small">토익 '+(toeicV||'미입력')+' · 학점 '+(gpaV||'미입력')+' · 한능검 '+(hkV&&hkV!=='none'?hkV+'급':hkV==='none'?'없음':'미입력')+' · '+certLine+' <span class="ev ev-a">근거 A</span></p>'
  +(es?'<p class="small"><b>최신 자소서 문항('+(es.yearLabel||es.year||'')+'):</b> '+esc(String(es.content).slice(0,300))+'… '+evBadge(es.source,es.reviews)+'</p>':'')
  +(sc?'<p class="small"><b>일정:</b> '+esc(sc.when||'')+' · '+esc(sc.exam||'')+' <span class="ev ev-b">근거 B · 전년 패턴 추정</span></p>':'')+'</div>'}catch(e){}
+ try{h+=alioDetailHtml(o)}catch(e){}
  h+=recentAttHtml(o)+`<p class="small">최근 공고 ${d.latestYear}년 · 수집 공고 ${d.notices}건 · 선택 직렬: ${selT}</p>`;
  const filtered=d.details.filter(x=>trackMatch(x.track,selT));
  h+=`<p class="small">${selT} 세부내용 ${filtered.length}건 (전체 ${d.details.length}건 중) · 같은 내용은 연도 범위로 합쳐 표시해요</p>`;
@@ -1414,7 +1415,21 @@ function ganttRow(d){
   const dot=examMonths.has(m)?`<span class="exam-dot" title="${esc(d.n)} · ${esc(d.exam)}">●</span>`:'';
   cells+=`<td${m===cur?' class="cur"':''}>${bar}${dot}</td>`}
  return `<tr>${nameCell}${cells}</tr>`}
-function renderSchedule(){
+function alioDate(d){return d?d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6,8):''}
+function alioOpen(x){const t=new Date();const today=''+t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0');return x.begin<=today&&today<=x.end}
+function alioLine(org,x){return '<p class="small" style="font-size:16px;margin:6px 0"><span class="badge '+(x.kind==='정규직 신입'?'b-confirmed':x.kind==='체험형 인턴'?'b-expected':'b-gray')+'">'+esc(x.kind)+'</span> <b>'+esc(org)+'</b> '+esc(x.title)+(x.nope?' · '+x.nope+'명':'')+'<br><span class="src">공고 기간 '+alioDate(x.begin)+' ~ '+alioDate(x.end)+' · 알리오 공시</span> <span class="ev ev-a">근거 A</span> <a href="https://job.alio.go.kr/recruitview.do?idx='+x.sn+'" target="_blank" rel="noopener">잡알리오 공고 보기</a></p>'}
+function renderAlioNow(){const el=document.getElementById('alioNowOut');if(!el||typeof ALIO==='undefined')return;
+ const open=[];Object.entries(ALIO).forEach(([org,v])=>v.recent.forEach(x=>{if(alioOpen(x))open.push([org,x])}));
+ open.sort((a,b)=>a[1].end<b[1].end?-1:1);
+ const groups=['정규직 신입','체험형 인턴','그 외','구분 미확인'].map(k=>[k,open.filter(([,x])=>x.kind===k)]).filter(([,l])=>l.length);
+ el.innerHTML='<div class="card" style="border:2px solid #1b3a6b"><h3>📌 지금 접수 중인 공식 공고 (알리오)</h3>'
+ +(groups.length?groups.map(([k,l])=>'<p class="small" style="margin:10px 0 2px"><b>'+k+'</b></p>'+l.map(([org,x])=>alioLine(org,x)).join('')).join(''):'<p class="small">지금 접수 중인 공고가 없어요.</p>')
+ +'<p class="src">알리오 채용정보 추출 기준일 '+ALIO_ASOF+' · 진행 중 여부는 공고 종료일과 오늘 날짜로 계산해요. 금융공기업 21곳 중 알리오 수록 14곳만 표시해요(미수록 7곳은 기관 채용 사이트 확인).</p></div>'}
+function alioDetailHtml(o){if(typeof ALIO==='undefined')return '';
+ if(ALIO_MISSING.includes(o))return '<div class="card"><h3>알리오 최근 공고</h3><p class="small">'+esc(o)+'은(는) 알리오 미수록 기관이에요 — 기관 채용 사이트에서 공고를 확인하세요.</p></div>';
+ const v=ALIO[o];if(!v)return '';
+ return '<div class="card"><h3>알리오 최근 공고 3건</h3>'+(v.alioName!==o?'<p class="src">알리오 기관명: '+esc(v.alioName)+'</p>':'')+v.recent.slice(0,3).map(x=>alioLine(o,x)+(alioOpen(x)?' <b style="color:#b3261e">접수 중</b>':'')).join('')+'<p class="src">알리오 채용정보 추출 기준일 '+ALIO_ASOF+'</p></div>'}
+function renderSchedule(){try{renderAlioNow()}catch(e){}
  const q=(document.getElementById('schedSearch')?.value||'').trim();
  const visible=SCHEDULE.filter(d=>!isExpired(d)); // 마감 지난 공고는 숨김
  const match=d=>(!q||d.n.includes(q))&&(schedFilter==='all'||(schedFilter==='pub'||schedFilter==='bank'?d.t===schedFilter:d.status===schedFilter));
@@ -1576,4 +1591,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix65';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix66';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
