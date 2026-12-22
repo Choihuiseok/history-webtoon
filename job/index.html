@@ -284,7 +284,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix82 · 데이터 기준일 2026-12-22</span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix83 · 데이터 기준일 2026-12-22</span></footer>
 <script src="data.js?v=20261221fix20"></script><script src="alio.js?v=20261223fix66"></script>
 <script>
 const CERT_GROUPS=[
@@ -622,12 +622,18 @@ function weeklyHtml(missing,fitTop,nextCert,fit,fitTopTier){
 function alioHistLine(org){
  if(typeof ALIO_HIST==='undefined')return '';
  const h=ALIO_HIST[org];
- if(!h||!h.length)return '<br><span class="src">실제 공고 시작일: 알리오 신입 공고 이력 없음 (정규직 신입 기준 · 알리오 공시 근거 A)</span>';
+ if(!h||!h.length)return '<br><span class="src">실제 공고 시작일: 정규직·채용형 인턴 공고 이력 없음 (알리오 공시 근거 A)</span>';
  const fmtD=d=>(+d.slice(4,6))+'/'+(+d.slice(6,8));
- const up=h.filter(x=>x.h==='상'),dn=h.filter(x=>x.h==='하');
- const part=(label,arr)=>arr.length?label+' '+arr.map(x=>x.y+' '+fmtD(x.d)).join(' · '):'';
+ const annot=x=>{const m=String(x.t||'').match(/(\d{4})년(?:도)?\s*(상반기|하반기)?/);if(!m)return '';
+  if(m[1]!==x.y||(m[2]&&m[2]!==x.h+'반기'))return " ('"+m[1]+'년'+(m[2]?' '+m[2]:'')+"' 공고)";return ''};
+ const lab=x=>x.y+' '+fmtD(x.d)+annot(x)+(/고졸전형/.test(x.t||'')?' (고졸전형)':'');
+ const reg=h.filter(x=>x.kind!=='채용형 인턴'),intern=h.filter(x=>x.kind==='채용형 인턴');
+ const part=(label,arr)=>arr.length?label+' '+arr.map(lab).join(' · '):'';
+ const segs=[];
+ if(reg.length)segs.push([part('상반기',reg.filter(x=>x.h==='상')),part('하반기',reg.filter(x=>x.h==='하'))].filter(Boolean).join(' / '));
+ if(intern.length)segs.push('채용형 인턴(정규직 전환형) '+intern.map(lab).join(' · '));
  const checked=typeof ALIO_HIST_CHECKED!=='undefined'&&ALIO_HIST_CHECKED.includes(org);
- return '<br><span class="src">실제 공고 시작일 (알리오 공시 · 근거 A'+(checked?'':' · 구분 미확인')+'): '+[part('상반기',up),part('하반기',dn)].filter(Boolean).join(' / ')+' — 정규직 신입 공고 기준, 예상 시기와 다르면 실제 이력을 먼저 보세요</span>'}
+ return '<br><span class="src">실제 공고 시작일 (알리오 공시 · 근거 A'+(checked?'':' · 구분 미확인')+'): '+segs.join(' / ')+' — 신입 공고 기준(체험형 인턴 제외), 예상 시기와 다르면 실제 이력을 먼저 보세요</span>'}
 function timelineHtml(fit){
  const orgs=(fit||[]).slice(0,3); if(!orgs.length)return '';
  const now=new Date(); now.setHours(0,0,0,0);
@@ -1639,4 +1645,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix82';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix83';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
