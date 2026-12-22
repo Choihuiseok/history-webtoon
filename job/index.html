@@ -284,7 +284,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix85 · 데이터 기준일 2026-12-22</span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix86 · 데이터 기준일 2026-12-22</span></footer>
 <script src="data.js?v=20261221fix20"></script><script src="alio.js?v=20261223fix66"></script>
 <script>
 const CERT_GROUPS=[
@@ -921,12 +921,12 @@ function analyze(goDoc=true){
  const _tierOf=x=>{const r=bundleRatio(x.o);if((x.tr.seats&&x.tr.seats<=3)||(r&&r.v>=TIER_RULE.challenge))return '도전';const docOk=DOC[x.o]?.type==='pass'||DOC[x.o]?.type==='none'||(x.r.pct!=null&&x.r.pct>=40);const scopeOnly=r&&!r.track&&ratioSrc(x.o,r.y).scope;return docOk&&r&&r.v<TIER_RULE.stable&&!scopeOnly?'상대적 안정':'적정'};
  const picks=['상대적 안정','적정','도전'].map(t=>fit.find(x=>_tierOf(x)===t)).filter(Boolean);
  const _cond=results.filter(x=>DOC[x.o]?.hankuk&&(x.r.hankukCheck||x.r.ineligible)).slice(0,2);
- const _condLine=_cond.length?'<br><span class="src">조건부 후보: '+_cond.map(x=>{const r=bundleRatio(x.o);const sc=schedOf(x.o);return '<b>'+x.o+'</b>'+(r?' ['+r.v+':1'+(r.track?' · '+esc(selTrack)+' 직렬':'')+']':'')+' — 지원 자격 한국사능력검정 '+DOC[x.o].hankuk+'급 이상 필요(지금 '+(hankukState==='grade'?hankuk+'급':hankukState==='none'?'없음':'미입력')+'). '+(sc?'다음 공고 예상 '+esc(sc.when)+' 전에 취득하면 지원할 수 있어요.':'')}).join(' / ')+' (공고 원문 · 근거 A)</span>':'';
+ const _condLine=_cond.length?'<br><span class="src">조건부 후보: '+_cond.map(x=>{const r=bundleRatio(x.o);const sc=schedOf(x.o);return '<b>'+x.o+'</b>'+(r?' ['+r.v+':1'+(r.track?' · '+esc(selTrack)+' 직렬':'')+']':'')+' — 지원 자격 한국사능력검정 '+DOC[x.o].hankuk+'급 이상 필요(지금 '+(hankukState==='grade'?hankuk+'급':hankukState==='none'?'없음':'미입력')+'). '+(sc?'다음 공고 예상 '+esc(sc.when)+' 전에 취득하면 지원할 수 있어요(제82회 발표 2.26 · 2차 정리 근거 C).':'')}).join(' / ')+' (공고 원문 · 근거 A)</span>':'';
  const _fitRatios=picks.map(x=>bundleRatio(x.o)?.v).filter(v=>v!=null);
  const _ratioRange=_fitRatios.length?Math.min(..._fitRatios)+'~'+Math.max(..._fitRatios)+':1':null;
  const safeCard=f=>{try{return f()}catch(e){return '<div class="card"><p class="small">이 카드를 불러오지 못했어요. 나머지 결과는 그대로 보세요.</p></div>'}};
  const _missInFit=_toeicMiss.filter(m=>m.inFit);
- summary3.push(`<b>지금 할 일:</b> ${hankukCheckOrgs.length||_cond.length?(()=>{let sched='';try{const cs=CERT_SCHEDULE.find(c=>c.cert==='한국사능력검정');const today=new Date();today.setHours(0,0,0,0);for(const r of cs.rows){const p=parseCertApply(r[1]);if(p&&p.end>=today){sched=' 다음 시험 '+r[0]+' '+r[1]+' · '+r[2]+' (캠코 공고 예상 4월 초~중순 전 시험이에요. 결과 발표일은 원문 확인)';break}}}catch(e){}return '한능검 2급 이상 취득 계획부터 세우세요 — 캠코 지원 자격이에요.'+sched+' (근거 A)'})():_missInFit.length?'토익부터 올리세요 — '+_missInFit.map(m=>m.o+' '+m.req+' 기준, '+m.gap+'점 부족').join(' · ')+'이에요.':fitTop?'<b>'+fitTop.o+'</b> 기업별 준비에서 필기 과목·기출부터 보세요.':top?'서류 통과가 가장 쉬운 <b>'+top.o+'</b>의 기업별 준비부터 보세요.':'조건을 더 입력하면 지금 할 일을 정해 드려요.'}${missing.length?' 비어 있는 '+josa(missing.join('·'),'을','를')+' 채우면 분석이 더 정확해져요.':''}`);
+ summary3.push(`<b>지금 할 일:</b> ${hankukCheckOrgs.length||_cond.length?(()=>{let sched='';try{const cs=CERT_SCHEDULE.find(c=>c.cert==='한국사능력검정');const today=new Date();today.setHours(0,0,0,0);for(const r of cs.rows){const p=parseCertApply(r[1]);if(p&&p.end>=today){const _ann=(r[2].match(/발표 ([0-9.]+)/)||[])[1];sched=' 다음 시험 '+r[0]+' '+r[1]+' · '+r[2]+(_ann?' → 캠코 공고 예상 4월 초~중순 전에 결과가 나와요 (시험 일정 근거 A · 발표일 2차 정리 근거 C · 공고 예상 근거 B)':' (캠코 공고 예상 4월 초~중순 전 시험이에요. 결과 발표일은 원문 확인)');break}}}catch(e){}return '한능검 2급 이상 취득 계획부터 세우세요 — 캠코 지원 자격이에요.'+sched+' (근거 A)'})():_missInFit.length?'토익부터 올리세요 — '+_missInFit.map(m=>m.o+' '+m.req+' 기준, '+m.gap+'점 부족').join(' · ')+'이에요.':fitTop?'<b>'+fitTop.o+'</b> 기업별 준비에서 필기 과목·기출부터 보세요.':top?'서류 통과가 가장 쉬운 <b>'+top.o+'</b>의 기업별 준비부터 보세요.':'조건을 더 입력하면 지금 할 일을 정해 드려요.'}${missing.length?' 비어 있는 '+josa(missing.join('·'),'을','를')+' 채우면 분석이 더 정확해져요.':''}`);
  const _lowDoc=results.filter(x=>!x.r.ineligible&&(DOC[x.o]?.type==='none'||DOC[x.o]?.type==='pass'||(x.r.pct!=null&&x.r.pct>=40))).length;
  const _outside=(()=>{try{const fitSet=new Set(fit.map(x=>x.o));
   const cand=results.filter(x=>!fitSet.has(x.o)&&!x.r.ineligible&&!x.r.hankukCheck&&(x.r.pct==null||!x.tr.seats)&&!(DOC[x.o]?.toeicRequired&&toeic&&toeic<DOC[x.o].toeicRequired));
@@ -1394,8 +1394,8 @@ const CERT_SCHEDULE=[
   ["제14회","필기 접수 3.8~3.12","필기 4.10(토) · 발표 4.30","실기 접수 5.24~5.28 · 실기 6.26 · 발표 7.16"],
   ["제15회","필기 접수 8.2~8.6","필기 9.4(토) · 발표 9.24","실기 접수 10.25~10.29 · 실기 11.27 · 발표 12.17"]]},
  {cert:"한국사능력검정",org:"국사편찬위원회",url:"https://www.historyexam.go.kr/pageLink.do?link=examSchedule",urlLabel:"시험일정 원문 ↗",note:"심화 5회 · 기본은 5월·8월만 · 캠코 지원 시 2급 이상 필수",rows:[
-  ["제82회","정기접수 1.12~1.19","시험 2.13(토) 심화","취소좌석 접수 1.26~1.29"],
-  ["제83회","정기접수 4.20~4.27","시험 5.23(일) 기본·심화","취소좌석 접수 5.4~5.7"],
+  ["제82회","정기접수 1.12~1.19","시험 2.13(토) 심화 · 발표 2.26(2차 정리, 공식 응시요강 확인 필요)","취소좌석 접수 1.26~1.29"],
+  ["제83회","정기접수 4.20~4.27","시험 5.23(일) 기본·심화 · 발표 6.4(2차 정리, 공식 응시요강 확인 필요)","취소좌석 접수 5.4~5.7"],
   ["제84회","정기접수 7.6~7.13","시험 8.7(토) 기본·심화","취소좌석 접수 7.20~7.23"],
   ["제85회","정기접수 9.6~9.13","시험 10.16(토) 심화","취소좌석 접수 9.28~10.1"],
   ["제86회","정기접수 11.2~11.9","시험 11.27(토) 심화","취소좌석 접수 11.10~11.12"]]},
@@ -1647,4 +1647,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix85';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix86';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
