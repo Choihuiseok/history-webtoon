@@ -284,8 +284,8 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix121 · 분석 데이터 기준일 2026-12-22 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
-<script src="data.js?v=20261223fix121"></script><script src="alio.js?v=20261223fix121"></script>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix122 · 분석 데이터 기준일 2026-12-22 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<script src="data.js?v=20261223fix122"></script><script src="alio.js?v=20261223fix122"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
 const CERT_GROUPS=[
@@ -984,7 +984,7 @@ function analyze(goDoc=true){
   `<b>지금 위치:</b> ${selTrack} 기준으로 서류 관문이 낮은 곳(서류 없음·적부심사·추정 40% 이상)은 ${_lowDoc}곳이지만${_ratioRange?', 노릴 곳 '+picks.length+'곳 최종 경쟁은 '+_ratioRange+'예요':''} — 승부는 필기·면접이에요. <span class="src">(서류 합격률 계산값 근거 C · 최종 경쟁률 근거 B · 보정 확률은 임의 가정)</span>`,
   fit.length?(()=>{
    return '<b>노릴 곳:</b> '+picks.map(x=>{const r=bundleRatio(x.o);return '['+_tierOf(x)+'] <b>'+x.o+'</b>'+(r?' '+r.v+':1'+(r.track?' (직렬)':''):'')}).join(' · ')+(fit.some(x=>_tierOf(x)==='상대적 안정')?'':' · <b>상대적 안정 없음</b>')+' — 등급·순위는 임의 기준이에요. <span class="src">(근거 C)</span>'+picks.map(whyLine).join('')+_condLine+_outside})():'<b>노릴 곳:</b> 조건을 더 입력하면 추천을 보여줘요.',
-  `<b>가장 큰 부족:</b> ${_ncG?(()=>{const inFit=_ncG.det.filter(d=>fit.some(f=>d.startsWith(f.o+' ')));return '다음 자격증 <b>'+_nc+'</b>'+(inFit.length?' — 추천 묶음 중 '+inFit.join(' · ')+' (아래 이득표 참고).':' — 추천 묶음 안에서는 득이 없고, 전체 '+_ncG.det.length+'곳에서 인정이 늘어요 (아래 이득표 참고).')})():missing.length?josa(missing.join('·'),'이','가')+' 비어 있어 분석이 대략적이에요.':'입력 조건 기준 큰 빈틈은 없어요. 필기 과목 준비로 넘어가세요.'}${_toeicMiss.filter(m=>!m.inFit).length?' 토익 미달은 '+_toeicMiss.filter(m=>!m.inFit).map(m=>m.o+' '+m.req+' 기준 '+m.gap+'점 부족').join(' · ')+'뿐이라 추천 묶음 준비를 막지 않아요.':''}`,
+  `<b>가장 큰 부족:</b> ${_ncG?(()=>{const inFit=_ncG.det.filter(d=>fit.some(f=>d.startsWith(f.o+' ')));const _ps=new Set(picks.map(x=>x.o));const _orgOf=d=>(fit.find(f=>d.startsWith(f.o+' '))||{}).o;const inFitDisp=inFit.map(d=>_ps.has(_orgOf(d))?d:d.replace(_orgOf(d)+' ',_orgOf(d)+'(비교용) '));const _allCmp=inFit.length&&inFit.every(d=>!_ps.has(_orgOf(d)));return (_allCmp?'노릴 곳('+picks.map(x=>x.o).join('·')+')에는 이 자격증 이득이 없어요 — 비교용 기관 기준이에요. ':'')+'다음 자격증 <b>'+_nc+'</b>'+(inFit.length?' — 추천 묶음 중 '+inFitDisp.join(' · ')+' (아래 이득표 참고).':' — 추천 묶음 안에서는 득이 없고, 전체 '+_ncG.det.length+'곳에서 인정이 늘어요 (아래 이득표 참고).')})():missing.length?josa(missing.join('·'),'이','가')+' 비어 있어 분석이 대략적이에요.':'입력 조건 기준 큰 빈틈은 없어요. 필기 과목 준비로 넘어가세요.'}${_toeicMiss.filter(m=>!m.inFit).length?' 토익 미달은 '+_toeicMiss.filter(m=>!m.inFit).map(m=>m.o+' '+m.req+' 기준 '+m.gap+'점 부족').join(' · ')+'뿐이라 추천 묶음 준비를 막지 않아요.':''}`,
   summary3[3]];
  document.getElementById('docOut').innerHTML=`<div class="card"><h2>한눈에 요약</h2>`+
  concl.map((t,i)=>`<p class="small" style="font-size:16.5px;margin:8px 0"><b>${i+1}.</b> ${t}</p>`).join('')+
@@ -1715,4 +1715,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix121';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix122';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
