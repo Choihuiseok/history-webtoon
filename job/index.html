@@ -284,7 +284,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix81 · 데이터 기준일 2026-12-22</span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix82 · 데이터 기준일 2026-12-22</span></footer>
 <script src="data.js?v=20261221fix20"></script><script src="alio.js?v=20261223fix66"></script>
 <script>
 const CERT_GROUPS=[
@@ -619,6 +619,15 @@ function weeklyHtml(missing,fitTop,nextCert,fit,fitTopTier){
  return '<div class="card"><h2>이번 주 할 일</h2>'+items.slice(0,5).map((t,i)=>{const di=t.indexOf('<details>');const main=di>=0?t.slice(0,di):t,det=di>=0?t.slice(di):'';const parts=main.split('\u0001');const link=parts[1]?' <a href="'+esc(parts[1])+'" target="_blank" rel="noopener">→ 공고 원문 보기</a>':'';return '<label class="todo"><input type="checkbox" onchange="try{localStorage.setItem(\'koalaWeek'+i+'\',this.checked?1:0)}catch(e){}"> <span>'+esc(parts[0])+link+det+'</span></label>'}).join('')+'<p class="small">주당 공부 시간 같은 양은 데이터가 없어 제시하지 않아요. <span class="ev ev-c">근거 C</span> 우선순위 자체는 임의 가정입니다.</p></div>'}
 
 
+function alioHistLine(org){
+ if(typeof ALIO_HIST==='undefined')return '';
+ const h=ALIO_HIST[org];
+ if(!h||!h.length)return '<br><span class="src">실제 공고 시작일: 알리오 신입 공고 이력 없음 (정규직 신입 기준 · 알리오 공시 근거 A)</span>';
+ const fmtD=d=>(+d.slice(4,6))+'/'+(+d.slice(6,8));
+ const up=h.filter(x=>x.h==='상'),dn=h.filter(x=>x.h==='하');
+ const part=(label,arr)=>arr.length?label+' '+arr.map(x=>x.y+' '+fmtD(x.d)).join(' · '):'';
+ const checked=typeof ALIO_HIST_CHECKED!=='undefined'&&ALIO_HIST_CHECKED.includes(org);
+ return '<br><span class="src">실제 공고 시작일 (알리오 공시 · 근거 A'+(checked?'':' · 구분 미확인')+'): '+[part('상반기',up),part('하반기',dn)].filter(Boolean).join(' / ')+' — 정규직 신입 공고 기준, 예상 시기와 다르면 실제 이력을 먼저 보세요</span>'}
 function timelineHtml(fit){
  const orgs=(fit||[]).slice(0,3); if(!orgs.length)return '';
  const now=new Date(); now.setHours(0,0,0,0);
@@ -636,7 +645,7 @@ function timelineHtml(fit){
    return '<li>'+fmt(t)+'까지 · '+label+(state?' ('+state+')':'')+'</li>'}).join('');
   const far=dday>150?'<br>필기까지 기간이 길어요. 첫 단계 전까지는 공통 과목(NCS·전공 개념)만 가볍게 유지하고, 자격증·어학 같은 다른 준비와 병행하세요 (근거 C).':'';
   const ovs=picksOverlaps(orgs).filter(o=>o.orgs.includes(x.o));const sameOv=ovs.find(o=>o.date.getTime()===exam.getTime());const otherOv=ovs.find(o=>o!==sameOv);const ovWarn=sameOv?'<br><span style="color:#b3261e;font-weight:700">⚠ '+(sameOv.date.getMonth()+1)+'/'+sameOv.date.getDate()+' '+esc(sameOv.orgs.join('·'))+' 필기 겹칠 수 있음 (전년 일정 기준)</span>':'';const ovNote=otherOv?'<br><span class="src">'+(otherOv.date.getMonth()>=6?'하반기':'상반기')+' 회차('+(otherOv.date.getMonth()+1)+'/'+otherOv.date.getDate()+' 예상)는 '+josa(otherOv.orgs.filter(o=>o!==x.o).join('·'),'과','와')+' 필기 겹칠 수 있음 — 그 회차 공고 때 결정하세요 (전년 일정 기준).</span>':'';
-  return '<div class="small" style="font-size:16px;margin:10px 0"><b>'+esc(x.o)+'</b> ('+nx.half+' 회차 기준)'+ovWarn+(x.o==='신용보증기금'&&nx.half==='상반기'?'<br><span style="color:#888">주의: 2027년은 신입 연 1회·하반기 가능성(입찰 단서, 확정 아님) — 상반기 공채가 없을 수도 있어요.</span>':'')+' — 예상 접수 '+esc(sc.when)+' · 전년 필기일 패턴 기준 다음 필기 약 '+fmt(exam)+' ±1주 (오늘부터 '+dday+'일)<br>공고가 뜨면 접수 마감 전 약 2주 자소서 구간을 먼저 확보하세요 (기출 단계와 겹칠 수 있어요).<ul style="margin:6px 0;padding-left:20px">'+steps+'</ul>필기 다음 날부터 기업별 준비 탭의 면접 질문 데이터로 면접 준비를 연결하세요.'+ovNote+far+'</div>'}).join('');
+  return '<div class="small" style="font-size:16px;margin:10px 0"><b>'+esc(x.o)+'</b> ('+nx.half+' 회차 기준)'+ovWarn+(x.o==='신용보증기금'&&nx.half==='상반기'?'<br><span style="color:#888">주의: 2027년은 신입 연 1회·하반기 가능성(입찰 단서, 확정 아님) — 상반기 공채가 없을 수도 있어요.</span>':'')+' — 예상 접수 '+esc(sc.when)+alioHistLine(x.o)+'<br>전년 필기일 패턴 기준 다음 필기 약 '+fmt(exam)+' ±1주 (오늘부터 '+dday+'일)<br>공고가 뜨면 접수 마감 전 약 2주 자소서 구간을 먼저 확보하세요 (기출 단계와 겹칠 수 있어요).<ul style="margin:6px 0;padding-left:20px">'+steps+'</ul>필기 다음 날부터 기업별 준비 탭의 면접 질문 데이터로 면접 준비를 연결하세요.'+ovNote+far+'</div>'}).join('');
  return '<div class="card"><h2>필기일에서 거꾸로 짠 준비 타임라인 (노릴 곳 기준)</h2>'+rows+'<p class="small"><span class="ev ev-b">근거 B</span> 접수·필기 시기는 전년 패턴 추정이라 실제 공고와 다를 수 있어요. 경쟁률 수치는 회차가 다를 수 있으니 진단 카드의 회차 표기를 같이 보세요. <span class="ev ev-c">근거 C</span> D-90·60·30·14 단계 나누기는 임의 가정이고, 공부량은 데이터가 없어 제시하지 않아요. 공고가 뜨면 실제 필기일로 다시 계산하세요.</p></div>'}
 function unknownHtml(fit){
  const fitNames=(fit||[]).map(x=>x.o);
@@ -1630,4 +1639,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix81';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix82';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
