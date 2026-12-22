@@ -271,7 +271,7 @@ details.fold>summary .src{font-weight:600}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-22-fix45 · 데이터 기준일 2026-12-22</span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-22-fix46 · 데이터 기준일 2026-12-22</span></footer>
 <script src="data.js?v=20261221fix20"></script>
 <script>
 const CERT_GROUPS=[
@@ -707,6 +707,41 @@ function essayOrderHtml(fit){
  +'</table></div><p class="small">● 확정 데이터 문항에 있는 주제, ○ 연도 미확인·인턴 등 참고 데이터에만 있는 주제예요. 주제 분류·우선순위는 임의 기준(근거 C) — 문항 원문은 아래 대응표와 기업별 준비 탭에서 보고 직접 판단하세요.</p></div>';
  return h}
 
+// ===== 면접 준비 카드 + 필기 준비 지도 (fix46) =====
+// 추천 상위 3곳의 최신 면접 방식·질문 키워드, 필기 과목 데이터를 그대로 보여준다. 준비 순서는 근거 C.
+function detailByRe(org,re){const ds=(DATA[org]?.details||[]).filter(x=>re.test(x.item||''));
+ const tm=d=>trackMatch(d.track,selTrack)||/전 직렬|공통/.test(d.track||'')?1:0;
+ return ds.sort((a,b)=>(b.year||0)-(a.year||0)||tm(b)-tm(a))}
+function warnIntern(d){return /인턴/.test((d.item||'')+(d.yearLabel||''))?' <span class="badge b-gray">인턴 후기 · 신입과 다를 수 있음</span>':''}
+function interviewHtml(fit){
+ const orgs=(fit||[]).slice(0,3); if(!orgs.length)return '';
+ let h='<div class="card"><h2>면접 준비 — 추천 상위 '+orgs.length+'곳</h2>'
+ +'<p class="small">기관별 최신 면접 방식·질문 키워드 데이터예요. 후기 복원은 그 해 사례라 다음 공고와 다를 수 있고, 인턴 후기는 신입 면접과 다를 수 있어 따로 표시해요. 준비 순서는 <span class="ev ev-c">근거 C</span> 임의 기준이에요.</p>';
+ h+=orgs.map(x=>{
+  const ways=detailByRe(x.o,/면접.*(방식|평가|배점)|실기·면접/).slice(0,1);
+  const qs=detailByRe(x.o,/면접.*(질문|키워드|주제|토론|PT)/).filter(d=>!/예상/.test(d.item)).slice(0,2);
+  const exp=detailByRe(x.o,/면접.*예상/).slice(0,1);
+  const line=d=>'<p class="small" style="font-size:16px"><b>'+esc(d.item)+' ('+esc(d.yearLabel||d.year||'연도 미표기')+')</b> '+evBadge(d.source,d.reviews)+warnIntern(d)+'<br>'+esc(String(d.content).slice(0,320))+(String(d.content).length>320?'…':'')+'</p>';
+  const body=[...ways,...qs].map(line).join('')+(exp.length?'<p class="small"><span class="src">예상 주제(기출 아님): '+esc(String(exp[0].content).slice(0,160))+'</span></p>':'');
+  return '<div class="org"><b>'+esc(x.o)+'</b>'+(body||'<p class="small">면접 데이터가 아직 없어요 (미확인) — 기업별 준비 탭에서 확인하세요.</p>')
+   +'<button class="chip" onclick="goDetail(\''+x.o+'\')">기업별 준비에서 전체 보기</button></div>'}).join('');
+ h+='<p class="small" style="font-size:16px"><b>준비 순서 (근거 C):</b> ① 자소서에 쓴 경험을 1분·3분 버전으로 말해 보기 ② 위 질문 키워드 중 내 경험과 겹치는 것부터 답변 뼈대 만들기 ③ 토론·PT가 있는 기관은 주제 1개로 시간 재고 연습하기. 필기 합격 발표 후 면접까지 기간이 짧은 기관이 많아, 필기 전부터 ①은 해 두는 게 안전해요.</p></div>';
+ return h}
+function writtenHtml(fit){
+ const orgs=(fit||[]).slice(0,3); if(!orgs.length)return '';
+ let h='<div class="card"><h2>필기 준비 지도 — 추천 상위 '+orgs.length+'곳</h2>'
+ +'<p class="small">기관별 최신 필기 과목·배점 데이터예요. 과목이 겹치는 기관끼리 같이 준비하면 한 번 공부로 두 곳을 노릴 수 있어요. 겹침 판단은 과목명 기준 <span class="ev ev-c">근거 C</span>예요.</p>';
+ const subj={};
+ h+=orgs.map(x=>{
+  const d=detailByRe(x.o,/^필기 (과목|범위)/).filter(v=>!/과거|구형/.test(v.item))[0]||detailByRe(x.o,/필기 과목/)[0];
+  if(d){['NCS','전공','논술','코딩','영어','한국사','상식','경제','경영','법'].forEach(k=>{if(String(d.content).includes(k)&&!new RegExp(k+'[^.]{0,6}없').test(d.content))(subj[k]=subj[k]||[]).push(x.o)})}
+  return '<div class="org"><b>'+esc(x.o)+'</b>'+(d?'<p class="small" style="font-size:16px"><b>'+esc(d.item)+' ('+esc(d.yearLabel||d.year||'연도 미표기')+')</b> '+evBadge(d.source,d.reviews)+'<br>'+esc(String(d.content).slice(0,360))+(String(d.content).length>360?'…':'')+'</p>':'<p class="small">필기 과목 데이터가 아직 없어요 (미확인).</p>')
+   +'<button class="chip" onclick="goDetail(\''+x.o+'\')">기업별 준비에서 전체 보기</button></div>'}).join('');
+ const common=Object.entries(subj).filter(([,v])=>v.length>=2);
+ h+=common.length?'<p class="small" style="font-size:16px"><b>겹치는 과목:</b> '+common.map(([k,v])=>esc(k)+' ('+v.join('·')+')').join(' / ')+' — 겹치는 과목부터 공부하면 준비가 분산되지 않아요 (근거 C).</p>'
+  :'<p class="small">상위 '+orgs.length+'곳 사이 과목 겹침이 뚜렷하지 않아요. 기관별 과목을 보고 우선순위를 정하세요.</p>';
+ return h+'</div>'}
+
 function expHtml(fit){_expFit=fit||[];return '<div id="expCard">'+expInner()+'</div>'}
 function expRerender(){const el=document.getElementById('expCard');if(el)el.innerHTML=expInner()}
 function expAdd(){
@@ -780,7 +815,7 @@ function analyze(goDoc=true){
  concl.map((t,i)=>`<p class="small" style="font-size:16.5px;margin:8px 0"><b>${i+1}.</b> ${t}</p>`).join('')+
  `<details class="fold"><summary>참고 통계 (서류 쉬운 곳·자격증 인정·서류 없는 곳)</summary>`+summary3.slice(0,3).map(t=>`<p class="small" style="margin:8px 0">${t}</p>`).join('')+`</details>`+`<p class="small" style="color:#888">경쟁률 뒤 ※는 집계 범위가 다르거나(하반기만 등) 최종 선발 미확정 잠정값이라 다른 기관·연도와 바로 비교하기 어렵다는 표시예요.</p><button class="btn" style="padding:15px;font-size:17px" onclick="shareCond(this)">🔗 이 조건 링크 복사</button></div>
  <a class="cafe-cta" href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">☕ 금융 AI·전산직 준비 코알라 카페에서 같이 준비하기 →<span>기관별 공고 분석·자격증 일정·질문게시판이 있어요</span></a>
- `+safeCard(()=>diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic))+safeCard(()=>nextCertHtml())+safeCard(()=>weeklyHtml(missing,fitTop,_nc,fit))+safeCard(()=>timelineHtml(fit))+safeCard(()=>unknownHtml(fit))+safeCard(()=>essayOrderHtml(fit))+safeCard(()=>expHtml(fit))+`
+ `+safeCard(()=>diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic))+safeCard(()=>nextCertHtml())+safeCard(()=>weeklyHtml(missing,fitTop,_nc,fit))+safeCard(()=>timelineHtml(fit))+safeCard(()=>unknownHtml(fit))+safeCard(()=>essayOrderHtml(fit))+safeCard(()=>expHtml(fit))+safeCard(()=>writtenHtml(fit))+safeCard(()=>interviewHtml(fit))+`
  <div class="card"><h2>기업별 서류합격 분석</h2>
  <p class="small">조건: ${selTrack} · 토익 ${toeic||'미입력'} · 오픽 ${opic===''?'선택 안 함':opic==='none'?'없음':opic} (참고용·확률 미반영) · 학점 ${gpa||'미입력'} · 한능검 ${hankukState==='unknown'?'선택 안 함':hankukState==='none'?'없음':hankuk+'급'} · 자격증 ${certState==='unknown'?'선택 안 함(자격증 보정 미적용 · 한능검은 인정 기관에서만 따로 매칭)':certState==='none'?'없음(보유 자격증 없음 체크'+(hankuk?' · 한능검 제외':'')+')':[...selCerts].join(', ')} · ${selRegion} (참고용·확률 미반영)</p>
  <p class="small"><b>확률 보정 계수는 임의 가정입니다</b> (서류 자격 점수가 큰 기관 +50%/+25%/−30%, 가점 비중이 작은 기관 ±10%, 서류에 IT 자격증 점수가 없거나 인정 목록 미공개 기관은 보정 없음, 토익 ±15%, 학점 ±10%). 실측 합격률은 선택 직렬 실측이 있으면 그 값을, 없으면 기존 기준을 참고용으로 써요.</p></div>`+
@@ -1441,4 +1476,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-22-fix45';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-22-fix46';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
