@@ -283,7 +283,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix61 · 데이터 기준일 2026-12-22</span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix62 · 데이터 기준일 2026-12-22</span></footer>
 <script src="data.js?v=20261221fix20"></script>
 <script>
 const CERT_GROUPS=[
@@ -588,7 +588,7 @@ function nextExamInfo(sc){const now=new Date();now.setHours(0,0,0,0);
    if(t.getDay()===0)t.setDate(t.getDate()-1); // 전년 같은 날짜가 일요일이면 토요일로
    if(t>=now&&(!best||t<best.date))best={date:t,md:dt,half:mo<=6?'상반기':'하반기'}})});
  return best}
-function weeklyHtml(missing,fitTop,nextCert,fit){
+function weeklyHtml(missing,fitTop,nextCert,fit,fitTopTier){
  const items=[];
  let overlapWith=null,overlapDate=null,laterOverlap=null;
  try{const byDate={};(fit||[]).forEach(x=>{const sc=SCHEDULE.find(d=>d.n===x.o);(String(sc?.exam||'').match(/\d{1,2}\.\d{1,2}/g)||[]).forEach(dt=>{(byDate[dt]=byDate[dt]||[]).push(x.o)})});
@@ -599,14 +599,14 @@ function weeklyHtml(missing,fitTop,nextCert,fit){
  if(missing.length)items.push('비어 있는 '+missing.join('·')+' 입력/확인해 진단 정확도 올리기');
  if(fitTop){const ex=latestDetail(fitTop.o,'필기 과목');const sc=SCHEDULE.find(d=>d.n===fitTop.o);
   let dl='';try{const nx=nextExamInfo(sc);if(nx){const now=new Date();now.setHours(0,0,0,0);dl=' 전년 필기일 패턴 기준 다음 필기('+nx.half+' 회차)까지 오늘부터 약 '+Math.round((nx.date-now)/86400000)+'일 (근거 B·전년 패턴).'}}catch(e){}
-  items.push(overlapWith?overlapDate+' 필기 겹침 결정 전까지는 '+fitTop.o+'·'+overlapWith.join('·')+' 공통인 NCS(의사소통·수리·문제해결)부터 — 기관별 전공은 결정 후 (근거 C). 그다음 추천 1위 '+fitTop.o+' 필기':'추천 1위 '+fitTop.o+' 필기부터'+(sc?' — 예상 공고 '+sc.when+' (근거 B)':'')+'.'+dl+' 시작 순서 제안(근거 C): '+((typeof WRITTEN!=='undefined'&&WRITTEN[fitTop.o]&&WRITTEN[fitTop.o].ncsWeight>=WRITTEN[fitTop.o].majorWeight)?'NCS 시간 재고 풀기 (비중 '+WRITTEN[fitTop.o].ncsWeight+'점) → 전공 과목 개념 → 기출 키워드' :'전공 과목 개념 → 기출 키워드 → NCS 시간 재고 풀기')+'.'+(ex?'<details><summary>필기 과목 원문 보기</summary>'+esc(String(ex.content).slice(0,300))+' ('+esc(ex.yearLabel||ex.year||'')+' '+esc(ex.track||'')+' '+esc(ex.item)+', 출처 '+esc(ex.source||'미표기')+')</details>':' 기업별 준비에서 필기 과목 확인'))}
+  items.push(overlapWith?overlapDate+' 필기 겹침 결정 전까지는 '+fitTop.o+'·'+overlapWith.join('·')+' 공통인 NCS(의사소통·수리·문제해결)부터 — 기관별 전공은 결정 후 (근거 C). 그다음 추천 1위 '+fitTop.o+' 필기':'노릴 곳 '+(fitTopTier?'['+fitTopTier+'] ':'')+fitTop.o+' 필기부터'+(sc?' — 예상 공고 '+sc.when+' (근거 B)':'')+'.'+dl+' 시작 순서 제안(근거 C): '+((typeof WRITTEN!=='undefined'&&WRITTEN[fitTop.o]&&WRITTEN[fitTop.o].ncsWeight>=WRITTEN[fitTop.o].majorWeight)?'NCS 시간 재고 풀기 (비중 '+WRITTEN[fitTop.o].ncsWeight+'점) → 전공 과목 개념 → 기출 키워드' :'전공 과목 개념 → 기출 키워드 → NCS 시간 재고 풀기')+'.'+(ex?'<details><summary>필기 과목 원문 보기</summary>'+esc(String(ex.content).slice(0,300))+' ('+esc(ex.yearLabel||ex.year||'')+' '+esc(ex.track||'')+' '+esc(ex.item)+', 출처 '+esc(ex.source||'미표기')+')</details>':' 기업별 준비에서 필기 과목 확인'))}
  if(laterOverlap&&!overlapWith)items.push('나중 회차 필기 겹침('+laterOverlap+')은 그 회차 공고 때 결정하면 돼요 — 지금 다음 회차 준비(전공 포함)를 미루지 마세요 (근거 B·전년 일정)');
  if(nextCert){let when='';try{const cs=CERT_SCHEDULE.find(c=>nextCert.startsWith(c.cert)||c.cert.startsWith(nextCert));if(cs){const today=new Date();today.setHours(0,0,0,0);for(const r of cs.rows){const p=parseCertApply(r[1]);if(p&&p.start>=today){when=' — '+r[0]+' '+r[1]+' (접수 시작 D-'+Math.round((p.start-today)/86400000)+')';break}}}}catch(e){}
   items.push('다음 자격증 후보 '+nextCert+' 접수 결정'+when)}
  try{const byDate={};(fit||[]).forEach(x=>{const sc=SCHEDULE.find(d=>d.n===x.o);(String(sc?.exam||'').match(/\d{1,2}\.\d{1,2}/g)||[]).forEach(dt=>{(byDate[dt]=byDate[dt]||[]).push(x.o)})});
  const ov=Object.entries(byDate).filter(([,v])=>new Set(v).size>1);
  if(ov.length&&overlapWith)items.push('전년 필기일 겹침 결정하기: '+ov.map(([dt,v])=>dt+' '+[...new Set(v)].join(' vs ')).join(' / ')+' — 진단 카드의 비교표 보고 하나 고르기 (근거 B·전년 일정)')}catch(e){}
- if(fitTop){const es=latestDetail(fitTop.o,'자소서 문항');items.push(overlapWith?'자소서는 '+fitTop.o+'·'+overlapWith.join('·')+' 문항을 나란히 보고 겹치는 주제(지원 동기·강점과 성과·IT 역량)부터 쓰기 (근거 B) — 한쪽만 먼저 쓰지 마세요':es?'추천 1위 '+fitTop.o+' 자소서 문항('+ (es.yearLabel||es.year||'') +') 초안 쓰기: '+String(es.content).slice(0,90)+'… (전체 문항은 기업별 준비 탭)':'추천 1위 '+fitTop.o+' 자소서 문항은 기업별 준비 탭에서 확인')}
+ if(fitTop){const es=latestDetail(fitTop.o,'자소서 문항');items.push(overlapWith?'자소서는 '+fitTop.o+'·'+overlapWith.join('·')+' 문항을 나란히 보고 겹치는 주제(지원 동기·강점과 성과·IT 역량)부터 쓰기 (근거 B) — 한쪽만 먼저 쓰지 마세요':es?'노릴 곳 '+(fitTopTier?'['+fitTopTier+'] ':'')+fitTop.o+' 자소서 문항('+ (es.yearLabel||es.year||'') +') 초안 쓰기: '+String(es.content).slice(0,90)+'… (전체 문항은 기업별 준비 탭)':'노릴 곳 '+(fitTopTier?'['+fitTopTier+'] ':'')+fitTop.o+' 자소서 문항은 기업별 준비 탭에서 확인')}
  return '<div class="card"><h2>이번 주 할 일</h2>'+items.slice(0,5).map((t,i)=>{const di=t.indexOf('<details>');const main=di>=0?t.slice(0,di):t,det=di>=0?t.slice(di):'';return '<label class="todo"><input type="checkbox" onchange="try{localStorage.setItem(\'koalaWeek'+i+'\',this.checked?1:0)}catch(e){}"> <span>'+esc(main)+det+'</span></label>'}).join('')+'<p class="small">주당 공부 시간 같은 양은 데이터가 없어 제시하지 않아요. <span class="ev ev-c">근거 C</span> 우선순위 자체는 임의 가정입니다.</p></div>'}
 
 
@@ -777,6 +777,14 @@ function interviewHtml(fit){
    return '· <b>'+esc(p.o)+'</b>: '+head+rest+note}).join('<br>')
   +'<br>공통: 위 질문 키워드 중 내 경험과 겹치는 것부터 답변 뼈대를 만드세요.</p></div>';
  return h}
+const CERT_COVER={'정보처리기사':['프로그래밍','자료구조·알고리즘','데이터베이스','데이터베이스·자료구조','정보보안','SW공학'],'SQLD':['데이터베이스','데이터베이스·자료구조']};
+function certCoverHtml(w){
+ if(!selCerts||!selCerts.size)return '<p class="small" style="color:#888">보유 자격증을 입력하면 전공 키워드 중 이미 학습한 범위를 대조해 드려요.</p>';
+ const coveredSet=new Set(); selCerts.forEach(c=>(CERT_COVER[c]||[]).forEach(k=>coveredSet.add(k)));
+ const covered=w.major.filter(k=>coveredSet.has(k));
+ const fresh=w.major.filter(k=>!coveredSet.has(k)).map(k=>k==='빅데이터'?'빅데이터 (빅데이터분석기사 준비와 겹침)':k==='전산학'?'전산학 (범위 넓음 · 미분류)':k==='시사'?'시사 상식':k);
+ const essayNote=/약술|서술/.test(w.essay)?' · 서술형 답안 연습 새로':'';
+ return '<p class="small" style="font-size:16px">내 자격증 범위: '+(covered.length?'✅ '+esc(covered.join('·')):'덮이는 키워드 없음')+(fresh.length?' · 새로: '+esc(fresh.join('·')):'')+essayNote+' <span class="ev ev-c">근거 C</span> <span class="src">자격증 과목은 현행 출제기준, 개편 여부 확인 중 · 키워드 대응은 임의 분류</span></p>'}
 const WRITTEN={
  "한국자산관리공사":{grade:'5급 IT',year:2026,ncsAreas:['의사소통','수리','문제해결'],ncsType:'직업기초 객관식 20문항',ncsWeight:20,major:['프로그래밍','자료구조·알고리즘','데이터베이스','정보보안','인공지능'],majorForm:'객관식 60문항',majorWeight:80,coding:'면접 참고용 온라인 코딩테스트',essay:'없음',src:'잡알리오 공고 원문'},
  "신용보증기금":{grade:'ICT',year:2026,ncsAreas:[],ncsType:'NCS (영역 미확인)',ncsWeight:25,major:['데이터베이스·자료구조','프로그래밍','SW공학'],majorForm:'객관식 (각 25점)',majorWeight:75,coding:'없음 (약술 코드·SQL 사례)',essay:'ICT 약술 40점 + 서술 60점',src:'공고 원문+2차 정리'},
@@ -795,6 +803,7 @@ function writtenHtml(fit){
   const ncs=w.ncsAreas.length?'NCS '+w.ncsWeight+'점 ('+w.ncsAreas.join('·')+')':'NCS '+w.ncsWeight+'점 (영역 미확인 · 근거 C)';
   return '<div class="org"><b>'+esc(x.o)+'</b> <span class="src">'+esc(w.grade)+' · '+w.year+'년 · '+esc(w.src)+'</span>'
    +'<p class="small" style="font-size:16px">'+esc(ncs)+' · 전공 '+w.majorWeight+'점 '+esc(w.majorForm)+' ('+esc(w.major.join('·'))+') · 논술 '+esc(w.essay)+' · 코딩 '+esc(w.coding)+'</p>'
+   +certCoverHtml(w)
    +(d?'<details class="fold"><summary>원문 보기</summary><p class="small">'+esc(d.content)+'</p></details>':'')
    +'<button class="chip" onclick="goDetail(\''+x.o+'\')">기업별 준비에서 전체 보기</button></div>'}).join('');
  const wOrgs=orgs.filter(x=>WRITTEN[x.o]);
@@ -896,7 +905,7 @@ function analyze(goDoc=true){
  `<details class="fold"><summary>참고 통계 (서류 쉬운 곳·자격증 인정·서류 없는 곳)</summary>`+summary3.slice(0,3).map(t=>`<p class="small" style="margin:8px 0">${t}</p>`).join('')+`</details>`+`<p class="small" style="color:#888">경쟁률 뒤 ※는 집계 범위가 다르거나(하반기만 등) 최종 선발 미확정 잠정값이라 다른 기관·연도와 바로 비교하기 어렵다는 표시예요.</p><button class="btn" style="padding:15px;font-size:17px" onclick="shareCond(this)">🔗 이 조건 링크 복사</button></div>
  <a class="cafe-cta" href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">☕ 금융 AI·전산직 준비 코알라 카페에서 같이 준비하기 →<span>기관별 공고 분석·자격증 일정·질문게시판이 있어요</span></a>
  `+`<div class="anchor-nav" aria-label="결과 바로가기"><button onclick="goBundle('bundle-diag')">1. 내 상태 진단</button><button onclick="goBundle('bundle-plan')">2. 일정·미확인</button><button onclick="goBundle('bundle-essay')">3. 자소서</button><button onclick="goBundle('bundle-exam')">4. 필기·면접</button><button onclick="goBundle('bundle-orgs')">참고 · 21곳 분석</button></div>`
- +bundleHtml('bundle-diag','1단계 · 이번 주 할 일과 내 상태 진단','이번 주 할 일 먼저 · 진단 카드 · 다음 자격증 이득표(접힘)','',safeCard(()=>weeklyHtml(missing,fitTop,_nc,fit))+safeCard(()=>diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic))+'<details class="fold"><summary>다음 자격증 하나를 따면 어디서 이득인가 (펼쳐보기)</summary>'+safeCard(()=>nextCertHtml())+'</details>',true)
+ +bundleHtml('bundle-diag','1단계 · 이번 주 할 일과 내 상태 진단','이번 주 할 일 먼저 · 진단 카드 · 다음 자격증 이득표(접힘)','',safeCard(()=>weeklyHtml(missing,fitTop,_nc,fit,fitTop?_tierOf(fitTop):null))+safeCard(()=>diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic))+'<details class="fold"><summary>다음 자격증 하나를 따면 어디서 이득인가 (펼쳐보기)</summary>'+safeCard(()=>nextCertHtml())+'</details>',true)
  +bundleHtml('bundle-plan','2단계 · 필기일 역산 타임라인과 미확인 정보',bundleSub2(picks),orgChips(picks.map(x=>x.o),'기준 기관'),safeCard(()=>timelineHtml(picks))+safeCard(()=>unknownHtml(picks)),false)
  +bundleHtml('bundle-essay','3단계 · 자소서 준비',bundleSub3(picks),orgChips(picks.map(x=>x.o),'기준 기관'),safeCard(()=>essayOrderHtml(picks))+'<details class="fold"><summary>자세히: 문항별 매트릭스·경험 등록</summary>'+safeCard(()=>expHtml(picks))+'</details>',false)
  +bundleHtml('bundle-exam','4단계 · 필기·면접 준비',bundleSub4(picks),orgChips(picks.map(x=>x.o),'기준 기관'),safeCard(()=>writtenHtml(picks))+safeCard(()=>interviewHtml(picks)),false)
@@ -1561,4 +1570,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix61';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix62';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
