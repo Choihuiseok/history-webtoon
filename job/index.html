@@ -284,8 +284,8 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix111 · 분석 데이터 기준일 2026-12-22 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
-<script src="data.js?v=20261223fix111"></script><script src="alio.js?v=20261223fix111"></script>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix112 · 분석 데이터 기준일 2026-12-22 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<script src="data.js?v=20261223fix112"></script><script src="alio.js?v=20261223fix112"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
 const CERT_GROUPS=[
@@ -815,11 +815,16 @@ function interviewHtml(fit){
     const grades=[...new Set(hits.map(d=>evGrade(d.source,d.reviews)))].sort();
     const must=st.id==='exam'&&hits.some(d=>evGrade(d.source,d.reviews)==='A'&&/미완료|응시 불가|면접 불가|기한|사전/.test(String(d.content)));
     if(p.latestWayYear&&hits.every(d=>d.year&&d.year<p.latestWayYear)){pastNotes.push('과거 공고에만 있던 단계: '+st.name+'('+Math.max(...hits.map(d=>d.year))+' 공고) — '+p.latestWayYear+' 공고엔 없음 근거 '+grades[0]);continue}
-    const bestHit=[...hits].sort((a,b)=>({A:0,B:1,C:2}[evGrade(a.source,a.reviews)])-({A:0,B:1,C:2}[evGrade(b.source,b.reviews)]))[0]; acts.push({id:st.id,label:st.label(hits)+(st.id==='coding'&&bestHit&&bestHit.year&&bestHit.year<2026?' ('+bestHit.year+' 공고)':'')+(st.id==='exam'&&/응시 불가/.test(hits.map(d=>String(d.content)).join(' '))?' (미완료 시 실기 불가)':''),must,grades,reviews:hits.reduce((s,d)=>s+(d.reviews||0),0)})}
+    const bestHit=[...hits].sort((a,b)=>({A:0,B:1,C:2}[evGrade(a.source,a.reviews)])-({A:0,B:1,C:2}[evGrade(b.source,b.reviews)]))[0];
+    let label=st.label(hits)+(st.id==='coding'&&bestHit&&bestHit.year&&bestHit.year<2026?' ('+bestHit.year+' 공고)':'')+(st.id==='exam'&&/응시 불가/.test(hits.map(d=>String(d.content)).join(' '))?' (미완료 시 실기 불가)':'');
+    let hideGrade=false, revCount=hits.reduce((s,d)=>s+(d.reviews||0),0);
+    if(st.id==='coding'&&p.latestWayYear){const yA=Math.max(0,...hits.filter(d=>evGrade(d.source,d.reviews)==='A'&&/면접.*(방식|평가|배점)/.test(d.item||'')&&d.year).map(d=>d.year));const recent=hits.filter(d=>evGrade(d.source,d.reviews)!=='A'&&d.year>=p.latestWayYear);
+     if(yA&&yA<p.latestWayYear&&recent.length){const rn=recent.reduce((s2,d)=>s2+(d.reviews||0),0)||recent.length;label='코딩테스트 대비 ('+yA+' 공고 원문 근거 A · '+p.latestWayYear+' 공고엔 표기 없음, '+p.latestWayYear+' 후기 '+rn+'건'+(recent.some(d=>/온라인 코딩테스트/.test(String(d.content)))?': 면접 전 온라인 코딩테스트':'')+')';hideGrade=true;revCount=0}}
+    acts.push({id:st.id,label,must,grades,hideGrade,reviews:revCount})}
    const notes=acts.filter(a=>/당일 진행/.test(a.label)); const todo=acts.filter(a=>!/당일 진행/.test(a.label));
    const rank=a=>a.must?0:a.id==='coding'?1:a.grades.includes('A')?2:3; todo.sort((a,b)=>rank(a)-rank(b));
    if(!todo.length)todo.push({label:'자소서 경험 1분·3분 버전부터',must:false,grades:['C'],reviews:0});
-   const line=a=>{const g=a.grades[0];return (a.must?'<b>⚠️ 필수: '+esc(a.label)+'</b>':esc(a.label))+' <span class="ev ev-'+g.toLowerCase()+'">근거 '+g+'</span>'+(a.reviews?' <span class="src">후기 '+a.reviews+'건도 있음</span>':'')};
+   const line=a=>{const g=a.grades[0];return (a.must?'<b>⚠️ 필수: '+esc(a.label)+'</b>':esc(a.label))+(a.hideGrade?'':' <span class="ev ev-'+g.toLowerCase()+'">근거 '+g+'</span>')+(a.reviews?' <span class="src">후기 '+a.reviews+'건도 있음</span>':'')};
    const head=todo.slice(0,3).map(line).join(' / ');
    const rest=todo.length>3?' <details class="fold" style="display:inline"><summary>더 보기 ('+(todo.length-3)+'개)</summary>'+todo.slice(3).map(line).join(' / ')+'</details>':'';
    const noteParts=[...notes.map(a=>esc(a.label)+' 근거 '+a.grades[0]),...pastNotes.map(esc)]; const note=noteParts.length?' <span class="src">(안내: '+noteParts.join(' · ')+')</span>':'';
@@ -1707,4 +1712,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix111';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix112';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
