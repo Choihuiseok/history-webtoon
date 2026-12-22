@@ -283,7 +283,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix67 · 데이터 기준일 2026-12-22</span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix68 · 데이터 기준일 2026-12-22</span></footer>
 <script src="data.js?v=20261221fix20"></script><script src="alio.js?v=20261223fix66"></script>
 <script>
 const CERT_GROUPS=[
@@ -599,7 +599,7 @@ function weeklyHtml(missing,fitTop,nextCert,fit,fitTopTier){
   if(nearOv&&fitTop&&nearOv.orgs.includes(fitTop.o)){overlapDate=nearOv.dt;overlapWith=nearOv.orgs.filter(o=>o!==fitTop.o)}
   const later=ovs.find(o=>o!==nearOv);if(later)laterOverlap=later.dt+' '+later.orgs.join(' vs ')}catch(e){}
  try{if(typeof ALIO!=='undefined'){const urgent=[];Object.entries(ALIO).forEach(([org,v])=>v.recent.forEach(x=>{const d=alioDday(x);if(x.kind==='정규직 신입'&&d>=0&&d<=7&&alioOpen(x))urgent.push([org,x,d])}));
-  urgent.sort((a,b)=>a[2]-b[2]);urgent.forEach(([org,x,d])=>items.push('⏰ '+org+((fit||[]).some(f=>f.o===org)?' (노릴 곳)':'')+' '+x.title+' 마감 '+(d===0?'오늘':'D-'+d)+' ('+(+x.end.slice(4,6))+'/'+(+x.end.slice(6,8))+') — '+selTrack+' 직렬 모집 여부는 공고 원문에서 확인하세요 (알리오 공시 · 근거 A)'))}}catch(e){}
+  urgent.sort((a,b)=>a[2]-b[2]);urgent.forEach(([org,x,d])=>items.push('⏰ '+org+((fit||[]).some(f=>f.o===org)?' (노릴 곳)':'')+' '+alioTitle(org,x)+' 마감 '+(d===0?'오늘':'D-'+d)+' ('+(+x.end.slice(4,6))+'/'+(+x.end.slice(6,8))+') — '+selTrack+' 직렬 모집 여부부터 확인하세요 (알리오 공시 · 근거 A)\u0001https://job.alio.go.kr/recruitview.do?idx='+x.sn))}}catch(e){}
  if(missing.length)items.push('비어 있는 '+missing.join('·')+' 입력/확인해 진단 정확도 올리기');
  if(nearOv&&!overlapWith){const cm=commonMajor(nearOv.orgs);const uncertain=nearOv.orgs.includes('신용보증기금')?' — 신용보증기금은 상반기 공채 자체가 불확실해요(입찰 단서, 확정 아님)':'';items.push('다음 회차 필기 겹침 예상 '+(nearOv.date.getMonth()+1)+'/'+nearOv.date.getDate()+': '+nearOv.orgs.join(' vs ')+uncertain+'. 공고가 뜨면 결정하고, 그 전까지 두 곳 공통인 '+(cm.length?'전공('+cm.join('·')+')':'과목')+' 먼저 (근거 B·전년 일정 / 근거 C)')}
  if(fitTop){const ex=latestDetail(fitTop.o,'필기 과목');const sc=schedOf(fitTop.o);
@@ -612,7 +612,7 @@ function weeklyHtml(missing,fitTop,nextCert,fit,fitTopTier){
  const ov=Object.entries(byDate).filter(([,v])=>new Set(v).size>1);
  if(ov.length&&overlapWith)items.push('전년 필기일 겹침 결정하기: '+ov.map(([dt,v])=>dt+' '+[...new Set(v)].join(' vs ')).join(' / ')+' — 진단 카드의 비교표 보고 하나 고르기 (근거 B·전년 일정)')}catch(e){}
  if(fitTop){const es=latestDetail(fitTop.o,'자소서 문항');items.push(overlapWith?'자소서는 '+fitTop.o+'·'+overlapWith.join('·')+' 문항을 나란히 보고 겹치는 주제(지원 동기·강점과 성과·IT 역량)부터 쓰기 (근거 B) — 한쪽만 먼저 쓰지 마세요':es?'노릴 곳 '+(fitTopTier?'['+fitTopTier+'] ':'')+fitTop.o+' 자소서 문항('+ (es.yearLabel||es.year||'') +') 초안 쓰기: '+String(es.content).slice(0,90)+'… (전체 문항은 기업별 준비 탭)':'노릴 곳 '+(fitTopTier?'['+fitTopTier+'] ':'')+fitTop.o+' 자소서 문항은 기업별 준비 탭에서 확인')}
- return '<div class="card"><h2>이번 주 할 일</h2>'+items.slice(0,5).map((t,i)=>{const di=t.indexOf('<details>');const main=di>=0?t.slice(0,di):t,det=di>=0?t.slice(di):'';return '<label class="todo"><input type="checkbox" onchange="try{localStorage.setItem(\'koalaWeek'+i+'\',this.checked?1:0)}catch(e){}"> <span>'+esc(main)+det+'</span></label>'}).join('')+'<p class="small">주당 공부 시간 같은 양은 데이터가 없어 제시하지 않아요. <span class="ev ev-c">근거 C</span> 우선순위 자체는 임의 가정입니다.</p></div>'}
+ return '<div class="card"><h2>이번 주 할 일</h2>'+items.slice(0,5).map((t,i)=>{const di=t.indexOf('<details>');const main=di>=0?t.slice(0,di):t,det=di>=0?t.slice(di):'';const parts=main.split('\u0001');const link=parts[1]?' <a href="'+esc(parts[1])+'" target="_blank" rel="noopener">→ 공고 원문 보기</a>':'';return '<label class="todo"><input type="checkbox" onchange="try{localStorage.setItem(\'koalaWeek'+i+'\',this.checked?1:0)}catch(e){}"> <span>'+esc(parts[0])+link+det+'</span></label>'}).join('')+'<p class="small">주당 공부 시간 같은 양은 데이터가 없어 제시하지 않아요. <span class="ev ev-c">근거 C</span> 우선순위 자체는 임의 가정입니다.</p></div>'}
 
 
 function timelineHtml(fit){
@@ -1422,7 +1422,8 @@ function alioOpen(x){const t=kstToday();const today=''+t.getFullYear()+String(t.
 function kstToday(){const t=new Date(Date.now()+9*3600000);return new Date(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate())}
 function alioDday(x){const end=new Date(+x.end.slice(0,4),+x.end.slice(4,6)-1,+x.end.slice(6,8));return Math.round((end-kstToday())/86400000)}
 function alioDdayBadge(x){const d=alioDday(x);if(d<0)return '';const label=d===0?'오늘 마감':'마감 D-'+d;return ' <span class="badge" style="'+(d<=3?'background:#b3261e;color:#fff;font-weight:700':'background:#eef2f8')+'">'+label+'</span>'}
-function alioLine(org,x){return '<p class="small" style="font-size:16px;margin:6px 0"><span class="badge '+(x.kind==='정규직 신입'?'b-confirmed':x.kind==='체험형 인턴'?'b-expected':'b-gray')+'">'+esc(x.kind)+'</span> <b>'+esc(org)+'</b> '+esc(x.title)+(x.nope?' · '+x.nope+'명':'')+alioDdayBadge(x)+'<br><span class="src">공고 기간 '+alioDate(x.begin)+' ~ '+alioDate(x.end)+' · 알리오 공시</span> <span class="ev ev-a">근거 A</span> <a href="https://job.alio.go.kr/recruitview.do?idx='+x.sn+'" target="_blank" rel="noopener">잡알리오 공고 보기</a></p>'}
+function alioTitle(org,x){let t=x.title;const names=[org,(typeof ALIO!=='undefined'&&ALIO[org])?ALIO[org].alioName:null].filter(Boolean);names.forEach(n=>{t=t.split(n).join('')});return t.replace(/\s+/g,' ').replace(/^[\s·\-–—]+/,'').trim()||x.title}
+function alioLine(org,x){return '<p class="small" style="font-size:16px;margin:6px 0"><span class="badge '+(x.kind==='정규직 신입'?'b-confirmed':x.kind==='체험형 인턴'?'b-expected':'b-gray')+'">'+esc(x.kind)+'</span> <b>'+esc(org)+'</b> '+esc(alioTitle(org,x))+(x.nope?' · '+x.nope+'명':'')+alioDdayBadge(x)+'<br><span class="src">공고 기간 '+alioDate(x.begin)+' ~ '+alioDate(x.end)+' · 알리오 공시</span> <span class="ev ev-a">근거 A</span> <a href="https://job.alio.go.kr/recruitview.do?idx='+x.sn+'" target="_blank" rel="noopener">잡알리오 공고 보기</a></p>'}
 function renderAlioNow(){const el=document.getElementById('alioNowOut');if(!el||typeof ALIO==='undefined')return;
  const open=[];Object.entries(ALIO).forEach(([org,v])=>v.recent.forEach(x=>{if(alioOpen(x))open.push([org,x])}));
  open.sort((a,b)=>a[1].end<b[1].end?-1:1);
@@ -1596,4 +1597,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix67';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix68';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
