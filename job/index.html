@@ -284,8 +284,8 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix97 · 데이터 기준일 2026-12-22</span></footer>
-<script src="data.js?v=20261223fix97"></script><script src="alio.js?v=20261223fix97"></script>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix98 · 데이터 기준일 2026-12-22</span></footer>
+<script src="data.js?v=20261223fix98"></script><script src="alio.js?v=20261223fix98"></script>
 <script>
 const CERT_GROUPS=[
 ["IT·데이터",["정보처리기사","정보처리산업기사","정보보안기사","정보보안산업기사","정보통신기사","정보통신산업기사","SQLD","SQLP","ADsP","ADP","DAP","DAsP","빅데이터분석기사","CISA","CISSP","CCNA","CCNP","CCIE","AICE","리눅스마스터","네트워크관리사","정보관리기술사","컴퓨터시스템응용기술사","정보통신기술사"]],
@@ -1164,8 +1164,15 @@ function renderDetailInner(){
   lt.map(x=>`<tr><td class="year">${esc(x.round||'회차 미확인')}</td><td>${esc(x.track)}${/전 직렬 합산|^전체/.test(x.track)?'<span class="badge b-warn">직렬별 아님</span>':''}</td><td class="num">${x.att!=null?Number(x.att).toLocaleString()+'명':'-'}</td><td class="num">${x.sel!=null?Number(x.sel).toLocaleString()+'명':'-'}</td><td class="num">${x.ratio!=null?x.ratio+':1':'-'}</td></tr>`).join('')+`</tbody></table></div>`;
  if(docRows.length)h+=`<h3>서류 단계 실측 <span class="src">(최신순 · 알리오 공시 기반 계산값)</span></h3><div class="tbl-wrap"><table><thead><tr><th>연도</th><th>회차</th><th>직렬</th><th class="num">응시</th><th class="num">합격</th><th class="num">합격률</th></tr></thead><tbody>`+
   docRows.map(x=>`<tr><td class="year">${x.year}</td><td>${esc(halfOf(x)||'-')}</td><td>${esc(x.track||'')}${/전 직렬 합산|^전체/.test(x.track||'')?'<span class="badge b-warn">직렬별 아님</span>':''}</td><td class="num">${Number(x.att).toLocaleString()}명</td><td class="num">${Number(x.sel).toLocaleString()}명</td><td class="num">${x.rate}%</td></tr>`).join('')+`</tbody></table></div>`;
- if(salRows.length)h+=`<h3>보수 자료 <span class="src">(최신순 · 알리오 보수 공시, 기관 평균·초임 구분 주의)</span></h3><div class="tbl-wrap"><table><thead><tr><th>연도</th><th>구분</th><th class="num">금액</th></tr></thead><tbody>`+
-  salRows.map(x=>`<tr><td class="year">${x.year}</td><td>${esc(x.type||'')}${String(x.source||'').includes('menuNo=200513')?' <span class="ev ev-a">근거 A</span> <span class="src">한국은행 경영공시 보수 페이지 (원문 대조 2026-12-23)</span>':''}</td><td class="num">${x.value?Number(x.value).toLocaleString()+'천원':'-'}</td></tr>`).join('')+`</tbody></table></div>`;
+ if(salRows.length){const salEv=src=>{const t=String(src||'');
+  if(t.includes('menuNo=200513')||/원문 대조/.test(t))return['a','근거 A','기관 공시 원문 대조'];
+  if(/미확인|미확보|불명|인스타그램/.test(t))return['c','미확인','공식값 미확인'];
+  if(/^공고 원문$/.test(t.trim()))return['a','근거 A','공고 원문'];
+  return['c','근거 C','2차 정리(재집계·보도)']};
+  const _miss=(typeof ALIO_MISSING!=='undefined'&&ALIO_MISSING.includes(o))?' · 알리오 미수록 기관':'';
+  h+=`<h3>보수 자료 <span class="src">(최신순 · 행마다 근거 표시 · 기관 평균·초임 구분 주의${_miss})</span></h3><div class="tbl-wrap"><table><thead><tr><th>연도</th><th>구분</th><th class="num">금액</th></tr></thead><tbody>`+
+  salRows.map(x=>{const e=salEv(x.source);const note=String(x.source||'').includes('menuNo=200513')?'한국은행 경영공시 보수 페이지 (원문 대조 2026-12-23)':e[2];
+   return `<tr><td class="year">${x.year}</td><td>${esc(x.type||'')} <span class="ev ev-${e[0]}">${e[1]}</span> <span class="src">${note}</span></td><td class="num">${x.value?Number(x.value).toLocaleString()+'천원':'-'}</td></tr>`}).join('')+`</tbody></table></div>`}
  if(titleRows.length)h+=`<h3>최근 공고 <span class="src">(최신순 · 수집 공고 ${d.notices}건 중 최근 ${Math.min(5,titleRows.length)}건)</span></h3><div class="tbl-wrap"><table><thead><tr><th>연도</th><th>공고</th></tr></thead><tbody>`+
   titleRows.slice(0,5).map(n=>`<tr><td class="year">${n.year}</td><td><a href="${esc(n.url)}" target="_blank">${esc(n.title)}</a></td></tr>`).join('')+`</tbody></table></div>`;
  document.getElementById('detailOut').innerHTML=h;
@@ -1698,4 +1705,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix97';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix98';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
