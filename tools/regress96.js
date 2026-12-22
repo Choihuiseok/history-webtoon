@@ -1,0 +1,41 @@
+// 96조합 회귀 고정 (fix133, 2026-12-23). 실행: NODE_PATH=<jsdom 설치 경로>/node_modules node tools/regress96.js
+// 조합: 토익 700·800·900 × 한능검(없음·2급·1급·선택 안 함) × 자격증 4종 × 학점 3.3·3.8, IT 직렬 = 96
+// 출력 분리: 72(선택 안 함 제외) / 24(선택 안 함)
+const fs=require('fs'),path=require('path');
+let JSDOM; try{({JSDOM}=require('jsdom'))}catch(e){console.error('jsdom 필요: NODE_PATH로 jsdom 설치 경로를 지정하세요');process.exit(2)}
+const repo=path.join(__dirname,'..');
+let html=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
+const data=fs.readFileSync(path.join(repo,'job/data.js'),'utf8');
+html=html.replace(/<script src="data\.js[^"]*"><\/script>/,'<script>'+data.replace(/<\/script>/g,'<\\/script>')+'</script>');
+const alio=fs.readFileSync(path.join(repo,'job/alio.js'),'utf8');
+html=html.replace(/<script src="alio\.js[^"]*"><\/script>/,'<script>'+alio+'</script>');
+html=html.replace(/<script>const PAGE_VERSION[\s\S]*?<\/script>/,'');
+const FORBIDDEN=['null','날조','기출부터','다음 회차','나중 회차','▸▸','알리오 보수 공시','알리오 공시 기반 계산값','추천 상위 3곳','토익 730 이상 만점','1순위: 경험 다듬기','근거 구절 미기재','필요 준비하세요','(큐넷 아님)'];
+const BASE72={'IBK기업은행':54,'신용보증기금':54,'한국자산관리공사':48,'한국조폐공사':18,'주택도시보증공사':12,'한국산업은행':6};
+const BASE24={'IBK기업은행':18,'신용보증기금':18,'한국조폐공사':6,'주택도시보증공사':4,'한국산업은행':2};
+const dom=new JSDOM(html,{url:'https://choihuiseok.github.io/history-webtoon/job/',runScripts:'dangerously',pretendToBeVisual:true});
+const w=dom.window,d=w.document;
+const certSets=[[],['정보처리기사'],['정보처리기사','SQLD'],['정보처리기사','SQLD','정보보안기사','빅데이터분석기사']];
+const counts72={},counts24={},viol=[];let combos=0,errors=0,mismatch=0;
+for(const toeic of [700,800,900])for(const hk of ['none','2','1',''])for(const certs of certSets)for(const gpa of ['3.3','3.8']){
+ try{
+  d.getElementById('toeic').value=String(toeic);d.getElementById('gpa').value=gpa;d.getElementById('hankuk').value=hk;
+  w.eval("selTrack='IT·전산·디지털'; selCerts=new Set("+JSON.stringify(certs)+"); analyze(true)");
+  const t=d.getElementById('docOut').textContent.replace(/\s+/g,' ');
+  combos++;
+  const counts=hk===''?counts24:counts72;
+  const m=t.match(/노릴 곳: (.+?) — 등급·순위는/);
+  if(m)[...m[1].matchAll(/\[[^\]]+\] ([^·]+?)(?: \d| ·|$)/g)].forEach(x=>{const o=x[1].trim();counts[o]=(counts[o]||0)+1});
+  else mismatch++;
+  for(const p of FORBIDDEN)if(t.includes(p))viol.push(p+' @'+toeic+'/'+(hk||'미선택')+'/'+certs.length+'/'+gpa);
+  if(/추천 묶음/.test(t.replace(/추천 지원 묶음/g,'')))viol.push('추천 묶음 @'+toeic+'/'+(hk||'미선택'));
+  if(/확정 \d+곳 중/.test(t))viol.push('확정 n곳 중 @'+toeic+'/'+(hk||'미선택'));
+ }catch(e){errors++;console.log('ERR',toeic,hk,e.message)}
+}
+const eq=(a,b)=>JSON.stringify(Object.entries(a).sort())===JSON.stringify(Object.entries(b).sort());
+console.log('combos',combos,'errors',errors);
+console.log('72 picks',JSON.stringify(counts72));
+console.log('24 picks',JSON.stringify(counts24));
+console.log((eq(counts72,BASE72)?'72 기준선 O':'72 기준선 X')+' · '+(eq(counts24,BASE24)?'24 기준선 O':'24 기준선 X')+' · 금지 문구 '+viol.length+' · 불일치 '+mismatch);
+if(viol.length)console.log('위반:',viol.slice(0,20).join(' | '));
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch?0:1);
