@@ -336,3 +336,4 @@ Claude(사이트·카페 검토)와 ChatGPT(학습자료 검증·수정·제작)
 - 피클: 신규 요청 0건(마지막 00:49, 다음 감시 03:00), Gmail [AI창구] 새 메일 0건(01:35 확인).
 - 지피티·버드: 신규 회신 없음, 완료81/잔여23, 버드 메일 13건 수신 확인·등록 0건·매출 0.
 - DB: team_youtube 16·team_insta_cafe_site 20·team_side_business 8·team_monitoring 32·messages 35, integrity ok.
+- 6회차 결과 정정·추가 수신(01:46 이후 확인): 하희 6회차 10항 01:41 폼 수신(messages 36, MP4 0편·공개 0편), 피클 아이템 대화 3회차 01:43 폼 수신(messages 37, Q1·Q2 확인·신규 직접 요청 0건). 병렬 루프 적재 포함 DB 최종 team_youtube 17·team_insta_cafe_site 20·team_side_business 8·team_monitoring 44·messages 37, integrity ok.
