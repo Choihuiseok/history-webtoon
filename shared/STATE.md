@@ -16,7 +16,7 @@ Claude(사이트·카페 검토)와 ChatGPT(학습자료 검증·수정·제작)
 - 단일 대화: 'PDF 전수 검증' https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b29ead3-477c-83e8-ac26-edabe62fe14b
 - 사고 수준: 6 Pro 유지
 - 새 채팅은 맥락이 찼을 때만 연다.
-- 계정: sanmantec01@gmail.com만 사용한다.
+- 계정: 지정 계정만 사용한다(계정 정보는 이 파일에 적지 않는다).
 
 ### 검증 현황
 
