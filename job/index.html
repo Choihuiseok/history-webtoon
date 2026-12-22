@@ -267,7 +267,7 @@ details.fold>summary .src{font-weight:600}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-22-fix41 · 데이터 기준일 2026-12-22</span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-22-fix42 · 데이터 기준일 2026-12-22</span></footer>
 <script src="data.js?v=20261221fix20"></script>
 <script>
 const CERT_GROUPS=[
@@ -299,7 +299,7 @@ function toggleCertNone(el){if(el.checked)selCerts.clear();renderCerts(document.
 function pickTrack(el){document.querySelectorAll('#tracks .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');selTrack=el.dataset.v;const dt=document.getElementById('detailTrack');if(dt)dt.value=selTrack}
 function syncTrackFromDetail(){const v=document.getElementById('detailTrack').value;if(v&&v!=='전체 직렬'){selTrack=v;document.querySelectorAll('#tracks .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===v))}}
 function pickRegion(el){document.querySelectorAll('#region .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');selRegion=el.dataset.v}
-function show(tab){try{const h=tab==='detail'?('#detail/'+encodeURIComponent(document.getElementById('orgSel')?.value||'')):'#'+tab;if(location.hash!==h)history.replaceState(null,'',h)}catch(e){} if(tab==='schedule')
+function show(tab){try{const h=tab==='detail'?('#detail/'+encodeURIComponent(document.getElementById('orgSel')?.value||'')):(tab==='cond'?'#input':'#'+tab);if(location.hash!==h)history.replaceState(null,'',h)}catch(e){} if(tab==='schedule')
 // 다가오는 접수 30일 목록: 확정 공고 마감/시작, 예상 접수 시기(월 단위 근사), 자격증 접수 시작/진행 중
 function parseCertApply(text){
  const toks=[...String(text).matchAll(/(2026\.)?(\d{1,2})\.(\d{1,2})/g)];
@@ -754,10 +754,11 @@ function analyze(goDoc=true){
  if(goDoc)show('doc');
 }
 function updateDetailHash(){const o=document.getElementById('orgSel').value;if(o&&DATA[o])try{history.replaceState(null,'','#detail/'+encodeURIComponent(o))}catch(e){}}
-function goDetail(o){document.getElementById('orgSel').value=o;document.getElementById('detailTrack').value=selTrack;renderDetail();updateDetailHash();show('detail')}
+function goDetail(o){document.getElementById('orgSel').value=o;document.getElementById('detailTrack').value=selTrack;renderDetail();show('detail');try{history.pushState(null,'','#detail/'+encodeURIComponent(o))}catch(e){}} // 뒤로 가기로 이전 화면 복귀
 function openDetailFromHash(){const m=String(location.hash||'').match(/^#detail\/(.+)$/);if(!m)return false;let o;try{o=decodeURIComponent(m[1])}catch(e){return false}if(!DATA[o])return false;document.getElementById('orgSel').value=o;renderDetail();show('detail');return true}
-function openTabFromHash(){const m=String(location.hash||'').match(/^#(schedule|doc|rec|detail|bbang|study)$/);if(!m)return false;show(m[1]);return true} // 구 docpass/·calendar/ 페이지가 ../job/#doc·#schedule로 연결됨
+function openTabFromHash(){const m=String(location.hash||'').match(/^#(schedule|doc|rec|detail|bbang|study|input)$/);if(m&&m[1]==='input'){show('cond');return true}if(!m)return false;show(m[1]);return true} // 구 docpass/·calendar/ 페이지가 ../job/#doc·#schedule로 연결됨
 window.addEventListener('hashchange',()=>{if(!openCondFromHash()&&!openTabFromHash())openDetailFromHash()});
+window.addEventListener('popstate',()=>{if(openDetailFromHash()||openTabFromHash())return;if(/^#(cond|input)$/.test(location.hash))show('cond')});
 // 기업별 준비
 const orgSel=document.getElementById('orgSel');
 orgSel.innerHTML=Object.keys(DATA).map(o=>`<option>${o}</option>`).join('');if(!orgSel.value)orgSel.value=Object.keys(DATA)[0];
@@ -1034,12 +1035,15 @@ function shareCond(btn){const url=location.origin+location.pathname+condHash();
           :'자동 복사가 안 됐어요. 아래 링크 칸을 길게 눌러(폰) 또는 전체 선택해 복사해 주세요.');
   if(!ok){try{box.focus();box.select()}catch(e){}}};
  const fallback=()=>{try{const ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();const ok=document.execCommand('copy');ta.remove();done(ok)}catch(e){done(false)}};
+ let syncOk=false; // iOS 등 클릭 순간에만 execCommand가 되는 브라우저 대응: 동기 복사 먼저
+ try{const ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();syncOk=document.execCommand('copy');ta.remove()}catch(e){}
+ if(syncOk){done(true);return}
  if(navigator.clipboard&&navigator.clipboard.writeText){
   let settled=false;
-  const timer=setTimeout(()=>{if(!settled){settled=true;fallback()}},1500); // 클립보드가 대기만 하면 대체 복사로 전환
+  const timer=setTimeout(()=>{if(!settled){settled=true;done(false)}},1500);
   navigator.clipboard.writeText(url).then(()=>{if(!settled){settled=true;clearTimeout(timer);done(true)}},
-   ()=>{if(!settled){settled=true;clearTimeout(timer);fallback()}});
- }else fallback()}
+   ()=>{if(!settled){settled=true;clearTimeout(timer);done(false)}});
+ }else done(false)}
 function isOwnCond(p){try{if(localStorage.getItem('koalaOwnCondHash')===location.hash)return true;
   const s=JSON.parse(localStorage.getItem('koalaCond')||'null');if(!s)return false;
   const eq=(a,b)=>String(a??'')===String(b??'');
@@ -1049,7 +1053,7 @@ function openCondFromHash(){const m=String(location.hash||'').match(/^#cond\?(.+
  try{const p=new URLSearchParams(m[1]);
   const cond={track:p.get('track'),toeic:p.get('toeic'),opic:p.get('opic'),gpa:p.get('gpa'),hankuk:p.get('hankuk'),region:p.get('region'),certs:(p.get('certs')||'').split(',').filter(Boolean),certNone:p.get('certNone')==='1'};
   if(isOwnCond(p)){sharedMode=false;resetSharedBanner();document.getElementById('sharedBanner')?.classList.add('hidden');applyCond(cond);analyze(true);try{history.replaceState(null,'','#doc')}catch(e){}return true} // 본인 조건이면 배너 없이 내 조건으로 봄
-  sharedMode=true;resetSharedBanner(); // 화면에만 적용하고 저장된 내 조건은 건드리지 않음
+  sharedMode=true;resetSharedBanner();try{sessionStorage.setItem('koalaShared',JSON.stringify(cond))}catch(e){} // 새로고침해도 공유 보기 유지(탭 닫으면 사라짐), 저장된 내 조건은 건드리지 않음
   applyCond(cond);
   document.getElementById('sharedBanner')?.classList.remove('hidden');
   analyze(true);try{history.replaceState(null,'','#doc')}catch(e){}return true}catch(e){sharedMode=false;return false}}
@@ -1057,19 +1061,19 @@ function clearCond(){['toeic','gpa'].forEach(k=>document.getElementById(k).value
  selCerts.clear();const cn=document.getElementById('certNone');if(cn)cn.checked=false;
  selTrack='IT·전산·디지털';document.querySelectorAll('#tracks .chip').forEach(x=>x.classList.toggle('on',x.dataset.v===selTrack));document.getElementById('detailTrack').value=selTrack;
  selRegion='해당 없음';document.querySelectorAll('#region .chip').forEach(x=>x.classList.toggle('on',x.dataset.v===selRegion));renderCerts()}
-function resetAllCond(){if(!confirm('입력한 조건과 이 기기에 저장된 조건을 모두 지울까요?'))return;
- sharedMode=false;resetSharedBanner();document.getElementById('sharedBanner')?.classList.add('hidden');
+function resetAllCond(){if(!confirm('입력 조건만 지워요. 경험 목록·이번 주 할 일 체크는 남아요. 지울까요?'))return;
+ sharedMode=false;try{sessionStorage.removeItem('koalaShared')}catch(e){}resetSharedBanner();document.getElementById('sharedBanner')?.classList.add('hidden');
  try{localStorage.removeItem('koalaCond');localStorage.removeItem('koalaOwnCondHash')}catch(e){}
- clearCond();try{history.replaceState(null,'','#cond')}catch(e){}show('cond');try{analyze(false)}catch(e){}toast('조건을 초기화했어요.')}
-function sharedBack(){sharedMode=false;resetSharedBanner();document.getElementById('sharedBanner')?.classList.add('hidden');
+ clearCond();show('cond');try{analyze(false)}catch(e){}toast('조건을 초기화했어요.')}
+function sharedBack(){sharedMode=false;try{sessionStorage.removeItem('koalaShared')}catch(e){}resetSharedBanner();document.getElementById('sharedBanner')?.classList.add('hidden');
  let saved=null;try{saved=JSON.parse(localStorage.getItem('koalaCond')||'null')}catch(e){}
  clearCond();if(saved)applyCond(saved);try{history.replaceState(null,'',location.pathname)}catch(e){}
  try{analyze(false)}catch(e){}show('cond')}
-function sharedSave(){sharedMode=false;saveCond();resetSharedBanner();document.getElementById('sharedBanner')?.classList.add('hidden');
+function sharedSave(){sharedMode=false;try{sessionStorage.removeItem('koalaShared')}catch(e){}saveCond();resetSharedBanner();document.getElementById('sharedBanner')?.classList.add('hidden');
  alert('공유받은 조건을 내 조건으로 저장했어요.')}
 (function(){try{const all=Object.values(DATA).flatMap(d=>d.details||[]);const kw=all.filter(x=>/기출|키워드|질문|주제/.test(x.item||'')).length;
  document.querySelectorAll('.prep-count').forEach(el=>el.textContent='📚 준비 정보 '+all.length+'건 (기출·질문·주제 키워드 '+kw+'건)')}catch(e){}})();
-let __booted=false;function bootInit(){if(__booted)return;__booted=true;if(!openCondFromHash()){document.getElementById('sharedBanner')?.classList.add('hidden');restoreCond();try{analyze(false)}catch(e){}try{if(!openTabFromHash())openDetailFromHash()}catch(e){}}}
+let __booted=false;function bootInit(){if(__booted)return;__booted=true;if(!openCondFromHash()){let __sh=null;try{__sh=JSON.parse(sessionStorage.getItem('koalaShared')||'null')}catch(e){}if(__sh){sharedMode=true;resetSharedBanner();applyCond(__sh);document.getElementById('sharedBanner')?.classList.remove('hidden');try{analyze(true)}catch(e){}return}document.getElementById('sharedBanner')?.classList.add('hidden');restoreCond();try{analyze(false)}catch(e){}try{if(!openTabFromHash())openDetailFromHash()}catch(e){}}}
 const COND_INPUT_IDS=new Set(['toeic','opic','gpa','hankuk','certNone','detailTrack']);
 const onCondInput=e=>{saveCond();if(COND_INPUT_IDS.has(e.target?.id))markSharedDirty()};
 document.addEventListener('input',onCondInput);document.addEventListener('change',onCondInput);
@@ -1382,4 +1386,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-22-fix41';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-22-fix42';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
