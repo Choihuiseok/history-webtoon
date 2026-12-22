@@ -73,6 +73,7 @@ header::after{content:"🐨";position:absolute;right:18px;top:14px;font-size:64p
 .hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;position:relative;z-index:1}
 .hero-pills span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:700}
 .hero-pills span b{color:var(--gold)}
+.hero-pills a{background:var(--gold);color:#171200;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:800;text-decoration:none}
 .sched-line{margin:0 0 14px;font-size:16px;font-weight:800}.sched-line a{text-decoration:none}
 details.org-fold{border:1.5px solid var(--line);border-radius:14px;padding:2px 14px;margin-bottom:10px;background:#fff}details.org-fold>summary{font-size:16.5px;padding:12px 2px}details.org-fold .org{border:0;box-shadow:none;margin:0;padding:6px 2px 14px}
 .sched-banner{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:18px;padding:20px;margin-bottom:22px;cursor:pointer;border:2px solid var(--gold)}
@@ -152,7 +153,7 @@ details.fold>summary .src{font-weight:600}
 #tab-cond{padding-bottom:96px}@media(min-width:700px){.btn.sticky-btn{position:static}#tab-cond{padding-bottom:24px}}.ev-b{background:#fff4d6}.ev{font-size:11px;padding:2px 7px;border-radius:99px;background:#eef;white-space:nowrap}section,.card{scroll-margin-top:76px}.ev-a{background:#e6f4ea}.ev-c{background:#fdecea}.diag td,.diag th{padding:6px 8px;text-align:left}@media(max-width:600px){.diag,.diag tbody,.diag tr,.diag td{display:block;width:100%}.diag th{display:none}.diag tr{border-bottom:1px solid var(--line,#e3e3e3);padding:8px 0}.diag td{padding:2px 0;border:0}}.todo{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer}.todo input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:var(--navy)}main{padding-top:8px}
 </style></head><body>
 <header><h1>🐨 금융공기업 취업 <b>코알라</b></h1>
-<p>내 조건을 넣으면 금융공기업 21곳의 서류 합격 가능성과 필기·면접 준비법을 보여줘요. <span style="font-size:13.5px;opacity:.85">기관과 무관한 비공식 정리예요. 최종 확인은 공고 원문에서 해 주세요.</span></p><div class="hero-pills"><span>🏦 금융공기업 <b>21곳</b></span><span>📅 2027 채용일정표</span><span>🎓 자격증·토익 일정표 <b>7종</b></span><span class="prep-count">📚 준비 정보 집계 중</span></div></header>
+<p>내 조건을 넣으면 금융공기업 21곳의 서류 합격 가능성과 필기·면접 준비법을 보여줘요. <span style="font-size:13.5px;opacity:.85">기관과 무관한 비공식 정리예요. 최종 확인은 공고 원문에서 해 주세요.</span></p><div class="hero-pills"><span>🏦 금융공기업 <b>21곳</b></span><span>📅 2027 채용일정표</span><span>🎓 자격증·토익 일정표 <b>7종</b></span><span class="prep-count">📚 준비 정보 집계 중</span><a href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">☕ 카페에서 같이 준비하기 →</a></div></header>
 <div class="nav-wrap"><nav id="mainNav">
 <button data-tab="cond" class="on">내 조건</button><button data-tab="schedule">📅 채용·자격증 일정</button><button data-tab="doc">서류 분석</button><button data-tab="rec">서류 부담 적은 기업</button>
 <button data-tab="detail">기업별 준비</button><button data-tab="bbang">빵꾸 예측</button><button data-tab="study">면접스터디</button>
@@ -619,6 +620,62 @@ function unknownHtml(fit){
  items.push(['기관별 학점 반영 배점','학점이 서류 점수에서 차지하는 비중을 알면 확률 보정(지금은 ±10% 임의 가정)이 실제에 가까워져요','기관별 공고 원문의 서류 평가 항목 확인']);
  items.push(['미공개 기관 자격증 인정 상한','인정 목록·상한이 미공개라 반영 개수를 셀 수 없는 기관은 추천 순위가 바뀔 수 있어요','다음 공고 원문의 자격증 가점 표 확인']);
  return '<div class="card"><h2>확인하면 판단이 바뀌는 미확인 정보</h2><p class="small">추천 묶음 기관과 관련된 것부터 보여줘요.'+(fitNames.length?' 지금 추천 묶음: '+fitNames.map(esc).join('·')+'.':'')+'</p>'+items.map(i=>'<p class="small" style="font-size:16px"><b>'+esc(i[0])+'</b> — '+esc(i[1])+'. <span class="src">확인 방법: '+esc(i[2])+'</span> <span class="ev ev-c">근거 C · 미확인</span></p>').join('')+'<p class="small">확인한 내용은 <a href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">카페 질문게시판</a>에 공유하면 다른 준비생에게도 도움이 돼요.</p></div>'}
+
+// ===== 경험→자소서·면접 대응표 (fix38) =====
+// 경험은 이 기기 localStorage('koalaExp')에만 저장하고 공유 링크(#cond)에는 절대 넣지 않는다.
+const EXP_TAGS=[["지원동기",/지원\s?동기|선택\s?이유|지원\s?이유|입사\s?후|포부/],["직무역량·IT",/직무\s?역량|IT|디지털|전산|전문성|기술\s?역량|역량\s?향상/],["협업·갈등",/협업|팀|갈등|소통|다른\s?특성/],["도전·실패극복",/도전|실패|극복|어려움|열정/],["윤리·원칙",/원칙|윤리|공공이익|상충|청렴|공정/],["혁신·문제해결",/혁신|창의|문제\s?해결|새로운\s?방식|기존\s?방식|변화\s?주도/],["성장·변화",/성장|변화|발전|노력/],["고객·공공성",/고객|공공|상생|사회적|봉사/]];
+let _expFit=[];
+function loadExp(){try{const l=JSON.parse(localStorage.getItem('koalaExp')||'[]');return Array.isArray(l)?l:[]}catch(e){return[]}}
+function saveExp(l){try{localStorage.setItem('koalaExp',JSON.stringify(l))}catch(e){}}
+function expTagsOf(content){return EXP_TAGS.filter(([,re])=>re.test(String(content||''))).map(([t])=>t)}
+function expLimit(content){const m=String(content||'').match(/([\d,]{3,})\s?(바이트|Byte|byte|자)/);return m?m[1]+m[2].replace(/byte/i,'바이트')+' 안팎':null}
+function expInner(){
+ const exps=loadExp();
+ const orgs=_expFit.slice(0,3).map(x=>{
+  const es=latestDetail(x.o,'자소서 문항')||latestDetail(x.o,'자기소개서 문항');
+  const need=es?expTagsOf(es.content):[];
+  const covered=need.filter(t=>exps.some(e=>(e.tags||[]).includes(t)));
+  const empty=need.filter(t=>!covered.includes(t));
+  const lim=es?expLimit(es.content):null;
+  return {o:x.o,es,need,covered,empty,lim}});
+ const allNeed=[...new Set(orgs.flatMap(g=>g.need))];
+ const allEmpty=allNeed.filter(t=>!exps.some(e=>(e.tags||[]).includes(t)));
+ const dupTags=EXP_TAGS.map(([t])=>t).filter(t=>exps.filter(e=>(e.tags||[]).includes(t)).length>=3);
+ const overused=exps.filter(e=>(e.tags||[]).length>=4);
+ let h='<div class="card"><h2>내 경험 → 자소서·면접 대응표</h2>'
+ +'<p class="small">추천 상위 3곳의 최신 자소서 문항에서 필요한 역량(주제)을 뽑아, 내가 가진 경험으로 채워지는지 보여줘요. 경험은 <b>이 기기에만 저장</b>되고 공유 링크에는 들어가지 않아요. 문항 원문은 기관 데이터 기준이고, 역량 분류·대응 판단은 <span class="ev ev-c">근거 C</span> 임의 분류예요.</p>';
+ if(orgs.length){
+  h+=orgs.map(g=>'<p class="small" style="font-size:16px"><b>'+esc(g.o)+'</b> '+(g.es?'자소서 문항('+(g.es.yearLabel||g.es.year||'연도 미표기')+') '+evBadge(g.es.source,g.es.reviews)+(g.lim?' · 문항당 '+esc(g.lim)+' 제한 데이터':'')+'<br>'+esc(String(g.es.content).slice(0,260))+(String(g.es.content).length>260?'…':''):'자소서 문항 데이터가 없어요 — 기업별 준비 탭에서 확인하세요 (미확인)')
+   +(g.need.length?'<br>필요 역량: '+g.need.map(t=>g.covered.includes(t)?'✅ '+esc(t):'⬜ '+esc(t)).join(' · '):'')+'</p>').join('');
+ } else h+='<p class="small">추천 기관이 정해지면 그 기관 문항 기준으로 대응표를 만들어요.</p>';
+ if(exps.length&&allEmpty.length)h+='<p class="small" style="font-size:16px">⚠️ <b>빈 문항 경고:</b> '+allEmpty.map(esc).join('·')+' 역량을 보여줄 경험이 아직 없어요. 이 주제 문항이 나오면 쓸 소재가 비니, 경험 하나를 더 떠올려 아래에 추가하세요.</p>';
+ if(!exps.length)h+='<p class="small" style="font-size:16px">아직 등록한 경험이 없어요. 아래에서 경험 3~5개만 넣으면 어느 문항이 비는지 바로 보여요.</p>';
+ if(dupTags.length)h+='<p class="small">⚠️ <b>중복 경고:</b> '+dupTags.map(esc).join('·')+' 역량은 경험이 3개 이상 몰려 있어요. 같은 소재를 여러 문항에 반복하면 약해지니, 기관마다 다른 경험을 배정하세요.</p>';
+ if(overused.length)h+='<p class="small">⚠️ 경험 「'+overused.map(e=>esc(e.title)).join('」, 「')+'」에 태그가 4개 이상 붙어 있어요. 한 경험으로 모든 문항을 막으면 구체성이 떨어져요 — 핵심 역량 2~3개로 줄이는 게 좋아요. <span class="ev ev-c">근거 C</span></p>';
+ if(exps.length&&allNeed.length){
+  h+='<div style="overflow-x:auto"><table class="diag" style="min-width:520px"><tr><th>필요 역량</th>'+exps.map(e=>'<th>'+esc(e.title)+'</th>').join('')+'</tr>'
+   +allNeed.map(t=>'<tr><td>'+esc(t)+'</td>'+exps.map(e=>'<td>'+((e.tags||[]).includes(t)?'●':'')+'</td>').join('')+'</tr>').join('')+'</table></div>'
+   +'<p class="small">표의 ●는 그 경험이 해당 역량 문항에 쓸 수 있다는 표시예요. 세로로 빈 줄이 빈 문항, 가로로 ●가 몰린 경험이 중복 위험이에요.</p>';
+ }
+ if(exps.length)h+='<div>'+exps.map((e,i)=>'<p class="small" style="font-size:16px"><b>'+esc(e.title)+'</b> <span class="src">'+(e.tags||[]).map(esc).join('·')+'</span>'+(e.memo?'<br>'+esc(e.memo)+' <span class="src">('+e.memo.length+'자 — 문항 제한에 맞춰 줄이거나 늘리세요)</span>':'')+' <button class="chip" onclick="expDel('+i+')">삭제</button></p>').join('')+'</div>';
+ h+='<label>경험 제목 (예: 캡스톤 팀 프로젝트에서 데이터 파이프라인 구축)</label><input id="expTitle" type="text" placeholder="경험을 한 줄로">'
+ +'<label>이 경험이 보여주는 역량 (복수 선택)</label><div class="chips" id="expTagChips">'+EXP_TAGS.map(([t])=>'<button type="button" class="chip" data-exptag="'+esc(t)+'" onclick="this.classList.toggle(\'on\')">'+esc(t)+'</button>').join('')+'</div>'
+ +'<label>메모 — 상황·내 역할·결과·배운 점 (선택)</label><textarea id="expMemo" rows="3" placeholder="숫자로 쓸 수 있는 결과가 있으면 같이 적어 두세요. 학교명·지역·가족 같은 블라인드 정보는 적지 마세요."></textarea>'
+ +'<button class="btn" style="margin-top:12px" onclick="expAdd()">경험 추가하기</button>'
+ +'<p class="small">⚠️ <b>블라인드 주의:</b> 공공기관 자소서·면접은 학교명, 출신 지역, 가족 직업 같은 정보를 쓰면 불이익이 있을 수 있어요. 경험 메모에도 그런 정보는 빼고 적으세요. <span class="ev ev-c">근거 C</span> 기관별 블라인드 기준은 공고 원문이 최종 기준이에요.</p>'
+ +'<p class="small">같은 경험표가 면접 준비에도 그대로 쓰여요 — 면접 질문은 기업별 준비 탭에서 기관별로 확인하고, 질문마다 위 경험 중 하나로 답할 수 있는지 대조해 보세요.</p></div>';
+ return h}
+function expHtml(fit){_expFit=fit||[];return '<div id="expCard">'+expInner()+'</div>'}
+function expRerender(){const el=document.getElementById('expCard');if(el)el.innerHTML=expInner()}
+function expAdd(){
+ const title=(document.getElementById('expTitle')?.value||'').trim();
+ const memo=(document.getElementById('expMemo')?.value||'').trim();
+ const tags=[...document.querySelectorAll('#expTagChips .chip.on')].map(b=>b.dataset.exptag);
+ if(!title){alert('경험 제목을 먼저 적어 주세요.');return}
+ if(!tags.length){alert('역량 태그를 하나 이상 골라 주세요.');return}
+ const l=loadExp();l.push({title,memo,tags});saveExp(l);expRerender()}
+function expDel(i){const l=loadExp();l.splice(i,1);saveExp(l);expRerender()}
+
 function analyze(goDoc=true){
  const toeic=+document.getElementById('toeic').value||null,gpa=+document.getElementById('gpa').value||null;
  const hankukRaw=document.getElementById('hankuk').value,opic=document.getElementById('opic').value;
@@ -667,7 +724,7 @@ function analyze(goDoc=true){
  document.getElementById('docOut').innerHTML=`<div class="card"><h2>한눈에 요약</h2>`+
  summary3.map((t,i)=>`<p class="small" style="font-size:16.5px;margin:8px 0"><b>${i+1}.</b> ${t}</p>`).join('')+`<p class="small" style="color:#888">경쟁률 뒤 ※는 집계 범위가 다르거나(하반기만 등) 최종 선발 미확정 잠정값이라 다른 기관·연도와 바로 비교하기 어렵다는 표시예요.</p><button class="btn" style="padding:15px;font-size:17px" onclick="shareCond()">🔗 이 조건 링크 복사</button></div>
  <a class="cafe-cta" href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">☕ 금융 AI·전산직 준비 코알라 카페에서 같이 준비하기 →<span>기관별 공고 분석·자격증 일정·질문게시판이 있어요</span></a>
- `+safeCard(()=>diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic))+safeCard(()=>nextCertHtml())+safeCard(()=>weeklyHtml(missing,fitTop,_nc,fit))+safeCard(()=>timelineHtml(fit))+safeCard(()=>unknownHtml(fit))+`
+ `+safeCard(()=>diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic))+safeCard(()=>nextCertHtml())+safeCard(()=>weeklyHtml(missing,fitTop,_nc,fit))+safeCard(()=>timelineHtml(fit))+safeCard(()=>unknownHtml(fit))+safeCard(()=>expHtml(fit))+`
  <div class="card"><h2>기업별 서류합격 분석</h2>
  <p class="small">조건: ${selTrack} · 토익 ${toeic||'미입력'} · 오픽 ${opic===''?'선택 안 함':opic==='none'?'없음':opic} (참고용·확률 미반영) · 학점 ${gpa||'미입력'} · 한능검 ${hankukState==='unknown'?'선택 안 함':hankukState==='none'?'없음':hankuk+'급'} · 자격증 ${certState==='unknown'?'선택 안 함(자격증 보정 미적용 · 한능검은 인정 기관에서만 따로 매칭)':certState==='none'?'없음(보유 자격증 없음 체크'+(hankuk?' · 한능검 제외':'')+')':[...selCerts].join(', ')} · ${selRegion} (참고용·확률 미반영)</p>
  <p class="small"><b>확률 보정 계수는 임의 가정입니다</b> (서류 자격 점수가 큰 기관 +50%/+25%/−30%, 가점 비중이 작은 기관 ±10%, 서류에 IT 자격증 점수가 없거나 인정 목록 미공개 기관은 보정 없음, 토익 ±15%, 학점 ±10%). 실측 합격률은 선택 직렬 실측이 있으면 그 값을, 없으면 기존 기준을 참고용으로 써요.</p></div>`+
@@ -1304,4 +1361,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-22-fix37';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-22-fix38';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
