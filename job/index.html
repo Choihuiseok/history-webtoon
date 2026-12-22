@@ -284,7 +284,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix88 · 데이터 기준일 2026-12-22</span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix89 · 데이터 기준일 2026-12-22</span></footer>
 <script src="data.js?v=20261221fix20"></script><script src="alio.js?v=20261223fix66"></script>
 <script>
 const CERT_GROUPS=[
@@ -535,6 +535,7 @@ function diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic,picks){
   // 토익 문구는 DOC의 toeicKind(배점)/toeicRequired(자격)에서 자동 생성 (fix76)
   for(const o of ['금융감독원','한국산업은행','한국거래소','한국투자공사','주택도시보증공사']){const d=DOC[o];if(!d)continue;
    if(d.toeicRequired)parts.push(o+' '+d.toeicRequired+(toeic>=d.toeicRequired?' 충족':' 미달')+' · 지원 자격'+(o==='한국투자공사'&&!isITTrack()?' (IT·경영·리스크 기준, 투자 분야는 900)':o==='주택도시보증공사'&&!isITTrack()?' (관리6급 일반 기준)':''));
+   else if(o==='금융감독원')parts.push(toeic>=730?'금융감독원 730 이상 · 1차 영어 10점 만점 구간으로 보여요 (1차 = 필기 90% + 영어 10% · 2차 정리 2건 일치 · 공고 원문 미확인 근거 C)':'금융감독원 730 미만 · 1차 영어 10점 중 0점으로 보여요 — 지원은 가능하지만 1차에서 최대 10% 손해 (2차 정리 2건 일치 · 공고 원문 미확인 근거 C)');
    else if(d.toeic)parts.push(o+' '+(toeic>=d.toeic?d.toeic+' 이상':' '+d.toeic+' 미만').trim()+' · '+(d.toeicKind==='배점'?'배점 구간으로 보임(공고 원문 재확인 전 · 근거 C)':'구분 미확인')+(o==='한국거래소'?(toeic>=900?' · 900 구간':toeic>=800?' · 900 구간 미달':''):''));
   }
   parts.push('한국수출입은행은 토익 기준점수 없음·영어 우수자 우대(수치 비공개)이나 TOEIC S&W는 1차 면접 필수(미응시 시 불합격, 기준등급 공고 미제시)');parts.push('한국조폐공사는 영어가 서류 40점 환산이라 토익을 올릴수록 서류 점수가 오름');parts.push('그 외 기관은 토익 미반영이라 더 올려도 이득 없음');
@@ -1656,4 +1657,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix88';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix89';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
