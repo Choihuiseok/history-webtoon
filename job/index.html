@@ -283,7 +283,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-22-fix58 · 데이터 기준일 2026-12-22</span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-22-fix59 · 데이터 기준일 2026-12-22</span></footer>
 <script src="data.js?v=20261221fix20"></script>
 <script>
 const CERT_GROUPS=[
@@ -683,7 +683,7 @@ function expInner(){
  +'<label>이 경험이 보여주는 역량 (복수 선택)</label><div class="chips" id="expTagChips">'+EXP_TAGS.map(([t])=>'<button type="button" class="chip" data-exptag="'+esc(t)+'" onclick="this.classList.toggle(\'on\')">'+esc(t)+'</button>').join('')+'</div>'
  +'<label>메모 — 상황·내 역할·결과·배운 점 (선택)</label><textarea id="expMemo" rows="3" placeholder="숫자로 쓸 수 있는 결과가 있으면 같이 적어 두세요. 학교명·지역·가족 같은 블라인드 정보는 적지 마세요."></textarea>'
  +'<button class="btn" style="margin-top:12px" onclick="expAdd()">경험 추가하기</button>'
- +'<p class="small">'+(_expNoWarn?'':'⚠️ ')+'<b>블라인드 주의:</b> 공공기관 자소서·면접은 학교명, 출신 지역, 가족 직업 같은 정보를 쓰면 불이익이 있을 수 있어요. 경험 메모에도 그런 정보는 빼고 적으세요. <span class="ev ev-c">근거 C</span> 기관별 블라인드 기준은 공고 원문이 최종 기준이에요.</p>'
+ +'<p class="small"'+(_expNoWarn?' style="color:#888"':'')+'>'+(_expNoWarn?'':'⚠️ ')+'<b>블라인드 주의:</b> 공공기관 자소서·면접은 학교명, 출신 지역, 가족 직업 같은 정보를 쓰면 불이익이 있을 수 있어요. 경험 메모에도 그런 정보는 빼고 적으세요. <span class="ev ev-c">근거 C</span> 기관별 블라인드 기준은 공고 원문이 최종 기준이에요.</p>'
  +'<p class="small">같은 경험표가 면접 준비에도 그대로 쓰여요 — 면접 질문은 기업별 준비 탭에서 기관별로 확인하고, 질문마다 위 경험 중 하나로 답할 수 있는지 대조해 보세요.</p></div>';
  return h}
 
@@ -706,7 +706,7 @@ function essayOrderHtml(fit){
  const p1=rows.filter(r=>!r.orgType&&r.conf.length&&!r.mine.length);
  const p2=rows.filter(r=>!r.orgType&&r.conf.length&&r.mine.length&&!r.hasNum);
  const p3=rows.filter(r=>r.orgType&&r.conf.length);
- let h='<div class="card"><h2>자소서 준비 순서</h2><p class="small" style="color:#888">노릴 곳 문항이 모두 2차 정리·초안이에요 (근거 C) — 2027 공고 원문이 나오면 교체해요. 원문 확정 불가 기관은 회색으로 보여만 주고 점수에서 빼요.</p>'
+ let h='<div class="card" id="essayCard"><h2>자소서 준비 순서</h2><p class="small" style="color:#888">노릴 곳 문항이 모두 2차 정리·초안이에요 (근거 C) — 2027 공고 원문이 나오면 교체해요. 원문 확정 불가 기관은 회색으로 보여만 주고 점수에서 빼요.</p>'
  +'<p class="small">추천 묶음 '+orgs.length+'곳의 최신 자소서 문항 주제를 모아, 무엇을 먼저 준비할지 정해요. 문항 원문은 기관 데이터 기준, 주제 분류·우선순위는 <span class="ev ev-c">근거 C</span> 임의 기준이에요. 연도 미확인·인턴 문항은 참고로만 세고 우선순위 계산에서 빼요.</p>';
  const line=(n,label,list,act)=>list.length?'<p class="small" style="font-size:16px"><b>'+n+'순위 주제'+(n===1?'(참고)':'')+' '+label+':</b> '+list.map(r=>esc(r.t)+' (점수 반영 '+confN+'곳 중 '+r.conf.length+'곳)').join(' · ')+' — '+act+'</p>':'';
  h+=line(1,'경험부터 찾기 (참고)',p1,'이번 주에 이 주제를 보여줄 경험 1개씩 떠올려 아래 대응표에 등록하세요.');
@@ -715,7 +715,7 @@ function essayOrderHtml(fit){
  if(!p1.length&&!p2.length)h+='<p class="small" style="font-size:16px">재사용 주제는 경험이 갖춰져 있어요. 문항별 배정은 아래 대응표에서 확인하세요.</p>';
  h+='<div style="overflow-x:auto"><table class="diag" style="min-width:560px"><tr><th>주제</th>'+orgs.map(g=>'<th'+(g.draft?' style="color:#999"':'')+'>'+esc(g.o)+'<br><span class="src">'+(g.o==='신용보증기금'?'2024 · 금융사무 직렬 문항 · IT 직렬 동일 여부 미확인':g.es?esc(g.es.yearLabel||g.es.year||'연도 미확인'):'문항 없음')+(g.draft?' · 초안(점수 제외)':g.weak?' · 참고':'')+'</span></th>').join('')+'<th>내 경험</th></tr>'
  +rows.map(r=>'<tr><td><b>'+esc(r.t)+'</b>'+(r.orgType?' <span class="src">기관형</span>':'')+'<br><span class="src">확정 '+confN+'곳 중 '+r.conf.length+'곳'+(r.ref.length?' + 참고 '+r.ref.length+'곳':'')+'</span></td>'
-  +orgs.map(g=>{const why=({'IBK기업은행':{'직무역량·IT':'디지털·IT 역량 활용','지원동기':'IBK 선택이유'},'신용보증기금':{'협업·갈등':'공동 성과 기여와 갈등 해결','고객·공공성':'민원 갈등 극복'}}[g.o]||{})[r.t];return '<td'+(g.draft?' style="color:#999"':'')+'>'+(g.need.includes(r.t)?(g.weak?'○':'●')+(why?'<br><span class="src">'+esc(why)+'</span>':''):'')+'</td>'}).join('')
+  +orgs.map(g=>{const why=({'IBK기업은행':{'직무역량·IT':'디지털·IT 역량 활용','지원동기':'IBK 선택이유·이루고 싶은 모습','혁신·문제해결':'강점과 성과','성장·변화':'성장경험과 변화'},'신용보증기금':{'협업·갈등':'공동 성과 기여와 갈등 해결','고객·공공성':'민원 갈등 극복','윤리·원칙':'기본인품의 의미와 부합 근거','지원동기':'비전 3대 전략목표 중 기여','성장·변화':'입사 후 목표·자기개발','직무역량·IT':'직무역량 근거'}}[g.o]||{})[r.t];return '<td'+(g.draft?' style="color:#999"':'')+'>'+(g.need.includes(r.t)?(g.weak?'○':'●')+(why?'<br><span class="src">'+esc(why)+'</span>':g.weak?'':'<br><span class="src">근거 구절 미기재</span>'):'')+'</td>'}).join('')
   +'<td>'+(r.mine.length?r.mine.map(e=>esc(e.title)).join('<br>')+(r.hasNum?'':'<br><span class="src">결과 숫자 없음</span>'):'<span class="src">없음</span>')+'</td></tr>').join('')
  +'</table></div><p class="small">● 점수 반영 기관(2차 정리) 문항에 있는 주제, ○ 초안·참고 기관에만 있는 주제예요. 주제 분류·우선순위는 임의 기준(근거 C) — 문항 원문은 아래 대응표와 기업별 준비 탭에서 보고 직접 판단하세요.</p></div>';
  return h}
@@ -790,7 +790,7 @@ function writtenHtml(fit){
  return h+'</div>'}
 
 let _expNoWarn=false; function expHtml(fit){_expFit=fit||[];_expNoWarn=true;return '<div id="expCard">'+expInner()+'</div>'}
-function expRerender(){const el=document.getElementById('expCard');if(el)el.innerHTML=expInner();try{const s=document.querySelector('#bundle-essay summary .sub');if(s)s.textContent=bundleSub3(_expFit)}catch(e){}}
+function expRerender(){const el=document.getElementById('expCard');if(el)el.innerHTML=expInner();try{const s=document.querySelector('#bundle-essay summary .sub');if(s)s.textContent=bundleSub3(_expFit);const ec=document.getElementById('essayCard');if(ec&&_expFit.length)ec.outerHTML=essayOrderHtml(_expFit)}catch(e){}}
 function expAdd(){
  const title=(document.getElementById('expTitle')?.value||'').trim();
  const memo=(document.getElementById('expMemo')?.value||'').trim();
@@ -1540,4 +1540,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-22-fix58';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-22-fix59';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
