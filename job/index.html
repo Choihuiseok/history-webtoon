@@ -284,7 +284,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix78 · 데이터 기준일 2026-12-22</span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix79 · 데이터 기준일 2026-12-22</span></footer>
 <script src="data.js?v=20261221fix20"></script><script src="alio.js?v=20261223fix66"></script>
 <script>
 const CERT_GROUPS=[
@@ -606,7 +606,7 @@ function weeklyHtml(missing,fitTop,nextCert,fit,fitTopTier){
  if(nearOv&&!overlapWith){const cm=commonMajor(nearOv.orgs);const uncertain=nearOv.orgs.includes('신용보증기금')?' — 신용보증기금은 상반기 공채 자체가 불확실해요(입찰 단서, 확정 아님)':'';items.push('다음 회차 필기 겹침 예상 '+(nearOv.date.getMonth()+1)+'/'+nearOv.date.getDate()+': '+nearOv.orgs.join(' vs ')+uncertain+'. 공고가 뜨면 결정하고, 그 전까지 두 곳 공통인 '+(cm.length?'전공('+cm.join('·')+')':'과목')+' 먼저 (근거 B·전년 일정 / 근거 C)')}
  if(fitTop){const ex=latestDetail(fitTop.o,'필기 과목');const sc=schedOf(fitTop.o);
   let dl='';try{const nx=nextExamInfo(sc);if(nx){const now=new Date();now.setHours(0,0,0,0);dl=' 전년 필기일 패턴 기준 다음 필기('+nx.half+' 회차)까지 오늘부터 약 '+Math.round((nx.date-now)/86400000)+'일 (근거 B·전년 패턴).'}}catch(e){}
-  items.push(overlapWith?overlapDate+' 필기 겹침 결정 전까지는 '+fitTop.o+'·'+overlapWith.join('·')+' 공통인 NCS(의사소통·수리·문제해결)부터 — 기관별 전공은 결정 후 (근거 C). 그다음 추천 1위 '+fitTop.o+' 필기':'노릴 곳 '+(fitTopTier?'['+fitTopTier+'] ':'')+fitTop.o+' 필기부터'+(sc?' — 예상 공고 '+sc.when+' (근거 B)':'')+'.'+dl+' 시작 순서 제안(근거 C): '+((typeof WRITTEN!=='undefined'&&WRITTEN[fitTop.o]&&WRITTEN[fitTop.o].ncsWeight>=WRITTEN[fitTop.o].majorWeight)?'NCS 시간 재고 풀기 (비중 '+WRITTEN[fitTop.o].ncsWeight+'점) → 전공 과목 개념 → 기출 키워드' :'전공 과목 개념 → 기출 키워드 → NCS 시간 재고 풀기')+'.'+(ex?'<details><summary>필기 과목 원문 보기</summary>'+esc(String(ex.content).slice(0,300))+' ('+esc(ex.yearLabel||ex.year||'')+' '+esc(ex.track||'')+' '+esc(ex.item)+', 출처 '+esc(ex.source||'미표기')+')</details>':' 기업별 준비에서 필기 과목 확인'))}
+  items.push(overlapWith?overlapDate+' 필기 겹침 결정 전까지는 '+fitTop.o+'·'+overlapWith.join('·')+' 공통인 NCS(의사소통·수리·문제해결)부터 — 기관별 전공은 결정 후 (근거 C). 그다음 추천 1위 '+fitTop.o+' 필기':'노릴 곳 '+(fitTopTier?'['+fitTopTier+'] ':'')+fitTop.o+' 필기부터'+(sc?' — 예상 공고 '+sc.when+' (근거 B)':'')+'.'+dl+' 시작 순서 제안(근거 C): '+((typeof WRITTEN!=='undefined'&&WRITTEN[fitTop.o]&&WRITTEN[fitTop.o].ncsWeight!=null&&WRITTEN[fitTop.o].ncsWeight>=WRITTEN[fitTop.o].majorWeight)?'NCS 시간 재고 풀기 (비중 '+WRITTEN[fitTop.o].ncsWeight+'점) → 전공 과목 개념 → 기출 키워드' :'전공 과목 개념 → 기출 키워드 → NCS 시간 재고 풀기')+'.'+(ex?'<details><summary>필기 과목 원문 보기</summary>'+esc(String(ex.content).slice(0,300))+' ('+esc(ex.yearLabel||ex.year||'')+' '+esc(ex.track||'')+' '+esc(ex.item)+', 출처 '+esc(ex.source||'미표기')+')</details>':' 기업별 준비에서 필기 과목 확인'))}
  if(laterOverlap)items.push('나중 회차 필기 겹침('+laterOverlap+')은 그 회차 공고 때 결정하면 돼요 — 지금 다음 회차 준비(전공 포함)를 미루지 마세요 (근거 B·전년 일정)');
  try{if(typeof ALIO!=='undefined'){const refs=[];Object.entries(ALIO).forEach(([org,v])=>v.recent.forEach(x=>{const d=alioDday(x);if(x.kind==='체험형 인턴'&&d>=0&&d<=7&&alioOpen(x))refs.push([org,x,d])}));
   refs.sort((a,b)=>a[2]-b[2]);refs.forEach(([org,x,d])=>items.push('참고 · 체험형 인턴: '+org+' '+alioTitle(org,x)+' 마감 '+(d===0?'오늘':'D-'+d)+' ('+(+x.end.slice(4,6))+'/'+(+x.end.slice(6,8))+') — '+(x.itNote?x.itNote+' · ':'IT 직무 포함 여부는 공고 원문 확인 · ')+'정규직 채용 아님 (알리오 공시 · 근거 A)\u0001https://job.alio.go.kr/mobile2021/recruit/recruitView.do?idx='+x.sn))}}catch(e){}
@@ -768,7 +768,7 @@ function interviewHtml(fit){
   {id:'doc',res:[/업무수행계획서/],label:()=>'업무수행계획서 초안 쓰기'},
   {id:'taskpt',res:[/과제수행|조별 과제/,/PT|발표/],label:hits=>{const t=hits.some(d=>/과제수행|조별 과제/.test(String(d.content))),p=hits.some(d=>/PT|발표/.test(String(d.content)));return t&&p?'조별 과제 + PT 발표 연습':t?'조별 과제(토의·자료 작성) 시간 재고 연습':'PT 발표 5분 구성 연습'}},
   {id:'debate',res:[/토론/],label:()=>'토론 주제 1개 시간 재고 연습'},
-  {id:'coding',res:[/코딩테스트|코테/],label:()=>'코딩테스트 병행'},
+  {id:'coding',res:[/코딩테스트|코테|코딩역량평가/],label:hits=>hits.some(d=>/코딩역량평가/.test(String(d.content)))?'1차 면접 코딩역량평가 33.3% (2027 공고 원문)':'코딩테스트 병행'},
   {id:'practical',res:[/실무면접/],label:()=>'실무면접: 전공 개념 말로 설명하기'},
   {id:'deep',res:[/심층|자기소개서·경력/,/자소서|자기소개서/],label:()=>'자소서 기반 꼬리질문 + 1분·3분 버전 대비'}];
  h+='<p class="small" style="font-size:16px"><b>기관별 할 일</b> <span class="src">(단계마다 1줄로 합치고 뽑아낸 항목의 근거등급 표시 · 준비 순서 자체는 근거 C)</span><br>'+perOrg.map(p=>{
@@ -794,6 +794,7 @@ function certCoverHtml(w){
  const covered=w.major.filter(k=>coveredSet.has(k));
  const fresh=w.major.filter(k=>!coveredSet.has(k)).map(k=>k==='빅데이터'?'빅데이터 (빅데이터분석기사 준비와 겹침)':k==='전산학'?'전산학 (범위 넓음 · 미분류)':k==='시사'?'시사 상식':k);
  const essayNote=/약술|서술/.test(w.essay)?' · 서술형 답안 연습 새로':'';
+ if(w.coverOverlap)return '<p class="small" style="font-size:16px">내 자격증 범위: 정보처리기사와 겹침: '+esc(w.coverOverlap)+' / 새로: '+esc(w.coverFresh)+' <span class="ev ev-c">근거 C</span> <span class="src">과목 대응은 임의 분류 · 전공 8과목은 후기 복원</span></p>';
  if(w.coverNote)return '<p class="small" style="font-size:16px">내 자격증 범위: '+(selCerts.has('정보처리기사')?'✅ 전공 5과목 이름이 정보처리기사 과목과 같음 (공고 원문 A)':'전공 과목명이 정보처리기사 과목과 같음 (공고 원문 A)')+(selCerts.has('SQLD')?' · DB 구축은 SQLD 준비와도 겹침':'')+' · 출제 난이도·범위는 별도 확인</p>';
  if(w.majorNote)return '<p class="small" style="font-size:16px">내 자격증 범위: '+(covered.length?'✅ '+esc(w.majorNote)+' (원문)':'덮이는 키워드 없음')+' · 세부 과목은 정보처리기사 출제 과목으로 해석 (근거 C) · 기출 난이도는 별도 확인</p>';
  return '<p class="small" style="font-size:16px">내 자격증 범위: '+(covered.length?'✅ '+esc(covered.join('·')):'덮이는 키워드 없음')+(fresh.length?' · 새로: '+esc(fresh.join('·')):'')+essayNote+' <span class="ev ev-c">근거 C</span> <span class="src">자격증 과목은 현행 출제기준, 개편 여부 확인 중 · 키워드 대응은 임의 분류</span></p>'}
@@ -802,7 +803,8 @@ const WRITTEN={
  "신용보증기금":{grade:'ICT',year:2026,ncsAreas:[],ncsType:'NCS (영역 미확인)',ncsWeight:25,major:['데이터베이스·자료구조','프로그래밍','SW공학'],majorForm:'객관식 (각 25점)',majorWeight:75,coding:'없음 (약술 코드·SQL 사례)',essay:'ICT 약술 40점 + 서술 60점',src:'공고 원문+2차 정리'},
  "IBK기업은행":{grade:'디지털/IT',year:2026,ncsAreas:['의사소통','문제해결','자원관리','조직이해','수리','정보'],ncsType:'NCS 객관식 40문항',ncsWeight:60,major:['전산학','데이터베이스','빅데이터','시사'],majorForm:'객관식 30문항 + 주관식 5문항',majorWeight:40,coding:'실기시험 코딩테스트',essay:'없음',src:'공고 원문 2026'},
  "한국조폐공사":{grade:'ICT',year:2026,ncsAreas:[],ncsType:'직업기초 객관식 50문항 70분',ncsWeight:60,major:['프로그래밍','자료구조·알고리즘','데이터베이스','정보보안','SW공학'],majorLabel:'정보처리기사 수준',majorNote:'정처기 수준',majorForm:'객관식 40문항 40분',majorWeight:40,coding:'없음(2026, 이전 연도 있음)',essay:'없음',passFail:'합산 40% 미만 과락',src:'공고 원문(2026 ICT)'},
- "주택도시보증공사":{grade:'전산(관리6급 일반)',year:2026,ncsAreas:['의사소통','조직이해','수리','문제해결','대인관계'],ncsType:'NCS 직무적합평가 40문항',ncsWeight:100,major:['SW 설계','SW 개발','DB 구축','프로그래밍 언어 활용','정보시스템 구축 관리'],coverNote:true,majorForm:'객관식 60문항',majorWeight:200,coding:'필기 아님 · 면접 전 온라인검사(점수 미반영)',essay:'없음',src:'공고 원문(2026 전산)'}};
+ "주택도시보증공사":{grade:'전산(관리6급 일반)',year:2026,ncsAreas:['의사소통','조직이해','수리','문제해결','대인관계'],ncsType:'NCS 직무적합평가 40문항',ncsWeight:100,major:['SW 설계','SW 개발','DB 구축','프로그래밍 언어 활용','정보시스템 구축 관리'],coverNote:true,majorForm:'객관식 60문항',majorWeight:200,coding:'필기 아님 · 면접 전 온라인검사(점수 미반영)',essay:'없음',src:'공고 원문(2026 전산)'},
+ "한국산업은행":{grade:'IT·AI·공학',year:2026,ncsAreas:[],ncsLabel:'NCS 4영역(IT 영역 미확인 · 배점 비공개)',ncsType:'NCS 4영역',ncsWeight:null,major:['프로그래밍언어','자료구조','알고리즘','컴퓨터구조','OS','DB','네트워크','SW공학'],majorLabel:'8과목 · 후기 복원 B',majorForm:'주관식 서술형',majorWeight:null,coding:'필기 아님(1차 면접 내 평가)',essay:'없음',coverOverlap:'프로그래밍언어·자료구조·알고리즘·DB·SW공학',coverFresh:'컴퓨터구조·OS·네트워크',src:'공고 원문+합격후기 복원'}};
 function writtenHtml(fit){
  const orgs=(fit||[]).slice(0,3); if(!orgs.length)return '';
  let h='<div class="card"><h2>필기 준비 지도 — 노릴 곳 '+orgs.length+'곳</h2>'
@@ -814,18 +816,19 @@ function writtenHtml(fit){
   const d=detailByRe(x.o,/^필기 (과목|범위)/).filter(v=>!/과거|구형/.test(v.item))[0]||detailByRe(x.o,/필기 과목/)[0];
   if(!w)return '<div class="org"><b>'+esc(x.o)+'</b>'+(d?'<p class="small" style="font-size:16px"><b>'+esc(d.item)+' ('+esc(d.yearLabel||d.year||'연도 미표기')+')</b> '+evBadge(d.source,d.reviews)+oldBadge(d)+'<br>'+clipHtml(d.content,360)+'</p>':'<p class="small">필기 과목 데이터가 아직 없어요 (미확인).</p>')
    +'<button class="chip" onclick="goDetail(\''+x.o+'\')">기업별 준비에서 전체 보기</button></div>';
-  const ncs=w.ncsAreas.length?'NCS '+w.ncsWeight+'점 ('+w.ncsAreas.join('·')+')':'NCS '+w.ncsWeight+'점 (영역 미확인 · 근거 C)';
+  const ncs=w.ncsLabel?w.ncsLabel:w.ncsAreas.length?'NCS '+w.ncsWeight+'점 ('+w.ncsAreas.join('·')+')':'NCS '+w.ncsWeight+'점 (영역 미확인 · 근거 C)';
   return '<div class="org"><b>'+esc(x.o)+'</b> <span class="src">'+esc(w.grade)+' · '+w.year+'년 · '+esc(w.src)+'</span>'
-   +'<p class="small" style="font-size:16px">'+esc(ncs)+' · 전공 '+w.majorWeight+'점 '+esc(w.majorForm)+' ('+esc(w.majorLabel||w.major.join('·'))+') · 논술 '+esc(w.essay)+' · 코딩 '+esc(w.coding)+(w.passFail?' · '+esc(w.passFail):'')+((w.ncsWeight+w.majorWeight)!==100?' (비중 '+Math.round(w.ncsWeight/(w.ncsWeight+w.majorWeight)*100)+' : '+Math.round(w.majorWeight/(w.ncsWeight+w.majorWeight)*100)+')':'')+'</p>'
+   +'<p class="small" style="font-size:16px">'+esc(ncs)+' · 전공 '+(w.majorWeight!=null?w.majorWeight+'점 ':'')+esc(w.majorForm)+' ('+esc(w.majorLabel||w.major.join('·'))+') · 논술 '+esc(w.essay)+' · 코딩 '+esc(w.coding)+(w.passFail?' · '+esc(w.passFail):'')+(w.ncsWeight!=null&&(w.ncsWeight+w.majorWeight)!==100?' (비중 '+Math.round(w.ncsWeight/(w.ncsWeight+w.majorWeight)*100)+' : '+Math.round(w.majorWeight/(w.ncsWeight+w.majorWeight)*100)+')':'')+'</p>'
    +certCoverHtml(w)
    +(d?'<details class="fold"><summary>원문 보기</summary><p class="small">'+esc(d.content)+'</p></details>':'')
    +'<button class="chip" onclick="goDetail(\''+x.o+'\')">기업별 준비에서 전체 보기</button></div>'}).join('');
- const wOrgs=orgs.filter(x=>WRITTEN[x.o]);
+ const wOrgs=orgs.filter(x=>WRITTEN[x.o]&&WRITTEN[x.o].ncsWeight!=null);const noWeight=orgs.filter(x=>WRITTEN[x.o]&&WRITTEN[x.o].ncsWeight==null);
  if(wOrgs.length){const majorFirst=wOrgs.filter(x=>WRITTEN[x.o].majorWeight>WRITTEN[x.o].ncsWeight);
   const ncsFirst=wOrgs.filter(x=>WRITTEN[x.o].ncsWeight>=WRITTEN[x.o].majorWeight);
   const parts=[];
   if(majorFirst.length)parts.push(esc(josa(majorFirst.map(x=>x.o).join('·'),'은','는'))+' 전공 먼저 ('+majorFirst.map(x=>'전공 '+Math.round(WRITTEN[x.o].majorWeight/(WRITTEN[x.o].ncsWeight+WRITTEN[x.o].majorWeight)*100)+'%').join('·')+')');
   if(ncsFirst.length)parts.push(esc(josa(ncsFirst.map(x=>x.o).join('·'),'은','는'))+' NCS 먼저 ('+ncsFirst.map(x=>'NCS '+Math.round(WRITTEN[x.o].ncsWeight/(WRITTEN[x.o].ncsWeight+WRITTEN[x.o].majorWeight)*100)+'%').join('·')+')');
+  if(noWeight.length)parts.push(noWeight.map(x=>x.o).join('·')+'은 배점 비공개라 순서 단정 불가 · 서술형 답안 연습 필요');
   h+='<p class="small" style="font-size:16px"><b>결론:</b> '+parts.join(', ')+' 준비하세요. <span class="ev ev-c">근거 C</span> <span class="src">배점 데이터에 비중 큰 쪽 먼저라는 임의 규칙 적용</span></p>'}
  const knownNames=orgs.filter(x=>WRITTEN[x.o]&&WRITTEN[x.o].ncsAreas.length>=2).map(x=>x.o); const unknownNames=orgs.filter(x=>!(WRITTEN[x.o]&&WRITTEN[x.o].ncsAreas.length>=2)).map(x=>x.o);
  h+=commonAreas.length?'<p class="small" style="font-size:16px"><b>공통 영역:</b> '+esc(commonAreas.join('·'))+' ('+esc(knownNames.join('·'))+' 공통'+(unknownNames.length?' · '+esc(unknownNames.join('·'))+' 영역 미확인':'')+' · 근거 C)</p>'
@@ -851,7 +854,7 @@ function bundleSub3(picks){try{const exps=loadExp();const orgs=(picks||[]).slice
  const rows=EXP_TAGS.map(([t])=>({t,n:orgs.filter(g=>!g.weak&&g.need.includes(t)).length,mine:exps.some(e=>(e.tags||[]).includes(t))})).filter(r=>r.n&&r.t!=='지원동기').sort((a,b)=>(a.mine-b.mine)||b.n-a.n);
  if(rows.length)return '1순위 주제(참고): '+rows[0].t+' · '+(rows[0].mine?'경험 있음':'경험 없음');
  return '자소서 준비 순서 · 경험 대응표'}catch(e){return '자소서 준비 순서 · 경험 대응표'}}
-function bundleSub4(picks){try{let old=null,miss=[];for(const x of picks){const ds=detailByRe(x.o,/면접.*(질문|키워드|주제|토론|PT)/).filter(d=>!/예상/.test(d.item));if(!ds.length)miss.push(x.o);else{const y=Math.max(...ds.map(d=>d.year||0));if(y&&(!old||y<old.y))old={o:x.o,y}}} if(miss.length)return '면접 질문 데이터 없는 곳: '+miss.join('·')+' (미확인)';const wtxt=(picks||[]).filter(x=>typeof WRITTEN!=='undefined'&&WRITTEN[x.o]).map(x=>x.o+' '+(WRITTEN[x.o].ncsWeight>=WRITTEN[x.o].majorWeight?'NCS':'전공')+' 먼저').join(' · ');
+function bundleSub4(picks){try{let old=null,miss=[];for(const x of picks){const ds=detailByRe(x.o,/면접.*(질문|키워드|주제|토론|PT)/).filter(d=>!/예상/.test(d.item));if(!ds.length)miss.push(x.o);else{const y=Math.max(...ds.map(d=>d.year||0));if(y&&(!old||y<old.y))old={o:x.o,y}}} if(miss.length)return '면접 질문 데이터 없는 곳: '+miss.join('·')+' (미확인)';const wtxt=(picks||[]).filter(x=>typeof WRITTEN!=='undefined'&&WRITTEN[x.o]&&WRITTEN[x.o].ncsWeight!=null).map(x=>x.o+' '+(WRITTEN[x.o].ncsWeight>=WRITTEN[x.o].majorWeight?'NCS':'전공')+' 먼저').join(' · ');
  return (wtxt?'필기: '+wtxt+' · ':'')+(old?'면접: '+old.o+' 데이터 '+old.y+'년':'면접 질문 확인')}catch(e){return '필기 준비 지도 · 면접 준비 카드'}}
 function goBundle(id){const el=document.getElementById(id);if(!el)return;el.open=true;const t=el.querySelector('.toggle');if(t)t.textContent='접기 ▴';if(el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})}
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('bundle')){const t=d.querySelector('.toggle');if(t)t.textContent=d.open?'접기 ▴':'펼치기 ▾'}},true);
@@ -1625,4 +1628,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix78';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix79';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
