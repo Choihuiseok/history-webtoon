@@ -283,7 +283,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-22-fix51 · 데이터 기준일 2026-12-22</span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-22-fix54 · 데이터 기준일 2026-12-22</span></footer>
 <script src="data.js?v=20261221fix20"></script>
 <script>
 const CERT_GROUPS=[
@@ -523,9 +523,10 @@ function nextCertGains(){
 function latestDetail(org,kw){const ds=(DATA[org]?.details||[]).filter(x=>x.item&&x.item.includes(kw));if(!ds.length)return null;
  const pref=ds.filter(x=>trackMatch(x.track,selTrack)||/전 직렬|공통/.test(x.track||''));
  return (pref.length?pref:ds).sort((a,b)=>(b.year||0)-(a.year||0))[0]}
-function evBadge(src,reviews){const t=String(src||'');let g;
- if(/2차|보도/.test(t))g='C'; else if(/후기|복원/.test(t))g=(reviews>=1?'B':'C'); // 실제 후기는 건수 표시와 함께 B, 2차 정리는 C
- else g=/공고 원문|알리오|공시/.test(t)?'A':'C';
+function evGrade(src,reviews){const t=String(src||'');
+ if(/2차|보도/.test(t))return 'C'; if(/후기|복원/.test(t))return reviews>=1?'B':'C'; // 실제 후기는 건수 표시와 함께 B, 2차 정리는 C
+ return /공고 원문|알리오|공시/.test(t)?'A':'C'}
+function evBadge(src,reviews){const g=evGrade(src,reviews);
  return '<span class="ev ev-'+g.toLowerCase()+'">근거 '+g+'</span>'}
 function diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic){
  const rows=[];
@@ -734,7 +735,7 @@ function interviewHtml(fit){
  +'<p class="small">기관별 최신 면접 방식·질문 키워드 데이터예요. 항목마다 출처 유형(공고 원문/후기 건수/2차 정리)·대상 직렬·시점을 붙였어요. 후기 1건은 응시자 1명의 경험이라 회차마다 주제·시간이 바뀔 수 있고, 전 직렬 공통 후기는 IT 개별 프로그램(코딩테스트 등)과 다를 수 있어요. 준비 순서는 <span class="ev ev-c">근거 C</span> 임의 기준이에요.</p>';
  h+=orgs.map(x=>{
   const spec=d=>/전 직렬|공통/.test(d.track||'')?0:1; const byTrack=(a,b)=>(spec(b)-spec(a))||((isIntern(a)?1:0)-(isIntern(b)?1:0))||(b.year||0)-(a.year||0);
-  const ways=detailByRe(x.o,/면접.*(방식|평가|배점)|실기·면접/).sort((a,b)=>(/후기/.test(a.item)?1:0)-(/후기/.test(b.item)?1:0)||byTrack(a,b)).filter((d,i,arr)=>arr.findIndex(x=>x.item===d.item)===i).slice(0,2);
+  const evRank=d=>({A:0,B:1,C:2}[evGrade(d.source,d.reviews)]); const ways=detailByRe(x.o,/면접.*(방식|평가|배점)|실기·면접/).sort((a,b)=>evRank(a)-evRank(b)||(/후기/.test(a.item)?1:0)-(/후기/.test(b.item)?1:0)||byTrack(a,b)).filter((d,i,arr)=>arr.findIndex(x=>x.item===d.item)===i).slice(0,2);
   let qsAll=detailByRe(x.o,/면접.*(질문|키워드|주제|토론|PT)/).filter(d=>!/예상/.test(d.item)).sort(byTrack);
   if(qsAll.some(d=>!isIntern(d)))qsAll=qsAll.filter(d=>!isIntern(d));
   const qs=qsAll.slice(0,2);
@@ -1515,4 +1516,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-22-fix53';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-22-fix54';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
