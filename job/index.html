@@ -283,7 +283,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-22-fix60 · 데이터 기준일 2026-12-22</span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix61 · 데이터 기준일 2026-12-22</span></footer>
 <script src="data.js?v=20261221fix20"></script>
 <script>
 const CERT_GROUPS=[
@@ -599,7 +599,7 @@ function weeklyHtml(missing,fitTop,nextCert,fit){
  if(missing.length)items.push('비어 있는 '+missing.join('·')+' 입력/확인해 진단 정확도 올리기');
  if(fitTop){const ex=latestDetail(fitTop.o,'필기 과목');const sc=SCHEDULE.find(d=>d.n===fitTop.o);
   let dl='';try{const nx=nextExamInfo(sc);if(nx){const now=new Date();now.setHours(0,0,0,0);dl=' 전년 필기일 패턴 기준 다음 필기('+nx.half+' 회차)까지 오늘부터 약 '+Math.round((nx.date-now)/86400000)+'일 (근거 B·전년 패턴).'}}catch(e){}
-  items.push(overlapWith?overlapDate+' 필기 겹침 결정 전까지는 '+fitTop.o+'·'+overlapWith.join('·')+' 공통인 NCS(의사소통·수리·문제해결)부터 — 기관별 전공은 결정 후 (근거 C). 그다음 추천 1위 '+fitTop.o+' 필기':'추천 1위 '+fitTop.o+' 필기부터'+(sc?' — 예상 공고 '+sc.when+' (근거 B)':'')+'.'+dl+' 시작 순서 제안(근거 C): 전공 과목 개념 → 기출 키워드 → NCS 시간 재고 풀기.'+(ex?'<details><summary>필기 과목 원문 보기</summary>'+esc(String(ex.content).slice(0,300))+' ('+esc(ex.yearLabel||ex.year||'')+' '+esc(ex.track||'')+' '+esc(ex.item)+', 출처 '+esc(ex.source||'미표기')+')</details>':' 기업별 준비에서 필기 과목 확인'))}
+  items.push(overlapWith?overlapDate+' 필기 겹침 결정 전까지는 '+fitTop.o+'·'+overlapWith.join('·')+' 공통인 NCS(의사소통·수리·문제해결)부터 — 기관별 전공은 결정 후 (근거 C). 그다음 추천 1위 '+fitTop.o+' 필기':'추천 1위 '+fitTop.o+' 필기부터'+(sc?' — 예상 공고 '+sc.when+' (근거 B)':'')+'.'+dl+' 시작 순서 제안(근거 C): '+((typeof WRITTEN!=='undefined'&&WRITTEN[fitTop.o]&&WRITTEN[fitTop.o].ncsWeight>=WRITTEN[fitTop.o].majorWeight)?'NCS 시간 재고 풀기 (비중 '+WRITTEN[fitTop.o].ncsWeight+'점) → 전공 과목 개념 → 기출 키워드' :'전공 과목 개념 → 기출 키워드 → NCS 시간 재고 풀기')+'.'+(ex?'<details><summary>필기 과목 원문 보기</summary>'+esc(String(ex.content).slice(0,300))+' ('+esc(ex.yearLabel||ex.year||'')+' '+esc(ex.track||'')+' '+esc(ex.item)+', 출처 '+esc(ex.source||'미표기')+')</details>':' 기업별 준비에서 필기 과목 확인'))}
  if(laterOverlap&&!overlapWith)items.push('나중 회차 필기 겹침('+laterOverlap+')은 그 회차 공고 때 결정하면 돼요 — 지금 다음 회차 준비(전공 포함)를 미루지 마세요 (근거 B·전년 일정)');
  if(nextCert){let when='';try{const cs=CERT_SCHEDULE.find(c=>nextCert.startsWith(c.cert)||c.cert.startsWith(nextCert));if(cs){const today=new Date();today.setHours(0,0,0,0);for(const r of cs.rows){const p=parseCertApply(r[1]);if(p&&p.start>=today){when=' — '+r[0]+' '+r[1]+' (접수 시작 D-'+Math.round((p.start-today)/86400000)+')';break}}}}catch(e){}
   items.push('다음 자격증 후보 '+nextCert+' 접수 결정'+when)}
@@ -619,7 +619,8 @@ function timelineHtml(fit){
   const nx=nextExamInfo(sc);
   if(!sc||!nx)return '<p class="small" style="font-size:16px"><b>'+esc(x.o)+'</b> — 예상 접수 '+esc(sc?.when||'미확인')+'. 전년 필기일 날짜 데이터가 없어 정확한 역산은 못 해요. 접수 시기로 보면 필기는 접수 뒤 약 1~2개월로 추정되니, 공고가 뜨면 그 날짜로 다시 계산하세요. <span class="ev ev-c">근거 C · 데이터 부족</span></p>';
   const exam=nx.date, dday=Math.round((exam-now)/86400000);
-  const mile=[[90,'전공 개념 1회독 끝내기 + NCS 매일 소량 시작'],[60,'기출 키워드·유형 정리 (NCS 소량 병행)'],[30,'NCS 실전 모의·오답 정리'],[14,'실전 모의·약점 보완'],[0,'필기 (전년 같은 주 같은 요일 ±1주 예상)']];
+  const wTop=(typeof WRITTEN!=='undefined'&&WRITTEN[x.o])?WRITTEN[x.o]:null; const ncsFirst=wTop&&wTop.ncsWeight>=wTop.majorWeight;
+  const mile=ncsFirst?[[90,'NCS 영역별 유형 익히기 + 전공 개념 소량 시작 (NCS 비중 '+wTop.ncsWeight+'점)'],[60,'NCS 시간 재고 풀기 + 전공 기출 키워드'],[30,'전공 주관식·기출 정리 + NCS 실전 모의'],[14,'실전 모의·약점 보완'],[0,'필기 (전년 같은 주 같은 요일 ±1주 예상)']]:[[90,'전공 개념 1회독 끝내기 + NCS 매일 소량 시작'],[60,'기출 키워드·유형 정리 (NCS 소량 병행)'],[30,'NCS 실전 모의·오답 정리'],[14,'실전 모의·약점 보완'],[0,'필기 (전년 같은 주 같은 요일 ±1주 예상)']];
   const steps=mile.map(([d,label])=>{const t=new Date(exam);t.setDate(t.getDate()-d);
    const left=Math.round((t-now)/86400000);
    const state=t<now?'이미 지난 단계 — 지금부터 압축해서 따라잡기':(d===0?'':'오늘부터 '+left+'일 뒤까지');
@@ -794,11 +795,17 @@ function writtenHtml(fit){
   const ncs=w.ncsAreas.length?'NCS '+w.ncsWeight+'점 ('+w.ncsAreas.join('·')+')':'NCS '+w.ncsWeight+'점 (영역 미확인 · 근거 C)';
   return '<div class="org"><b>'+esc(x.o)+'</b> <span class="src">'+esc(w.grade)+' · '+w.year+'년 · '+esc(w.src)+'</span>'
    +'<p class="small" style="font-size:16px">'+esc(ncs)+' · 전공 '+w.majorWeight+'점 '+esc(w.majorForm)+' ('+esc(w.major.join('·'))+') · 논술 '+esc(w.essay)+' · 코딩 '+esc(w.coding)+'</p>'
-   +(d?'<details class="fold"><summary>▸ 원문 보기</summary><p class="small">'+esc(d.content)+'</p></details>':'')
+   +(d?'<details class="fold"><summary>원문 보기</summary><p class="small">'+esc(d.content)+'</p></details>':'')
    +'<button class="chip" onclick="goDetail(\''+x.o+'\')">기업별 준비에서 전체 보기</button></div>'}).join('');
- const weights=orgs.map(x=>WRITTEN[x.o]?.majorWeight).filter(v=>v!=null);
- if(weights.length===orgs.length)h+='<p class="small" style="font-size:16px"><b>결론:</b> '+orgs.length+'곳 모두 전공 비중이 '+Math.min(...weights)+'~'+Math.max(...weights)+'점으로 커요 → 전공 먼저 준비하세요. <span class="ev ev-b">근거 B</span></p>';
- h+=commonAreas.length?'<p class="small" style="font-size:16px"><b>공통 영역:</b> '+esc(commonAreas.join('·'))+' (영역 확인 기관끼리 교집합 · 근거 C). NCS는 세 곳 모두 있지만 영역이 확인되지 않은 곳이 있어 전체 공통으로 단정하지 않아요.</p>'
+ const wOrgs=orgs.filter(x=>WRITTEN[x.o]);
+ if(wOrgs.length){const majorFirst=wOrgs.filter(x=>WRITTEN[x.o].majorWeight>WRITTEN[x.o].ncsWeight);
+  const ncsFirst=wOrgs.filter(x=>WRITTEN[x.o].ncsWeight>=WRITTEN[x.o].majorWeight);
+  const parts=[];
+  if(majorFirst.length)parts.push(esc(josa(majorFirst.map(x=>x.o).join('·'),'은','는'))+' 전공 먼저 ('+majorFirst.map(x=>WRITTEN[x.o].majorWeight+'점').join('·')+')');
+  if(ncsFirst.length)parts.push(esc(josa(ncsFirst.map(x=>x.o).join('·'),'은','는'))+' NCS 먼저 ('+ncsFirst.map(x=>WRITTEN[x.o].ncsWeight+'점').join('·')+')');
+  h+='<p class="small" style="font-size:16px"><b>결론:</b> '+parts.join(', ')+' 준비하세요. <span class="ev ev-c">근거 C</span> <span class="src">배점 데이터에 비중 큰 쪽 먼저라는 임의 규칙 적용</span></p>'}
+ const knownNames=orgs.filter(x=>WRITTEN[x.o]&&WRITTEN[x.o].ncsAreas.length>=2).map(x=>x.o); const unknownNames=orgs.filter(x=>!(WRITTEN[x.o]&&WRITTEN[x.o].ncsAreas.length>=2)).map(x=>x.o);
+ h+=commonAreas.length?'<p class="small" style="font-size:16px"><b>공통 영역:</b> '+esc(commonAreas.join('·'))+' ('+esc(knownNames.join('·'))+' 공통'+(unknownNames.length?' · '+esc(unknownNames.join('·'))+' 영역 미확인':'')+' · 근거 C)</p>'
   :'<p class="small">NCS는 기관마다 있지만 영역이 확인된 곳이 부족해 공통 영역은 아직 계산하지 않아요 (미확인).</p>';
  return h+'</div>'}
 
@@ -821,7 +828,8 @@ function bundleSub3(picks){try{const exps=loadExp();const orgs=(picks||[]).slice
  const rows=EXP_TAGS.map(([t])=>({t,n:orgs.filter(g=>!g.weak&&g.need.includes(t)).length,mine:exps.some(e=>(e.tags||[]).includes(t))})).filter(r=>r.n&&r.t!=='지원동기').sort((a,b)=>(a.mine-b.mine)||b.n-a.n);
  if(rows.length)return '1순위 주제(참고): '+rows[0].t+' · '+(rows[0].mine?'경험 있음':'경험 없음');
  return '자소서 준비 순서 · 경험 대응표'}catch(e){return '자소서 준비 순서 · 경험 대응표'}}
-function bundleSub4(picks){try{let old=null,miss=[];for(const x of picks){const ds=detailByRe(x.o,/면접.*(질문|키워드|주제|토론|PT)/).filter(d=>!/예상/.test(d.item));if(!ds.length)miss.push(x.o);else{const y=Math.max(...ds.map(d=>d.year||0));if(y&&(!old||y<old.y))old={o:x.o,y}}} if(miss.length)return '면접 질문 데이터 없는 곳: '+miss.join('·')+' (미확인)';return old?'면접 데이터 가장 오래된 곳 '+old.o+' '+old.y+'년 — 기관별 질문 확인':'필기 과목·면접 질문 확인'}catch(e){return '필기 준비 지도 · 면접 준비 카드'}}
+function bundleSub4(picks){try{let old=null,miss=[];for(const x of picks){const ds=detailByRe(x.o,/면접.*(질문|키워드|주제|토론|PT)/).filter(d=>!/예상/.test(d.item));if(!ds.length)miss.push(x.o);else{const y=Math.max(...ds.map(d=>d.year||0));if(y&&(!old||y<old.y))old={o:x.o,y}}} if(miss.length)return '면접 질문 데이터 없는 곳: '+miss.join('·')+' (미확인)';const wtxt=(picks||[]).filter(x=>typeof WRITTEN!=='undefined'&&WRITTEN[x.o]).map(x=>x.o+' '+(WRITTEN[x.o].ncsWeight>=WRITTEN[x.o].majorWeight?'NCS':'전공')+' 먼저').join(' · ');
+ return (wtxt?'필기: '+wtxt+' · ':'')+(old?'면접: '+old.o+' 데이터 '+old.y+'년':'면접 질문 확인')}catch(e){return '필기 준비 지도 · 면접 준비 카드'}}
 function goBundle(id){const el=document.getElementById(id);if(!el)return;el.open=true;const t=el.querySelector('.toggle');if(t)t.textContent='접기 ▴';if(el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})}
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('bundle')){const t=d.querySelector('.toggle');if(t)t.textContent=d.open?'접기 ▴':'펼치기 ▾'}},true);
 function analyze(goDoc=true){
@@ -890,7 +898,7 @@ function analyze(goDoc=true){
  `+`<div class="anchor-nav" aria-label="결과 바로가기"><button onclick="goBundle('bundle-diag')">1. 내 상태 진단</button><button onclick="goBundle('bundle-plan')">2. 일정·미확인</button><button onclick="goBundle('bundle-essay')">3. 자소서</button><button onclick="goBundle('bundle-exam')">4. 필기·면접</button><button onclick="goBundle('bundle-orgs')">참고 · 21곳 분석</button></div>`
  +bundleHtml('bundle-diag','1단계 · 이번 주 할 일과 내 상태 진단','이번 주 할 일 먼저 · 진단 카드 · 다음 자격증 이득표(접힘)','',safeCard(()=>weeklyHtml(missing,fitTop,_nc,fit))+safeCard(()=>diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic))+'<details class="fold"><summary>다음 자격증 하나를 따면 어디서 이득인가 (펼쳐보기)</summary>'+safeCard(()=>nextCertHtml())+'</details>',true)
  +bundleHtml('bundle-plan','2단계 · 필기일 역산 타임라인과 미확인 정보',bundleSub2(picks),orgChips(picks.map(x=>x.o),'기준 기관'),safeCard(()=>timelineHtml(picks))+safeCard(()=>unknownHtml(picks)),false)
- +bundleHtml('bundle-essay','3단계 · 자소서 준비',bundleSub3(picks),orgChips(picks.map(x=>x.o),'기준 기관'),safeCard(()=>essayOrderHtml(picks))+'<details class="fold"><summary>▸ 자세히: 문항별 매트릭스·경험 등록</summary>'+safeCard(()=>expHtml(picks))+'</details>',false)
+ +bundleHtml('bundle-essay','3단계 · 자소서 준비',bundleSub3(picks),orgChips(picks.map(x=>x.o),'기준 기관'),safeCard(()=>essayOrderHtml(picks))+'<details class="fold"><summary>자세히: 문항별 매트릭스·경험 등록</summary>'+safeCard(()=>expHtml(picks))+'</details>',false)
  +bundleHtml('bundle-exam','4단계 · 필기·면접 준비',bundleSub4(picks),orgChips(picks.map(x=>x.o),'기준 기관'),safeCard(()=>writtenHtml(picks))+safeCard(()=>interviewHtml(picks)),false)
  +`<details class="bundle" id="bundle-orgs"><summary><span class="toggle">펼치기 ▾</span>참고 · 21곳 전체 서류합격 분석<span class="sub">21곳 전체 · 실측 기준값과 보정 추정(임의 가정) 병기</span></summary><div class="bundle-body">
  <div class="card"><h2>기업별 서류합격 분석</h2>
@@ -1553,4 +1561,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-22-fix60';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix61';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
