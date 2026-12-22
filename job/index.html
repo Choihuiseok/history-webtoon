@@ -284,7 +284,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix73 · 데이터 기준일 2026-12-22</span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix74 · 데이터 기준일 2026-12-22</span></footer>
 <script src="data.js?v=20261221fix20"></script><script src="alio.js?v=20261223fix66"></script>
 <script>
 const CERT_GROUPS=[
@@ -371,7 +371,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // 서류 유형·실측 합격률 (finance-5yr 종합_비교표 기준)
 const DOC={
-"금융감독원":{type:"none",certInDoc:false,certNote:"서류전형 없음 · IT 자격증 우대·가점 없음 (공고 원문)",note:"서류전형 없음, 전원 1차 필기(NCS 90점+영어 10점). 토익 730 이상이면 영어 10점 만점.",toeic:730},
+"금융감독원":{type:"none",certInDoc:false,certNote:"서류전형 없음 · IT 자격증 우대·가점 없음 (공고 원문)",note:"서류전형 없음, 전원 1차 필기(NCS 90점+영어 10점). 토익 730 이상이면 영어 10점 만점.",toeic:730,toeicKind:"배점"},
 "한국수출입은행":{type:"none",certInDoc:false,certNote:"서류전형 없음 · IT 자격증은 우대자격증 목록에 없음 (공고 원문)",note:"서류전형 없음, 전원 1차 필기. TOEIC S&W 별도 필수."},
 "IBK기업은행":{type:"pass",certInDoc:false,certNote:"서류 적부심사 · 자격증 가점은 필기에서만 10%/5% (공고 원문)",base:89.0,basis:"2025 하반기 전 직렬 합산 서류 합격률 (계산값, 알리오 공시)",note:"서류 적부심사. 자격증 가점은 필기에서만 (10%/5%)."},
 "한국자산관리공사":{type:"pass",certInDoc:false,certNote:"서류 적부 · IT 우대자격증은 필기 5%만, 한능검 2급 이상 필수 (공고 원문)",base:95.9,basis:"2025 IT 서류 합격률 (계산값)",note:"서류 적부. 한능검 2급 이상 필수.",hankuk:2},
@@ -381,9 +381,9 @@ const DOC={
 "예금보험공사":{type:"score",certInDoc:true,certWeight:"large",certSingle:true,certNote:"서류 교육·자격 100점 중 자격 반영 (최고 1개만, 세부 배점 비공개)",base:7.7,basis:"2026 디지털 서류 합격률 (계산값)",note:"서류 교육·자격 합산 100점, 세부 배점 비공개. 자격증 최고 1개만 반영."},
 "서민금융진흥원":{type:"score",certInDoc:"unknown",certNote:"서류 직무자격 항목은 있으나 인정 목록·배점 미공개",base:16.6,basis:"2025 하반기 전산 서류 합격률 (계산값)",note:"서류 직무적합성평가, 직무자격 인정 목록·배점 미공개."},
 "주택금융공사":{type:"score",certInDoc:true,certWeight:"small",certNote:"서류·필기 가점 정보보안기사만 3% (정처기 등 그 외 IT 자격증 목록 없음)",base:20.1,basis:"2026 서류 합격률 (계산값)",note:"서류 종합평가 + 정보보안기사 가점 3%. 대졸 IT는 전공+코딩 필기 중심."},
-"한국산업은행":{type:"score",certInDoc:false,certNote:"IT 자격증 우대·가점 없음 · 한능검 2급 이상 우대 (수치 비공개)",base:51.6,basis:"2024 하반기 전 직렬 합산 서류 합격률 (계산값, IT 분리 불가)",note:"토익 750 구간, 한능검 2급 우대.",toeic:750},
+"한국산업은행":{type:"score",certInDoc:false,certNote:"IT 자격증 우대·가점 없음 · 한능검 2급 이상 우대 (수치 비공개)",base:51.6,basis:"2024 하반기 전 직렬 합산 서류 합격률 (계산값, IT 분리 불가)",note:"토익 750 구간, 한능검 2급 우대.",toeic:750,toeicKind:"배점"},
 "한국은행":{type:"score",certInDoc:false,certNote:"IT 자격증 우대·가점 없음 (공고 원문)",basis:"서류 합격률 미공개 (59:1은 지원자÷채용 인원 근사값이라 서류 통과율이 아님)",note:"자소서+영어성적 종합평가, IT 자격증 가점 없음."},
-"한국거래소":{type:"score",certInDoc:false,certNote:"IT 자격증 우대·가점 없음 (변호사·회계사 우대만, 수치 비공개)",note:"토익 800/900 구간 반영. 서류 합격률 미공개.",toeic:800},
+"한국거래소":{type:"score",certInDoc:false,certNote:"IT 자격증 우대·가점 없음 (변호사·회계사 우대만, 수치 비공개)",note:"토익 800/900 구간 반영. 서류 합격률 미공개.",toeic:800,toeicKind:"배점"},
 "한국예탁결제원":{type:"score",certInDoc:false,certNote:"IT 자격증 우대·가점 없음 (전문자격증 10점 우대만)",note:"서류 합격률·경쟁률 미공개. IT 인원 5→13명 증가."},
 "우체국금융개발원":{type:"score",certInDoc:"unknown",certNote:"서류 점수제(전문성30·직무적합성20 등) · 자격증은 분야별 우대만, 배점 미공개",base:13.4,basis:"2026년 9차 정보보안 분야 서류 합격률 13.4% (15÷112, 알리오 공시 · 분야·회차 편차 큼)",note:"연중 수시 다회차 채용. 고정 전산 직렬이 아니라 회차마다 분야가 달라요."},
 "주택도시보증공사":{type:"pass",certInDoc:false,certNote:"서류 적부심사 · 일반 IT 자격증 가점 없음, 전문자격만 필기·면접 10%",base:99.6,basis:"2026년 전산 서류 합격률 (722÷725, 알리오 공시)",note:"서류 적부라 필기가 실질 관문. 관리6급 토익 700 이상 필수.",toeicRequired:700},
@@ -502,7 +502,7 @@ function prob(org,toeic,gpa,hankuk,certState,hankukState){
    if(eff>=2){p*=1.5;f.push('서류 인정 자격증 2개 이상 +50%')}
    else if(eff===1){p*=1.25;f.push('서류 인정 자격증 1개'+(mDoc>1?' (최고 1개만 반영)':'')+' +25%')}
    else{p*=0.7;f.push(certState==='none'?'보유 자격증 없음 — 이 기관 서류 자격 점수 0점 −30%':'이 기관 서류 자격 점수 0점 (인정 목록에 해당 없음) −30%')}}
-  if(d.toeic&&toeic){if(toeic>=d.toeic){p*=1.15;f.push('토익 기준 충족 +15%')}else{p*=0.85;f.push('토익 기준 미달 −15%')}}
+  if(d.toeic&&toeic){if(toeic>=d.toeic){p*=1.15;f.push('토익 배점 구간 충족 +15%')}else{p*=0.85;f.push('토익 배점 구간 미달 −15%')}}
   if(gpa>=3.8){p*=1.1;f.push('학점 3.8 이상 +10%')}else if(gpa&&gpa<3.0){p*=0.9;f.push('학점 3.0 미만 −10%')}}
  const scope=tr&&/전 직렬 합산|^전체/.test(tr.track)?'전 직렬 합산':(/IT/.test(d.basis||'')&&!tr?'IT 실측':null);
  return{pct:Math.min(99,Math.round(p*10)/10),base:base,corrected:f.some(x=>/[+−]\d+%/.test(x)),type:d.type,scope:scope,label:'보정 추정 서류합격 확률 (임의 가정)',basis:basis+trackNote+(f.length?' · 보정(임의 가정): '+f.join(', '):'')};
@@ -532,7 +532,7 @@ function evBadge(src,reviews){const g=evGrade(src,reviews);
 function diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic){
  const rows=[];
  if(toeic){const parts=[];
-  if(toeic>=730)parts.push('금융감독원 730 충족');else parts.push('금융감독원 730 미달');
+  parts.push(toeic>=730?'금융감독원 영어 만점 구간(730 이상·배점 기준)':'금융감독원 영어 만점 구간 미달(730 미만·배점 기준, 지원 자격 아님)');
   if(toeic>=750)parts.push('한국산업은행 750 충족');else parts.push('한국산업은행 750 미달');
   parts.push(toeic>=900?'한국거래소 900 구간 충족':toeic>=800?'한국거래소 800 구간 충족·900 구간 미달':'한국거래소 800 구간 미달');
   parts.push('한국수출입은행은 토익 기준점수 없음·영어 우수자 우대(수치 비공개)이나 TOEIC S&W는 1차 면접 필수(미응시 시 불합격, 기준등급 공고 미제시)');
@@ -904,7 +904,7 @@ function analyze(goDoc=true){
  summary3.push(`<b>지금 할 일:</b> ${hankukCheckOrgs.length?'한능검부터 확인하세요 — 캠코는 2급 이상이 지원자격이에요.':_missInFit.length?'토익부터 올리세요 — '+_missInFit.map(m=>m.o+' '+m.req+' 기준, '+m.gap+'점 부족').join(' · ')+'이에요.':fitTop?'<b>'+fitTop.o+'</b> 기업별 준비에서 필기 과목·기출부터 보세요.':top?'서류 통과가 가장 쉬운 <b>'+top.o+'</b>의 기업별 준비부터 보세요.':'조건을 더 입력하면 지금 할 일을 정해 드려요.'}${missing.length?' 비어 있는 '+josa(missing.join('·'),'을','를')+' 채우면 분석이 더 정확해져요.':''}`);
  const _lowDoc=results.filter(x=>!x.r.ineligible&&(DOC[x.o]?.type==='none'||DOC[x.o]?.type==='pass'||(x.r.pct!=null&&x.r.pct>=40))).length;
  const _outside=(()=>{try{const fitSet=new Set(fit.map(x=>x.o));
-  const cand=results.filter(x=>!fitSet.has(x.o)&&!x.r.ineligible&&(x.r.pct==null||!x.tr.seats)&&!(DOC[x.o]?.toeic&&toeic&&toeic<DOC[x.o].toeic));
+  const cand=results.filter(x=>!fitSet.has(x.o)&&!x.r.ineligible&&(x.r.pct==null||!x.tr.seats)&&!(DOC[x.o]?.toeicRequired&&toeic&&toeic<DOC[x.o].toeicRequired));
   cand.sort((a,b)=>{const ra=bundleRatio(a.o)?.v,rb=bundleRatio(b.o)?.v;if(ra!=null&&rb!=null)return ra-rb;return (rb!=null)-(ra!=null)});
   const top2=cand.slice(0,2);if(!top2.length)return '';
   const desc=x=>{const r=bundleRatio(x.o);const parts=[DOC[x.o]?.type==='none'?'서류전형 없음':'서류 확률 미공개'];
@@ -913,7 +913,7 @@ function analyze(goDoc=true){
    if(x.o==='한국수출입은행')parts.push('TOEIC S&W 1차 면접 필수(별도 성적 필요)');
    if(x.o==='금융감독원')parts.push('필기 영어 10점·토익 730 이상 만점');
    return '<b>'+x.o+'</b> — '+parts.join('·')};
-  return '<br><span class="src">점수 비교 밖 후보: '+top2.map(desc).join(' / ')+'. 서류 확률 데이터가 없어 점수 비교에서 빠졌을 뿐, 덜 맞는 곳이라는 뜻은 아니에요. (근거 A 공고 · 근거 C 분류)</span>'}catch(e){return ''}})();
+  return '<br><span class="src">점수 비교 밖 후보: '+top2.map(desc).join(' / ')+'. 서류 확률 데이터가 없어 점수 비교에서 빠졌을 뿐, 덜 맞는 곳이라는 뜻은 아니에요. 조건과 관계없이 데이터가 부족한 기관이에요. (근거 A 공고 · 근거 C 분류)</span>'}catch(e){return ''}})();
  const concl=[
   `<b>지금 위치:</b> ${selTrack} 기준으로 서류 관문이 낮은 곳(서류 없음·적부심사·추정 40% 이상)은 ${_lowDoc}곳이지만${_ratioRange?', 노릴 곳 '+picks.length+'곳 최종 경쟁은 '+_ratioRange+'예요':''} — 승부는 필기·면접이에요. <span class="src">(근거 B · 보정 확률은 임의 가정)</span>`,
   fit.length?(()=>{
@@ -1620,4 +1620,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix73';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix74';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
