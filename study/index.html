@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자격증 학습 — 정보처리기사 예시</title>
+<style>
+:root{--navy:#0b1f4d;--navy2:#14306e;--gold:#c9a227;--bg:#eef1f8;--card:#fff;--ink:#172033;--mut:#4a5568;--line:#d5ddef;--ok:#0a7a42;--bad:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:18px 16px 14px;border-bottom:4px solid var(--gold)}
+header h1{margin:0;font-size:24px}
+header p{margin:6px 0 0;color:#dbe4fa;font-size:14px;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+h2{font-size:19px;margin:0 0 10px;color:var(--navy)}
+.small{font-size:13px;color:var(--mut);line-height:1.6}
+.certs{display:flex;flex-wrap:wrap;gap:8px}
+.cert{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:15px;font-weight:700;color:var(--mut)}
+.cert.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cert:disabled{opacity:.55}
+.unit{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:8px 0;font-size:16px;cursor:pointer}
+.unit b{color:var(--navy)}
+.unit .meta{font-size:13px;color:var(--mut);white-space:nowrap}
+.bar{height:8px;background:#e3e9f6;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--navy2),var(--gold))}
+.btn{display:inline-block;background:var(--navy);color:#fff;border:0;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;margin:6px 6px 0 0}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.qmeta{font-size:13px;color:var(--mut);margin-bottom:8px}
+.qtext{font-size:18px;line-height:1.65;white-space:pre-wrap;word-break:keep-all}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;font-size:16px;line-height:1.5;cursor:pointer}
+.opt:disabled{cursor:default;opacity:1;color:var(--ink)}
+.opt.correct{border-color:var(--ok);background:#e7f6ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.result{font-weight:800;font-size:17px;margin:14px 0 6px}
+.result.ok{color:var(--ok)} .result.bad{color:var(--bad)}
+.explain{background:#f6f8fd;border:1px solid var(--line);border-radius:12px;padding:14px;line-height:1.7;font-size:15px;white-space:pre-wrap}
+.hidden{display:none}
+a{color:var(--navy2)}
+</style>
+</head>
+<body>
+<header>
+<h1>자격증 학습</h1>
+<p>정보처리기사 예시 먼저 열려 있어요. 과목·단원을 골라 바로 풀고, 즉시 채점과 해설을 확인하세요.</p>
+</header>
+<main>
+<section class="card">
+<h2>자격증 선택</h2>
+<div class="certs" id="certs"></div>
+<p class="small" id="notice"></p>
+<p class="small" id="basis"></p>
+<p class="small">문항 검증 상태: ChatGPT 검증 대기 중입니다. 검증 완료 전까지 오류가 있을 수 있어요.</p>
+</section>
+
+<section class="card" id="home">
+<h2 id="homeTitle">정보처리기사 단원별 풀기</h2>
+<p class="small" id="progressText"></p>
+<div class="bar"><i id="progressBar" style="width:0%"></i></div>
+<div id="units"></div>
+<button class="btn gold" id="randomBtn">전체 랜덤 20문제</button>
+<button class="btn ghost" id="wrongBtn">오답노트 풀기</button>
+<button class="btn ghost" id="resetBtn">진도 초기화</button>
+</section>
+
+<section class="card hidden" id="quiz">
+<p class="qmeta" id="qmeta"></p>
+<div class="bar"><i id="quizBar" style="width:0%"></i></div>
+<p class="qtext" id="qtext"></p>
+<div id="options"></div>
+<p class="result hidden" id="result"></p>
+<div class="explain hidden" id="explain"></div>
+<button class="btn hidden" id="nextBtn">다음 문제</button>
+<button class="btn ghost" id="quitBtn">단원 목록으로</button>
+</section>
+
+<section class="card hidden" id="done">
+<h2>풀이 완료</h2>
+<p id="doneText" style="font-size:17px;line-height:1.7"></p>
+<button class="btn" id="doneHomeBtn">단원 목록으로</button>
+<button class="btn gold" id="doneWrongBtn">틀린 문제 다시 풀기</button>
+</section>
+
+<p class="small"><a href="../job/">금융공기업 취업 사이트로 돌아가기</a></p>
+</main>
+<script src="data.js"></script>
+<script>
+const D = window.STUDY_DATA;
+const cert = D.certs.find(c => c.id === "jeongcheogi");
+const KEY = "study-progress-v1";
+let prog = JSON.parse(localStorage.getItem(KEY) || '{"done":{},"wrong":{}}');
+let queue = [], pos = 0, score = 0, sessionWrong = [];
+
+const $ = id => document.getElementById(id);
+function save(){ localStorage.setItem(KEY, JSON.stringify(prog)); }
+function allQ(){ return cert.subjects.flatMap((s,si)=>s.questions.map(q=>({...q, subject:s.name, si}))); }
+
+function renderCerts(){
+  $("certs").innerHTML = D.certs.map(c =>
+    `<button class="cert ${c.id===cert.id?'on':''}" ${c.id===cert.id?'':'disabled'}>${c.name}${c.id===cert.id?'':' · '+c.status}</button>`).join("");
+  const total = allQ().length;
+  $("notice").textContent = D.notice + ` 현재 정보처리기사 ${total}문항 / 목표 ${cert.target}문항.`;
+  $("basis").textContent = D.basis;
+}
+function renderHome(){
+  $("quiz").classList.add("hidden"); $("done").classList.add("hidden"); $("home").classList.remove("hidden");
+  const qs = allQ(), doneCount = qs.filter(q=>prog.done[q.id]).length;
+  const wrongCount = qs.filter(q=>prog.wrong[q.id]).length;
+  $("progressText").textContent = `전체 ${qs.length}문항 중 ${doneCount}문항 풀이 완료 · 오답노트 ${wrongCount}문항`;
+  $("progressBar").style.width = (qs.length ? doneCount/qs.length*100 : 0) + "%";
+  $("units").innerHTML = cert.subjects.map((s,si)=>{
+    const rows = s.units.map(u=>{
+      const uq = s.questions.filter(q=>q.unit===u);
+      const d = uq.filter(q=>prog.done[q.id]).length;
+      return `<button class="unit" data-si="${si}" data-unit="${u}"><span><b>${u}</b><br><span class="small">${s.name}</span></span><span class="meta">${uq.length}문항 · ${d} 완료</span></button>`;
+    }).join("");
+    return `<h2 style="margin-top:18px">${si+1}과목 ${s.name} <span class="small">${s.questions.length}문항</span></h2>${rows}`;
+  }).join("");
+  document.querySelectorAll(".unit").forEach(b=>b.onclick=()=>{
+    const s = cert.subjects[+b.dataset.si];
+    start(s.questions.filter(q=>q.unit===b.dataset.unit).map(q=>({...q,subject:s.name})));
+  });
+}
+function shuffle(a){ a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function start(list){
+  if(!list.length){ alert("풀 문제가 없어요."); return; }
+  queue=list; pos=0; score=0; sessionWrong=[];
+  $("home").classList.add("hidden"); $("done").classList.add("hidden"); $("quiz").classList.remove("hidden");
+  show(); window.scrollTo(0,0);
+}
+function show(){
+  const q = queue[pos];
+  $("qmeta").textContent = `${q.subject} · ${q.unit} · 난이도 ${q.level} · ${pos+1} / ${queue.length}`;
+  $("quizBar").style.width = (pos/queue.length*100)+"%";
+  $("qtext").textContent = q.q;
+  $("result").classList.add("hidden"); $("explain").classList.add("hidden"); $("nextBtn").classList.add("hidden");
+  $("options").innerHTML = q.options.map((o,i)=>`<button class="opt" data-i="${i}">${"①②③④"[i]} ${o}</button>`).join("");
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>grade(+b.dataset.i));
+}
+function grade(i){
+  const q = queue[pos], ok = i === q.answer;
+  document.querySelectorAll(".opt").forEach(b=>{
+    b.disabled = true;
+    if(+b.dataset.i === q.answer) b.classList.add("correct");
+    else if(+b.dataset.i === i) b.classList.add("wrong");
+  });
+  prog.done[q.id] = true;
+  if(ok){ score++; delete prog.wrong[q.id]; } else { prog.wrong[q.id]=true; sessionWrong.push(q); }
+  save();
+  const r = $("result");
+  r.textContent = ok ? "정답입니다." : `오답입니다. 정답은 ${"①②③④"[q.answer]}번이에요. 오답노트에 저장했어요.`;
+  r.className = "result " + (ok ? "ok" : "bad");
+  $("explain").textContent = "해설\n" + q.explain;
+  $("explain").classList.remove("hidden");
+  $("nextBtn").textContent = pos+1 < queue.length ? "다음 문제" : "결과 보기";
+  $("nextBtn").classList.remove("hidden");
+}
+$("nextBtn").onclick = ()=>{
+  pos++;
+  if(pos < queue.length){ show(); window.scrollTo(0,0); }
+  else{
+    $("quiz").classList.add("hidden"); $("done").classList.remove("hidden");
+    $("doneText").textContent = `${queue.length}문항 중 ${score}문항 정답 (${Math.round(score/queue.length*100)}점). 틀린 ${sessionWrong.length}문항은 오답노트에 저장됐어요.`;
+    window.scrollTo(0,0);
+  }
+};
+$("quitBtn").onclick = renderHome;
+$("doneHomeBtn").onclick = renderHome;
+$("doneWrongBtn").onclick = ()=>start(sessionWrong);
+$("randomBtn").onclick = ()=>start(shuffle(allQ()).slice(0,20));
+$("wrongBtn").onclick = ()=>start(allQ().filter(q=>prog.wrong[q.id]));
+$("resetBtn").onclick = ()=>{ if(confirm("진도와 오답노트를 초기화할까요?")){ prog={done:{},wrong:{}}; save(); renderHome(); } };
+renderCerts(); renderHome();
+</script>
+</body>
+</html>
