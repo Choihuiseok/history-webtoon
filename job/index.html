@@ -147,6 +147,18 @@ details.fold>summary .src{font-weight:600}
 .shared-banner.hidden{display:none}
 .cafe-cta{display:block;text-align:center;background:var(--navy);color:#fff;text-decoration:none;border:2px solid var(--gold);border-radius:15px;padding:18px;font-size:18px;font-weight:800;line-height:1.5;margin:0 0 22px;box-shadow:0 4px 12px rgba(11,31,77,.25)}
 .cafe-cta span{display:block;font-size:14px;font-weight:600;opacity:.85;margin-top:2px}
+.anchor-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.anchor-nav button{flex:1 1 30%;min-width:104px;padding:12px 8px;border:1.5px solid var(--navy);border-radius:13px;background:#fff;color:var(--navy);font-size:15px;font-weight:800;cursor:pointer}
+.anchor-nav button:active{background:var(--navy);color:#fff}
+details.bundle{margin-bottom:22px}
+details.bundle>summary{list-style:none;cursor:pointer;background:var(--navy);color:#fff;border-radius:16px;padding:16px 18px;font-size:18px;font-weight:800;line-height:1.45}
+details.bundle>summary::-webkit-details-marker{display:none}
+details.bundle>summary .sub{display:block;font-size:13.5px;font-weight:600;opacity:.85;margin-top:2px}
+details.bundle>summary .org-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+details.bundle>summary .org-chips span{background:rgba(255,255,255,.16);border:1px solid var(--gold);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700}
+details.bundle>summary .toggle{float:right;font-size:14px;font-weight:700;opacity:.9}
+details.bundle .bundle-body{padding-top:16px}
+details.bundle{scroll-margin-top:76px}
 .shared-banner .chip{background:#fff}
 .shared-banner.dirty{background:#fde2e2;border-color:var(--bad);color:#7f1d1d}
 .shared-banner.dirty .shared-save{background:var(--bad);border-color:var(--bad);color:#fff;font-weight:800}
@@ -271,7 +283,7 @@ details.fold>summary .src{font-weight:600}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-22-fix47 · 데이터 기준일 2026-12-22</span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-22-fix48 · 데이터 기준일 2026-12-22</span></footer>
 <script src="data.js?v=20261221fix20"></script>
 <script>
 const CERT_GROUPS=[
@@ -765,6 +777,11 @@ function expAdd(){
  const l=loadExp();l.push({title,memo,tags});saveExp(l);expRerender()}
 function expDel(i){const l=loadExp();l.splice(i,1);saveExp(l);expRerender()}
 
+// ===== 결과 화면 5묶음 접기·앵커·기준 기관 칩 (fix48) =====
+function orgChips(names,label){if(!names||!names.length)return '';return '<span class="org-chips"><span>'+esc(label||'기준')+'</span>'+names.map(n=>'<span>'+esc(n)+'</span>').join('')+'</span>'}
+function bundleHtml(id,title,sub,chips,body,open){return '<details class="bundle" id="'+id+'"'+(open?' open':'')+'><summary><span class="toggle">'+(open?'접기 ▴':'펼치기 ▾')+'</span>'+esc(title)+'<span class="sub">'+esc(sub)+'</span>'+chips+'</summary><div class="bundle-body">'+body+'</div></details>'}
+function goBundle(id){const el=document.getElementById(id);if(!el)return;el.open=true;const t=el.querySelector('.toggle');if(t)t.textContent='접기 ▴';if(el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})}
+document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('bundle')){const t=d.querySelector('.toggle');if(t)t.textContent=d.open?'접기 ▴':'펼치기 ▾'}},true);
 function analyze(goDoc=true){
  const toeic=+document.getElementById('toeic').value||null,gpa=+document.getElementById('gpa').value||null;
  const hankukRaw=document.getElementById('hankuk').value,opic=document.getElementById('opic').value;
@@ -828,7 +845,12 @@ function analyze(goDoc=true){
  concl.map((t,i)=>`<p class="small" style="font-size:16.5px;margin:8px 0"><b>${i+1}.</b> ${t}</p>`).join('')+
  `<details class="fold"><summary>참고 통계 (서류 쉬운 곳·자격증 인정·서류 없는 곳)</summary>`+summary3.slice(0,3).map(t=>`<p class="small" style="margin:8px 0">${t}</p>`).join('')+`</details>`+`<p class="small" style="color:#888">경쟁률 뒤 ※는 집계 범위가 다르거나(하반기만 등) 최종 선발 미확정 잠정값이라 다른 기관·연도와 바로 비교하기 어렵다는 표시예요.</p><button class="btn" style="padding:15px;font-size:17px" onclick="shareCond(this)">🔗 이 조건 링크 복사</button></div>
  <a class="cafe-cta" href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">☕ 금융 AI·전산직 준비 코알라 카페에서 같이 준비하기 →<span>기관별 공고 분석·자격증 일정·질문게시판이 있어요</span></a>
- `+safeCard(()=>diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic))+safeCard(()=>nextCertHtml())+safeCard(()=>weeklyHtml(missing,fitTop,_nc,fit))+safeCard(()=>timelineHtml(picks))+safeCard(()=>unknownHtml(fit))+safeCard(()=>essayOrderHtml(fit))+safeCard(()=>expHtml(fit))+safeCard(()=>writtenHtml(picks))+safeCard(()=>interviewHtml(picks))+`
+ `+`<div class="anchor-nav" aria-label="결과 바로가기"><button onclick="goBundle('bundle-diag')">1. 내 상태 진단</button><button onclick="goBundle('bundle-plan')">2. 일정·미확인</button><button onclick="goBundle('bundle-essay')">3. 자소서</button><button onclick="goBundle('bundle-exam')">4. 필기·면접</button><button onclick="goBundle('bundle-orgs')">5. 기업별 분석</button></div>`
+ +bundleHtml('bundle-diag','1단계 · 내 상태 진단과 이번 주 할 일','진단 카드 · 다음 자격증 이득표 · 이번 주 할 일','',safeCard(()=>diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic))+safeCard(()=>nextCertHtml())+safeCard(()=>weeklyHtml(missing,fitTop,_nc,fit)),true)
+ +bundleHtml('bundle-plan','2단계 · 필기일 역산 타임라인과 미확인 정보','노릴 곳 기준 준비 일정 · 확인하면 판단이 바뀌는 정보',orgChips(picks.map(x=>x.o),'기준 기관'),safeCard(()=>timelineHtml(picks))+safeCard(()=>unknownHtml(fit)),false)
+ +bundleHtml('bundle-essay','3단계 · 자소서 준비','준비 순서 · 내 경험 → 자소서·면접 대응표',orgChips(fit.slice(0,5).map(x=>x.o),'추천 묶음'),safeCard(()=>essayOrderHtml(fit))+safeCard(()=>expHtml(fit)),false)
+ +bundleHtml('bundle-exam','4단계 · 필기·면접 준비','필기 준비 지도 · 면접 준비 카드',orgChips(picks.map(x=>x.o),'기준 기관'),safeCard(()=>writtenHtml(picks))+safeCard(()=>interviewHtml(picks)),false)
+ +`<details class="bundle" id="bundle-orgs"><summary><span class="toggle">펼치기 ▾</span>5단계 · 기업별 서류합격 분석<span class="sub">21곳 전체 · 실측 기준값과 보정 추정(임의 가정) 병기</span></summary><div class="bundle-body">
  <div class="card"><h2>기업별 서류합격 분석</h2>
  <p class="small">조건: ${selTrack} · 토익 ${toeic||'미입력'} · 오픽 ${opic===''?'선택 안 함':opic==='none'?'없음':opic} (참고용·확률 미반영) · 학점 ${gpa||'미입력'} · 한능검 ${hankukState==='unknown'?'선택 안 함':hankukState==='none'?'없음':hankuk+'급'} · 자격증 ${certState==='unknown'?'선택 안 함(자격증 보정 미적용 · 한능검은 인정 기관에서만 따로 매칭)':certState==='none'?'없음(보유 자격증 없음 체크'+(hankuk?' · 한능검 제외':'')+')':[...selCerts].join(', ')} · ${selRegion} (참고용·확률 미반영)</p>
  <p class="small"><b>확률 보정 계수는 임의 가정입니다</b> (서류 자격 점수가 큰 기관 +50%/+25%/−30%, 가점 비중이 작은 기관 ±10%, 서류에 IT 자격증 점수가 없거나 인정 목록 미공개 기관은 보정 없음, 토익 ±15%, 학점 ±10%). 실측 합격률은 선택 직렬 실측이 있으면 그 값을, 없으면 기존 기준을 참고용으로 써요.</p></div>`+
@@ -844,7 +866,7 @@ function analyze(goDoc=true){
  <button class="chip" onclick="goDetail('${o}')">필기·면접 준비 보기</button></div>`;
   if(idx<3)return card;
   const num=r.ineligible||r.hankukCheck?r.label:(DOC[o]?.type==='pass'?'적부심사':(r.pct==null?r.label:'약 '+r.pct+'%'));
-  return `<details class="org-fold"><summary>${o} · ${num}${m.length?' · 인정 자격증 '+certCountShort(o,m.length):''} <span class="src">펼쳐보기</span></summary>${card}</details>`}).join('')+(sorted.length>3?'<p class="small">상위 3곳만 펼쳐 보여줘요. 나머지는 기관명을 누르면 펼쳐져요.</p>':'');
+  return `<details class="org-fold"><summary>${o} · ${num}${m.length?' · 인정 자격증 '+certCountShort(o,m.length):''} <span class="src">펼쳐보기</span></summary>${card}</details>`}).join('')+(sorted.length>3?'<p class="small">상위 3곳만 펼쳐 보여줘요. 나머지는 기관명을 누르면 펼쳐져요.</p>':'')+'</div></details>';
  // 추천 (burden·high·fit은 요약 계산 때 이미 구함)
  document.getElementById('recOut').innerHTML=
  `<div class="card"><h2>서류 부담 적은 기업</h2><p class="small">현재 입력값(직렬 ${selTrack}) 기준이에요. 내 조건 탭에서 값을 바꾸고 분석하기를 누르면 순위가 갱신돼요.</p><p class="small">최종 합격률이 아니에요. 서류전형이 없거나 적부심사인 곳을 먼저, 그다음 실측 서류합격률이 높은 순으로 보여줘요. 보정 확률은 임의 가정이니 실측 기준값을 같이 보세요. <b>서류 부담이 적다고 쉬운 곳은 아니에요</b> — 금융감독원·한국수출입은행처럼 서류전형이 없는 곳은 전원 필기라 필기·논술 경쟁이 치열해요. 경쟁률(최근 연도, 없으면 미공개 · 출처·기준은 카드에 표시)을 같이 표시하니 함께 보고 판단하세요.</p>`+
@@ -1489,4 +1511,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-22-fix47';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-22-fix48';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
