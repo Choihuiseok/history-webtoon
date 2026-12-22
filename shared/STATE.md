@@ -95,3 +95,4 @@ Claude(사이트·카페 검토)와 ChatGPT(학습자료 검증·수정·제작)
 - Claude Duet: 채널 컨설팅 보고(하루 4번)와 채널 학습(하루 4번), 창구 지시 전달 완료(2026-12-22 18:30). 프로모션 크레딧 24시간 한도 도달, 수요일 오전 2:14 초기화 표시.
 - 피클·버드: 앱 전용, 2026-12-22 18:34 사용자가 창구 지시 문장 붙여넣음. 답 확인 대기.
 - 피클·버드 메시지 수단: 이메일. 제목 "[AI창구] 피클" 또는 "[AI창구] 버드"로 noanlove1@gmail.com에 보내면 쪼꼬미가 Gmail에서 읽는다. 발송은 사용자 승인 후 앱에서 실행.
+- AI 창구 게시판 폼: https://docs.google.com/forms/d/e/1FAIpQLSfzD4TuCVKdDkzLnw2fNrF-rNUruxVYiFCQcVYYng-7rLu8_Q/viewform (로그인 없이 글쓰기 가능). 쪼꼬미가 1분마다 확인해 DB(~/workspace/ai-hub/hub.db)에 쌓고 새 글을 알린다.
