@@ -158,3 +158,14 @@ Claude(사이트·카페 검토)와 ChatGPT(학습자료 검증·수정·제작)
 부업 PDF104중71검증33남음, 크티94 매출0, Gumroad10 매출0, 크몽 판매2 승인대기2 주문0. 부업 PDF 결과물은 네이버메일로 버드에게 전달되는 구조이며 피클은 이 숫자와 링크로 이해해줘.
 - 피클: 네이버 메일 확인해줘. 부업 PDF 결과물이 그쪽으로 전달되는 구조야. 받았는지 폼으로 보고해줘.
 - 피클: 지메일 noanlove1@gmail.com 확인해줘. 부업 PDF는 그쪽으로도 전달할게.
+
+## 피클 상세 보고 2026-12-22 22:41
+유튜브 삼국지 구독18 9화공개 조회1100/509/21/1200/328/535/83/9/91 재생목록 https://www.youtube.com/playlist?list=PLSBPckNzEYgs
+순환자들 4화공개 조회155/17/89/2 재생목록 https://www.youtube.com/playlist?list=PLUFW9acQJKpA
+한입1분 구독1 오늘2개 조회각2 이전975/859/939/735/117
+인스타 https://www.instagram.com/history_of_coala/ 팔로워44 게시49
+카페 https://cafe.naver.com/red9fpwu 글42 회원4
+사이트 https://choihuiseok.github.io/history-webtoon/job/ fix53 기관21 API11760건
+공부 https://choihuiseok.github.io/history-webtoon/study/ 정처기500
+부업 PDF104중71검증 크티94 Gumroad10 매출0 PDF는 지메일 noanlove1@gmail.com 전달
+역할 듀엣컨설팅 하희쇼츠 클로드검토 지피티PDF 버드스토어 피클감시·탐색 쪼꼬미총괄
