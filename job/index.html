@@ -284,8 +284,8 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix98 · 데이터 기준일 2026-12-22</span></footer>
-<script src="data.js?v=20261223fix98"></script><script src="alio.js?v=20261223fix98"></script>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix99 · 데이터 기준일 2026-12-22</span></footer>
+<script src="data.js?v=20261223fix99"></script><script src="alio.js?v=20261223fix99"></script>
 <script>
 const CERT_GROUPS=[
 ["IT·데이터",["정보처리기사","정보처리산업기사","정보보안기사","정보보안산업기사","정보통신기사","정보통신산업기사","SQLD","SQLP","ADsP","ADP","DAP","DAsP","빅데이터분석기사","CISA","CISSP","CCNA","CCNP","CCIE","AICE","리눅스마스터","네트워크관리사","정보관리기술사","컴퓨터시스템응용기술사","정보통신기술사"]],
@@ -657,7 +657,7 @@ function alioHistLine(org){
  const checked=typeof ALIO_HIST_CHECKED!=='undefined'&&ALIO_HIST_CHECKED.includes(org);
  return '<br><span class="src">실제 공고 시작일 (알리오 공시 · 근거 A'+(checked?'':' · 구분 미확인')+'): '+segs.join(' / ')+' — 신입 공고 기준(체험형 인턴 제외), 예상 시기와 다르면 실제 이력을 먼저 보세요</span>'}
 function timelineHtml(fit){
- const orgs=(fit||[]).slice(0,3); if(!orgs.length)return '';
+ const orgs=(fit||[]).slice(0,3).map((x,i)=>{const nx=nextExamInfo(schedOf(x.o));return{x,i,t:nx?nx.date.getTime():Infinity}}).sort((a,b)=>a.t-b.t||a.i-b.i).map(y=>y.x); if(!orgs.length)return '';
  const now=kstToday();
  const fmt=d=>(d.getMonth()+1)+'/'+d.getDate();
  const rows=orgs.map(x=>{
@@ -1705,4 +1705,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix98';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix99';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
