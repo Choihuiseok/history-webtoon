@@ -284,8 +284,8 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix133 · 분석 데이터 기준일 2026-12-22 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
-<script src="data.js?v=20261223fix133"></script><script src="alio.js?v=20261223fix133"></script>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix134 · 분석 데이터 기준일 2026-12-22 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<script src="data.js?v=20261223fix134"></script><script src="alio.js?v=20261223fix134"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
 const CERT_GROUPS=[
@@ -671,7 +671,8 @@ function timelineHtml(fit){
   if(!sc||!nx)return '<p class="small" style="font-size:16px"><b>'+esc(x.o)+'</b> — 예상 접수 '+esc(sc?.when||'미확인')+(x.o==='한국조폐공사'?'. <b>다음 공고 예상 2027년 가을 전후 (2028년도 채용분 · 근거 B)</b> — 지금 당장 준비를 몰아칠 곳은 아니에요':'')+alioHistLine(x.o)+'. 전년 필기일 날짜 데이터가 없어 정확한 역산은 못 해요. 접수 시기로 보면 필기는 접수 뒤 약 1~2개월로 추정되니, 공고가 뜨면 그 날짜로 다시 계산하세요. <span class="ev ev-c">근거 C · 데이터 부족</span></p>';
   const exam=nx.date, dday=Math.round((exam-now)/86400000);
   const wTop=(typeof WRITTEN!=='undefined'&&WRITTEN[x.o])?WRITTEN[x.o]:null; const ncsFirst=wTop&&wTop.ncsWeight!=null&&wTop.majorWeight!=null&&wTop.ncsWeight>=wTop.majorWeight;
-  const mile=ncsFirst?[[90,'NCS 영역별 유형 익히기 + 전공 개념 소량 시작 (NCS 비중 '+wTop.ncsWeight+'점)'],[60,'NCS 시간 재고 풀기 + 전공 기출 키워드'],[30,'전공 주관식·기출 정리 + NCS 실전 모의'],[14,'실전 모의·약점 보완'],[0,'필기 (전년 같은 주 같은 요일 ±1주 예상)']]:[[90,'전공 개념 1회독 끝내기 + NCS 매일 소량 시작'],[60,'기출 키워드·유형 정리 (NCS 소량 병행)'+(wTop&&/약술|서술/.test(wTop.essay)?' + 약술·서술 답안 쓰기':'')],[30,'NCS 실전 모의·오답 정리'],[14,'실전 모의·약점 보완'],[0,'필기 (전년 같은 주 같은 요일 ±1주 예상)']];
+  const noW=wTop&&wTop.ncsWeight==null&&wTop.majorWeight==null; const descForm=wTop&&/서술형/.test(wTop.majorForm||'');
+  const mile=ncsFirst?[[90,'NCS 영역별 유형 익히기 + 전공 개념 소량 시작 (NCS 비중 '+wTop.ncsWeight+'점)'],[60,'NCS 시간 재고 풀기 + 전공 기출 키워드'],[30,'전공 주관식·기출 정리 + NCS 실전 모의'],[14,'실전 모의·약점 보완'],[0,'필기 (전년 같은 주 같은 요일 ±1주 예상)']]:[[90,noW?'전공 개념 1회독 + NCS 소량 병행 (배점 비공개라 순서는 단정 불가 · 근거 C)':'전공 개념 1회독 끝내기 + NCS 매일 소량 시작'],[60,'기출 키워드·유형 정리 (NCS 소량 병행)'+(wTop&&/약술|서술/.test(wTop.essay)?' + 약술·서술 답안 쓰기':'')],[30,descForm?'전공 서술형 답안 쓰기 연습 + NCS 실전 모의':'NCS 실전 모의·오답 정리'],[14,'실전 모의·약점 보완'],[0,'필기 (전년 같은 주 같은 요일 ±1주 예상)']];
   const steps=mile.map(([d,label])=>{const t=new Date(exam);t.setDate(t.getDate()-d);
    const left=Math.round((t-now)/86400000);
    const state=t<now?'이미 지난 단계 — 지금부터 압축해서 따라잡기':(d===0?'':'오늘부터 '+left+'일 뒤까지');
@@ -1719,4 +1720,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix133';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix134';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
