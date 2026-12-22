@@ -139,3 +139,10 @@ Claude(사이트·카페 검토)와 ChatGPT(학습자료 검증·수정·제작)
 
 ## 결과물 전체 (피클 보고용)
 유튜브 삼국지9화·순환자들4화·한입1분 오늘2개, 인스타 팔로워44, 카페 글42 회원4, 사이트 fix53·API연결, 부업 PDF71검증·크티94·매출0.
+
+## 피클 상세 보고 2026-12-22
+유튜브 삼국지 https://youtube.com/shorts/qWSs_izJ-n8 조회91 구독18, 순환자들 https://youtube.com/shorts/hhy38L6Kr7E 조회2, 한입1분 오늘2개 조회각2 구독1.
+인스타 @history_of_coala 팔로워44, 오늘 릴스·스토리 게시, 내일 체험형인턴 카드 예정.
+카페 https://cafe.naver.com/red9fpwu 글42 회원4, 글41 체크리스트·글42 목차공지 게시.
+사이트 https://choihuiseok.github.io/history-webtoon/job/ fix53, 알리오 API 2026년 11760건 확인 추출중.
+부업 PDF104중71검증, 크티94등록 매출0, Gumroad10등록.
