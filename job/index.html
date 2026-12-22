@@ -284,8 +284,8 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix129 · 분석 데이터 기준일 2026-12-22 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
-<script src="data.js?v=20261223fix129"></script><script src="alio.js?v=20261223fix129"></script>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix130 · 분석 데이터 기준일 2026-12-22 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<script src="data.js?v=20261223fix130"></script><script src="alio.js?v=20261223fix130"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
 const CERT_GROUPS=[
@@ -535,13 +535,13 @@ function diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic,picks){
  if(toeic){const parts=[];
   // 토익 문구는 DOC의 toeicKind(배점)/toeicRequired(자격)에서 자동 생성 (fix76)
   for(const o of ['금융감독원','한국산업은행','한국거래소','한국투자공사','주택도시보증공사']){const d=DOC[o];if(!d)continue;
-   if(d.toeicRequired)parts.push(o+' '+d.toeicRequired+(toeic>=d.toeicRequired?' 충족':' 미달')+' · 지원 자격'+(o==='한국투자공사'&&!isITTrack()?' (IT·경영·리스크 기준, 투자 분야는 900)':o==='주택도시보증공사'&&!isITTrack()?' (관리6급 일반 기준)':''));
+   if(d.toeicRequired)parts.push(o+' '+d.toeicRequired+(toeic>=d.toeicRequired?' 충족':' 미달')+' · 지원 자격 (근거 A)'+(o==='한국투자공사'&&!isITTrack()?' (IT·경영·리스크 기준, 투자 분야는 900)':o==='주택도시보증공사'&&!isITTrack()?' (관리6급 일반 기준)':''));
    else if(o==='금융감독원')parts.push(toeic>=730?'금융감독원 730 이상 · 1차 영어 10점 만점 구간으로 보여요 (1차 = 필기 90% + 영어 10% · 2차 정리 2건 일치 · 공고 원문 미확인 근거 C)':'금융감독원 730 미만 · 1차 영어 10점 중 0점으로 보여요 — 지원은 가능하지만 1차에서 최대 10% 손해 (2차 정리 2건 일치 · 공고 원문 미확인 근거 C)');
    else if(d.toeic)parts.push(o+' '+(toeic>=d.toeic?d.toeic+' 이상':' '+d.toeic+' 미만').trim()+' · '+(d.toeicKind==='배점'?'배점 구간으로 보임(공고 원문 재확인 전 · 근거 C)':'구분 미확인')+(o==='한국거래소'?(toeic>=900?' · 900 구간':toeic>=800?' · 900 구간 미달':''):''));
   }
   parts.push('한국수출입은행은 토익 기준점수 없음·영어 우수자 우대(수치 비공개)이나 TOEIC S&W는 1차 면접 필수(미응시 시 불합격, 기준등급 공고 미제시)');parts.push('한국조폐공사는 영어가 서류 40점 환산이라 토익을 올릴수록 서류 점수가 오름');parts.push('그 외 기관은 토익 미반영이라 더 올려도 이득 없음');
-  rows.push(['영어 토익 '+toeic,parts.join(' / '),'A'])}
- else rows.push(['영어','토익 미입력 — 금융감독원 730·한국산업은행 750·한국거래소 800/900 구간 판정 불가. 한국수출입은행 TOEIC S&W는 1차 면접 필수(미응시 시 불합격)','A']);
+  rows.push(['영어 토익 '+toeic,parts.join(' / '),'C'])}
+ else rows.push(['영어','토익 미입력 — 금융감독원 730·한국산업은행 750·한국거래소 800/900 구간 판정 불가. 한국수출입은행 TOEIC S&W는 1차 면접 필수(미응시 시 불합격)','C']);
  rows.push(['말하기 '+(opic&&opic!=='none'?opic:'미입력/없음'),(opic&&opic!=='none'?'한국거래소 말하기 우대는 토익스피킹 AL/IH 구간 기준이라 오픽 인정 여부는 미확인':'한국거래소 말하기 우대는 토익스피킹 AL/IH 구간 기준')+' · 한국수출입은행은 TOEIC S&W 필수라 오픽으로 대체되는지 공고에 없음','C']);
  if(hankukState==='grade')rows.push(['한능검 '+hankuk+'급',hankuk<=2?'캠코 지원자격 충족'+(hankuk===1?' · IBK 필기 3% 구간':'')+' · 신보 서류 2%·산은 우대 해당':'캠코 지원자격 미충족(2급 이상 필수)','A']);
  else rows.push(['한능검 '+(hankukState==='none'?'없음':'미입력'),'캠코 지원 자격 미충족(2급 이상 필요) — 조건부 후보로만 표시해요','A']);
@@ -639,7 +639,7 @@ function weeklyHtml(missing,fitTop,nextCert,fit,fitTopTier,hankukPlan,picks){
  if(laterOverlap)items.push(ovLabel(laterOverlap).half+' 회차 필기 겹침(예상 '+ovLabel(laterOverlap).short+' · '+laterOverlap.orgs.join(' vs ')+')은 그 회차 공고 때 결정하면 돼요 — 지금 앞 회차 준비(전공 포함)를 미루지 마세요 (근거 B·전년 일정 / 날짜 맞춤 근거 C)');
  try{if(typeof ALIO!=='undefined'&&!alioStale()){const refs=[];Object.entries(ALIO).forEach(([org,v])=>v.recent.forEach(x=>{const d=alioDday(x);if(x.kind==='체험형 인턴'&&d>=0&&d<=7&&alioOpen(x))refs.push([org,x,d])}));
   refs.sort((a,b)=>a[2]-b[2]);refs.forEach(([org,x,d])=>items.push('참고 · 체험형 인턴: '+org+' '+alioTitle(org,x)+' 마감 '+(d===0?'오늘':'D-'+d)+' ('+(+x.end.slice(4,6))+'/'+(+x.end.slice(6,8))+') — '+(x.itNote?x.itNote+' · ':'IT 직무 포함 여부는 공고 원문 확인 · ')+'정규직 채용 아님 (알리오 공시 · 근거 A)\u0001https://job.alio.go.kr/mobile2021/recruit/recruitView.do?idx='+x.sn))}}catch(e){}
- if(nextCert){let when='';try{const cs=CERT_SCHEDULE.find(c=>nextCert.startsWith(c.cert)||c.cert.startsWith(nextCert));if(cs){const today=kstToday();for(const r of cs.rows){const p=parseCertApply(r[1]);if(p&&p.start>=today){when=' — '+r[0]+' '+r[1]+' (접수 시작 D-'+Math.round((p.start-today)/86400000)+')'+(cs.org?' · 일정 출처 '+cs.org+' (자격증 일정표 탭에서 원문 확인)':'');break}}}}catch(e){}
+ if(nextCert){let when='';try{const cs=CERT_SCHEDULE.find(c=>nextCert.startsWith(c.cert)||c.cert.startsWith(nextCert));if(cs){const today=kstToday();for(const r of cs.rows){const p=parseCertApply(r[1]);if(p&&p.start>=today){when=' — '+r[0]+' '+r[1]+' (접수 시작 D-'+Math.round((p.start-today)/86400000)+')'+(cs.org?' · 일정 출처 '+cs.org.replace(/\s*\(.*\)$/,'')+' (자격증 일정표 탭에서 원문 확인)':'');break}}}}catch(e){}
   let _cmpOnly=null;try{const _g=nextCertGains().find(x=>x.c===nextCert);if(_g){const _inFit=_g.det.filter(d=>(fit||[]).some(f=>d.startsWith(f.o+' ')));const _ps2=new Set((picks||[]).map(x=>x.o));if(_inFit.length&&_inFit.every(d=>!_ps2.has(((fit||[]).find(f=>d.startsWith(f.o+' '))||{}).o)))_cmpOnly=_inFit.map(d=>((fit||[]).find(f=>d.startsWith(f.o+' '))||{}).o)}}catch(e){}
   items.push(_cmpOnly?'다음 자격증 '+nextCert+'는 노릴 곳 이득 없음(비교용 '+_cmpOnly.join('·')+' 기준) — 지금은 필기 준비가 먼저예요':'다음 자격증 후보 '+nextCert+' 접수 결정'+when)}
  if(fitTop){const es=latestDetail(fitTop.o,'자소서 문항');items.push(es?'노릴 곳 '+(fitTopTier?'['+fitTopTier+'] ':'')+fitTop.o+' 자소서 문항('+ (es.yearLabel||es.year||'') +') 초안 쓰기: '+String(es.content).slice(0,90)+'… (전체 문항은 기업별 준비 탭)':'노릴 곳 '+(fitTopTier?'['+fitTopTier+'] ':'')+fitTop.o+' 자소서 문항은 기업별 준비 탭에서 확인')}
@@ -1719,4 +1719,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix129';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix130';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
