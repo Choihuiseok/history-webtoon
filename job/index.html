@@ -627,12 +627,13 @@ const EXP_TAGS=[["지원동기",/지원\s?동기|선택\s?이유|지원\s?이유
 let _expFit=[];
 function loadExp(){try{const l=JSON.parse(localStorage.getItem('koalaExp')||'[]');return Array.isArray(l)?l:[]}catch(e){return[]}}
 function saveExp(l){try{localStorage.setItem('koalaExp',JSON.stringify(l))}catch(e){}}
+function expDetail(org){const ds=(DATA[org]?.details||[]).filter(x=>/(자소서|자기소개서)/.test(x.item||'')&&/문항/.test(x.item||''));if(!ds.length)return null;const pref=ds.filter(x=>trackMatch(x.track,selTrack)||/전 직렬|공통/.test(x.track||''));return (pref.length?pref:ds).sort((a,b)=>(b.year||0)-(a.year||0))[0]}
 function expTagsOf(content){return EXP_TAGS.filter(([,re])=>re.test(String(content||''))).map(([t])=>t)}
 function expLimit(content){const m=String(content||'').match(/([\d,]{3,})\s?(바이트|Byte|byte|자)/);return m?m[1]+m[2].replace(/byte/i,'바이트')+' 안팎':null}
 function expInner(){
  const exps=loadExp();
  const orgs=_expFit.slice(0,3).map(x=>{
-  const es=latestDetail(x.o,'자소서 문항')||latestDetail(x.o,'자기소개서 문항');
+  const es=expDetail(x.o);
   const need=es?expTagsOf(es.content):[];
   const covered=need.filter(t=>exps.some(e=>(e.tags||[]).includes(t)));
   const empty=need.filter(t=>!covered.includes(t));
@@ -1361,4 +1362,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-22-fix38';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-22-fix39';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
