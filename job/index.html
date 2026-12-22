@@ -284,8 +284,8 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix108 · 분석 데이터 기준일 2026-12-22 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
-<script src="data.js?v=20261223fix108"></script><script src="alio.js?v=20261223fix108"></script>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix109 · 분석 데이터 기준일 2026-12-22 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<script src="data.js?v=20261223fix109"></script><script src="alio.js?v=20261223fix109"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
 const CERT_GROUPS=[
@@ -386,13 +386,13 @@ const DOC={
 "한국은행":{type:"score",certInDoc:false,certNote:"IT 자격증 우대·가점 없음 (공고 원문)",basis:"서류 합격률 미공개 (59:1은 지원자÷채용 인원 근사값이라 서류 통과율이 아님)",note:"자소서+영어성적 종합평가, IT 자격증 가점 없음."},
 "한국거래소":{type:"score",certInDoc:false,certNote:"IT 자격증 우대·가점 없음 (변호사·회계사 우대만, 수치 비공개)",note:"토익 800/900 구간 반영. 서류 합격률 미공개.",toeic:800,toeicKind:"배점"},
 "한국예탁결제원":{type:"score",certInDoc:false,certNote:"IT 자격증 우대·가점 없음 (전문자격증 10점 우대만)",note:"서류 합격률·경쟁률 미공개. IT 인원 5→13명 증가."},
-"우체국금융개발원":{type:"score",certInDoc:"unknown",certNote:"서류 점수제(전문성30·직무적합성20 등) · 자격증은 분야별 우대만, 배점 미공개",base:13.4,basis:"2026년 9차 정보보안 분야 서류 합격률 13.4% (15÷112, 알리오 공시 · 분야·회차 편차 큼)",note:"연중 수시 다회차 채용. 고정 전산 직렬이 아니라 회차마다 분야가 달라요."},
-"주택도시보증공사":{type:"pass",certInDoc:false,certNote:"서류 적부심사 · 일반 IT 자격증 가점 없음, 전문자격만 필기·면접 10%",base:99.6,basis:"2026년 전산 서류 합격률 (722÷725, 알리오 공시)",note:"서류 적부라 필기가 실질 관문. 관리6급 토익 700 이상 필수.",toeicRequired:700},
+"우체국금융개발원":{type:"score",certInDoc:"unknown",certNote:"서류 점수제(전문성30·직무적합성20 등) · 자격증은 분야별 우대만, 배점 미공개",base:13.4,basis:"2026년 9차 정보보안 분야 서류 합격률 13.4% (15÷112, 알리오 공시 표기, 원문 미대조 · 근거 C · 분야·회차 편차 큼)",note:"연중 수시 다회차 채용. 고정 전산 직렬이 아니라 회차마다 분야가 달라요."},
+"주택도시보증공사":{type:"pass",certInDoc:false,certNote:"서류 적부심사 · 일반 IT 자격증 가점 없음, 전문자격만 필기·면접 10%",base:99.6,basis:"2026년 전산 서류 합격률 (722÷725, 알리오 공시 표기, 원문 미대조 · 근거 C)",note:"서류 적부라 필기가 실질 관문. 관리6급 토익 700 이상 필수.",toeicRequired:700},
 "금융결제원":{type:"score",certInDoc:"unknown",certNote:"서류 종합평가 점수제 · 배점·자격증 가점표 미공개",basis:"서류 합격률 미공개 (지원자 수 공시 없음)",note:"전산직은 필기 후 코딩테스트와 기술면접이 있어요. 연 2회 패턴."},
 "한국신용정보원":{type:"score",certInDoc:"unknown",certNote:"서류 점수제(자소서·경력·경험·자격증) · 배점·가점률 미공개, 우대 자격증만 명시",basis:"서류 합격률 미공개 (서류 15배수 선발 배수만 공개)",note:"분야별 수시 채용이라 원하는 분야 공고 시기를 알 수 없어요."},
-"한국투자공사":{type:"score",certInDoc:false,certNote:"IT 자격증 가점 없음 · 전문자격 4종만 서류 5% (최고 1개)",base:9.0,basis:"2026년 IT 서류 합격률 9.0% (30÷333, 알리오 공시)",note:"IT 연 1명 선발. 토익 850 이상 필수(IT·경영·리스크), 투자는 900.",toeicRequired:850},
-"신용보증재단중앙회":{type:"score",certInDoc:true,certWeight:"large",certNote:"서류 정량 자격증 10점 (가장 유리한 1개만) · 자소서 50점",base:12.2,basis:"2026년 제1차 전산일반 서류 합격률 12.2% (27÷221, 알리오 공시)",note:"회차당 5~8명 소규모, 전산·AI 분야가 회차마다 바뀌어요."},
-"한국조폐공사":{type:"score",certInDoc:true,certWeight:"large",certNote:"서류 직무자격 60점 (자격증 최대 3개 합산) + 영어 40점 환산",base:15.6,basis:"2027년도 ICT 서류 합격률 15.6% (294÷1,880, 알리오 공시)",note:"채용형인턴 후 정규직 전환. 영어가 서류 40점이라 토익이 서류 점수에 직접 들어가요."}};
+"한국투자공사":{type:"score",certInDoc:false,certNote:"IT 자격증 가점 없음 · 전문자격 4종만 서류 5% (최고 1개)",base:9.0,basis:"2026년 IT 서류 합격률 9.0% (30÷333, 알리오 공시 표기, 원문 미대조 · 근거 C)",note:"IT 연 1명 선발. 토익 850 이상 필수(IT·경영·리스크), 투자는 900.",toeicRequired:850},
+"신용보증재단중앙회":{type:"score",certInDoc:true,certWeight:"large",certNote:"서류 정량 자격증 10점 (가장 유리한 1개만) · 자소서 50점",base:12.2,basis:"2026년 제1차 전산일반 서류 합격률 12.2% (27÷221, 알리오 공시 표기, 원문 미대조 · 근거 C)",note:"회차당 5~8명 소규모, 전산·AI 분야가 회차마다 바뀌어요."},
+"한국조폐공사":{type:"score",certInDoc:true,certWeight:"large",certNote:"서류 직무자격 60점 (자격증 최대 3개 합산) + 영어 40점 환산",base:15.6,basis:"2027년도 ICT 서류 합격률 15.6% (294÷1,880, 알리오 공시 표기, 원문 미대조 · 근거 C)",note:"채용형인턴 후 정규직 전환. 영어가 서류 40점이라 토익이 서류 점수에 직접 들어가요."}};
 function effectiveCerts(){return new Set(selCerts)} // 한능검은 자격증 선택과 분리 — 인정 기관에서만 따로 매칭
 // 한능검 인정 기관 (검증 데이터·세부내용 근거): 급수 상한 이내일 때만 인정으로 표시
 const HANKUK_RECOG={"신용보증기금":{max:2,stage:"서류전형",label:"한국사 2급 이상 서류 2%"},"IBK기업은행":{max:1,stage:"필기시험",label:"한국사 1급 필기 3% 구간"},"한국산업은행":{max:2,stage:"서류심사",label:"한능검 2급 이상 우대 (수치 비공개)"},"한국자산관리공사":{max:2,stage:"지원자격",label:"한능검 2급 이상 필수 (5급)"},"주택도시보증공사":{max:2,stage:"필기시험",label:"한능검 2급 이상 필기 0.3%"},"신용보증재단중앙회":{max:2,stage:"서류전형",label:"한능검 2급 이상 서류 정량 3점 (자격증 1개 제한 포함)"},"한국조폐공사":{max:1,stage:"1차 전형",label:"한능검 1급 만점 1% 가점"}};
@@ -1706,4 +1706,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix108';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix109';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
