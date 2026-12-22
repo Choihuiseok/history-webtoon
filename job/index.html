@@ -524,7 +524,7 @@ function latestDetail(org,kw){const ds=(DATA[org]?.details||[]).filter(x=>x.item
  const pref=ds.filter(x=>trackMatch(x.track,selTrack)||/전 직렬|공통/.test(x.track||''));
  return (pref.length?pref:ds).sort((a,b)=>(b.year||0)-(a.year||0))[0]}
 function evBadge(src,reviews){const t=String(src||'');let g;
- if(/후기|복원|2차|보도/.test(t))g=(reviews>=3?'B':'C'); // 후기 섞인 출처는 공고 원문이 섞여도 A 금지
+ if(/2차|보도/.test(t))g='C'; else if(/후기|복원/.test(t))g=(reviews>=1?'B':'C'); // 실제 후기는 건수 표시와 함께 B, 2차 정리는 C
  else g=/공고 원문|알리오|공시/.test(t)?'A':'C';
  return '<span class="ev ev-'+g.toLowerCase()+'">근거 '+g+'</span>'}
 function diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic){
@@ -571,7 +571,7 @@ function diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic){
  risk.push(['2027 공고 시기는 전부 전년 패턴 추정이라 일정이 바뀔 수 있음','B']);
  const line=(label,arr)=>'<b>'+label+':</b> '+(arr.length?arr.map(x=>esc(x[0])+' <span class="ev ev-'+x[1].toLowerCase()+'">근거 '+x[1]+'</span>').join(' · '):'아직 뚜렷한 데이터 없음');
  const concl='<p class="small" style="font-size:16px">'+line('강점',strong)+'<br>'+line('약점',weak)+'<br>'+line('위험',risk)+'</p>';
- return '<div class="card"><h2>내 상태 진단</h2>'+concl+'<details class="fold"><summary>항목별 진단 표 보기</summary><table class="diag"><tr><th>항목</th><th>판정</th><th>근거</th></tr>'+rows.map(r=>'<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td><span class="ev ev-'+r[2].toLowerCase()+'">근거 '+r[2]+'</span></td></tr>').join('')+'</table></details>'+(bundle?'<details class="fold"><summary>추천 지원 묶음 상세 보기</summary>'+bundle+'</details>':'')+'<p class="small">근거 A=공고 원문·공시, B=전년 일정·후기, C=추정·임의 가정(근거 약함).</p></div>'}
+ return '<div class="card"><h2>내 상태 진단</h2>'+concl+'<details class="fold"><summary>항목별 진단 표 보기</summary><table class="diag"><tr><th>항목</th><th>판정</th><th>근거</th></tr>'+rows.map(r=>'<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td><span class="ev ev-'+r[2].toLowerCase()+'">근거 '+r[2]+'</span></td></tr>').join('')+'</table></details>'+(bundle?'<details class="fold"><summary>추천 지원 묶음 상세 보기</summary>'+bundle+'</details>':'')+'<p class="small">근거 A=공고 원문·공시, B=전년 일정·실제 후기(건수 표시), C=2차 정리·추정·예상·임의 가정(근거 약함).</p></div>'}
 function nextCertHtml(){
  if(!isITTrack())return '';
  const gains=nextCertGains();
@@ -731,15 +731,16 @@ function clipHtml(t,n){t=String(t);return t.length<=n?esc(t):esc(t.slice(0,n))+'
 function interviewHtml(fit){
  const orgs=(fit||[]).slice(0,3); if(!orgs.length)return '';
  let h='<div class="card"><h2>면접 준비 — 노릴 곳 '+orgs.length+'곳</h2>'
- +'<p class="small">기관별 최신 면접 방식·질문 키워드 데이터예요. 후기 복원은 그 해 사례라 다음 공고와 다를 수 있고, 인턴 후기는 신입 면접과 다를 수 있어 따로 표시해요. 준비 순서는 <span class="ev ev-c">근거 C</span> 임의 기준이에요.</p>';
+ +'<p class="small">기관별 최신 면접 방식·질문 키워드 데이터예요. 항목마다 출처 유형(공고 원문/후기 건수/2차 정리)·대상 직렬·시점을 붙였어요. 후기 1건은 응시자 1명의 경험이라 회차마다 주제·시간이 바뀔 수 있고, 전 직렬 공통 후기는 IT 개별 프로그램(코딩테스트 등)과 다를 수 있어요. 준비 순서는 <span class="ev ev-c">근거 C</span> 임의 기준이에요.</p>';
  h+=orgs.map(x=>{
-  const byTrack=(a,b)=>((trackMatch(b.track,selTrack)?1:0)-(trackMatch(a.track,selTrack)?1:0))||(b.year||0)-(a.year||0);
-  const ways=detailByRe(x.o,/면접.*(방식|평가|배점)|실기·면접/).sort((a,b)=>(/후기/.test(a.item)?1:0)-(/후기/.test(b.item)?1:0)||byTrack(a,b)).slice(0,2);
+  const spec=d=>/전 직렬|공통/.test(d.track||'')?0:1; const byTrack=(a,b)=>(spec(b)-spec(a))||((isIntern(a)?1:0)-(isIntern(b)?1:0))||(b.year||0)-(a.year||0);
+  const ways=detailByRe(x.o,/면접.*(방식|평가|배점)|실기·면접/).sort((a,b)=>(/후기/.test(a.item)?1:0)-(/후기/.test(b.item)?1:0)||byTrack(a,b)).filter((d,i,arr)=>arr.findIndex(x=>x.item===d.item)===i).slice(0,2);
   let qsAll=detailByRe(x.o,/면접.*(질문|키워드|주제|토론|PT)/).filter(d=>!/예상/.test(d.item)).sort(byTrack);
   if(qsAll.some(d=>!isIntern(d)))qsAll=qsAll.filter(d=>!isIntern(d));
   const qs=qsAll.slice(0,2);
   const exp=detailByRe(x.o,/면접.*예상/).slice(0,1);
-  const line=d=>'<p class="small" style="font-size:16px"><b>'+esc(d.item)+' ('+esc(d.yearLabel||d.year||'연도 미표기')+')</b> '+evBadge(d.source,d.reviews)+warnIntern(d)+oldBadge(d)+'<br>'+clipHtml(d.content,320)+'</p>';
+  const tagOf=d=>{const src=String(d.source||'');const kind=/2차/.test(src+d.item)?'2차 정리(원 후기 수 미확인)':/후기|복원/.test(src+d.item)?'후기 '+(d.reviews||0)+'건':/공고|알리오|공시/.test(src)?'공고 원문':'출처 미표기';const tgt=isIntern(d)?'인턴':/전 직렬|공통/.test(d.track||'')?'전 직렬 공통':esc(d.track||'직렬 미표기');return ' <span class="badge b-gray">'+kind+' · '+tgt+' · '+esc(d.yearLabel||d.year||'연도 미표기')+'</span>'};
+  const line=d=>'<p class="small" style="font-size:16px"><b>'+esc(d.item)+' ('+esc(d.yearLabel||d.year||'연도 미표기')+')</b> '+evBadge(d.source,d.reviews)+tagOf(d)+warnIntern(d)+oldBadge(d)+'<br>'+clipHtml(d.content,320)+'</p>';
   const body=[...ways,...qs].map(line).join('')+(exp.length?'<p class="small"><span class="src">예상 주제(기출 아님): '+esc(String(exp[0].content).slice(0,160))+'</span></p>':'');
   return '<div class="org"><b>'+esc(x.o)+'</b>'+(body||'<p class="small">면접 데이터가 아직 없어요 (미확인) — 기업별 준비 탭에서 확인하세요.</p>')
    +'<button class="chip" onclick="goDetail(\''+x.o+'\')">기업별 준비에서 전체 보기</button></div>'}).join('');
@@ -1514,4 +1515,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-22-fix52';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-22-fix53';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
