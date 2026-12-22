@@ -284,8 +284,8 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix114 · 분석 데이터 기준일 2026-12-22 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
-<script src="data.js?v=20261223fix114"></script><script src="alio.js?v=20261223fix114"></script>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix115 · 분석 데이터 기준일 2026-12-22 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<script src="data.js?v=20261223fix115"></script><script src="alio.js?v=20261223fix115"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
 const CERT_GROUPS=[
@@ -896,7 +896,7 @@ function bundleHtml(id,title,sub,chips,body,open){return '<details class="bundle
 function bundleSub2(picks){try{const names=picks.map(x=>x.o);const unk=2+['한국조폐공사','신용보증재단중앙회','IBK기업은행','한국거래소','한국수출입은행'].filter(o=>names.includes(o)).length;let best=null;for(const x of picks){const sc=schedOf(x.o);const nx=sc&&nextExamInfo(sc);if(nx&&(!best||nx.date<best.date))best={o:x.o,date:nx.date}}return best?'가장 이른 필기 예상 '+best.o+' 약 '+(best.date.getMonth()+1)+'/'+best.date.getDate()+' (전년 패턴 추정) · 판단 바꾸는 미확인 '+unk+'건':'필기일 날짜 데이터가 부족한 기관이 있어요 · 판단 바꾸는 미확인 '+unk+'건'}catch(e){return '필기일 역산 타임라인 · 미확인 정보'}}
 function bundleSub3(picks){try{const exps=loadExp();const orgs=(picks||[]).slice(0,3).map(x=>{const es=expDetail(x.o);const draft=!!es&&/확정 불가/.test(es.content||'');return{o:x.o,weak:!es||!es.year||draft,need:es?expTagsOf(es.content):[]}});
  const rows=EXP_TAGS.map(([t])=>({t,n:orgs.filter(g=>!g.weak&&g.need.includes(t)).length,mine:exps.some(e=>(e.tags||[]).includes(t))})).filter(r=>r.n&&r.t!=='지원동기').sort((a,b)=>(a.mine-b.mine)||b.n-a.n);
- if(rows.length)return '1순위 주제(참고): '+rows[0].t+' · '+(rows[0].mine?'경험 있음':'경험 없음');
+ if(rows.length){const tied=rows.filter(r=>r.mine===rows[0].mine&&r.n===rows[0].n).slice(0,3);return '1순위 주제(참고): '+tied.map(r=>r.t).join('·')+' · '+(rows[0].mine?'경험 있음':'경험 없음')}
  return '자소서 준비 순서 · 경험 대응표'}catch(e){return '자소서 준비 순서 · 경험 대응표'}}
 function bundleSub4(picks){try{let old=null,miss=[];for(const x of picks){const ds=detailByRe(x.o,/면접.*(질문|키워드|주제|토론|PT)/).filter(d=>!/예상/.test(d.item));if(!ds.length)miss.push(x.o);else{const y=Math.max(...ds.map(d=>d.year||0));if(y&&(!old||y<old.y))old={o:x.o,y}}} if(miss.length)return '면접 질문 데이터 없는 곳: '+miss.join('·')+' (미확인)';const wtxt=(picks||[]).filter(x=>typeof WRITTEN!=='undefined'&&WRITTEN[x.o]&&WRITTEN[x.o].ncsWeight!=null).map(x=>x.o+' '+(WRITTEN[x.o].ncsWeight>=WRITTEN[x.o].majorWeight?'NCS':'전공')+' 먼저').join(' · ');
  return (wtxt?'필기: '+wtxt+' · ':'')+(old?'면접 질문 자료가 가장 오래된 곳: '+old.o+' '+old.y+'년 (방식 바뀌었을 수 있음)':'면접 질문 확인')}catch(e){return '필기 준비 지도 · 면접 준비 카드'}}
@@ -1712,4 +1712,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix114';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix115';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
