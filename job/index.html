@@ -283,7 +283,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-22-fix55 · 데이터 기준일 2026-12-22</span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-22-fix56 · 데이터 기준일 2026-12-22</span></footer>
 <script src="data.js?v=20261221fix20"></script>
 <script>
 const CERT_GROUPS=[
@@ -750,23 +750,26 @@ function interviewHtml(fit){
   const body=[...ways,...qs].map(line).join('')+(sameComp?'<p class="small"><b>'+esc(sameComp)+'</b> <span class="ev ev-a">근거 A</span> <span class="src">여러 해 같은 구성이라 준비 방식이 그대로 이어져요.</span></p>':'')+(exp.length?'<p class="small"><span class="src">예상 주제(기출 아님): '+esc(String(exp[0].content).slice(0,160))+'</span></p>':'');
   return '<div class="org"><b>'+esc(x.o)+'</b>'+(body||'<p class="small">면접 데이터가 아직 없어요 (미확인) — 기업별 준비 탭에서 확인하세요.</p>')
    +'<button class="chip" onclick="goDetail(\''+x.o+'\')">기업별 준비에서 전체 보기</button></div>'}).join('');
- const ACT_RULES=[
-  [/AI역량|인성검사/,'AI역량·인성검사 일정 확인',1],
-  [/업무수행계획서/,'업무수행계획서 초안 쓰기',0],
-  [/과제수행|조별 과제/,'조별 과제(토의·자료 작성) 시간 재고 연습',0],
-  [/토론/,'토론 주제 1개 시간 재고 연습',0],
-  [/PT|발표/,'PT 발표 5분 구성 연습',0],
-  [/코딩테스트|코테/,'코딩테스트 병행',0],
-  [/실무면접/,'실무면접: 전공 개념 말로 설명하기',0],
-  [/심층|자기소개서·경력/,'자소서 기반 꼬리질문 대비',0],
-  [/자소서|자기소개서/,'자소서 경험 1분·3분 버전',0]];
- h+='<p class="small" style="font-size:16px"><b>기관별 할 일</b> <span class="src">(할 일마다 뽑아낸 항목의 근거등급 표시 · 준비 순서 자체는 근거 C)</span><br>'+perOrg.map(p=>{
+ const ACT_STAGES=[
+  {id:'exam',res:[/AI역량|인성검사/],label:hits=>hits.some(d=>/인성검사도 (같은 날|당일)|인성검사 당일/.test(String(d.content)))?'인성검사 면접 당일 진행':'AI역량·인성검사 일정 확인'},
+  {id:'doc',res:[/업무수행계획서/],label:()=>'업무수행계획서 초안 쓰기'},
+  {id:'taskpt',res:[/과제수행|조별 과제/,/PT|발표/],label:hits=>{const t=hits.some(d=>/과제수행|조별 과제/.test(String(d.content))),p=hits.some(d=>/PT|발표/.test(String(d.content)));return t&&p?'조별 과제 + PT 발표 연습':t?'조별 과제(토의·자료 작성) 시간 재고 연습':'PT 발표 5분 구성 연습'}},
+  {id:'debate',res:[/토론/],label:()=>'토론 주제 1개 시간 재고 연습'},
+  {id:'coding',res:[/코딩테스트|코테/],label:()=>'코딩테스트 병행'},
+  {id:'practical',res:[/실무면접/],label:()=>'실무면접: 전공 개념 말로 설명하기'},
+  {id:'deep',res:[/심층|자기소개서·경력/,/자소서|자기소개서/],label:()=>'자소서 기반 꼬리질문 + 1분·3분 버전 대비'}];
+ h+='<p class="small" style="font-size:16px"><b>기관별 할 일</b> <span class="src">(단계마다 1줄로 합치고 뽑아낸 항목의 근거등급 표시 · 준비 순서 자체는 근거 C)</span><br>'+perOrg.map(p=>{
    const items=[...p.ways,...p.qs]; const acts=[];
-   for(const[re,label,must]of ACT_RULES){const hit=items.filter(d=>re.test(String(d.content))).sort((a,b)=>({A:0,B:1,C:2}[evGrade(a.source,a.reviews)])-({A:0,B:1,C:2}[evGrade(b.source,b.reviews)]))[0];
-    if(hit)acts.push({label:label+(/응시 불가/.test(String(hit.content))?' (미완료 시 실기 불가)':''),must,g:evGrade(hit.source,hit.reviews)})}
-   acts.sort((a,b)=>b.must-a.must);
-   if(!acts.length)acts.push({label:'자소서 경험 1분·3분 버전부터',must:0,g:'C'});
-   return '· <b>'+esc(p.o)+'</b>: '+acts.map(a=>(a.must?'<b>⚠️ 필수: '+esc(a.label)+'</b>':esc(a.label))+' <span class="ev ev-'+a.g.toLowerCase()+'">근거 '+a.g+'</span>').join(' / ')}).join('<br>')
+   for(const st of ACT_STAGES){const hits=items.filter(d=>st.res.some(re=>re.test(String(d.content)))); if(!hits.length)continue;
+    const grades=[...new Set(hits.map(d=>evGrade(d.source,d.reviews)))].sort();
+    const must=st.id==='exam'&&hits.some(d=>evGrade(d.source,d.reviews)==='A'&&/미완료|응시 불가|기한|사전/.test(String(d.content)));
+    acts.push({ label:st.label(hits)+(st.id==='exam'&&/응시 불가/.test(hits.map(d=>String(d.content)).join(' '))?' (미완료 시 실기 불가)':''),must,grades})}
+   const rank=a=>a.must?0:a.grades.includes('A')?1:2; acts.sort((a,b)=>rank(a)-rank(b));
+   if(!acts.length)acts.push({label:'자소서 경험 1분·3분 버전부터',must:false,grades:['C']});
+   const line=a=>(a.must?'<b>⚠️ 필수: '+esc(a.label)+'</b>':esc(a.label))+' '+a.grades.map(g=>'<span class="ev ev-'+g.toLowerCase()+'">근거 '+g+'</span>').join('');
+   const head=acts.slice(0,3).map(line).join(' / ');
+   const rest=acts.length>3?' <details class="fold" style="display:inline"><summary>더 보기 ('+(acts.length-3)+'개)</summary>'+acts.slice(3).map(line).join(' / ')+'</details>':'';
+   return '· <b>'+esc(p.o)+'</b>: '+head+rest}).join('<br>')
   +'<br>공통: 위 질문 키워드 중 내 경험과 겹치는 것부터 답변 뼈대를 만드세요.</p></div>';
  return h}
 function writtenHtml(fit){
@@ -1532,4 +1535,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-22-fix55';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-22-fix56';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
