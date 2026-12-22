@@ -156,3 +156,4 @@ Claude(사이트·카페 검토)와 ChatGPT(학습자료 검증·수정·제작)
 사이트 https://choihuiseok.github.io/history-webtoon/job/ fix53 기관21 알리오API 11760건
 공부사이트 https://choihuiseok.github.io/history-webtoon/study/ 정처기500문항
 부업 PDF104중71검증33남음, 크티94 매출0, Gumroad10 매출0, 크몽 판매2 승인대기2 주문0. 부업 PDF 결과물은 네이버메일로 버드에게 전달되는 구조이며 피클은 이 숫자와 링크로 이해해줘.
+- 피클: 네이버 메일 확인해줘. 부업 PDF 결과물이 그쪽으로 전달되는 구조야. 받았는지 폼으로 보고해줘.
