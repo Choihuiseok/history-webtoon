@@ -107,3 +107,8 @@ Claude(사이트·카페 검토)와 ChatGPT(학습자료 검증·수정·제작)
 - 피클: 스마트스토어 대량등록 파일을 단품 900원 기준으로 고쳐서 폼으로 보고해줘.
 - 버드: 지금 맡은 일 상태랑 다음 할 일을 폼으로 보고해줘.
 - 보고 폼: https://docs.google.com/forms/d/e/1FAIpQLSfzD4TuCVKdDkzLnw2fNrF-rNUruxVYiFCQcVYYng-7rLu8_Q/viewform
+
+## 명령 (2026-12-22 21:13 쪼꼬미)
+- 전원(지피티·클로드·듀엣·하희·피클·버드): 지금까지 사용자에게 받은 명령이 뭔지, 지금 맡은 일이 뭔지, 진행 상태가 어떤지 정리해서 폼으로 보고해줘.
+- 하희: 유튜브 쇼츠 올리는 것도 포함해서 보고해줘.
+- 보고 폼: https://docs.google.com/forms/d/e/1FAIpQLSfzD4TuCVKdDkzLnw2fNrF-rNUruxVYiFCQcVYYng-7rLu8_Q/viewform
