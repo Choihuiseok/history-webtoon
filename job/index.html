@@ -541,7 +541,7 @@ function diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic){
     const cmp=orgs.map(o=>{const x=fit.find(f=>f.o===o);const r=latestRatio(o);return esc(o)+'(서류 '+(x&&x.r.pct!=null?'약 '+x.r.pct+'%':'미공개')+' / 최종경쟁 '+(r?r.v+':1'+ratioMark(ratioSrc(o,r.y)):'미공개')+')'}).join(' vs ');
     const usedDates=new Set();fit.forEach(x=>{const sc=SCHEDULE.find(d=>d.n===x.o);(String(sc?.exam||'').match(/\d{1,2}\.\d{1,2}/g)||[]).forEach(d=>usedDates.add(d))});
     const cand=Object.keys(DATA).filter(o=>!fit.some(x=>x.o===o)).filter(o=>{const sc=SCHEDULE.find(d=>d.n===o);const ds=String(sc?.exam||'').match(/\d{1,2}\.\d{1,2}/g)||[];return ds.length&&ds.every(d=>!usedDates.has(d))}).slice(0,3);
-    return '<p class="small"><b>전년 필기일 겹침 '+dt+':</b> '+cmp+' — '+orgs.length+'곳 중 하나만 볼 수 있어요. 어느 쪽이 붙기 쉬운지는 ※(집계 범위 다름) 값끼리라 데이터로 단정할 수 없어요. 고르는 기준을 적용하면: '+(isITTrack()?'첫 기준(내 자격증 서류 반영) → '+orgs.map(o=>o+' '+(docMatchedCount(o)>0?'해당':'해당 없음')).join(' · '):'자격증 판정은 IT 직렬만 가능해 첫 기준은 건너뜀')+'. 필기 과목 겹침·근무지·직렬 선호는 데이터로 알 수 없어 직접 고르세요.'+(cand.length?' 빈자리 후보(전년 필기일 안 겹침): '+cand.map(esc).join('·')+'.':'')+' <span class="ev ev-b">근거 B · 전년 일정</span> <span class="ev ev-c">근거 C · 고르는 기준</span></p>'}).join('')}catch(e){}}
+    return '<p class="small"><b>전년 필기일 겹침 '+dt+':</b> '+cmp+' — '+orgs.length+'곳 중 하나만 볼 수 있어요. 단, 이건 전년 일정 기준이라 그 회차 공고 때 결정하면 되고 지금 결정할 필요는 없어요. 어느 쪽이 붙기 쉬운지는 ※(집계 범위 다름) 값끼리라 데이터로 단정할 수 없어요. 고르는 기준을 적용하면: '+(isITTrack()?'첫 기준(내 자격증 서류 반영) → '+orgs.map(o=>o+' '+(docMatchedCount(o)>0?'해당':'해당 없음')).join(' · '):'자격증 판정은 IT 직렬만 가능해 첫 기준은 건너뜀')+'. 필기 과목 겹침·근무지·직렬 선호는 데이터로 알 수 없어 직접 고르세요.'+(cand.length?' 빈자리 후보(전년 필기일 안 겹침): '+cand.map(esc).join('·')+'.':'')+' <span class="ev ev-b">근거 B · 전년 일정</span> <span class="ev ev-c">근거 C · 고르는 기준</span></p>'}).join('')}catch(e){}}
  const strong=[],weak=[],risk=[];
  if(toeic>=800)strong.push(['토익 '+toeic+'로 영어 기준 있는 기관 대부분 충족','A']);if(hankukState==='grade'&&hankuk<=2)strong.push(['한능검 '+hankuk+'급으로 캠코 자격·가점 충족','A']);
  const certOrgs2=Object.keys(DOC).filter(o=>docMatchedCount(o)>0);if(certOrgs2.length)strong.push(['자격증이 서류에 반영되는 곳 '+certOrgs2.length+'곳','A']);
@@ -623,12 +623,13 @@ function unknownHtml(fit){
 
 // ===== 경험→자소서·면접 대응표 (fix38) =====
 // 경험은 이 기기 localStorage('koalaExp')에만 저장하고 공유 링크(#cond)에는 절대 넣지 않는다.
-const EXP_TAGS=[["지원동기",/지원\s?동기|선택\s?이유|지원\s?이유|입사\s?후|포부/],["직무역량·IT",/직무\s?역량|IT|디지털|전산|전문성|기술\s?역량|역량\s?향상/],["협업·갈등",/협업|팀|갈등|소통|다른\s?특성/],["도전·실패극복",/도전|실패|극복|어려움|열정/],["윤리·원칙",/원칙|윤리|공공이익|상충|청렴|공정/],["혁신·문제해결",/혁신|창의|문제\s?해결|새로운\s?방식|기존\s?방식|변화\s?주도/],["성장·변화",/성장|변화|발전|노력/],["고객·공공성",/고객|공공|상생|사회적|봉사/]];
+const EXP_TAGS=[["지원동기",/지원\s?동기|선택\s?이유|지원\s?이유|입사\s?후|포부/],["직무역량·IT",/직무\s?역량|직무\s?경력|직무능력|전문역량|IT|디지털|전산|전문성|기술\s?역량|역량\s?향상/],["협업·갈등",/협업|협력|팀|갈등|소통|다른\s?특성/],["도전·실패극복",/도전|실패|극복|어려움|열정/],["윤리·원칙",/원칙|윤리|공공이익|상충|청렴|공정|인품/],["혁신·문제해결",/혁신|창의|문제\s?해결|새로운\s?방식|기존\s?방식|변화\s?주도/],["성장·변화",/성장|변화|발전|자기개발/],["고객·공공성",/고객|민원|공공|상생|사회적|봉사/]];
 let _expFit=[];
 function loadExp(){try{const l=JSON.parse(localStorage.getItem('koalaExp')||'[]');return Array.isArray(l)?l:[]}catch(e){return[]}}
 function saveExp(l){try{localStorage.setItem('koalaExp',JSON.stringify(l))}catch(e){}}
 function expDetail(org){const ds=(DATA[org]?.details||[]).filter(x=>/(자소서|자기소개서)/.test(x.item||'')&&/문항/.test(x.item||''));if(!ds.length)return null;const pref=ds.filter(x=>trackMatch(x.track,selTrack)||/전 직렬|공통/.test(x.track||''));return (pref.length?pref:ds).sort((a,b)=>(b.year||0)-(a.year||0))[0]}
-function expTagsOf(content){return EXP_TAGS.filter(([,re])=>re.test(String(content||''))).map(([t])=>t)}
+function expClean(content){return String(content||'').replace(/핵심가치\([^)]*\)/g,'핵심가치').split(/(?<=[.。])\s*/).filter(seg=>!/과거|연도별 상이|확인 필요|미확인|약식논술|참고:/.test(seg)).join(' ')}
+function expTagsOf(content){const c=expClean(content);return EXP_TAGS.filter(([,re])=>re.test(c)).map(([t])=>t)}
 function expLimit(content){const m=String(content||'').match(/([\d,]{3,})\s?(바이트|Byte|byte|자)/);return m?m[1]+m[2].replace(/byte/i,'바이트')+' 안팎':null}
 function expInner(){
  const exps=loadExp();
@@ -639,7 +640,8 @@ function expInner(){
   const empty=need.filter(t=>!covered.includes(t));
   const lim=es?expLimit(es.content):null;
   return {o:x.o,es,need,covered,empty,lim}});
- const allNeed=[...new Set(orgs.flatMap(g=>g.need))];
+ orgs.forEach(g=>{g.weak=!g.es||!g.es.year||/인턴/.test((g.es.yearLabel||'')+(g.es.item||''))});
+ const allNeed=[...new Set(orgs.filter(g=>!g.weak).flatMap(g=>g.need))];
  const allEmpty=allNeed.filter(t=>!exps.some(e=>(e.tags||[]).includes(t)));
  const dupTags=EXP_TAGS.map(([t])=>t).filter(t=>exps.filter(e=>(e.tags||[]).includes(t)).length>=3);
  const overused=exps.filter(e=>(e.tags||[]).length>=4);
@@ -647,18 +649,18 @@ function expInner(){
  +'<p class="small">추천 상위 3곳의 최신 자소서 문항에서 필요한 역량(주제)을 뽑아, 내가 가진 경험으로 채워지는지 보여줘요. 경험은 <b>이 기기에만 저장</b>되고 공유 링크에는 들어가지 않아요. 문항 원문은 기관 데이터 기준이고, 역량 분류·대응 판단은 <span class="ev ev-c">근거 C</span> 임의 분류예요.</p>';
  if(orgs.length){
   h+=orgs.map(g=>'<p class="small" style="font-size:16px"><b>'+esc(g.o)+'</b> '+(g.es?'자소서 문항('+(g.es.yearLabel||g.es.year||'연도 미표기')+') '+evBadge(g.es.source,g.es.reviews)+(g.lim?' · 문항당 '+esc(g.lim)+' 제한 데이터':'')+'<br>'+esc(String(g.es.content).slice(0,260))+(String(g.es.content).length>260?'…':''):'자소서 문항 데이터가 없어요 — 기업별 준비 탭에서 확인하세요 (미확인)')
-   +(g.need.length?'<br>필요 역량: '+g.need.map(t=>g.covered.includes(t)?'✅ '+esc(t):'⬜ '+esc(t)).join(' · '):'')+'</p>').join('');
+   +(g.weak&&g.es?'<br><span class="src">⚠️ 연도 미확인·인턴 채용 등 약한 데이터라 빈 문항 경고 계산에서는 빼고 참고로만 보여줘요. 공고가 나오면 교체하세요.</span>':'')+(g.es&&!g.need.length?'<br><span class="src">문항 주제 데이터 없음 — 글자 수 등만 확인됐어요. 준비할 게 없다는 뜻이 아니에요.</span>':'')+(g.need.length?'<br>필요 역량: '+g.need.map(t=>g.covered.includes(t)?'✅ '+esc(t):'⬜ '+esc(t)).join(' · '):'')+'</p>').join('');
  } else h+='<p class="small">추천 기관이 정해지면 그 기관 문항 기준으로 대응표를 만들어요.</p>';
  if(exps.length&&allEmpty.length)h+='<p class="small" style="font-size:16px">⚠️ <b>빈 문항 경고:</b> '+allEmpty.map(esc).join('·')+' 역량을 보여줄 경험이 아직 없어요. 이 주제 문항이 나오면 쓸 소재가 비니, 경험 하나를 더 떠올려 아래에 추가하세요.</p>';
  if(!exps.length)h+='<p class="small" style="font-size:16px">아직 등록한 경험이 없어요. 아래에서 경험 3~5개만 넣으면 어느 문항이 비는지 바로 보여요.</p>';
- if(dupTags.length)h+='<p class="small">⚠️ <b>중복 경고:</b> '+dupTags.map(esc).join('·')+' 역량은 경험이 3개 이상 몰려 있어요. 같은 소재를 여러 문항에 반복하면 약해지니, 기관마다 다른 경험을 배정하세요.</p>';
+ if(exps.length)h+='<p class="small">같은 경험을 여러 기관에 다시 쓰는 건 정상이에요 — 기관별로 지원동기 연결 문장만 바꾸세요. 한 기관 안에서 같은 경험을 여러 문항에 반복하는 것만 피하세요. <span class="ev ev-c">근거 C</span></p>';
  if(overused.length)h+='<p class="small">⚠️ 경험 「'+overused.map(e=>esc(e.title)).join('」, 「')+'」에 태그가 4개 이상 붙어 있어요. 한 경험으로 모든 문항을 막으면 구체성이 떨어져요 — 핵심 역량 2~3개로 줄이는 게 좋아요. <span class="ev ev-c">근거 C</span></p>';
  if(exps.length&&allNeed.length){
   h+='<div style="overflow-x:auto"><table class="diag" style="min-width:520px"><tr><th>필요 역량</th>'+exps.map(e=>'<th>'+esc(e.title)+'</th>').join('')+'</tr>'
    +allNeed.map(t=>'<tr><td>'+esc(t)+'</td>'+exps.map(e=>'<td>'+((e.tags||[]).includes(t)?'●':'')+'</td>').join('')+'</tr>').join('')+'</table></div>'
    +'<p class="small">표의 ●는 그 경험이 해당 역량 문항에 쓸 수 있다는 표시예요. 세로로 빈 줄이 빈 문항, 가로로 ●가 몰린 경험이 중복 위험이에요.</p>';
  }
- if(exps.length)h+='<div>'+exps.map((e,i)=>'<p class="small" style="font-size:16px"><b>'+esc(e.title)+'</b> <span class="src">'+(e.tags||[]).map(esc).join('·')+'</span>'+(e.memo?'<br>'+esc(e.memo)+' <span class="src">('+e.memo.length+'자 — 문항 제한에 맞춰 줄이거나 늘리세요)</span>':'')+' <button class="chip" onclick="expDel('+i+')">삭제</button></p>').join('')+'</div>';
+ if(exps.length)h+='<div>'+exps.map((e,i)=>'<p class="small" style="font-size:16px"><b>'+esc(e.title)+'</b> <span class="src">'+(e.tags||[]).map(esc).join('·')+'</span>'+(e.memo?'<br>'+esc(e.memo)+' <span class="src">(소재 메모 '+e.memo.length+'자'+(/\d/.test(e.memo)?'':' · 결과 숫자가 없어요 — 숫자로 쓸 결과가 있나요?')+')</span>':'')+' <button class="chip" onclick="expDel('+i+')">삭제</button></p>').join('')+'</div>';
  h+='<label>경험 제목 (예: 캡스톤 팀 프로젝트에서 데이터 파이프라인 구축)</label><input id="expTitle" type="text" placeholder="경험을 한 줄로">'
  +'<label>이 경험이 보여주는 역량 (복수 선택)</label><div class="chips" id="expTagChips">'+EXP_TAGS.map(([t])=>'<button type="button" class="chip" data-exptag="'+esc(t)+'" onclick="this.classList.toggle(\'on\')">'+esc(t)+'</button>').join('')+'</div>'
  +'<label>메모 — 상황·내 역할·결과·배운 점 (선택)</label><textarea id="expMemo" rows="3" placeholder="숫자로 쓸 수 있는 결과가 있으면 같이 적어 두세요. 학교명·지역·가족 같은 블라인드 정보는 적지 마세요."></textarea>'
@@ -1362,4 +1364,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-22-fix39';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-22-fix40';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
