@@ -284,8 +284,8 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix109 · 분석 데이터 기준일 2026-12-22 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
-<script src="data.js?v=20261223fix109"></script><script src="alio.js?v=20261223fix109"></script>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix110 · 분석 데이터 기준일 2026-12-22 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<script src="data.js?v=20261223fix110"></script><script src="alio.js?v=20261223fix110"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
 const CERT_GROUPS=[
@@ -765,7 +765,7 @@ function essayOrderHtml(fit){
  h+=line(3,'공고 후 작성',p3,'지원동기는 기관마다 달라 공고가 나온 뒤 쓰는 게 맞아요. 지금은 기관 인재상·사업만 훑어 두세요.');
  if(!p1.length&&!p2.length)h+='<p class="small" style="font-size:16px">재사용 주제는 경험이 갖춰져 있어요. 문항별 배정은 아래 대응표에서 확인하세요.</p>';
  h+='<div style="overflow-x:auto"><table class="diag" style="min-width:560px"><tr><th>주제</th>'+orgs.map(g=>'<th'+(g.draft?' style="color:#999"':'')+'>'+esc(g.o)+'<br><span class="src">'+(g.o==='신용보증기금'?'2024 · 금융사무 직렬 문항 · IT 직렬 동일 여부 미확인':g.es?esc(g.es.yearLabel||g.es.year||'연도 미확인'):'문항 없음')+(g.draft?' · 초안(점수 제외)':g.weak?' · 참고':'')+'</span></th>').join('')+'<th>내 경험</th></tr>'
- +rows.map(r=>'<tr><td><b>'+esc(r.t)+'</b>'+(r.orgType?' <span class="src">기관형</span>':'')+'<br><span class="src">확정 '+confN+'곳 중 '+r.conf.length+'곳'+(r.ref.length?' + 참고 '+r.ref.length+'곳':'')+'</span></td>'
+ +rows.map(r=>'<tr><td><b>'+esc(r.t)+'</b>'+(r.orgType?' <span class="src">기관형</span>':'')+'<br><span class="src">점수 반영(2차 정리) '+confN+'곳 중 '+r.conf.length+'곳'+(r.ref.length?' + 참고 '+r.ref.length+'곳':'')+'</span></td>'
   +orgs.map(g=>{const why=({'IBK기업은행':{'직무역량·IT':'디지털·IT 역량 활용','지원동기':'IBK 선택이유·이루고 싶은 모습','혁신·문제해결':'강점과 성과','성장·변화':'성장경험과 변화'},'신용보증기금':{'협업·갈등':'공동 성과 기여와 갈등 해결','고객·공공성':'민원 갈등 극복','윤리·원칙':'기본인품의 의미와 부합 근거','지원동기':'비전 3대 전략목표 중 기여','성장·변화':'입사 후 목표·자기개발','직무역량·IT':'직무역량 근거'}}[g.o]||{})[r.t];return '<td'+(g.draft?' style="color:#999"':'')+'>'+(g.need.includes(r.t)?(g.weak?'○':'●')+(why?'<br><span class="src">'+esc(why)+'</span>':g.weak?'':'<br><span class="src">근거 구절 미기재</span>'):'')+'</td>'}).join('')
   +'<td>'+(r.mine.length?r.mine.map(e=>esc(e.title)).join('<br>')+(r.hasNum?'':'<br><span class="src">결과 숫자 없음</span>'):'<span class="src">없음</span>')+'</td></tr>').join('')
  +'</table></div><p class="small">● 점수 반영 기관(2차 정리) 문항에 있는 주제, ○ 초안·참고 기관에만 있는 주제예요. 주제 분류·우선순위는 임의 기준(근거 C) — 문항 원문은 아래 대응표와 기업별 준비 탭에서 보고 직접 판단하세요.</p></div>';
@@ -1706,4 +1706,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix109';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix110';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
