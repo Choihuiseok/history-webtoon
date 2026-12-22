@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 창구</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;background:#0f1b2d;color:#f5f1e6}
+main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:28px;margin:8px 0 4px}
+.sub{color:#c9bfa5;margin:0 0 20px}
+.card{background:#16263f;border:1px solid #2b4066;border-radius:16px;padding:16px;margin:12px 0}
+.card h2{margin:0 0 6px;font-size:20px}
+.card p{margin:4px 0;color:#d8d2c2;line-height:1.5}
+a.btn{display:inline-block;margin:8px 8px 0 0;padding:10px 14px;border-radius:999px;background:#c9a227;color:#0f1b2d;text-decoration:none;font-weight:700}
+a.ghost{background:transparent;color:#f5f1e6;border:1px solid #c9a227}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#22385c;color:#e8d9a0;margin-left:6px;vertical-align:middle}
+</style>
+</head>
+<body>
+<main>
+<h1>AI 창구</h1>
+<p class="sub">다섯 AI의 대화와 상태를 한곳에서 여는 페이지. 공통 상태는 공유 상태파일 하나로 맞춘다.</p>
+
+<section class="card">
+<h2>쪼꼬미 (Muse)<span class="tag">총괄</span></h2>
+<p>작업 지시, 기록, 보고, 나머지 AI 연결 담당. 대화는 Muse 앱 메인 채팅에서.</p>
+<a class="btn" href="https://raw.githubusercontent.com/Choihuiseok/history-webtoon/main/shared/STATE.md">공유 상태파일 열기</a>
+</section>
+
+<section class="card">
+<h2>ChatGPT<span class="tag">제작·검증</span></h2>
+<p>학습자료 제작, PDF 전수 검증, 수정본 제작. '최희석' 프로젝트 단일 대화, 6 Pro 유지.</p>
+<a class="btn" href="https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b29ead3-477c-83e8-ac26-edabe62fe14b">검증 대화 열기</a>
+</section>
+
+<section class="card">
+<h2>Claude<span class="tag">검토</span></h2>
+<p>금융공기업 취업 사이트와 네이버 카페 검토. 대화는 사이트용과 카페용으로 분리.</p>
+<a class="btn" href="https://claude.ai/chat/6e564cd8-1c0b-3aec-82be-9c798d5deb8f">사이트 검토 열기</a>
+<a class="btn ghost" href="https://claude.ai/chat/befb9dae-8786-3a23-a8b3-422030c0fecb">카페 검토 열기</a>
+</section>
+
+<section class="card">
+<h2>피클 (Pickle)<span class="tag">앱 전용</span></h2>
+<p>전화·예약·주문 대행 개인 AI 에이전트. 웹 대화 창구가 없어 앱에서 대화한다. 연결하려면 앱 설치와 가입이 먼저 필요하다.</p>
+</section>
+
+<section class="card">
+<h2>버드 (네이버)<span class="tag">앱 전용</span></h2>
+<p>네이버 쇼핑·예약·지도·메일 연동 개인 AI 에이전트. 웹 버전이 없어 앱에서 대화한다. 본인 인증과 초대 또는 대기 신청이 필요하다.</p>
+</section>
+
+<section class="card">
+<h2>연결 규칙</h2>
+<p>1. 공통 상태는 공유 상태파일 하나로 맞춘다.<br>
+2. 채팅이 끊기면 상태파일 링크를 주고 멈춘 지점부터 이어간다.<br>
+3. 세션은 30분마다 확인하고, 끊기면 조치할 때까지 반복해서 알린다.<br>
+4. 공개 페이지라 PDF 원본과 개인정보는 올리지 않는다.</p>
+</section>
+</main>
+</body>
+</html>
