@@ -284,7 +284,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix83 · 데이터 기준일 2026-12-22</span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix84 · 데이터 기준일 2026-12-22</span></footer>
 <script src="data.js?v=20261221fix20"></script><script src="alio.js?v=20261223fix66"></script>
 <script>
 const CERT_GROUPS=[
@@ -606,7 +606,7 @@ function weeklyHtml(missing,fitTop,nextCert,fit,fitTopTier){
  if(nearOv&&!overlapWith){const cm=commonMajor(nearOv.orgs);const uncertain=nearOv.orgs.includes('신용보증기금')?' — 신용보증기금은 상반기 공채 자체가 불확실해요(입찰 단서, 확정 아님)':'';items.push('다음 회차 필기 겹침 예상 '+(nearOv.date.getMonth()+1)+'/'+nearOv.date.getDate()+': '+nearOv.orgs.join(' vs ')+uncertain+'. 공고가 뜨면 결정하고, 그 전까지 두 곳 공통인 '+(cm.length?'전공('+cm.join('·')+')':'과목')+' 먼저 (근거 B·전년 일정 / 근거 C)')}
  if(fitTop){const ex=latestDetail(fitTop.o,'필기 과목');const sc=schedOf(fitTop.o);
   let dl='';try{const nx=nextExamInfo(sc);if(nx){const now=new Date();now.setHours(0,0,0,0);dl=' 전년 필기일 패턴 기준 다음 필기('+nx.half+' 회차)까지 오늘부터 약 '+Math.round((nx.date-now)/86400000)+'일 (근거 B·전년 패턴).'}}catch(e){}
-  items.push(overlapWith?overlapDate+' 필기 겹침 결정 전까지는 '+fitTop.o+'·'+overlapWith.join('·')+' 공통인 NCS(의사소통·수리·문제해결)부터 — 기관별 전공은 결정 후 (근거 C). 그다음 추천 1위 '+fitTop.o+' 필기':'노릴 곳 '+(fitTopTier?'['+fitTopTier+'] ':'')+fitTop.o+' 필기부터'+(sc?' — 예상 공고 '+sc.when+' (근거 B)':'')+'.'+dl+' 시작 순서 제안(근거 C): '+((typeof WRITTEN!=='undefined'&&WRITTEN[fitTop.o]&&WRITTEN[fitTop.o].ncsWeight!=null&&WRITTEN[fitTop.o].ncsWeight>=WRITTEN[fitTop.o].majorWeight)?'NCS 시간 재고 풀기 (비중 '+WRITTEN[fitTop.o].ncsWeight+'점) → 전공 과목 개념 → 기출 키워드' :'전공 과목 개념 → 기출 키워드 → NCS 시간 재고 풀기')+'.'+(ex?'<details><summary>필기 과목 원문 보기</summary>'+esc(String(ex.content).slice(0,300))+' ('+esc(ex.yearLabel||ex.year||'')+' '+esc(ex.track||'')+' '+esc(ex.item)+', 출처 '+esc(ex.source||'미표기')+')</details>':' 기업별 준비에서 필기 과목 확인'))}
+  items.push(overlapWith?overlapDate+' 필기 겹침 결정 전까지는 '+fitTop.o+'·'+overlapWith.join('·')+' 공통인 NCS(의사소통·수리·문제해결)부터 — 기관별 전공은 결정 후 (근거 C). 그다음 추천 1위 '+fitTop.o+' 필기':'노릴 곳 '+(fitTopTier?'['+fitTopTier+'] ':'')+fitTop.o+(fitTop.o==='한국조폐공사'?'는 다음 공고가 2027년 가을 전후 예상(2028년도 채용분)이라 지금은 공통 전공만 가볍게':' 필기부터')+(sc?' — 예상 공고 '+sc.when+' (근거 B)':'')+'.'+dl+' 시작 순서 제안(근거 C): '+((typeof WRITTEN!=='undefined'&&WRITTEN[fitTop.o]&&WRITTEN[fitTop.o].ncsWeight!=null&&WRITTEN[fitTop.o].ncsWeight>=WRITTEN[fitTop.o].majorWeight)?'NCS 시간 재고 풀기 (비중 '+WRITTEN[fitTop.o].ncsWeight+'점) → 전공 과목 개념 → 기출 키워드' :'전공 과목 개념 → 기출 키워드 → NCS 시간 재고 풀기')+'.'+(ex?'<details><summary>필기 과목 원문 보기</summary>'+esc(String(ex.content).slice(0,300))+' ('+esc(ex.yearLabel||ex.year||'')+' '+esc(ex.track||'')+' '+esc(ex.item)+', 출처 '+esc(ex.source||'미표기')+')</details>':' 기업별 준비에서 필기 과목 확인'))}
  if(laterOverlap)items.push('나중 회차 필기 겹침('+laterOverlap+')은 그 회차 공고 때 결정하면 돼요 — 지금 다음 회차 준비(전공 포함)를 미루지 마세요 (근거 B·전년 일정)');
  try{if(typeof ALIO!=='undefined'&&!alioStale()){const refs=[];Object.entries(ALIO).forEach(([org,v])=>v.recent.forEach(x=>{const d=alioDday(x);if(x.kind==='체험형 인턴'&&d>=0&&d<=7&&alioOpen(x))refs.push([org,x,d])}));
   refs.sort((a,b)=>a[2]-b[2]);refs.forEach(([org,x,d])=>items.push('참고 · 체험형 인턴: '+org+' '+alioTitle(org,x)+' 마감 '+(d===0?'오늘':'D-'+d)+' ('+(+x.end.slice(4,6))+'/'+(+x.end.slice(6,8))+') — '+(x.itNote?x.itNote+' · ':'IT 직무 포함 여부는 공고 원문 확인 · ')+'정규직 채용 아님 (알리오 공시 · 근거 A)\u0001https://job.alio.go.kr/mobile2021/recruit/recruitView.do?idx='+x.sn))}}catch(e){}
@@ -641,7 +641,7 @@ function timelineHtml(fit){
  const rows=orgs.map(x=>{
   const sc=schedOf(x.o);
   const nx=nextExamInfo(sc);
-  if(!sc||!nx)return '<p class="small" style="font-size:16px"><b>'+esc(x.o)+'</b> — 예상 접수 '+esc(sc?.when||'미확인')+'. 전년 필기일 날짜 데이터가 없어 정확한 역산은 못 해요. 접수 시기로 보면 필기는 접수 뒤 약 1~2개월로 추정되니, 공고가 뜨면 그 날짜로 다시 계산하세요. <span class="ev ev-c">근거 C · 데이터 부족</span></p>';
+  if(!sc||!nx)return '<p class="small" style="font-size:16px"><b>'+esc(x.o)+'</b> — 예상 접수 '+esc(sc?.when||'미확인')+(x.o==='한국조폐공사'?'. <b>다음 공고 예상 2027년 가을 전후 (2028년도 채용분 · 근거 B)</b> — 지금 당장 준비를 몰아칠 곳은 아니에요':'')+alioHistLine(x.o)+'. 전년 필기일 날짜 데이터가 없어 정확한 역산은 못 해요. 접수 시기로 보면 필기는 접수 뒤 약 1~2개월로 추정되니, 공고가 뜨면 그 날짜로 다시 계산하세요. <span class="ev ev-c">근거 C · 데이터 부족</span></p>';
   const exam=nx.date, dday=Math.round((exam-now)/86400000);
   const wTop=(typeof WRITTEN!=='undefined'&&WRITTEN[x.o])?WRITTEN[x.o]:null; const ncsFirst=wTop&&wTop.ncsWeight>=wTop.majorWeight;
   const mile=ncsFirst?[[90,'NCS 영역별 유형 익히기 + 전공 개념 소량 시작 (NCS 비중 '+wTop.ncsWeight+'점)'],[60,'NCS 시간 재고 풀기 + 전공 기출 키워드'],[30,'전공 주관식·기출 정리 + NCS 실전 모의'],[14,'실전 모의·약점 보완'],[0,'필기 (전년 같은 주 같은 요일 ±1주 예상)']]:[[90,'전공 개념 1회독 끝내기 + NCS 매일 소량 시작'],[60,'기출 키워드·유형 정리 (NCS 소량 병행)'+(wTop&&/약술|서술/.test(wTop.essay)?' + 약술·서술 답안 쓰기':'')],[30,'NCS 실전 모의·오답 정리'],[14,'실전 모의·약점 보완'],[0,'필기 (전년 같은 주 같은 요일 ±1주 예상)']];
@@ -1330,7 +1330,7 @@ const SCHEDULE=[
  {n:"IBK기업은행",t:"pub",status:"expected",w:[[2,3],[8,9]],when:"상반기 2월 말~3월 중순 · 하반기 8월 말~9월 중순",note:"연 2회 규칙적. 2026년 하반기 접수 8.28~9.14, 175명.",exam:"전년(2026년 실시) 필기일 2026년 상반기 4.11 · 하반기 10.17 (알리오 공시)"},
  {n:"예금보험공사",t:"pub",status:"expected",w:[[8,9]],when:"8월 말~9월 중순",note:"연 1회 하반기. 2026년 접수 8.28~9.11, 35명 이내(디지털 2명).",exam:"전년(2026년 실시) 필기일 2026년 10.17 (보도·2차 정리)"},
  {n:"신용보증기금",t:"pub",status:"expected",w:[[3,4],[8,9]],when:"상반기 3월 중순~4월 중순 · 하반기 8월 말~9월 중순",note:"2026년은 연 2회였으나 2027년은 신입 연 1회·하반기 가능성(입찰 단서, 확정 아님) — 상반기 공채가 없을 수도 있음.",exam:"전년(2026년 실시) 필기일 2026년 상반기 5.9 · 하반기 10.17 (알리오 공시)"},
- {n:"기술보증기금",t:"pub",status:"expected",w:[[6,6]],when:"6월 중순~말",note:"연 1회, 매년 6월 접수 패턴. 2026년 6.12~6.30, 117명.",exam:"전년(2026년 실시) 필기일 2026년 8.1 (공고 원문)"},
+ {n:"기술보증기금",t:"pub",status:"expected",w:[[6,6]],when:"6월 중순 (최근 3년 공고 시작 2024-06-21 · 2025-06-13 · 2026-06-12)",note:"연 1회. 2021·2022년에는 7~8월이었지만 2023년부터 6월로 앞당겨졌어요. 2026년 6.12~6.30, 117명. (알리오 공시 · 근거 A 이력 / 예상은 근거 B)",exam:"전년(2026년 실시) 필기일 2026년 8.1 (공고 원문)"},
  {n:"주택금융공사",t:"pub",status:"expected",w:[[7,9]],when:"7월 말~9월 초",note:"연 1회 하반기, 연도별 시기 변동 큼. 2026년 접수 7.31~8.20, 68명(IT 9명).",exam:"전년(2026년 실시) 필기일 2026년 IT 코딩 9.12 · 전 직렬 9.19 (공고 원문 전재)"},
  {n:"한국자산관리공사(캠코)",t:"pub",status:"expected",w:[[4,4]],when:"4월 초~중순",note:"연 1회, 매년 4월 접수 패턴. 2026년 4.3~4.17, 103명(IT 12명).",exam:"전년(2026년 실시) 필기일 2026년 5.9 (알리오 공시)"},
  {n:"한국은행",t:"pub",status:"expected",w:[[7,8]],when:"7월 말~8월 초 (2028년도 공고)",note:"2027년도 채용은 2026년 7.23~8.5 접수로 완료(70명 이내, 컴퓨터공학 8명 이내). 다음은 2028년도 공고 예상.",exam:"전년(2026년 실시) 필기일 2026년 9.12 (2차 정리, 원문 대조 필요)"},
@@ -1343,12 +1343,12 @@ const SCHEDULE=[
  {n:"신용회복위원회",t:"pub",status:"expected",w:[[3,4],[9,10]],when:"3~4월 상반기 · 9월 말~10월 중순 하반기",note:"연 2회. 2026년 상반기 3.23~4.2, 하반기 10.6~10.16 접수.",exam:"전년(2026년 실시) 필기일 2026년 상반기 4.18 · 하반기 11.7 (2차 정리, 원문 대조 필요)"},
  // 추가 7곳 (2026-12-21 수집, 2027 예상)
  {n:"우체국금융개발원",t:"pub",status:"anytime",w:[],when:"연중 수시 다회차 (고정 시기 없음)",note:"2025년 15차 이상, 2026년 9차 9월 접수. 분야별로 나눠 뽑아 원하는 분야 공고를 수시로 확인해야 함.",exam:"필기 직업기초 3과목 60문항 (공고 원문)"},
- {n:"주택도시보증공사",t:"pub",status:"expected",w:[[5,7]],when:"5~7월 초여름 접수",note:"연 1회 정규직. 2026년 6.23~7.8 접수 71명(전산 10·AI 3).",exam:"전년 필기 NCS 40문항+전공 60문항 (공고 원문)"},
+ {n:"주택도시보증공사",t:"pub",status:"expected",w:[[5,7]],when:"5월 말~7월 말 (최근 3년 공고 시작 2024-07-29 · 2025-05-28 · 2026-06-23)",note:"연 1회 정규직. 2026년 6.23~7.8 접수 71명(전산 10·AI 3). 연도별 변동이 커요 — 2022년 1월, 2023년 4월·9월(연 2회) 사례도 있어요. 공고 알림을 걸어 두세요. (알리오 공시 · 근거 A 이력 / 예상은 근거 B)",exam:"전년 필기 NCS 40문항+전공 60문항 (공고 원문)"},
  {n:"금융결제원",t:"pub",status:"expected",w:[[3,3],[9,10]],when:"3월 · 9~10월 연 2회",note:"3월 접수→7월 입사, 9~10월 접수→다음 해 1~2월 입사 패턴.",exam:"전산직 전공시험 후 코딩테스트 (공고 원문)"},
  {n:"한국신용정보원",t:"pub",status:"anytime",w:[],when:"분야별 수시 (고정 시기 없음)",note:"2027 상반기 IT보안 접수 2026.12.7~12.21. 회차마다 분야가 바뀜.",exam:"NCS+전공시험 (공고 원문)"},
  {n:"한국투자공사",t:"pub",status:"expected",w:[[6,9]],when:"여름~초가을 (늦어지는 추세)",note:"연 1회. 2026년 8.27~9.18 접수 10명(IT 1명).",exam:"직무능력평가 200점, NCS 없음 (공고 원문)"},
  {n:"신용보증재단중앙회",t:"pub",status:"expected",w:[[4,8],[11,11]],when:"연 2회 경향, 접수 월 변동 큼",note:"회차당 5~8명. 2026 제2차 11.18~12.1 접수(경영·경제 4, AI 2).",exam:"직업기초 90문항+직무수행 (공고문 전재)"},
- {n:"한국조폐공사",t:"pub",status:"expected",w:[[9,11]],when:"가을 접수 (앞당겨지는 추세)",note:"연 1회 채용형인턴. 2027년도 2026.9.21~10.2 접수 57명.",exam:"직무수행 40문항+직업기초 50문항 (공고 원문)"},
+ {n:"한국조폐공사",t:"pub",status:"expected",w:[[9,11]],when:"전년 가을에 다음 해 채용분 공고 (2025-11-05 '2026년' · 2026-09-18 '2027년' 공고)",note:"채용형 인턴(정규직 전환형)으로 뽑아요. 2027년도 채용 공고는 2026-09-18에 이미 나왔어요(57명). 다음은 2028년도 채용분으로 2027년 가을 전후로 예상돼요. 공고가 점점 앞당겨지는 추세예요(2024 4월 → 2025 1월 → 2025 11월 → 2026 9월). 2022-07 고졸전형은 대졸 패턴에서 뺐어요. (알리오 공시 · 근거 A 이력 / 예상은 근거 B)",exam:"직무수행 40문항+직업기초 50문항 (공고 원문)"},
  // 은행권 15 (2027 예상)
  {n:"KB국민은행",t:"bank",status:"expected",w:[[3,4],[8,9]],when:"3월 말~4월 중순 상반기 · 8월 말~9월 중순 하반기",note:"연 2회. 부문별 접수 시작일이 1~2일 다를 수 있음.",exam:"전년(2026년 실시) 필기일 2026년 상반기 4.26 · 하반기 IT 코딩 10.3 · 필기 10.4 (공고 원문 전재·2차 정리)"},
  {n:"NH농협은행",t:"bank",status:"expected",w:[[9,10]],when:"9월 말~10월 초 하반기",note:"최근 회차는 하반기 중심. 2025년 하반기 5급 9.24~9.30, 6급 9.24~10.10 접수.",exam:"전년(2026년 실시) 필기일 2026년 하반기 10.25 (2차 정리)"},
@@ -1645,4 +1645,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix83';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix84';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
