@@ -284,8 +284,8 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix122 · 분석 데이터 기준일 2026-12-22 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
-<script src="data.js?v=20261223fix122"></script><script src="alio.js?v=20261223fix122"></script>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix123 · 분석 데이터 기준일 2026-12-22 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<script src="data.js?v=20261223fix123"></script><script src="alio.js?v=20261223fix123"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
 const CERT_GROUPS=[
@@ -686,7 +686,7 @@ function unknownHtml(fit){
  if(fitNames.includes('한국수출입은행'))items.push(['한국수출입은행 TOEIC S&W 기준등급','1차 면접 필수인데 기준등급이 공고에 없어, 등급을 알면 지금 응시해야 하는지 정할 수 있어요','다음 공고 원문 확인, 없으면 수출입은행 채용 문의']);
  items.push(['기관별 학점 반영 배점','학점이 서류 점수에서 차지하는 비중을 알면 확률 보정(지금은 ±10% 임의 가정)이 실제에 가까워져요','기관별 공고 원문의 서류 평가 항목 확인']);
  items.push(['미공개 기관 자격증 인정 상한','인정 목록·상한이 미공개라 반영 개수를 셀 수 없는 기관은 추천 순위가 바뀔 수 있어요','다음 공고 원문의 자격증 가점 표 확인']);
- return '<div class="card"><h2>확인하면 판단이 바뀌는 미확인 정보</h2><p class="small">추천 묶음 기관과 관련된 것부터 보여줘요.'+(fitNames.length?' 지금 추천 묶음: '+fitNames.map(esc).join('·')+'.':'')+'</p>'+items.map(i=>'<p class="small" style="font-size:16px"><b>'+esc(i[0])+'</b> — '+esc(i[1])+'. <span class="src">확인 방법: '+esc(i[2])+'</span> <span class="ev ev-c">근거 C · 미확인</span></p>').join('')+'<p class="small">확인한 내용은 <a href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">카페 질문게시판</a>에 공유하면 다른 준비생에게도 도움이 돼요.</p></div>'}
+ return '<div class="card"><h2>확인하면 판단이 바뀌는 미확인 정보</h2><p class="small">노릴 곳 기관과 관련된 것부터 보여줘요.'+(fitNames.length?' 지금 노릴 곳: '+fitNames.map(esc).join('·')+'.':'')+'</p>'+items.map(i=>'<p class="small" style="font-size:16px"><b>'+esc(i[0])+'</b> — '+esc(i[1])+'. <span class="src">확인 방법: '+esc(i[2])+'</span> <span class="ev ev-c">근거 C · 미확인</span></p>').join('')+'<p class="small">확인한 내용은 <a href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">카페 질문게시판</a>에 공유하면 다른 준비생에게도 도움이 돼요.</p></div>'}
 
 // ===== 경험→자소서·면접 대응표 (fix38) =====
 // 경험은 이 기기 localStorage('koalaExp')에만 저장하고 공유 링크(#cond)에는 절대 넣지 않는다.
@@ -713,7 +713,7 @@ function expInner(){
  const dupTags=EXP_TAGS.map(([t])=>t).filter(t=>exps.filter(e=>(e.tags||[]).includes(t)).length>=3);
  const overused=exps.filter(e=>(e.tags||[]).length>=4);
  let h='<div class="card"><h2>내 경험 → 자소서·면접 대응표</h2>'
- +'<p class="small">추천 상위 3곳의 최신 자소서 문항에서 필요한 역량(주제)을 뽑아 (준비 순서는 위 카드에서 노릴 곳 기준), 내가 가진 경험으로 채워지는지 보여줘요. 경험은 <b>이 기기에만 저장</b>되고 공유 링크에는 들어가지 않아요. 문항 원문은 기관 데이터 기준이고, 역량 분류·대응 판단은 <span class="ev ev-c">근거 C</span> 임의 분류예요.</p>';
+ +'<p class="small">노릴 곳 '+orgs.length+'곳의 최신 자소서 문항에서 필요한 역량(주제)을 뽑아 (준비 순서는 위 카드에서 노릴 곳 기준), 내가 가진 경험으로 채워지는지 보여줘요. 경험은 <b>이 기기에만 저장</b>되고 공유 링크에는 들어가지 않아요. 문항 원문은 기관 데이터 기준이고, 역량 분류·대응 판단은 <span class="ev ev-c">근거 C</span> 임의 분류예요.</p>';
  if(orgs.length){
   h+=orgs.map(g=>'<p class="small" style="font-size:16px"><b>'+esc(g.o)+'</b> '+(g.es?'자소서 문항('+(g.es.yearLabel||g.es.year||'연도 미표기')+') '+(g.draft?'<span class="badge b-gray">초안 · 원문 확정 불가 · 점수 제외</span>':evBadge(g.es.source,g.es.reviews))+(g.lim?' · 문항당 '+esc(g.lim)+' 제한 데이터':'')+'<br>'+esc(String(g.es.content).slice(0,260))+(String(g.es.content).length>260?'…':''):'자소서 문항 데이터가 없어요 — 기업별 준비 탭에서 확인하세요 (미확인)')
    +(g.weak&&g.es?'<br><span class="src">'+(_expNoWarn?'':'⚠️ ')+'연도 미확인·인턴 채용 등 약한 데이터라 빈 문항 경고 계산에서는 빼고 참고로만 보여줘요. 공고가 나오면 교체하세요.</span>':'')+(g.es&&!g.need.length?'<br><span class="src">문항 주제 데이터 없음 — 글자 수 등만 확인됐어요. 준비할 게 없다는 뜻이 아니에요.</span>':'')+(g.need.length?'<br>필요 역량: '+g.need.map(t=>g.covered.includes(t)?'✅ '+esc(t):'⬜ '+esc(t)).join(' · '):'')+'</p>').join('');
@@ -759,7 +759,7 @@ function essayOrderHtml(fit){
  const {orgs,rows,confN,p1,p2,p3}=essayCalc(fit);
  if(!orgs.length)return '';
  let h='<div class="card" id="essayCard"><h2>자소서 준비 순서</h2><p class="small" style="color:#888">노릴 곳 문항이 모두 2차 정리·초안이에요 (근거 C) — 2027 공고 원문이 나오면 교체해요. 원문 확정 불가 기관은 회색으로 보여만 주고 점수에서 빼요.</p>'
- +'<p class="small">추천 묶음 '+orgs.length+'곳의 최신 자소서 문항 주제를 모아, 무엇을 먼저 준비할지 정해요. 문항 원문은 기관 데이터 기준, 주제 분류·우선순위는 <span class="ev ev-c">근거 C</span> 임의 기준이에요. 연도 미확인·인턴 문항은 참고로만 세고 우선순위 계산에서 빼요.</p>';
+ +'<p class="small">노릴 곳 '+orgs.length+'곳의 최신 자소서 문항 주제를 모아, 무엇을 먼저 준비할지 정해요. 문항 원문은 기관 데이터 기준, 주제 분류·우선순위는 <span class="ev ev-c">근거 C</span> 임의 기준이에요. 연도 미확인·인턴 문항은 참고로만 세고 우선순위 계산에서 빼요.</p>';
  const line=(n,label,list,act)=>list.length?'<p class="small" style="font-size:16px"><b>'+n+'순위 주제'+(n===1?'(참고)':'')+' '+label+':</b> '+list.map(r=>esc(r.t)+' (점수 반영 '+confN+'곳 중 '+r.conf.length+'곳)').join(' · ')+' — '+act+'</p>':'';
  h+=line(1,'경험부터 찾기',p1.slice(0,2),'이번 주에 이 주제를 보여줄 경험 1개씩 떠올려 아래 대응표에 등록하세요.');
  h+=line(2,'다음 주제',p1.slice(2,4),'1순위 경험을 찾은 뒤 이어서 준비하세요.');
@@ -984,7 +984,7 @@ function analyze(goDoc=true){
   `<b>지금 위치:</b> ${selTrack} 기준으로 서류 관문이 낮은 곳(서류 없음·적부심사·추정 40% 이상)은 ${_lowDoc}곳이지만${_ratioRange?', 노릴 곳 '+picks.length+'곳 최종 경쟁은 '+_ratioRange+'예요':''} — 승부는 필기·면접이에요. <span class="src">(서류 합격률 계산값 근거 C · 최종 경쟁률 근거 B · 보정 확률은 임의 가정)</span>`,
   fit.length?(()=>{
    return '<b>노릴 곳:</b> '+picks.map(x=>{const r=bundleRatio(x.o);return '['+_tierOf(x)+'] <b>'+x.o+'</b>'+(r?' '+r.v+':1'+(r.track?' (직렬)':''):'')}).join(' · ')+(fit.some(x=>_tierOf(x)==='상대적 안정')?'':' · <b>상대적 안정 없음</b>')+' — 등급·순위는 임의 기준이에요. <span class="src">(근거 C)</span>'+picks.map(whyLine).join('')+_condLine+_outside})():'<b>노릴 곳:</b> 조건을 더 입력하면 추천을 보여줘요.',
-  `<b>가장 큰 부족:</b> ${_ncG?(()=>{const inFit=_ncG.det.filter(d=>fit.some(f=>d.startsWith(f.o+' ')));const _ps=new Set(picks.map(x=>x.o));const _orgOf=d=>(fit.find(f=>d.startsWith(f.o+' '))||{}).o;const inFitDisp=inFit.map(d=>_ps.has(_orgOf(d))?d:d.replace(_orgOf(d)+' ',_orgOf(d)+'(비교용) '));const _allCmp=inFit.length&&inFit.every(d=>!_ps.has(_orgOf(d)));return (_allCmp?'노릴 곳('+picks.map(x=>x.o).join('·')+')에는 이 자격증 이득이 없어요 — 비교용 기관 기준이에요. ':'')+'다음 자격증 <b>'+_nc+'</b>'+(inFit.length?' — 추천 묶음 중 '+inFitDisp.join(' · ')+' (아래 이득표 참고).':' — 추천 묶음 안에서는 득이 없고, 전체 '+_ncG.det.length+'곳에서 인정이 늘어요 (아래 이득표 참고).')})():missing.length?josa(missing.join('·'),'이','가')+' 비어 있어 분석이 대략적이에요.':'입력 조건 기준 큰 빈틈은 없어요. 필기 과목 준비로 넘어가세요.'}${_toeicMiss.filter(m=>!m.inFit).length?' 토익 미달은 '+_toeicMiss.filter(m=>!m.inFit).map(m=>m.o+' '+m.req+' 기준 '+m.gap+'점 부족').join(' · ')+'뿐이라 추천 묶음 준비를 막지 않아요.':''}`,
+  `<b>가장 큰 부족:</b> ${_ncG?(()=>{const inFit=_ncG.det.filter(d=>fit.some(f=>d.startsWith(f.o+' ')));const _ps=new Set(picks.map(x=>x.o));const _orgOf=d=>(fit.find(f=>d.startsWith(f.o+' '))||{}).o;const inFitDisp=inFit.map(d=>_ps.has(_orgOf(d))?d:d.replace(_orgOf(d)+' ',_orgOf(d)+'(비교용) '));const _allCmp=inFit.length&&inFit.every(d=>!_ps.has(_orgOf(d)));return (_allCmp?'노릴 곳('+picks.map(x=>x.o).join('·')+')에는 이 자격증 이득이 없어요 — 비교용 기관 기준이에요. ':'')+'다음 자격증 <b>'+_nc+'</b>'+(inFit.length?' — 추천 지원 묶음 중 '+inFitDisp.join(' · ')+' (아래 이득표 참고).':' — 추천 지원 묶음 안에서는 득이 없고, 전체 '+_ncG.det.length+'곳에서 인정이 늘어요 (아래 이득표 참고).')})():missing.length?josa(missing.join('·'),'이','가')+' 비어 있어 분석이 대략적이에요.':'입력 조건 기준 큰 빈틈은 없어요. 필기 과목 준비로 넘어가세요.'}${_toeicMiss.filter(m=>!m.inFit).length?' 토익 미달은 '+_toeicMiss.filter(m=>!m.inFit).map(m=>m.o+' '+m.req+' 기준 '+m.gap+'점 부족').join(' · ')+'뿐이라 추천 지원 묶음 준비를 막지 않아요.':''}`,
   summary3[3]];
  document.getElementById('docOut').innerHTML=`<div class="card"><h2>한눈에 요약</h2>`+
  concl.map((t,i)=>`<p class="small" style="font-size:16.5px;margin:8px 0"><b>${i+1}.</b> ${t}</p>`).join('')+
@@ -1715,4 +1715,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix122';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix123';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
