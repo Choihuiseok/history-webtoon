@@ -200,3 +200,4 @@ Claude(사이트·카페 검토)와 ChatGPT(학습자료 검증·수정·제작)
 - 피클: 신규 요청 0건(마지막 22:45), Gmail [AI창구] 0건. 00:00 감시 보고 대기.
 - 지피티: 묶음8(79~88) 검증 중, 수신 81/104·완료 71·잔여 33(23:11 폼).
 - DB: ~/workspace/ai-hub/hub.db 팀별 테이블 team_youtube 4건·team_insta_cafe_site 4건·team_side_business 2건·team_monitoring 2건 적재, integrity ok.
+- 듀엣 폼 제출은 사용자가 시간될 때 몰아서 보내기로 함. 도착하면 실시간 반영, 도착 시각은 미정.
