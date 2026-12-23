@@ -313,6 +313,8 @@ const CUTDATA={
    source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/2863828",note:"스펙 복원만 있음으로 재분류. 점수컷 없음. 경쟁률 2026상 응시 2,069명"},
   {org:"한국도로공사서비스(주)",type:"spec",track:"경영.회계.사무",year:2024,round:"영업직7급 사무·영업",spec:"합격 고졸 무스펙·전문대졸·대졸·대학원졸·컴활1급·기사2개",sample:"복원",
    source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/2942472",note:"스펙 복원만 있음으로 재분류. 점수컷 없음. 경쟁률 2026상 응시 4,107명"},
+  {org:"한국조폐공사",type:"spec",track:"경영.회계.사무",year:2026,round:"신입 사무영업",spec:"합격 토익895·오픽IH·재무관리사·컴활1급·한능검1급 등 3건, 행정전산 합격 기사 1건",sample:"복원",
+   source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3061882",note:"스펙 복원만 있음으로 재분류. 점수컷 없음. 경쟁률 2026 지원 5,713명"},
  ],
  checkedNoCut:[
   {org:"한국광해광업공단",note:"공취모 서류 글 없음, 미확인"},
