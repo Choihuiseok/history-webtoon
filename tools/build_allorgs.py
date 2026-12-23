@@ -4,8 +4,9 @@ fix228: 자격증 사전 전수 추출, 가점/서류 신호, 부담 등급(계�
 지원자 수·경쟁률·커트라인은 원자료에 없어 확률은 만들지 않는다. API 키 없음.
 사용법: python3 tools/build_allorgs.py [추출 JSON 폴더 ...]"""
 import json, glob, os, sys, collections, re, statistics
-ASOF="2026-12-23"; RECENT_FROM="2024"
-DEFAULT_DIRS=["~/workspace/browser_downloads/sess-293769866","~/workspace/browser_downloads/sess-3299396769"]
+import datetime
+ASOF=os.environ.get("ALIO_ASOF") or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m-%d"); RECENT_FROM="2024"
+DEFAULT_DIRS=["~/workspace/browser_downloads/sess-293769866","~/workspace/browser_downloads/sess-3299396769","~/workspace/alio_extract"]
 MANUAL_CERTS=[
 "정보처리기사","정보처리산업기사","정보처리기능사","정보보안기사","정보보안산업기사","정보통신기사","정보통신산업기사",
 "SQLD","SQLP","ADsP","ADP","DAP","DAsP","빅데이터분석기사","CISA","CISSP","CCNA","CCNP","CCIE","AICE",
