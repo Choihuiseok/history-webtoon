@@ -236,7 +236,9 @@ const CUTDATA={
   {org:"한국수력원자력(주)",type:"competition",track:"",year:2026,round:"상반기 체험형 인턴",spec:"총 지원 3,390명 (경쟁률 수치 미전달)",sample:3390,
    source:"공취모 후기 복원(전형별 경쟁률)",sourceUrl:"https://cafe.naver.com/article/3144030",note:"점수컷 없음"},
   {org:"대구공공시설관리공단",type:"competition",track:"",year:2026,round:"2026 채용",spec:"총 지원 4,121명 (경쟁률 수치 미전달)",sample:4121,
-   source:"공취모 후기 복원(전형별 경쟁률)",sourceUrl:"https://cafe.naver.com/article/3206315",note:"서류 분류 미판정, 알리오 354곳 외"},
+   source:"공취모 후기 복원(전형별 경쟁률)",sourceUrl:"https://cafe.naver.com/article/3206315",note:"서류 분류 미판정, 알리오 354곳 외"},,
+  {org:"대전광역시 공공기관 통합채용",type:"competition",track:"",year:2026,round:"하반기 통합채용",spec:"총 지원 1,693명 (경쟁률 수치 미전달)",sample:1693,
+   source:"공취모 후기 복원(전형별 경쟁률)",sourceUrl:"https://cafe.naver.com/article/3205292",note:"서류 분류 미판정, 단일 기관 아님·알리오 354곳 외"},
  ],
  checkedNoCut:[
   {org:"한국광해광업공단",note:"공취모 서류 글 없음, 미확인"},
