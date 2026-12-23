@@ -287,7 +287,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix185 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix186 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
 <script src="data.js?v=20261223fix169"></script><script src="alio.js?v=20261223fix169"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
@@ -1237,7 +1237,7 @@ const BBANG=[
  ["추세","응시 자체는 837→697명, -16.7% 감소 (알리오 공시, 계산값)","down"],
  ["지방이전","세종 이전 대상 (2026-12-23 정부 발표 · 시기 미확정 · 근거 A) — 근무지 변경은 지원 감소 쪽 요인","down"],
  ["전형 장벽","약술+논술+코테, 필기 300점 — 최고 난이도급","down"],
- ["근무지","서울 본사","up"]],
+ ["근무지","현재 서울 본사 (이전 시기 미확정 · 그 전까지 서울 근무)","mid"]],
  "조건부 예측. 인원 회복이 전제이고, 회복 안 되면 반대"],
 ["신용보증기금",[
  ["채용 규모","2026 하반기 인공지능 6명 신설 — ICT 응시 분산 가능","down"],
@@ -1250,7 +1250,7 @@ const BBANG=[
  ["채용 규모","전산 개발 1명·운영 1명 극소수 (공고 원문 2026 하반기)","down"],
  ["전형 장벽","필기 논술 비중 50% (공통논술25+직무논술25), 자소서 총 4,200자+경험기술서 1,000자","down"],
  ["지방이전","세종 이전 대상 (2026-12-23 정부 발표 · 시기 미확정 · 근거 A) — 근무지 변경은 지원 감소 쪽 요인","down"],
- ["근무지","서울 본사 (공고 원문 전산 근무지 명시)","up"]],
+ ["근무지","현재 서울 본사 (공고 원문 전산 근무지 명시 · 이전 시기 미확정 · 그 전까지 서울 근무)","mid"]],
  "응시 절대값은 적을 구조지만 인원이 작아 경쟁률은 높게 나올 수 있음. 응시 빵꾸와 경쟁률 빵꾸 구분 필요"]];
 const BBANG_WATCH=[
 ["우체국금융개발원","연중 수시 다회차·분야별 소규모 채용이라 회차마다 경쟁 편차가 큼 (2026 정보보안 분야 112÷1, 알리오 공시 · 기관 전체 아님). 서류 점수제·자격증 우대 배점 미공개라 빵꾸 방향 단정 불가 — 관찰 후보 (근거 약함) · 경북 이전 대상(2026-12-23 발표 · 시기 미확정)"],
@@ -1262,7 +1262,7 @@ const BBANG_WATCH=[
 ["한국조폐공사","ICT 최종경쟁 144.6:1 (2026 시행 ICT 1,880÷13, 알리오 공시)로 치열. 영어 서류 40점 환산이라 토익 고득점자에게 유리한 구조 — 빵꾸 후보 아님, 관찰만"],
 ["한국거래소","부산 본사 + 5~6월 비시즌 접수 + 논술 — 시기·근무지 요인은 빵꾸 쪽. IT 인원 8~9명 정체, 경쟁률 미공개라 관찰 후보"],
 ["한국산업은행","AI 직렬 신설·확대(8명)는 빵꾸 쪽, 서울 잔류 확정(2026-12-23 발표)은 반대쪽, 접수 8.31~9.14 은행과 정면 겹침도 분산 요인. 단 전 직렬 합산 경쟁률 62.5:1(알리오 공시·보도) 수준은 반대 — 계산 기준이 해마다 다를 수 있어 상승 추세로 단정하지 않음"]];
-const DIR={down:['빵꾸 쪽','b-ok'],up:['반대쪽','b-warn'],na:['검증 불가','b-gray']};
+const DIR={down:['빵꾸 쪽','b-ok'],up:['반대쪽','b-warn'],na:['검증 불가','b-gray'],mid:['중립','b-gray']};
 function renderBbang(){
  document.getElementById('bbangOut').innerHTML=BBANG.map((b,i)=>`<div class="org"><b>${b[0]}</b><span class="badge b-gray">상대 후보 · 순위 아님</span>`+
  b[1].map(f=>`<p class="small"><span class="badge b-gold">${f[0]}</span><span class="badge ${f[3]?'b-warn':DIR[f[2]][1]}">${f[3]||DIR[f[2]][0]}</span> ${f[1]}</p>`).join('')+
@@ -1736,4 +1736,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix185';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix186';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
