@@ -39,6 +39,8 @@ for(const toeic of [700,800,900])for(const hk of ['none','2','1',''])for(const c
   if(t.includes('정보보안 계열 자격증 없음'))viol.push('옛 약점 문구 @'+toeic);
   if(t.includes('※예요'))viol.push('※예요 @'+toeic);
   if(t.includes('(아래 이득표 참고) .'))viol.push('구두점 겹침 @'+toeic);
+  if(/\d+\.\d{2}:1/.test(t))viol.push('경쟁률 소수2자리 @'+toeic+'/'+(hk||'미선택'));
+  if(/\] (신용보증기금|기술보증기금)/.test(t)&&!t.includes('기관명 없음'))viol.push('지방이전 배지 없음 @'+toeic+'/'+(hk||'미선택'));
  }catch(e){errors++;console.log('ERR',toeic,hk,e.message)}
 }
 const eq=(a,b)=>JSON.stringify(Object.entries(a).sort())===JSON.stringify(Object.entries(b).sort());
