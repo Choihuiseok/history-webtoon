@@ -202,7 +202,9 @@ const CUTDATA={
   {org:"국방과학연구소",type:"competition",track:"",year:2026,round:"상반기 서류",spec:"합계 4.5~4.53",sample:"복원",
    source:"공취모 후기 복원(전형별 경쟁률)",sourceUrl:"",note:"점수컷 없음, 글 번호 미전달"},
   {org:"인천교통공사",type:"competition",track:"",year:2026,round:"상반기",spec:"합계 19.3:1·사무 일반 173.5:1·전기 일반 20.1:1·토목 일반 17.3:1 (총 지원 1,760명, 채용 91명)",sample:1760,
-   source:"공취모 후기 복원(전형별 경쟁률)",sourceUrl:"https://cafe.naver.com/article/3138828",note:"알리오 354곳 목록에 없어 전 공공기관 탭 카드 없음"},
+   source:"공취모 후기 복원(전형별 경쟁률)",sourceUrl:"https://cafe.naver.com/article/3138828",note:"알리오 354곳 목록에 없어 전 공공기관 탭 카드 없음"},,
+  {org:"서민금융진흥원",type:"competition",track:"",year:2026,round:"상반기 서류",spec:"일반 46.4·전산 13.5·합계 42.5 (총 지원 3,176명, 모집 16명)",sample:3176,
+   source:"공취모 후기 복원(전형별 경쟁률)",sourceUrl:"https://cafe.naver.com/article/3136885",note:"점수컷 없음"},
  ],
  checkedNoCut:[
   {org:"한국광해광업공단",note:"공취모 서류 글 없음, 미확인"},
