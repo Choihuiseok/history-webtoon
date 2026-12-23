@@ -287,8 +287,8 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix208 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
-<script src="data.js?v=20261223fix208"></script><script src="alio.js?v=20261223fix208"></script>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix212 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<script src="data.js?v=20261223fix212"></script><script src="alio.js?v=20261223fix212"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
 const CERT_GROUPS=[
@@ -1029,7 +1029,7 @@ function analyze(goDoc=true){
  <p class="small">${esc(DOC[o]?.note||'')} ${m.length?'· 매칭: '+m.join(', '):''}${tr.found?' · 최근 공고 직렬: '+esc(tr.names.slice(0,4).join(', '))+(tr.seats?' (선발 합계 표기 '+tr.seats+'명, 공고 중복 가능)':''):''}</p>
  <button class="chip" onclick="goDetail('${o}')">필기·면접 준비 보기</button></div>`;
   if(idx<3)return card;
-  const num=r.ineligible||r.hankukCheck?r.label:(DOC[o]?.type==='pass'?'적부심사':(r.pct==null?r.label:'기준값 '+r.base+'%'+(r.corrected?' · 보정 약 '+r.pct+'%(임의)':'')));
+  const num=r.ineligible||r.hankukCheck?r.label:(DOC[o]?.type==='pass'?'적부심사':(r.pct==null?r.label:'기준값 '+r.base+'% ('+(/근거 C/.test(r.basis)?'C':evGrade(r.basis,0))+')'+(r.corrected?' · 보정 약 '+r.pct+'%(임의)':'')));
   return `<details class="org-fold"><summary>${o} · ${num}${m.length?' · 인정 자격증 '+certCountShort(o,m.length):''} <span class="src">펼쳐보기</span></summary>${card}</details>`}).join('')+(sorted.length>3?'<p class="small">상위 3곳만 펼쳐 보여줘요. 나머지는 기관명을 누르면 펼쳐져요.</p>':'')+'</div></details>';
  // 추천 (burden·high·fit은 요약 계산 때 이미 구함)
  document.getElementById('recOut').innerHTML=
@@ -1144,7 +1144,7 @@ function recentAttHtml(o){const d=DATA[o],byYear={};
  if(!years.length)return '<p class="small">최근 3년 응시 인원: <b>미공개</b> <span class="src">(수집 데이터에 응시 인원이 없어요)</span></p>';
  const ratioYears=Object.keys(d.yearlyRatio||{}).map(Number);const ratioY=ratioYears.length?Math.max(...ratioYears):null;
  const yearNote=ratioY&&years[0]!==ratioY?' <b>경쟁률은 '+ratioY+'년 기준이라 응시 인원 연도('+years[0]+'년)와 달라요 — 증감으로 읽지 마세요.</b>':ratioY?' (경쟁률도 '+ratioY+'년 기준)':'';
- return '<p class="small">최근 응시 인원: '+years.map(y=>'<b>'+y+'년 '+Number(byYear[y]).toLocaleString()+'명</b>').join(' · ')+' <span class="src">(수집 데이터에 있는 직렬 합산 · 일부 직렬만 수집된 연도는 실제보다 적을 수 있어요)</span>'+yearNote+'</p>'}
+ return '<p class="small">최근 응시 인원: '+years.map(y=>'<b>'+(y>2026?(y-1)+'년 시행('+y+'년도 채용)':y+'년')+' '+Number(byYear[y]).toLocaleString()+'명</b>').join(' · ')+' <span class="src">(수집 데이터에 있는 직렬 합산 · 일부 직렬만 수집된 연도는 실제보다 적을 수 있어요)</span>'+yearNote+'</p>'}
 function renderDetailInner(){
  const o=orgSel.value,d=DATA[o],selT=document.getElementById('detailTrack').value;
  // 연도별 데이터는 최신년도 순으로 정렬해서 표시 (값 자체는 변경 없음)
@@ -1405,8 +1405,8 @@ const SCHEDULE=[
  {n:"기술보증기금",t:"pub",status:"expected",w:[[6,6]],when:"6월 중순 (최근 3년 공고 시작 2024-06-21 · 2025-06-13 · 2026-06-12)",note:"연 1회. 2021·2022년에는 7~8월이었지만 2023년부터 6월로 앞당겨졌어요. 2026년 6.12~6.30, 117명. (알리오 공시 · 근거 A 이력 / 예상은 근거 B)",exam:"전년(2026년 실시) 필기일 2026년 8.1 (공고 원문)"},
  {n:"주택금융공사",t:"pub",status:"expected",w:[[7,9]],when:"7월 말~9월 초",note:"연 1회 하반기, 연도별 시기 변동 큼. 2026년 접수 7.31~8.20, 68명(IT 9명).",exam:"전년(2026년 실시) 필기일 2026년 IT 코딩 9.12 · 전 직렬 9.19 (공고 원문 전재)"},
  {n:"한국자산관리공사(캠코)",t:"pub",status:"expected",w:[[4,4]],when:"4월 초~중순",note:"연 1회, 매년 4월 접수 패턴. 2026년 4.3~4.17, 103명(IT 12명).",exam:"전년(2026년 실시) 필기일 2026년 5.9 (알리오 공시)"},
- {n:"한국은행",t:"pub",status:"expected",w:[[7,8]],when:"7월 말~8월 초 (2028년도 공고)",note:"2027년도 채용은 2026년 7.23~8.5 접수로 완료(70명 이내, 컴퓨터공학 8명 이내). 다음은 2028년도 공고 예상.",exam:"전년(2026년 실시) 필기일 2026년 9.12 (2차 정리, 원문 대조 필요)"},
- {n:"금융감독원",t:"pub",status:"expected",w:[[8,9]],when:"8월 말~9월 초 (2028년도 공고)",note:"2027년도 채용은 2026년 8.19~9.7 접수로 완료(95명, IT 17명). 다음은 2028년도 공고 예상.",exam:"전년(2026년 실시) 필기일 2026년 1차 9.12 · 2차 10.17 (보도)"},
+ {n:"한국은행",t:"pub",status:"expected",w:[[7,8]],when:"2027년 7월 말~8월 초 접수 예상 (2028년도 채용)",note:"2027년도 채용은 2026년 7.23~8.5 접수로 완료(70명 이내, 컴퓨터공학 8명 이내). 다음은 2028년도 공고 예상.",exam:"전년(2026년 실시) 필기일 2026년 9.12 (2차 정리, 원문 대조 필요)"},
+ {n:"금융감독원",t:"pub",status:"expected",w:[[8,9]],when:"2027년 8월 말~9월 초 접수 예상 (2028년도 채용)",note:"2027년도 채용은 2026년 8.19~9.7 접수로 완료(95명, IT 17명). 다음은 2028년도 공고 예상.",exam:"전년(2026년 실시) 필기일 2026년 1차 9.12 · 2차 10.17 (보도)"},
  {n:"한국예탁결제원",t:"pub",status:"expected",w:[[8,9]],when:"8월 중하순~9월 초",note:"연 1회. 2025년 8.19~9.2, 2026년 8.18~9.1 패턴.",exam:"전년(2026년 실시) 필기일 2026년 IT 코딩 9.19 · 필기 10.3 (공고 원문 전재)"},
  {n:"한국거래소",t:"pub",status:"expected",w:[[5,7]],when:"5~7월 여름 1회",note:"매년 앞당겨지는 추세(2024년 7.23 → 2025년 6.24 → 2026년 5.19 접수 시작).",exam:"전년(2026년 실시) 필기일 2026년 6.27 (2차 정리·보도)"},
  {n:"한국산업은행",t:"pub",status:"expected",w:[[3,3],[9,9]],when:"3월 중순 · 9월 초",note:"연 2회 패턴. 2027년 5급 공고는 2026년 8.31~9.14 접수 완료(90명 내외, IT 10명·AI 8명).",exam:"전년(2026년 실시) 필기일 2026년 상반기 4.25 · 하반기 10.24 (공고 원문·알리오 공시)"},
@@ -1578,9 +1578,9 @@ function alioDetailHtml(o){if(typeof ALIO==='undefined')return '';
  const pin=(typeof ALIO_PIN!=='undefined')?ALIO_PIN[o]:null;
  const comp=(typeof ALIO_COMP26!=='undefined')?ALIO_COMP26[o]:null;
  return '<div class="card"><h3>알리오 최근 공고</h3>'+(v.alioName!==o?'<p class="src">알리오 기관명: '+esc(v.alioName)+'</p>':'')
- +(pin?'<p class="small" style="font-size:16px"><b>최근 신입 공채:</b> '+esc(alioTitle(o,pin))+(pin.nope?' · '+pin.nope+'명':'')+' · '+alioDate(pin.begin)+' ~ '+alioDate(pin.end)+' <span class="ev ev-a">근거 A · 알리오 공시</span> <a href="https://job.alio.go.kr/mobile2021/recruit/recruitView.do?idx='+pin.sn+'" target="_blank" rel="noopener">잡알리오 공고 보기</a></p>'
+ +(pin?'<p class="small" style="font-size:16px"><b>최근 신입 공채'+(pin.kind==='채용형 인턴'?'(채용형 인턴 · 정규직 전환형)':'')+':</b> '+esc(alioTitle(o,pin))+(pin.nope?' · '+pin.nope+'명':'')+' · '+alioDate(pin.begin)+' ~ '+alioDate(pin.end)+' <span class="ev ev-a">근거 A · 알리오 공시</span> <a href="https://job.alio.go.kr/mobile2021/recruit/recruitView.do?idx='+pin.sn+'" target="_blank" rel="noopener">잡알리오 공고 보기</a></p>'
       :'<p class="small" style="font-size:16px"><b>추출 데이터에 정규직 신입 공채 없음</b> — 채용형 인턴·수시 공고는 아래 목록과 기관 채용 사이트에서 확인하세요.</p>')
- +(comp?'<p class="small">2026 알리오 공고 구성: 정규직 신입 '+comp['정규직 신입']+' · 신입+경력 '+comp['정규직 신입+경력']+' · 체험형 '+comp['체험형 인턴']+' · 그 외 '+comp['그 외']+'건 (총 '+comp.total+'건 · 고용형태 코드 집계 · 근거 A)</p>':'')
+ +(comp?'<p class="small">2026 알리오 공고 구성: 정규직 신입 '+comp['정규직 신입']+' · 신입+경력 '+comp['정규직 신입+경력']+' · 채용형 인턴 '+(comp['채용형 인턴']||0)+' · 체험형 '+comp['체험형 인턴']+' · 그 외 '+comp['그 외']+'건 (총 '+comp.total+'건 · 고용형태 코드 집계 · 근거 A)</p>':'')
  +main.map(x=>alioLine(o,x)+(alioOpen(x)?' <b style="color:#b3261e">접수 중</b>':'')).join('')
  +(rest.length?'<details class="fold"><summary>그 외 공고 '+rest.length+'건 (계약·기간제 등)</summary>'+rest.map(x=>alioLine(o,x)).join('')+'</details>':'')
  +'<p class="src">알리오 채용정보 추출 기준일 '+ALIO_ASOF+' · 구분은 고용형태 코드 기준</p></div>'}
@@ -1746,4 +1746,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix208';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix212';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
