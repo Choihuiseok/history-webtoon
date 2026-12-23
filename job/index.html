@@ -166,7 +166,7 @@ details.bundle{scroll-margin-top:76px}
 .ics-check{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:var(--ink);margin:0;cursor:pointer}
 .ics-check input{width:20px;height:20px;flex:none;accent-color:var(--navy)}
 .btn.sticky-btn{position:sticky;bottom:12px;z-index:4}
-#tab-cond{padding-bottom:96px}#tab-cond .card{padding-bottom:88px}@media(min-width:700px){.btn.sticky-btn{position:static}#tab-cond{padding-bottom:24px}}.ev-legend{font-size:14px;line-height:1.6;margin:8px 0}.ao-reason-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.ao-reason-chip{border:1.5px solid var(--line);border-radius:99px;padding:5px 10px;font-size:14px;font-weight:700;background:#f8faff}.ev-b{background:#fff4d6}.ev{font-size:11px;padding:2px 7px;border-radius:99px;background:#eef;white-space:nowrap}section,.card{scroll-margin-top:76px}.ev-a{background:#e6f4ea}.ev-c{background:#fdecea}.diag td,.diag th{padding:6px 8px;text-align:left}@media(max-width:600px){.diag,.diag tbody,.diag tr,.diag td{display:block;width:100%}.diag th{display:none}.diag tr{border-bottom:1px solid var(--line,#e3e3e3);padding:8px 0}.diag td{padding:2px 0;border:0}}.todo{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer}.todo input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:var(--navy)}main{padding-top:8px}
+#tab-cond{padding-bottom:96px}#tab-cond .card{padding-bottom:88px}@media(min-width:700px){.btn.sticky-btn{position:static}#tab-cond{padding-bottom:24px}}[data-cert]{scroll-margin-top:72px}.ev-legend{font-size:14px;line-height:1.6;margin:8px 0}.ao-reason-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.ao-reason-chip{border:1.5px solid var(--line);border-radius:99px;padding:5px 10px;font-size:14px;font-weight:700;background:#f8faff}.ev-b{background:#fff4d6}.ev{font-size:11px;padding:2px 7px;border-radius:99px;background:#eef;white-space:nowrap}section,.card{scroll-margin-top:76px}.ev-a{background:#e6f4ea}.ev-c{background:#fdecea}.diag td,.diag th{padding:6px 8px;text-align:left}@media(max-width:600px){.diag,.diag tbody,.diag tr,.diag td{display:block;width:100%}.diag th{display:none}.diag tr{border-bottom:1px solid var(--line,#e3e3e3);padding:8px 0}.diag td{padding:2px 0;border:0}}.todo{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer}.todo input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:var(--navy)}main{padding-top:8px}
 #tab-allorgs .ao-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
 #tab-allorgs .ao-stat{border:1.5px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center;background:#f8faff}
 #tab-allorgs .ao-stat b{display:block;font-size:22px;line-height:1.2;color:var(--navy)}
@@ -352,7 +352,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (별도 페이지 · 88개 기관 수록)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 <span id="footVer">2026-12-24-fix370</span> · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (별도 페이지 · 88개 기관 수록)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 <span id="footVer">2026-12-24-fix371</span> · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
 <script src="data.js?v=20261224fix367"></script><script src="alio.js?v=20261224fix367"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
@@ -1867,7 +1867,7 @@ markScrollableTables();
 
 </script>
 <script>
-const ASSET_V='20261224fix370';
+const ASSET_V='20261224fix371';
 // ===== 한눈에 (fix353): 내 조건 → 갈 만한 기업·자격증·적정선·빵꾸·컷·공고 한 번에 =====
 function goAo(preset){
  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};
@@ -2403,4 +2403,4 @@ function renderAllOrgs(){
  more.style.display=orgs.length>shownOrgs.length?'':'none';
  if(orgs.length>shownOrgs.length)more.textContent='기관 카드 더 보기 ('+shownOrgs.length+'/'+orgs.length+'곳)'}
 </script>
-<script>const PAGE_VERSION='2026-12-24-fix370';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+<script>const PAGE_VERSION='2026-12-24-fix371';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>

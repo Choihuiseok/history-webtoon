@@ -192,6 +192,7 @@ try{
  w.eval("goCertSchedule('SQLD')");
  if(d.getElementById('certSchedNotice').textContent.trim())reg6.push('SQLD인데 데이터 없음 안내 잔존');
  if(!d.querySelector('[data-cert="SQLD"]'))reg6.push('SQLD 일정 카드 data-cert 없음');
+ if(!html.includes('[data-cert]{scroll-margin-top:72px}'))reg6.push('data-cert scroll-margin 없음');
  d.getElementById('aoView').value='open';w.eval("goAoCert('ADP')");
  if(d.getElementById('aoView').value!=='orgs')reg6.push('goAoCert aoView orgs 아님');
  if(!html.includes('인정 기관 '+''+'\'')&&!html.includes('인정 기관 '))reg6.push('인정 기관 N곳 표시 코드 없음');
