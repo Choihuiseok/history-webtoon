@@ -176,6 +176,7 @@ details.bundle{scroll-margin-top:76px}
 </nav><span class="nav-more" id="navMore" aria-hidden="true">›</span></div>
 <main>
 <div id="sharedBanner" class="shared-banner hidden"><span id="sharedBannerText">🔗 공유받은 조건으로 보는 중이에요. 저장된 내 조건은 바뀌지 않았어요.</span><button class="chip" onclick="sharedBack()">내 조건으로 돌아가기</button><button class="chip shared-save" onclick="sharedSave()">이 조건 저장하기</button></div>
+<div class="card" style="border:2px solid #c9a227"><h3>📍 공공기관 지방이전 확정 (2026-12-23 정부 발표)</h3><p class="small">수도권 340곳 검토 중 <b>174곳 이전·166곳 잔류</b>, 2027년 하반기부터 순차 이전해요. 세종: 한국은행(시기·범위 협의 중)·예금보험공사·서민금융진흥원·신용회복위원회 / 전북: 농협중앙회·한국투자공사 / 전남광주: 수협중앙회 / 대구: 새마을금고중앙회 / 경북: 우체국금융개발원 / 부산: 서울보증보험 / 대전: 한국벤처투자. 서울 잔류: 한국산업은행·한국수출입은행·IBK기업은행·금융감독원·한국무역보험공사. <a href="https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?lcmspage=1&id=95092788" target="_blank" rel="noopener">국토교통부 원문 ↗</a> <span class="ev ev-a">근거 A</span></p></div>
 <section id="tab-cond"><p class="sched-line"><a href="#" onclick="show('schedule');return false">📅 2027 채용일정표 + 자격증·토익 일정표 보기 →</a></p><div class="card"><h2>내 조건 입력</h2>
 <p class="small"><b>처음이면 이렇게 하세요:</b> ① 지원 직렬 고르기 → ② 토익·학점·한능검 넣기 → ③ 보유 자격증 체크 → ④ 분석하기. 모르는 항목은 비워도 돼요. 입력값은 이 기기에만 자동 저장돼요.</p>
 <details class="fold"><summary>ⓘ 시중은행 안내</summary><p class="small">시중은행(KB·신한·우리·하나·NH)은 아직 분석 대상이 아니에요. 지금은 금융공기업 21곳만 다뤄요.</p></details>
@@ -285,8 +286,8 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix138 · 분석 데이터 기준일 2026-12-22 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
-<script src="data.js?v=20261223fix138"></script><script src="alio.js?v=20261223fix138"></script>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix139 · 분석 데이터 기준일 2026-12-22 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<script src="data.js?v=20261223fix139"></script><script src="alio.js?v=20261223fix139"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
 const CERT_GROUPS=[
@@ -1138,6 +1139,7 @@ function renderDetailInner(){
  const salRows=[...d.salary].sort(byYearDesc);
  const titleRows=[...d.latestTitles].sort((a,b)=>(b.year-a.year)||String(b.period||'').localeCompare(String(a.period||'')));
  let h=`<h3>${o}</h3>`;
+ try{const RELOC={'한국은행':'세종 이전 대상 · 시기·범위 협의 중 (2026-12-23 발표)','예금보험공사':'세종 이전 대상 (2026-12-23 발표 · 시기 미확정)','서민금융진흥원':'세종 이전 대상 (2026-12-23 발표 · 시기 미확정)','신용회복위원회':'세종 이전 대상 (2026-12-23 발표 · 시기 미확정)','한국투자공사':'전북 이전 대상 (2026-12-23 발표 · 시기 미확정)','우체국금융개발원':'경북 이전 대상 (2026-12-23 발표 · 시기 미확정)','한국산업은행':'서울 잔류 확정 (2026-12-23 발표)','한국수출입은행':'서울 잔류 확정 (2026-12-23 발표)','IBK기업은행':'서울 잔류 확정 (2026-12-23 발표)','금융감독원':'서울 잔류 확정 (2026-12-23 발표)'};if(RELOC[o])h+='<p class="small"><span class="badge b-warn">📍 '+RELOC[o]+'</span></p>'}catch(e){}
  try{const rev=(d.details||[]).reduce((a,x)=>a+(x.reviews||0),0);h+='<p class="small">준비 정보 수준: 세부내용 '+(d.details||[]).length+'건 · 후기 '+rev+'건'+(rev===0?' — 공고 구조만 있고 기출·면접 후기는 아직 없어요 (근거 A 구조 / 없음 기출)':'')+'</p>'}catch(e){}
  try{const toeicV=document.getElementById('toeic')?.value,gpaV=document.getElementById('gpa')?.value,hkV=document.getElementById('hankuk')?.value;
  const mc=matchedCerts(o);const es=latestDetail(o,'자소서 문항');const sc=schedOf(o);
@@ -1721,4 +1723,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix138';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix139';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
