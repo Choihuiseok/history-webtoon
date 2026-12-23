@@ -315,6 +315,8 @@ const CUTDATA={
    source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/2942472",note:"스펙 복원만 있음으로 재분류. 점수컷 없음. 경쟁률 2026상 응시 4,107명"},
   {org:"한국조폐공사",type:"spec",track:"경영.회계.사무",year:2026,round:"신입 사무영업",spec:"합격 토익895·오픽IH·재무관리사·컴활1급·한능검1급 등 3건, 행정전산 합격 기사 1건",sample:"복원",
    source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3061882",note:"스펙 복원만 있음으로 재분류. 점수컷 없음. 경쟁률 2026 지원 5,713명"},
+  {org:"경기도 공공기관 통합채용",type:"passfail",track:"",year:2026,round:"2026 통합채용",spec:"서류심사 적부 판정, 컷 없음",sample:"복원",
+   source:"공취모 후기 복원('서류심사 (적부)' 문구 확인)",sourceUrl:"https://cafe.naver.com/article/3166014",note:"적부 판정으로 재분류. 경쟁률 2026 응시 9,634명, 킨텍스 187:1 댓글 언급. 단일 기관 아님·알리오 354곳 외"},
  ],
  checkedNoCut:[
   {org:"한국광해광업공단",note:"공취모 서류 글 없음, 미확인"},
