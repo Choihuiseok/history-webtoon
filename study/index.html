@@ -131,7 +131,7 @@ function renderHome(){
   $("progressText").textContent = `전체 ${qs.length}문항 중 ${doneCount}문항 풀이 완료 · 오답노트 ${wrongCount}문항`;
   $("progressBar").style.width = (qs.length ? doneCount/qs.length*100 : 0) + "%";
   $("units").innerHTML = cert.subjects.map((s,si)=>{
-    const unitsSorted = majorSort ? [...s.units].sort((a,b)=>unitOverlap(b,s.name).length-unitOverlap(a,s.name).length) : s.units;
+    const _oc=u=>new Set(unitOverlap(u,s.name).map(x=>x.org)).size; const unitsSorted = majorSort ? [...s.units].sort((a,b)=>_oc(b)-_oc(a)||unitOverlap(b,s.name).length-unitOverlap(a,s.name).length) : s.units;
     const rows = unitsSorted.map(u=>{
       const uq = s.questions.filter(q=>q.unit===u);
       const d = uq.filter(q=>prog.done[q.id]).length;

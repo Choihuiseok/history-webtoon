@@ -352,7 +352,7 @@ details.bundle{scroll-margin-top:76px}
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
 <a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix354 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
-<script src="data.js?v=20261223fix357"></script><script src="alio.js?v=20261223fix357"></script>
+<script src="data.js?v=20261223fix358"></script><script src="alio.js?v=20261223fix358"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
 const CERT_GROUPS=[
@@ -1448,7 +1448,7 @@ function openCondFromHash(){const m=String(location.hash||'').match(/^#cond\?(.+
   sharedMode=true;resetSharedBanner();try{sessionStorage.setItem('koalaShared',JSON.stringify(cond))}catch(e){} // 새로고침해도 공유 보기 유지(탭 닫으면 사라짐), 저장된 내 조건은 건드리지 않음
   applyCond(cond);
   document.getElementById('sharedBanner')?.classList.remove('hidden');
-  analyze(true);try{history.replaceState(null,'','#doc')}catch(e){}setTimeout(()=>{const e=document.getElementById('summaryCard');if(e&&e.scrollIntoView)e.scrollIntoView({block:'start'})},80);return true}catch(e){sharedMode=false;return false}}
+  analyze(true);try{history.replaceState(null,'','#doc')}catch(e){}[80,400,900].forEach(ms=>setTimeout(()=>{const e=document.getElementById('summaryCard');if(e&&e.scrollIntoView)e.scrollIntoView({block:'start'})},ms));return true}catch(e){sharedMode=false;return false}}
 function clearCond(){['toeic','gpa'].forEach(k=>document.getElementById(k).value='');['opic','hankuk'].forEach(k=>document.getElementById(k).value='');
  selCerts.clear();const cn=document.getElementById('certNone');if(cn)cn.checked=false;
  selTrack='IT·전산·디지털';document.querySelectorAll('#tracks .chip').forEach(x=>x.classList.toggle('on',x.dataset.v===selTrack));document.getElementById('detailTrack').value=selTrack;
@@ -1842,7 +1842,7 @@ markScrollableTables();
 
 </script>
 <script>
-const ASSET_V='20261223fix357';
+const ASSET_V='20261223fix358';
 // ===== 한눈에 (fix353): 내 조건 → 갈 만한 기업·자격증·적정선·빵꾸·컷·공고 한 번에 =====
 function goAo(preset){
  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};
@@ -2252,7 +2252,7 @@ function renderAllOrgs(){
  if(view==='aidoc')orgs=[...orgs].sort((a,b)=>{const da=aoAiDoc(a,ncs),db=aoAiDoc(b,ncs);return ((da.cls==='unknown')-(db.cls==='unknown'))||db.p-da.p});
  // 검색 0건이면 비슷한 기관 후보
  const sug=document.getElementById('aoSuggest');
- if(q&&!orgs.length){
+ if(q&&( !orgs.length || (ncs&&nameOrgs.some(o=>!orgs.includes(o))) )){
   const scored=ALLORGS.orgs.map(o=>{
    const name=o[0];let s=0;
    for(const ch of q)if(name.includes(ch))s++;
