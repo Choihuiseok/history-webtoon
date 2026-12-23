@@ -287,8 +287,8 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix212 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
-<script src="data.js?v=20261223fix212"></script><script src="alio.js?v=20261223fix212"></script>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix222 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<script src="data.js?v=20261223fix222"></script><script src="alio.js?v=20261223fix222"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
 const CERT_GROUPS=[
@@ -358,6 +358,8 @@ function renderUpcoming(){
   if(open)list.push({date:p.end,owned,html:`<span class="nm">🎓 ${esc(c.cert)} ${esc(r[0])}${ownTag}</span><span class="badge b-confirmed">✅ 확정</span><span class="dday">접수 중 · 마감 D-${days(p.end)}</span><div class="when">${esc(r[1])}</div>`});
   else list.push({date:p.start,owned,html:`<span class="nm">🎓 ${esc(c.cert)} ${esc(r[0])}${ownTag}</span><span class="badge b-confirmed">✅ 확정</span><span class="dday soon">접수 시작 D-${days(p.start)}</span><div class="when">${esc(r[1])}</div>`});
  }
+ try{if(typeof ALIO!=='undefined')Object.entries(ALIO).forEach(([org,v])=>v.recent.forEach(x=>{if(x.kind==='체험형 인턴'&&alioOpen(x)){const end=new Date(+x.end.slice(0,4),+x.end.slice(4,6)-1,+x.end.slice(6,8));if(end>=today&&end<=limit&&!list.some(y=>y.html.includes(org)&&y.html.includes('체험형')))list.push({date:end,html:`<span class="nm">${esc(org)}</span><span class="badge b-intern">🎒 체험형 인턴</span><span class="badge b-confirmed">✅ 확정</span>${ddayBadge(alioDate(x.end))}<div class="when">${esc(alioTitle(org,x))}${x.nope?' · '+x.nope+'명':''} · 접수 마감 ${fmt(end)} · ${x.itNote?esc(x.itNote):'IT 직무 포함 여부 미확인'} (알리오 공시 · 근거 A)</div>`})}}))}catch(e){}
+ try{if(typeof ALIO!=='undefined')Object.entries(ALIO).forEach(([org,v])=>v.recent.forEach(x=>{if(x.kind==='체험형 인턴'&&alioOpen(x)){const end=new Date(+x.end.slice(0,4),+x.end.slice(4,6)-1,+x.end.slice(6,8));if(end>=today&&end<=limit&&!list.some(y=>y.html.includes(org)&&y.html.includes('체험형')))list.push({date:end,html:`<span class="nm">${esc(org)}</span><span class="badge b-intern">🎒 체험형 인턴</span><span class="badge b-confirmed">✅ 확정</span>${ddayBadge(alioDate(x.end))}<div class="when">${esc(alioTitle(org,x))}${x.nope?' · '+x.nope+'명':''} · 접수 마감 ${fmt(end)} · ${x.itNote?esc(x.itNote):'IT 직무 포함 여부 미확인'} (알리오 공시 · 근거 A)</div>`})}}))}catch(e){}
  list.sort((a,b)=>((a.owned?1:0)-(b.owned?1:0))||a.date-b.date);
  const capped=list;
  const shown=capped.slice(0,12);
@@ -1134,17 +1136,19 @@ function toggleDetailMore(btn){const rest=btn.previousElementSibling;if(!rest)re
 function renderDetail(){try{renderDetailInner()}catch(e){document.getElementById('detailOut').innerHTML='<p class="small">내용을 불러오지 못했어요. 페이지를 새로고침해 주세요. ('+esc(e&&e.message||e)+')</p>'}}
 // 최근 응시 인원: data.js의 docRates(연도별 직렬 응시)와 latestTracks(최근 공고 직렬 응시)에 있는 값만 합산.
 // 같은 연도가 양쪽에 있으면 더 많이 수집된 쪽 합계를 쓰고, 일부 직렬만 있는 연도는 실제보다 적을 수 있음을 표시한다.
-function recentAttHtml(o){const d=DATA[o],byYear={};
- const add=(y,v)=>{if(y&&v!=null)byYear[y]=(byYear[y]||0)+v};
- const docSum={},ltSum={};
- (d.docRates||[]).forEach(x=>{if(x.att!=null)docSum[x.year]=(docSum[x.year]||0)+x.att});
- (d.latestTracks||[]).forEach(x=>{const m=String(x.round||'').match(/(\d{4})/);if(m&&x.att!=null)ltSum[+m[1]]=(ltSum[+m[1]]||0)+x.att});
- [...new Set([...Object.keys(docSum),...Object.keys(ltSum)])].forEach(y=>{byYear[y]=Math.max(docSum[y]||0,ltSum[y]||0)});
+function recentAttHtml(o){const d=DATA[o],byYear={},tracksByYear={};
+ const docSum={},ltSum={},docTracks={},ltTracks={};
+ (d.docRates||[]).forEach(x=>{if(x.att!=null){docSum[x.year]=(docSum[x.year]||0)+x.att;(docTracks[x.year]=docTracks[x.year]||[]).push(x.track)}});
+ (d.latestTracks||[]).forEach(x=>{const m=String(x.round||'').match(/(\d{4})/);if(m&&x.att!=null){ltSum[+m[1]]=(ltSum[+m[1]]||0)+x.att;(ltTracks[+m[1]]=ltTracks[+m[1]]||[]).push(x.track)}});
+ [...new Set([...Object.keys(docSum),...Object.keys(ltSum)])].forEach(y=>{const useLt=(ltSum[y]||0)>=(docSum[y]||0);byYear[y]=Math.max(docSum[y]||0,ltSum[y]||0);tracksByYear[y]=[...new Set(useLt?(ltTracks[y]||[]):(docTracks[y]||[]))]});
  const years=Object.keys(byYear).map(Number).sort((a,b)=>b-a).slice(0,3);
  if(!years.length)return '<p class="small">최근 3년 응시 인원: <b>미공개</b> <span class="src">(수집 데이터에 응시 인원이 없어요)</span></p>';
  const ratioYears=Object.keys(d.yearlyRatio||{}).map(Number);const ratioY=ratioYears.length?Math.max(...ratioYears):null;
- const yearNote=ratioY&&years[0]!==ratioY?' <b>경쟁률은 '+ratioY+'년 기준이라 응시 인원 연도('+years[0]+'년)와 달라요 — 증감으로 읽지 마세요.</b>':ratioY?' (경쟁률도 '+ratioY+'년 기준)':'';
- return '<p class="small">최근 응시 인원: '+years.map(y=>'<b>'+(y>2026?(y-1)+'년 시행('+y+'년도 채용)':y+'년')+' '+Number(byYear[y]).toLocaleString()+'명</b>').join(' · ')+' <span class="src">(수집 데이터에 있는 직렬 합산 · 일부 직렬만 수집된 연도는 실제보다 적을 수 있어요)</span>'+yearNote+'</p>'}
+ const execY=years[0]>2026?years[0]-1:years[0]; // 시행연도 기준 통일 (2027년도 채용=2026년 시행)
+ const yearNote=ratioY&&execY!==ratioY?' <b>경쟁률은 '+ratioY+'년 시행 기준이라 응시 인원 시행연도('+execY+'년)와 달라요 — 증감으로 읽지 마세요.</b>':ratioY?' (경쟁률도 '+ratioY+'년 시행 기준)':'';
+ const scopeNote=(()=>{for(let i=0;i<years.length-1;i++){const a=byYear[years[i]],b=byYear[years[i+1]];if(b>0&&(a/b>3||b/a>3||(tracksByYear[years[i]]||[]).length!==(tracksByYear[years[i+1]]||[]).length))return '연도별 수집 범위가 달라 증감 비교 불가 — 숫자 자체는 수집 직렬 합산이에요'}return '수집 데이터에 있는 직렬 합산 · 일부 직렬만 수집된 연도는 실제보다 적을 수 있어요'})();
+ const bbangNote=o==='예금보험공사'?' <span class="src">빵꾸 탭의 837→697명은 디지털 직렬 기준이라 위 수집 직렬 합산과 범위가 달라요.</span>':'';
+ return '<p class="small">최근 응시 인원: '+years.map(y=>{const tr=tracksByYear[y]||[];const scope=tr.length>1?' (직렬 합산: '+tr.join('·')+')':tr.length===1?' ('+tr[0]+')':'';return '<b>'+(y>2026?(y-1)+'년 시행('+y+'년도 채용)':y+'년')+' '+Number(byYear[y]).toLocaleString()+'명</b>'+esc(scope)}).join(' · ')+' <span class="src">('+scopeNote+')</span>'+yearNote+bbangNote+'</p>'}
 function renderDetailInner(){
  const o=orgSel.value,d=DATA[o],selT=document.getElementById('detailTrack').value;
  // 연도별 데이터는 최신년도 순으로 정렬해서 표시 (값 자체는 변경 없음)
@@ -1159,10 +1163,10 @@ function renderDetailInner(){
  const mc=matchedCerts(o);const es=latestDetail(o,'자소서 문항');const sc=schedOf(o);
  const certLine=DOC[o]?.certInDoc==='unknown'?'자격증 인정 목록·배점 미공개라 보유 자격증이 반영되는지 판정 불가 (인정 0개라는 뜻이 아니에요)':DOC[o]?.certInDoc===false?'서류에 일반 IT 자격증 점수 없음'+(DOC[o].certNote?' ('+esc(DOC[o].certNote)+')':''):'인정 자격증 '+mc.length+'개, 반영 '+effCertCount(o,mc.length)+'개'+(o in CERT_MAX?' (상한 '+CERT_MAX[o]+'개)':' (반영 상한 미확인, 보수적으로 1개)')+(mc.length?' ('+mc.map(esc).join(', ')+')':'');
  h+='<div class="card"><h3>내 조건 기준</h3><p class="small">토익 '+(toeicV||'미입력')+' · 학점 '+(gpaV||'미입력')+' · 한능검 '+(hkV&&hkV!=='none'?hkV+'급':hkV==='none'?'없음':'미입력')+' · '+certLine+' <span class="ev ev-a">근거 A</span></p>'
- +(es?'<p class="small"><b>최신 자소서 문항('+(es.yearLabel||es.year||'')+'):</b> '+esc(String(es.content).slice(0,300))+'… '+evBadge(es.source,es.reviews)+'</p>':'')
- +(sc?'<p class="small"><b>일정:</b> '+esc(sc.when||'')+' · '+esc(sc.exam||'')+(()=>{const ds=String(sc.exam||'').match(/\d{1,2}\.\d{1,2}/g)||[];return ds.length?' → '+ds.map(dt=>{const t=expectedExamDate(dt);return dt+'은 '+t.getFullYear()+' 예상 '+(t.getMonth()+1)+'/'+t.getDate()}).join(' · ')+' (전년+364일 · 근거 C)':''})()+' <span class="ev ev-b">근거 B · 전년 패턴 추정</span></p>':'')+'</div>'}catch(e){}
+ +(es?'<p class="small"><b>최신 자소서 문항('+(es.yearLabel||es.year||'')+(/청년인턴|체험형/.test(String(es.yearLabel||'')+String(es.item||''))?' · 체험형 청년인턴 문항 · 정규직 신입 문항 데이터 없음':'')+'):</b> '+esc(String(es.content).slice(0,300))+'… '+evBadge(es.source,es.reviews)+'</p>':'')
+ +(sc?'<p class="small"><b>일정:</b> 접수 시기 '+esc(sc.when||'')+' (전년 패턴 · 근거 B) · '+esc(sc.exam||'')+' (필기일 출처 근거 '+evGrade(sc.exam||'',0)+')'+(()=>{const ds=String(sc.exam||'').match(/\d{1,2}\.\d{1,2}/g)||[];return ds.length?' → '+ds.map(dt=>{const t=expectedExamDate(dt);return dt+'은 '+t.getFullYear()+' 예상 '+(t.getMonth()+1)+'/'+t.getDate()}).join(' · ')+' (전년+364일 · 근거 C)':''})()+'</p>':'')+'</div>'}catch(e){}
  try{h+=alioDetailHtml(o)}catch(e){}
- h+=recentAttHtml(o)+`<p class="small">최근 공고 ${d.latestYear}년 · 수집 공고 ${d.notices}건 · 선택 직렬: ${selT}</p>`;
+ h+=recentAttHtml(o)+`<p class="small">최근 공고 ${d.latestYear}년 · 준비 데이터 수집 공고 ${d.notices}건 (공고 원문·후기 포함 · 알리오 집계와 다름) · 선택 직렬: ${selT}</p>`;
  const filtered=d.details.filter(x=>trackMatch(x.track,selT));
  h+=`<p class="small">${selT} 세부내용 ${filtered.length}건 (전체 ${d.details.length}건 중) · 같은 내용은 연도 범위로 합쳐 표시해요</p>`;
  // 기본 펼침은 필기 과목 묶음 하나만. 그 안에서도 최근 5건만 먼저 보여주고 나머지는 '더 보기'로 펼친다.
@@ -1171,7 +1175,10 @@ function renderDetailInner(){
   const itemHtml=x=>isNondisclosed(x)
   ?`<div class="detail">• <b>${esc(x.yearLabel||x.year||'')} ${esc(x.track||'')} · ${esc(x.item)}</b>${yearBadge(x)} — ${esc(x.content)}</div>`
   :`<div class="detail"><b>${esc(x.yearLabel||x.year||'')} ${esc(x.track||'')} · ${esc(x.item)}</b>${yearBadge(x)}\n${esc(x.content)}\n<span class="src">${sourceHtml(x)}${x.reviews?' · 후기 '+x.reviews+'건':''}</span> ${evBadge(x.source,x.reviews)}</div>`;
-  h+=`<details${isExam&&!g.every(isNondisclosed)?' open':''}><summary>${title} (${g.length}건 · 최신순${isExam&&g.length>5?' · 최근 5건 먼저 표시':''})</summary>`;
+  const examWarn=(()=>{if(!isExam)return '';const yrs=g.map(x=>x.year).filter(Boolean);if(!yrs.length)return '';const latestExamY=Math.max(...yrs);const latestNoticeY=d.latestYear||0;
+   if(o==='신용보증기금'&&latestExamY<=2021)return '<p class="small" style="color:#b3261e"><b>최신 배점은 비교표 기준 NCS 25·전공 75 (2026 공고) · 아래는 '+latestExamY+'년 구조예요.</b></p>';
+   if(latestNoticeY-latestExamY>=2)return '<p class="small" style="color:#b3261e"><b>최근 2년 필기 구조 데이터 없음 (최신 항목 '+latestExamY+'년) · 비교표·공고 원문 확인</b></p>';return ''})();
+  h+=`<details${isExam&&!g.every(isNondisclosed)?' open':''}><summary>${title} (${g.length}건 · 최신순${isExam&&g.length>5?' · 최근 5건 먼저 표시':''})</summary>`+examWarn;
   if(isExam&&g.length>5){
    h+=g.slice(0,5).map(itemHtml).join('<hr class="sep">');
    h+=`<div class="detail-rest hidden" data-count="${g.length-5}"><hr class="sep">`+g.slice(5).map(itemHtml).join('<hr class="sep">')+`</div>`;
@@ -1236,7 +1243,7 @@ const BBANG=[
  "경쟁률 미공개, 근무지 추정 포함"],
 ["예금보험공사",[
  ["채용 규모","디지털 인원 8→2명 급감으로 경쟁률 폭등 (계산값 348.5:1) — 인원 회복 시 가장 크게 떨어질 후보","down","조건부"],
- ["추세","응시 자체는 837→697명, -16.7% 감소 (알리오 공시, 계산값)","down"],
+ ["추세","응시 자체는 837→697명, -16.7% 감소 (디지털 직렬 기준 · 알리오 공시, 계산값 · 기업별 수집 직렬 합산과 범위 다름)","down"],
  ["지방이전","세종 이전 대상 (2026-12-23 정부 발표 · 시기 미확정 · 근거 A) — 근무지 변경은 지원 감소 쪽 요인","down"],
  ["전형 장벽","약술+논술+코테, 필기 300점 — 최고 난이도급","down"],
  ["근무지","현재 서울 본사 (이전 시기 미확정 · 그 전까지 서울 근무)","mid"]],
@@ -1746,4 +1753,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix212';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix222';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
