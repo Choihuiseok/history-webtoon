@@ -32,7 +32,7 @@ for site,alio in mapped.items():
         n=norm(r['recrutPbancTtl'])
         if n in seen:continue
         seen.add(n)
-        picked.append({'sn':r['recrutPblntSn'],'title':r['recrutPbancTtl'],'kind':kind(r),'begin':r['pbancBgngYmd'],'end':r['pbancEndYmd'],'nope':r.get('recrutNope'),**({'itNote':'IT·정보보호직무 보조 1명 포함 (원문 확인 2026-12-23)'} if r['recrutPblntSn']==308007 else {})})
+        picked.append({'sn':r['recrutPblntSn'],'title':r['recrutPbancTtl'],'kind':kind(r),'begin':r['pbancBgngYmd'],'end':r['pbancEndYmd'],'nope':r.get('recrutNope'),**({'itNote':'IT·정보보호직무 보조 1명 포함 (원문 확인 2026-12-23)','endTime':'1800'} if r['recrutPblntSn']==308007 else {})})
         if len(picked)>=6:break
     out[site]={'alioName':alio,'recent':picked}
 missing=['금융감독원','한국거래소','한국은행','신용회복위원회','한국예탁결제원','금융결제원','한국신용정보원']

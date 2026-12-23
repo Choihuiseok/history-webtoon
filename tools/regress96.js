@@ -160,5 +160,30 @@ try{
 }catch(e){reg4.push('데이터 계약 검사 오류 '+e.message)}
 console.log('회귀추가3 위반',reg4.length,reg4.join(' | '));
 
+// 회귀 추가4 (fix369, Claude 03:38 검토 10건)
+const reg5=[];
+try{
+ for(const tab of ['tab-home','tab-detail','tab-allorgs'])if(!d.querySelector('#'+tab+' .ev-legend'))reg5.push(tab+' 근거 범례 없음');
+ if(!html.includes('전 공공기관 354곳에서 접수 중 보기'))reg5.push('일정→전 공공기관 접수 중 링크 없음');
+ if(!html.includes('시험일 보기')||!html.includes('이 자격증 인정 기관 보기'))reg5.push('다음 자격증 행 링크 없음');
+ if(!html.includes('공고 원문 링크 미확인 · 잡알리오 공고로 확인'))reg5.push('원문 링크 미확인 표기 없음');
+ if(!html.includes('aoReasonChips')||!html.includes('추천 근거 전체 보기'))reg5.push('추천 근거 칩/펼침 없음');
+ if(!alio.includes('"endTime": "1800"'))reg5.push('우체국 endTime 없음');
+ const post=w.eval("ALIO['우체국금융개발원'].recent.find(x=>x.sn===308007)");
+ if(!post||post.endTime!=='1800')reg5.push('우체국 endTime 값 오류');
+ for(const o of Object.keys(w.eval('ALIO'))){
+  const t=w.eval('alioDetailHtml('+JSON.stringify(o)+')');
+  const m=t.match(/2026년 그 외 (\d+)건 중 최근 (\d+)건 표시/);
+  if(m&&+m[2]>+m[1])reg5.push(o+' 그 외 표시 건수 > 집계');
+  if(/장애인|보훈|고졸/.test(t)&&t.includes('체험형')&&!t.includes('제한 전형'))reg5.push(o+' 제한 전형 칩 없음');
+ }
+ d.getElementById('toeic').value='800';d.getElementById('gpa').value='3.8';d.getElementById('hankuk').value='1';
+ w.eval("selTrack='IT·전산·디지털'; selCerts=new Set(['정보처리기사']); analyze(true)");
+ const doc=d.getElementById('docOut').textContent;
+ if(!doc.includes('보정 계산식 보기')||!/25% × 1\.10 × 1\.10 ≈ 30\.3%/.test(doc))reg5.push('신보 보정 계산식 없음/불일치');
+ const formula=(doc.match(/25% × 1\.10 × 1\.10 ≈ ([\d.]+)%/)||[])[1];
+ if(formula&&Math.abs(25*1.1*1.1-+formula)>0.1)reg5.push('보정식 재계산 차이 >0.1%p');
+}catch(e){reg5.push('fix369 검사 오류 '+e.message)}
+console.log('회귀추가4 위반',reg5.length,reg5.join(' | '));
 console.log('근거 표기 위반',evViol.length,evViol.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length?0:1);
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length?0:1);

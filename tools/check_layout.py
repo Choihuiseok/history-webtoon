@@ -85,6 +85,17 @@ try:
         if "정규직 신입 공채 없음" in detail:
             fails.append("IBK 카드에 공채 없음 문구 (ALIO_PIN 회귀 의심)")
 
+        footer = page.inner_text("#footVer")
+        import json as _json, urllib.request as _u
+        try:
+            _live = _json.load(_u.urlopen("https://choihuiseok.github.io/history-webtoon/version.json", timeout=15))
+            if footer.strip() != _live.get("job"):
+                fails.append(f"푸터 {footer.strip()} != version.json {_live.get('job')}")
+        except Exception as e:
+            fails.append(f"version.json 확인 불가 ({e})")
+        for tab in ("tab-home", "tab-detail", "tab-allorgs"):
+            if page.locator(f"#{tab} .ev-legend").count() < 1:
+                fails.append(f"{tab} 근거 범례 없음")
         if errors:
             fails.append(f"페이지 오류 {len(errors)}건: {errors[0]}")
         browser.close()
