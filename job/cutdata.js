@@ -305,6 +305,10 @@ const CUTDATA={
    source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/2951203",note:"점수컷 없음"},
   {org:"국토안전관리원",type:"spec",track:"",year:2026,round:"신입",spec:"합격 스펙 복원 (서류합격 26명)",sample:26,
    source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/2945032",note:"점수컷 없음"},
+  {org:"한국장학재단",type:"passfail",track:"",year:2025,round:"종합직",spec:"서류 적부 판정, 컷 없음 (일반행정 토익925·재경관리사·전산세무1급·한능검1급, IT개발운영 토익945·정보처리기사)",sample:"복원",
+   source:"공취모 후기 복원(댓글 다수 '서류 적부' 확인)",sourceUrl:"https://cafe.naver.com/article/3035090",note:"적부 판정으로 재분류. 경쟁률 2026하 합계3.2(일반3.2·IT3.0·시설17.2). 컷 탐색 제외, 서류 부담 최저"},
+  {org:"한국국토정보공사",type:"passfail",track:"",year:2020,round:"신입",spec:"서류 적부 판정, 컷 없음 (지원서 적격여부 합격자 발표)",sample:"복원",
+   source:"공취모 후기 복원",sourceUrl:"",note:"적부 판정으로 재분류. 경쟁률 2026하 합계38.4(기획행정 일반312.7·지적측량 소계13.9). 컷 탐색 제외, 서류 부담 최저"},
  ],
  checkedNoCut:[
   {org:"한국광해광업공단",note:"공취모 서류 글 없음, 미확인"},
@@ -510,6 +514,10 @@ const CUTDATA={
   {org:"동해시시설관리공단",note:"검색 결과 없음, 미확인"},
   {org:"태백시시설관리공단",note:"검색 결과 없음, 미확인"},
   {org:"삼척시시설관리공단",note:"검색 결과 없음, 미확인"},
-  {org:"홍천군시설관리공단",note:"검색 결과 없음, 미확인"}
+  {org:"홍천군시설관리공단",note:"검색 결과 없음, 미확인"},
+  {org:"단양관광공사",note:"검색 결과 없음, 미확인"},
+  {org:"영동군시설관리공단",note:"검색 결과 없음, 미확인"},
+  {org:"진천군시설관리공단",note:"검색 결과 없음, 미확인"},
+  {org:"괴산군시설관리공단",note:"검색 결과 없음, 미확인"}
  ]
 };
