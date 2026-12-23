@@ -37,6 +37,9 @@ h2{font-size:19px;margin:0 0 10px;color:var(--navy)}
 .result.ok{color:var(--ok)} .result.bad{color:var(--bad)}
 .explain{background:#f6f8fd;border:1px solid var(--line);border-radius:12px;padding:14px;line-height:1.7;font-size:15px;white-space:pre-wrap}
 .hidden{display:none}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.nav a{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:700;text-decoration:none}
+.ctx{background:#fff8e1;border:1px solid var(--gold)}
 a{color:var(--navy2)}
 </style>
 </head>
@@ -44,8 +47,10 @@ a{color:var(--navy2)}
 <header>
 <h1>자격증 학습</h1>
 <p>정보처리기사 예시 먼저 열려 있어요. 과목·단원을 골라 바로 풀고, 즉시 채점과 해설을 확인하세요.</p>
+<nav class="nav"><a href="../job/">🏠 공기업 취업 한눈에</a><a href="../job/#input">✏️ 내 조건 입력</a><a href="../job/#allorgs">🏛️ 전 공공기관 354곳·가점 기업</a><a href="../job/#schedule">📅 채용·자격증 일정</a></nav>
 </header>
 <main>
+<section class="card ctx" id="jobContext"></section>
 <section class="card">
 <h2>자격증 선택</h2>
 <div class="certs" id="certs"></div>
@@ -82,7 +87,7 @@ a{color:var(--navy2)}
 <button class="btn gold" id="doneWrongBtn">틀린 문제 다시 풀기</button>
 </section>
 
-<p class="small"><a href="../job/">금융공기업 취업 사이트로 돌아가기</a></p>
+<p class="small"><a href="../job/">🏠 공기업 취업 사이트 한눈에</a> · <a href="../job/#allorgs">🏛️ 전 공공기관 354곳에서 가점 기업 보기</a> · <a href="../job/#schedule">📅 채용·자격증 일정</a></p>
 </main>
 <script src="data.js"></script>
 <script>
@@ -171,7 +176,22 @@ $("doneWrongBtn").onclick = ()=>start(sessionWrong);
 $("randomBtn").onclick = ()=>start(shuffle(allQ()).slice(0,20));
 $("wrongBtn").onclick = ()=>start(allQ().filter(q=>prog.wrong[q.id]));
 $("resetBtn").onclick = ()=>{ if(confirm("진도와 오답노트를 초기화할까요?")){ prog={done:{},wrong:{}}; save(); renderHome(); } };
-renderCerts(); renderHome();
+function renderJobContext(){
+  const q=new URLSearchParams(location.search);
+  let cond=null, aoCerts=[];
+  try{cond=JSON.parse(localStorage.getItem("koalaCond")||"null")}catch(e){}
+  try{aoCerts=JSON.parse(localStorage.getItem("koalaAoCerts")||"[]")}catch(e){}
+  const certs=[...new Set([...(cond?.certs||[]),...aoCerts])];
+  const track=q.get("track")||cond?.track||"";
+  const has=certs.includes("정보처리기사");
+  const parts=[];
+  if(q.get("from")) parts.push("공기업 취업 사이트에서 연결됐어요.");
+  if(track) parts.push(`내 직렬은 <b>${track}</b>이에요.`);
+  if(certs.length) parts.push(`내 자격증: <b>${certs.join(", ")}</b>`);
+  parts.push(has?"정보처리기사를 이미 갖고 있어요. 아래 문항은 전공 필기 복습용으로 쓰세요.":"정보처리기사는 아직 내 자격증에 없어요. 취득하면 가점 가능한 기업을 취업 사이트에서 바로 계산할 수 있어요.");
+  $("jobContext").innerHTML=`<h2>🏛️ 취업 사이트와 연결</h2><p class="small" style="font-size:14.5px">${parts.join(" ")}</p><p class="small"><a href="../job/#allorgs"><b>정보처리기사로 가점 가능한 기업 보기 →</b></a> · <a href="../job/#input">내 조건·자격증 바꾸기</a> · <a href="../job/#schedule">자격증 시험 일정</a></p>`;
+}
+renderJobContext(); renderCerts(); renderHome();
 </script>
 </body>
 </html>

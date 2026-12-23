@@ -194,7 +194,7 @@ details.bundle{scroll-margin-top:76px}
 @media(max-width:760px){.home-grid{grid-template-columns:1fr 1fr}.home-cols{grid-template-columns:1fr}}
 </style></head><body>
 <header><h1>🐨 금융공기업 취업 <b>코알라</b></h1>
-<p>내 조건 하나로 <b>전 공공기관 354곳</b> 중 갈 만한 기업·필요한 자격증·서류 적정선·빵꾸 예상·서류컷·접수 중 공고를 한 번에 보고, 금융공기업 21곳은 서류 합격 가능성과 필기·면접 준비법까지 보여줘요. <span style="font-size:13.5px;opacity:.85">기관과 무관한 비공식 정리예요. 최종 확인은 공고 원문에서 해 주세요.</span></p><div class="hero-pills"><span>🏦 금융공기업 <b>21곳</b></span><span>📅 2027 채용일정표</span><span>🎓 자격증 사전 <b>1,146종</b></span><span>📢 공고 <b>75,445건</b> (2021~2026)</span><span class="prep-count">📚 준비 정보 집계 중</span><a href="#allorgs" onclick="show('allorgs');return false">🏛️ 전 공공기관 <b>354곳</b> 공고 →</a><a href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">☕ 카페에서 같이 준비하기 →</a><a href="../study/">✏️ 자격증 학습 문제풀기 →</a></div></header>
+<p>내 조건 하나로 <b>전 공공기관 354곳</b> 중 갈 만한 기업·필요한 자격증·서류 적정선·빵꾸 예상·서류컷·접수 중 공고를 한 번에 보고, 금융공기업 21곳은 서류 합격 가능성과 필기·면접 준비법까지 보여줘요. <span style="font-size:13.5px;opacity:.85">기관과 무관한 비공식 정리예요. 최종 확인은 공고 원문에서 해 주세요.</span></p><div class="hero-pills"><span>🏦 금융공기업 <b>21곳</b></span><span>📅 2027 채용일정표</span><span>🎓 자격증 사전 <b>1,146종</b></span><span>📢 공고 <b>75,445건</b> (2021~2026)</span><span class="prep-count">📚 준비 정보 집계 중</span><a href="#allorgs" onclick="show('allorgs');return false">🏛️ 전 공공기관 <b>354곳</b> 공고 →</a><a href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">☕ 카페에서 같이 준비하기 →</a><a href="../study/?cert=jeongcheogi&from=job">✏️ 자격증 학습 문제풀기 (정보처리기사 500문항) →</a></div></header>
 <div class="nav-wrap"><nav id="mainNav">
 <button data-tab="home" class="on">🏠 한눈에</button><button data-tab="cond">내 조건</button><button data-tab="allorgs">🏛️ 전 공공기관 354곳</button><button data-tab="schedule">📅 일정</button><button data-tab="doc">서류 분석</button><button data-tab="rec">부담 적은 기업</button>
 <button data-tab="detail">기업별 준비</button><button data-tab="bbang">빵꾸 예측</button><button data-tab="study">스터디</button>
@@ -313,6 +313,7 @@ details.bundle{scroll-margin-top:76px}
 <button class="chip" onclick="aoAddCert()">추가</button></div>
 <datalist id="aoCertList"></datalist>
 <div id="aoMyCerts" style="margin:8px 0"></div>
+<p class="small">✏️ <a href="../study/?cert=jeongcheogi&from=job-allorgs"><b>문제풀이 사이트에서 정보처리기사 500문항 풀기 →</b></a> (빅데이터분석기사·정보보안기사·SQLD·ADsP·한국사능력검정은 확장 예정이라 아직 문항이 없어요. 가점 가능한 기업은 위 자격증 검색으로 먼저 확인하세요.)</p>
 <p class="small" id="aoCondInfo"></p>
 <div class="row"><div><label>직렬(NCS 전체)</label><select id="aoNcs" onchange="aoNcsTouched=true;aoLimit=60;renderAllOrgs()"><option value="">전체 직렬</option></select></div>
 <div><label>지역</label><select id="aoRegion" onchange="aoLimit=60;renderAllOrgs()"><option value="">전체 지역</option></select></div></div>
@@ -351,7 +352,7 @@ details.bundle{scroll-margin-top:76px}
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
 <a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix354 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
-<script src="data.js?v=20261223fix354"></script><script src="alio.js?v=20261223fix354"></script>
+<script src="data.js?v=20261223fix355"></script><script src="alio.js?v=20261223fix355"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
 const CERT_GROUPS=[
@@ -1839,7 +1840,7 @@ markScrollableTables();
 
 </script>
 <script>
-const ASSET_V='20261223fix354';
+const ASSET_V='20261223fix355';
 // ===== 한눈에 (fix353): 내 조건 → 갈 만한 기업·자격증·적정선·빵꾸·컷·공고 한 번에 =====
 function goAo(preset){
  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};
@@ -1889,6 +1890,7 @@ function renderHome(){
  const ncs=cond&&AO_TRACK_NCS[cond.track]?AO_TRACK_NCS[cond.track]:'';
  const reco=[...ALLORGS.orgs].map(o=>({o,...aoRecoScore(o,ncs,'')})).sort((a,b)=>b.score-a.score||(b.trackN||0)-(a.trackN||0)||b.o[8]-a.o[8]).slice(0,5);
  const topCerts=ALLORGS.certs.filter(c=>c[1]>0).slice(0,20);
+ const _sp=(()=>{try{const p=JSON.parse(localStorage.getItem('study-progress-v1')||'{}');return{done:Object.keys(p.done||{}).length,wrong:Object.keys(p.wrong||{}).length}}catch(e){return{done:0,wrong:0}}})();
  const card=(preset,icon,title,big,desc)=>'<button class="home-card" onclick="goAo(\''+preset+'\')"><b>'+icon+' '+title+'</b><span class="big">'+big+'</span><span>'+desc+'</span></button>';
  el.innerHTML=
  '<div class="card"><h2>🏠 공기업 준비, 여기서 한 번에</h2>'
@@ -1901,6 +1903,7 @@ function renderHome(){
  +card('bbang','🎯','빵꾸 예상 기업','신호 5점 이상 '+ALLORGS.orgs.filter(o=>o[14]&&o[14][0]>=5).length+'곳','빵꾸 신호 범위 '+(()=>{let mn=99,mx=-99;ALLORGS.orgs.forEach(o=>{if(o[14]){mn=Math.min(mn,o[14][0]);mx=Math.max(mx,o[14][0])}(o[15]||[]).forEach(t=>{mn=Math.min(mn,t[1]);mx=Math.max(mx,t[1])})});return mn+'~'+mx})()+' · 방향성 · 계산값 C (순위표 아님)')
  +card('cut','📏','서류점수·컷 있는 곳',cutOrgs.length+'곳','점수컷이 확인된 기관만 수치·출처·표본 수와 함께. 적부·서류 없음은 '+passOrgs.length+'곳')
  +card('open','📢','지금 접수 중 공고',open.length+'건','정규직 '+openReg.length+'건 · 그 외 '+(open.length-openReg.length)+'건 · 기준일 '+ALLORGS.asof+' 추출 (알리오 공시)')
+ +'<a class="home-card" style="text-decoration:none" href="../study/?cert=jeongcheogi&from=job-home'+(cond?.track?'&track='+encodeURIComponent(cond.track):'')+'"><b>✏️ 자격증 문제풀기</b><span class="big">정보처리기사 500문항</span><span>'+(_sp.done?'내 진도 '+_sp.done+'/500문항 완료 · 오답노트 '+_sp.wrong+'문항. 이어서 풀기 →':(cond?.track?esc(cond.track)+' 직렬 준비와 연결돼요. ':'')+'단원별·랜덤 20문제·오답노트, 즉시 채점과 해설 →')+'</span></a>'
  +'</div>'
  +'<p class="src">알리오 공고 '+ALLORGS.total.toLocaleString()+'건(2021~2026) · 기관 '+ALLORGS.orgCount+'곳 · 자격증 등장 공고 '+ALLORGS.stats.postingsWithCert.toLocaleString()+'건 · 가점 문구 공고 '+ALLORGS.stats.gajeomPostings.toLocaleString()+'건. 없는 값은 미확인으로 표시하고 만들지 않아요.</p></div>'
  +'<div class="home-cols">'
