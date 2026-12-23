@@ -74,6 +74,7 @@ details[open]>summary{border-bottom:2px solid var(--gold);margin-bottom:10px}
 /* 일정표·꾸미기 (2026-12-20) */
 header{position:relative;overflow:hidden}
 header::after{content:"🐨";position:absolute;right:18px;top:14px;font-size:64px;opacity:.16;line-height:1}
+body.compact-hero header p,body.compact-hero .hero-pills{display:none}body.compact-hero header{padding-top:10px;padding-bottom:10px}
 .hero-pills{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin-top:10px;position:relative;z-index:1;padding-bottom:4px}.hero-pills>*{flex:none;white-space:nowrap}
 .hero-pills span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:700}
 .hero-pills span b{color:var(--gold)}
@@ -195,7 +196,7 @@ details.bundle{scroll-margin-top:76px}
 #tab-allorgs button.chip,#tab-allorgs a.chip{min-height:40px;display:inline-flex;align-items:center;padding:0 10px}#tab-allorgs p a{display:inline-flex;align-items:center;min-height:40px;padding:0 6px}
 </style></head><body>
 <header><h1>🐨 금융공기업 취업 <b>코알라</b></h1>
-<p>내 조건 하나로 <b>전 공공기관 354곳</b> 중 갈 만한 기업·필요한 자격증·서류 적정선·빵꾸 예상·서류컷·접수 중 공고를 한 번에 보고, 금융공기업 21곳은 서류 합격 가능성과 필기·면접 준비법까지 보여줘요. <span style="font-size:13.5px;opacity:.85">기관과 무관한 비공식 정리예요. 최종 확인은 공고 원문에서 해 주세요.</span></p><div class="hero-pills"><span>🏦 금융공기업 <b>21곳</b></span><span>📅 2027 채용일정표</span><span>🎓 자격증 사전 <b>1,146종</b></span><span>📢 공고 <b>75,445건</b> (2021~2026)</span><span class="prep-count">📚 준비 정보 집계 중</span><a href="#allorgs" onclick="show('allorgs');return false">🏛️ 전 공공기관 <b>354곳</b> 공고 →</a><a href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">☕ 카페에서 같이 준비하기 →</a><a href="../study/?cert=jeongcheogi&from=job">✏️ 자격증 학습 문제풀기 (정보처리기사 500문항) →</a></div></header>
+<p>내 조건 하나로 <b>전 공공기관 354곳</b> 중 갈 만한 기업·필요한 자격증·서류 적정선·빵꾸 예상·서류컷·접수 중 공고를 한 번에 보고, 금융공기업 21곳은 서류 합격 가능성과 필기·면접 준비법까지 보여줘요. <span style="font-size:13.5px;opacity:.85">기관과 무관한 비공식 정리예요. 최종 확인은 공고 원문에서 해 주세요.</span></p><div class="hero-pills"><span>🏦 금융공기업 <b>21곳</b></span><span>📅 2027 채용일정표</span><span>🎓 자격증 사전 <b>1,146종</b></span><span>📢 공고 <b id="heroTotal">75,468건</b> (2021~2026 · 기준일 2026-12-24)</span><span class="prep-count">📚 준비 정보 집계 중</span><a href="#allorgs" onclick="show('allorgs');return false">🏛️ 전 공공기관 <b>354곳</b> 공고 →</a><a href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">☕ 카페에서 같이 준비하기 →</a><a href="../study/?cert=jeongcheogi&from=job">✏️ 자격증 학습 문제풀기 (정보처리기사 500문항) →</a></div></header>
 <div class="nav-wrap"><nav id="mainNav" aria-label="사이트 탭">
 <button data-tab="home" class="on" aria-current="page">🏠 한눈에</button><button data-tab="cond">내 조건</button><button data-tab="allorgs">🏛️ 전 공공기관 354곳</button><button data-tab="schedule">📅 일정</button><button data-tab="doc">서류 분석</button><button data-tab="rec">부담 적은 기업</button>
 <button data-tab="detail">기업별 준비</button><button data-tab="bbang">빵꾸 예측</button><button data-tab="study">스터디</button>
@@ -207,12 +208,12 @@ details.bundle{scroll-margin-top:76px}
 <section id="tab-cond" class="hidden"><p class="sched-line"><a href="#" onclick="show('schedule');return false">📅 2027 채용일정표 + 자격증·토익 일정표 보기 →</a></p><div class="card"><h2>내 조건 입력</h2>
 <p class="small"><b>처음이면 이렇게 하세요:</b> ① 지원 직렬 고르기 → ② 토익·학점·한능검 넣기 → ③ 보유 자격증 체크 → ④ 분석하기. 모르는 항목은 비워도 돼요. 입력값은 이 기기에만 자동 저장돼요.</p>
 <details class="fold"><summary>ⓘ 시중은행 안내</summary><p class="small">시중은행(KB·신한·우리·하나·NH)은 아직 분석 대상이 아니에요. 지금은 금융공기업 21곳만 다뤄요.</p></details>
-<div class="row"><div><label>토익 점수</label><input id="toeic" type="number" min="10" max="990" step="5" placeholder="예: 850"></div>
-<div><label>오픽 등급 <span class="src">(참고용 · 확률 미반영)</span></label><select id="opic"><option value="">선택 안 함</option><option value="none">없음</option><option>NL</option><option>NM</option><option>NH</option><option>IL</option><option>IM1</option><option>IM2</option><option>IM3</option><option>IH</option><option>AL</option></select></div></div>
-<div class="row"><div><label>학점</label><div style="display:flex;gap:6px"><input id="gpa" type="number" min="0" max="4.5" step="0.01" placeholder="예: 3.8" style="flex:1"><select id="gpaScale" aria-label="학점 만점" style="width:auto"><option value="4.5">4.5 만점</option><option value="4.3">4.3 만점</option><option value="100">100점 만점</option></select></div></div>
-<div><label>한능검 급수 <span class="src">(자격증 선택과 통합 입력)</span></label><select id="hankuk"><option value="">선택 안 함</option><option value="none">없음</option><option value="1">1급</option><option value="2">2급</option><option value="3">3급</option><option value="4">4급</option><option value="5">5급</option><option value="6">6급</option></select></div></div>
+<div class="row"><div><label for="toeic">토익 점수</label><input id="toeic" type="number" inputmode="numeric" min="10" max="990" step="5" placeholder="예: 850"></div>
+<div><label for="opic">오픽 등급 <span class="src">(참고용 · 확률 미반영)</span></label><select id="opic"><option value="">선택 안 함</option><option value="none">없음</option><option>NL</option><option>NM</option><option>NH</option><option>IL</option><option>IM1</option><option>IM2</option><option>IM3</option><option>IH</option><option>AL</option></select></div></div>
+<div class="row"><div><label for="gpa">학점</label><div style="display:flex;gap:6px"><input id="gpa" type="number" inputmode="decimal" min="0" max="4.5" step="0.01" placeholder="예: 3.8" style="flex:1"><select id="gpaScale" aria-label="학점 만점" style="width:auto"><option value="4.5">4.5 만점</option><option value="4.3">4.3 만점</option><option value="100">100점 만점</option></select></div></div>
+<div><label for="hankuk">한능검 급수 <span class="src">(자격증 선택과 통합 입력)</span></label><select id="hankuk"><option value="">선택 안 함</option><option value="none">없음</option><option value="1">1급</option><option value="2">2급</option><option value="3">3급</option><option value="4">4급</option><option value="5">5급</option><option value="6">6급</option></select></div></div>
 <label>지원 직렬</label><div class="chips" id="tracks"></div>
-<label>보유 자격증 (복수 선택)</label><details class="fold"><summary>ⓘ 자격증 선택 안내</summary><p class="small">IT뿐 아니라 금융·회계·법률·사무·기술 자격증까지 골라요. 검색하거나 분야를 펼쳐서 선택하세요. 인정 여부는 수집된 공고 검증 데이터에 있는 것만 매칭돼요. <b>검증 데이터 21곳은 모두 IT·디지털 분야 공고 기준</b>이라, 비IT 직렬을 고르면 자격증 보정은 적용하지 않아요.</p></details><input id="certSearch" type="search" placeholder="자격증 검색 (예: 정보처리, 회계사, SQL)" oninput="filterCerts(this.value)" style="margin-bottom:10px"><div id="certs"></div><label class="cert-none"><input type="checkbox" id="certNone" onchange="toggleCertNone(this)">보유 자격증 없음 <span class="src">(한능검 제외 · 체크해야 자격증 없음으로 계산해요. 체크도 선택도 안 하면 보정을 적용하지 않아요)</span></label><p class="small" id="certSelInfo"></p>
+<label>보유 자격증 (복수 선택)</label><details class="fold"><summary>ⓘ 자격증 선택 안내</summary><p class="small">IT뿐 아니라 금융·회계·법률·사무·기술 자격증까지 골라요. 검색하거나 분야를 펼쳐서 선택하세요. 인정 여부는 수집된 공고 검증 데이터에 있는 것만 매칭돼요. <b>검증 데이터 21곳은 모두 IT·디지털 분야 공고 기준</b>이라, 비IT 직렬을 고르면 자격증 보정은 적용하지 않아요.</p></details><input id="certSearch" type="search" aria-label="자격증 검색" placeholder="자격증 검색 (예: 정보처리, 회계사, SQL)" oninput="filterCerts(this.value)" style="margin-bottom:10px"><div id="certs"></div><label class="cert-none"><input type="checkbox" id="certNone" onchange="toggleCertNone(this)">보유 자격증 없음 <span class="src">(한능검 제외 · 체크해야 자격증 없음으로 계산해요. 체크도 선택도 안 하면 보정을 적용하지 않아요)</span></label><p class="small" id="certSelInfo"></p>
 <label>지역인재 가점 해당 여부 <span class="src">(참고용 · 확률 미반영)</span></label><div class="chips" id="region"></div>
 <details class="fold"><summary>ⓘ 지역인재 안내</summary><p class="small">지역인재(참고용, 확률 미반영): 이전공공기관은 혁신도시법상 지역인재 30% 채용목표제가 적용될 수 있어요. 기관·공고마다 적용 방식이 달라 아래 분석에서는 가점 보유 사실만 표시하고, 실제 반영은 공고 원문 확인이 필요해요.</p></details>
 <details class="fold"><summary>ⓘ 확률 보정 계수 안내</summary><p class="small"><b>확률 보정 계수는 임의 가정입니다.</b> 실측 서류합격률에 자격증 보정(서류 자격 점수가 큰 기관 +50%/+25%/−30%, 가점 비중이 작은 기관 ±10%, 서류에 IT 자격증 점수가 없거나 인정 목록 미공개 기관은 보정 없음), 토익 기준 충족 여부(±15%), 학점(±10%)을 곱하는 방식은 통계로 검증된 모형이 아니라 방향성만 보여주는 임의 가정이에요. 오픽·지역인재는 참고용으로만 표시하고 확률에는 반영하지 않아요.</p></details>
@@ -352,7 +353,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (별도 페이지 · 88개 기관 수록)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 <span id="footVer">2026-12-24-fix371</span> · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (별도 페이지 · 88개 기관 수록)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 <span id="footVer">2026-12-24-fix372</span> · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
 <script src="data.js?v=20261224fix367"></script><script src="alio.js?v=20261224fix367"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
@@ -385,7 +386,7 @@ function toggleCertNone(el){if(el.checked)selCerts.clear();renderCerts(document.
 function pickTrack(el){document.querySelectorAll('#tracks .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');selTrack=el.dataset.v;const dt=document.getElementById('detailTrack');if(dt)dt.value=selTrack}
 function syncTrackFromDetail(){const v=document.getElementById('detailTrack').value;if(v&&v!=='전체 직렬'){selTrack=v;document.querySelectorAll('#tracks .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===v))}}
 function pickRegion(el){document.querySelectorAll('#region .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');selRegion=el.dataset.v}
-function show(tab){try{document.querySelectorAll('#mainNav button[data-tab]').forEach(b=>{if(b.dataset.tab===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}catch(e){} try{const h=tab==='detail'?('#detail/'+encodeURIComponent(document.getElementById('orgSel')?.value||'')):(tab==='cond'?'#input':'#'+tab);if(location.hash!==h)history.replaceState(null,'',h)}catch(e){} if(tab==='schedule')
+function show(tab){try{document.body.classList.toggle('compact-hero',tab!=='home')}catch(e){} try{document.querySelectorAll('#mainNav button[data-tab]').forEach(b=>{if(b.dataset.tab===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}catch(e){} try{const h=tab==='detail'?('#detail/'+encodeURIComponent(document.getElementById('orgSel')?.value||'')):(tab==='cond'?'#input':'#'+tab);if(location.hash!==h)history.replaceState(null,'',h)}catch(e){} if(tab==='schedule')
 // 다가오는 접수 30일 목록: 확정 공고 마감/시작, 예상 접수 시기(월 단위 근사), 자격증 접수 시작/진행 중
 function parseCertApply(text){
  const toks=[...String(text).matchAll(/(2026\.)?(\d{1,2})\.(\d{1,2})/g)];
@@ -427,10 +428,12 @@ function renderUpcoming(){
  try{if(typeof ALIO!=='undefined')Object.entries(ALIO).forEach(([org,v])=>v.recent.forEach(x=>{if(x.kind==='체험형 인턴'&&alioOpen(x)){const end=new Date(+x.end.slice(0,4),+x.end.slice(4,6)-1,+x.end.slice(6,8));if(end>=today&&end<=limit&&!list.some(y=>y.html.includes(org)&&y.html.includes('체험형')))list.push({date:end,html:`<span class="nm">${esc(org)}</span><span class="badge b-intern">🎒 체험형 인턴</span><span class="badge b-confirmed">✅ 확정</span>${ddayBadge(alioDate(x.end))}<div class="when">${esc(alioTitle(org,x))}${x.nope?' · '+x.nope+'명':''} · 접수 마감 ${fmt(end)} · ${x.itNote?esc(x.itNote):'IT 직무 포함 여부 미확인'} (알리오 공시 · 근거 A)</div>`})}}))}catch(e){}
  list.sort((a,b)=>((a.owned?1:0)-(b.owned?1:0))||a.date-b.date);
  const capped=list;
- const shown=capped.slice(0,12);
- el.innerHTML=`<div class="upcoming-box"><h3>⏰ 다가오는 접수 — 30일 이내 (${capped.length}건)</h3>`+(!selCerts.has('ADP')&&!CERT_SCHEDULE.some(c=>c.cert==='ADP')?'<p class="small">ADP 일정 데이터 없음 (공식 일정 원문 확인 전이라 표시하지 않아요)</p>':'')+
-  (shown.length?shown.map(x=>`<div class="sched-item">${x.html}</div>`).join('')+(capped.length>shown.length?`<p class="small">외 ${capped.length-shown.length}건은 아래 일정표에서 확인하세요.</p>`:'')
-   :'<p class="small" style="margin:4px 0 0">30일 이내에 시작하거나 마감되는 접수가 없어요. 아래 일정표에서 다음 시기를 확인하세요.</p>')+
+ const ownedList=capped.filter(x=>x.owned),todoList=capped.filter(x=>!x.owned);
+ const shown=todoList.slice(0,12);
+ el.innerHTML=`<div class="upcoming-box"><h3>⏰ 다가오는 접수 — 30일 이내 (${capped.length}건${ownedList.length?' · 보유 '+ownedList.length+'건 접힘':''})</h3>`+(!selCerts.has('ADP')&&!CERT_SCHEDULE.some(c=>c.cert==='ADP')?'<p class="small">ADP 일정 데이터 없음 (공식 일정 원문 확인 전이라 표시하지 않아요)</p>':'')+
+  (shown.length?shown.map(x=>`<div class="sched-item">${x.html}</div>`).join('')+(todoList.length>shown.length?`<p class="small">외 ${todoList.length-shown.length}건은 아래 일정표에서 확인하세요.</p>`:'')
+   :'<p class="small" style="margin:4px 0 0">30일 이내에 시작하거나 마감되는 접수가 없어요. 아래 일정표에서 다음 시기를 확인하세요.</p>')
+  +(ownedList.length?`<details class="fold"><summary>보유 자격증 일정 ${ownedList.length}건 (이미 보유 · 해당 없음)</summary>`+ownedList.map(x=>`<div class="sched-item">${x.html}</div>`).join('')+'</details>':'')+
   `<p class="src" style="margin:8px 0 0">오늘(${fmt(today)}) 기준 · 채용 예상 일정은 월 단위 근사라 정확한 날짜가 아니에요. 자격증은 공식 시행계획 접수일 기준이고, 토익처럼 회차가 겹치면 접수 중인 가장 가까운 회차 1건만 보여줘요.</p></div>`}
 try{renderUpcoming();renderSchedule();renderCertSchedule()}catch(e){} if(tab==='home')try{renderHome()}catch(e){} if(tab==='detail')try{renderDetail()}catch(e){} if(tab==='bbang')try{renderBbang()}catch(e){} if(tab==='allorgs')try{renderAllOrgs()}catch(e){}
 if((tab==='rec'||tab==='doc')&&!document.getElementById(tab==='rec'?'recOut':'docOut').innerHTML.trim()){
@@ -639,10 +642,10 @@ function diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic,picks){
     const usedDates=new Set();fit.forEach(x=>{const sc=schedOf(x.o);(String(sc?.exam||'').match(/\d{1,2}\.\d{1,2}/g)||[]).forEach(d=>usedDates.add(d))});
     const cand=Object.keys(DATA).filter(o=>!fit.some(x=>x.o===o)).filter(o=>{const sc=schedOf(o);const ds=String(sc?.exam||'').match(/\d{1,2}\.\d{1,2}/g)||[];return ds.length&&ds.every(d=>!usedDates.has(d))}).slice(0,3);
     return '<p class="small">'+(orgs.some(o=>!_pickSet.has(o))?'(비교용 기관 포함 — 지금 결정할 필요 없음) ':'')+'<b>필기일 겹침 예상 '+ovLabel({dt,date:nextDateOfMd(dt),orgs}).full+':</b> '+cmp+' — '+orgs.length+'곳 중 하나만 볼 수 있어요'+shinboOv(orgs)+'. 단, 이건 전년 일정 기준이라 그 회차 공고 때 결정하면 되고 지금 결정할 필요는 없어요. '+(()=>{const marked=orgs.filter(o=>{const r=bundleRatio(o);return r&&!r.track&&ratioMark(ratioSrc(o,r.y))});return marked.length?'어느 쪽이 붙기 쉬운지는 '+marked.map(esc).join('·')+' 값이 ※(집계 범위 다름)라 직접 비교는 참고만 해요. ':''})()+' 고르는 기준을 적용하면: '+(isITTrack()?'첫 기준(내 자격증 서류 반영) → '+orgs.map(o=>o+' '+(docMatchedCount(o)>0?'해당':'해당 없음')).join(' · '):'자격증 판정은 IT 직렬만 가능해 첫 기준은 건너뜀')+'. 필기 과목 겹침·근무지·직렬 선호는 데이터로 알 수 없어 직접 고르세요.'+(cand.length?' 빈자리 후보(전년 필기일 안 겹침): '+cand.map(esc).join('·')+'.':'')+' <span class="ev ev-b">근거 B · 전년 일정</span> <span class="ev ev-c">근거 C · 고르는 기준</span></p>'}).join('')}catch(e){}}
- const strong=[],weak=[],risk=[];
- {const _reqOk=Object.keys(DOC).filter(o=>DOC[o].toeicRequired&&toeic>=DOC[o].toeicRequired);if(_reqOk.length)strong.push(['토익 '+toeic+'점으로 영어 지원 자격 기준('+_reqOk.map(o=>o+((picks||[]).some(p=>p.o===o)?'':'(노릴 곳 아님)')+' '+DOC[o].toeicRequired).join('·')+') 충족','A'])}if(hankukState==='grade'&&hankuk<=2)strong.push(['한능검 '+hankuk+'급으로 캠코 자격·가점 충족','A']);
+ const strong=[],weak=[],risk=[],refDiag=[];
+ {const _pk=(picks||[]).map(p=>p.o);const _reqOk=Object.keys(DOC).filter(o=>DOC[o].toeicRequired&&toeic>=DOC[o].toeicRequired);const _reqPick=_reqOk.filter(o=>_pk.includes(o)),_reqRef=_reqOk.filter(o=>!_pk.includes(o));if(_reqPick.length)strong.push(['토익 '+toeic+'점으로 노릴 곳 영어 지원 자격 기준('+_reqPick.map(o=>o+' '+DOC[o].toeicRequired).join('·')+') 충족','A']);else if(_pk.length&&toeic)strong.push(['노릴 곳 '+_pk.length+'곳은 토익 지원 자격 기준이 없거나 충족 상태예요','A']);if(_reqRef.length)refDiag.push(['토익 '+toeic+'점으로 영어 지원 자격 기준('+_reqRef.map(o=>o+'(노릴 곳 아님) '+DOC[o].toeicRequired).join('·')+') 충족','A'])}if(hankukState==='grade'&&hankuk<=2)strong.push(['한능검 '+hankuk+'급으로 캠코 자격·가점 충족','A']);
  const certOrgs2=Object.keys(DOC).filter(o=>docMatchedCount(o)>0);if(certOrgs2.length)strong.push(['자격증 반영 기관 '+certOrgs2.length+'곳(자격증이 서류 점수에 들어가는 곳)','A']);
- if(!toeic)weak.push(['토익 미입력이라 영어 기준 기관 판정 불가','A']);else if(toeic<800)weak.push(['토익 '+toeic+'점은 한국거래소'+((picks||[]).some(p=>p.o==='한국거래소')?'':'(노릴 곳 아님)')+' 800 구간 미달 (배점 구간으로 보임 · 공고 원문 재확인 전)','C']);else if(toeic<900)weak.push(['토익 '+toeic+'점은 한국거래소'+((picks||[]).some(p=>p.o==='한국거래소')?'':'(노릴 곳 아님)')+' 900 구간 미달 (배점 구간으로 보임 · 공고 원문 재확인 전)','C']);
+ if(!toeic)weak.push(['토익 미입력이라 영어 기준 기관 판정 불가','A']);else if(toeic<900){const _isPick=(picks||[]).some(p=>p.o==='한국거래소');(_isPick?weak:refDiag).push(['토익 '+toeic+'점은 한국거래소'+(_isPick?'':'(노릴 곳 아님)')+' '+(toeic<800?'800':'900')+' 구간 미달 (배점 구간으로 보임 · 공고 원문 재확인 전)','C'])}
  if(opic&&opic!=='none')weak.push(['말하기 성적이 오픽뿐 — 거래소 우대는 토익스피킹 기준이라 인정 미확인, 수출입은행은 TOEIC S&W 필수','C']);
  try{if(isITTrack()){const _wg=nextCertGains(picks||[]).filter(x=>!PRO_CERTS.has(x.c));if(_wg.length)weak.push(['다음 자격증 1순위 '+_wg[0].c+' 미보유 — 요약 3번 참고','A'])}}catch(e){}
  if(hankukState!=='grade')weak.push(['한능검 없음/미입력 — 캠코 지원자격부터 확인','A']);
@@ -650,7 +653,7 @@ function diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic,picks){
  if(picks&&picks.length){const hot=picks.filter(x=>{const r=bundleRatio(x.o);return r&&r.v>=80});if(hot.length)risk.push(['노릴 곳 중 '+hot.map(x=>{const r=bundleRatio(x.o);return x.o+' '+Number(r.v).toFixed(1)+':1'+(r.track?' (직렬)':ratioSrc(x.o,r.y).scope?' ※(집계 범위 다름)':'')}).join('·')+'는 최종 경쟁 80:1 이상으로 치열 — 서류 통과만 보고 안정으로 착각 금지','B'])}
  risk.push(['2027 공고 시기는 전부 전년 패턴 추정이라 일정이 바뀔 수 있음','B']);
  const line=(label,arr)=>'<b>'+label+':</b> '+(arr.length?arr.map(x=>esc(x[0])+' <span class="ev ev-'+x[1].toLowerCase()+'">근거 '+x[1]+'</span>').join(' · '):'아직 뚜렷한 데이터 없음');
- const concl='<p class="small" style="font-size:16px">'+line('강점',strong)+'<br>'+line('약점',weak)+'<br>'+line('위험',risk)+'</p>';
+ const concl='<p class="small" style="font-size:16px">'+line('강점',strong)+'<br>'+line('약점',weak)+'<br>'+line('위험',risk)+(refDiag.length?'<br>'+line('참고(노릴 곳 아님 기준)',refDiag):'')+'</p>';
  return '<div class="card"><h2>내 상태 진단</h2>'+concl+'<details class="fold"><summary>항목별 진단 표 보기</summary><table class="diag"><tr><th>항목</th><th>판정</th><th>근거</th></tr>'+rows.map(r=>'<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td><span class="ev ev-'+r[2].toLowerCase()+'">근거 '+r[2]+'</span></td></tr>').join('')+'</table></details>'+(bundle?'<details class="fold"><summary>추천 지원 묶음 상세 보기</summary>'+bundle+'</details>':'')+'<p class="small">근거 A=공고 원문·공시, B=전년 일정·실제 후기(건수 표시), C=2차 정리·추정·예상·임의 가정(근거 약함).</p></div>'}
 function goCertSchedule(name){const has=CERT_SCHEDULE.some(c=>c.cert===name);certFilter=has?name:'전체';show('schedule');try{renderCertSchedule()}catch(e){}const n=document.getElementById('certSchedNotice');if(n)n.innerHTML=has?'':'<p class="small" style="background:#fff4d6;padding:10px 12px;border-radius:10px"><b>'+esc(name)+' 시험일 데이터 없음</b> · 시행처 공지를 확인하세요. 아래는 다른 자격증 일정이에요.</p>';setTimeout(()=>{const el=has?document.querySelector('[data-cert="'+CSS.escape(name)+'"]'):n;if(el)el.scrollIntoView({block:'start'})},60)}
 function goAoCert(name){window.__aoCertFilter=name;show('allorgs');const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};set('aoView','orgs');set('aoSearch','');set('aoRegion','');set('aoHire','');set('aoSe','');set('aoGrade','');set('aoDocClass','');set('aoNcs','');aoNcsTouched=true;const fin=document.getElementById('aoFin21');if(fin)fin.checked=false;const el=document.getElementById('aoCertInput');if(el)el.value=name;aoLimit=60;try{renderAllOrgs()}catch(e){}}
@@ -1242,7 +1245,7 @@ function recentAttHtml(o){const d=DATA[o],byYear={},tracksByYear={};
  if(!years.length)return '<p class="small">최근 3년 응시 인원: <b>미공개</b> <span class="src">(수집 데이터에 응시 인원이 없어요)</span></p>';
  const ratioYears=Object.keys(d.yearlyRatio||{}).map(Number);const ratioY=ratioYears.length?Math.max(...ratioYears):null;
  const execY=years[0]>2026?years[0]-1:years[0]; // 시행연도 기준 통일 (2027년도 채용=2026년 시행)
- const yearNote=ratioY&&execY!==ratioY?' <b>경쟁률은 '+ratioY+'년 시행 기준이라 응시 인원 시행연도('+execY+'년)와 달라요 — 증감으로 읽지 마세요.</b>':ratioY?' (경쟁률도 '+ratioY+'년 시행 기준)':'';
+ const yearNote=ratioY&&ratioY>execY?' <b>직렬 합산 데이터 최신 '+execY+'년 · '+ratioY+'년 응시 인원은 아래 경쟁률 표의 분자(응시 수)를 참고하세요 — 연도가 달라 증감으로 읽지 마세요.</b>':ratioY&&execY!==ratioY?' <b>경쟁률은 '+ratioY+'년 시행 기준이라 응시 인원 시행연도('+execY+'년)와 달라요 — 증감으로 읽지 마세요.</b>':ratioY?' (경쟁률도 '+ratioY+'년 시행 기준)':'';
  const scopeNote=(()=>{for(let i=0;i<years.length-1;i++){const a=byYear[years[i]],b=byYear[years[i+1]];if(b>0&&(a/b>3||b/a>3||(tracksByYear[years[i]]||[]).length!==(tracksByYear[years[i+1]]||[]).length))return '연도별 수집 직렬이 달라 증감 비교 불가'}return '수집 데이터에 있는 직렬 합산 · 일부 직렬만 수집된 연도는 실제보다 적을 수 있어요'})();
  let dispYears=years,mergedNote='';
  if(years.length>1&&years[0]>2026&&years[1]===years[0]-1&&(tracksByYear[years[1]]||[]).length===1&&(tracksByYear[years[0]]||[]).includes(tracksByYear[years[1]][0])){
@@ -1265,7 +1268,7 @@ function renderDetailInner(){
  h+='<div class="card"><h3>내 조건 기준</h3><p class="small">토익 '+(toeicV||'미입력')+' · 학점 '+(gpaV||'미입력')+' · 한능검 '+(hkV&&hkV!=='none'?hkV+'급':hkV==='none'?'없음':'미입력')+' · '+certLine+' <span class="ev ev-a">근거 A</span></p>'
  +(es?(()=>{const _ey=es.year||(String(es.yearLabel||'').match(/\d{4}/)||[])[0];const _ly=d.latestYear>2026?d.latestYear-1:d.latestYear;const _warn=(_ey&&_ly&&_ly-_ey>=2)?' <b style="color:#b3261e">⚠️ '+_ey+'년 문항 · 최근 공고 '+_ly+'년 · 문항 바뀌었을 수 있음</b>':'';
    return '<p class="small"><b>수집된 가장 최근 자소서 문항('+(es.yearLabel||es.year||'')+(/청년인턴|체험형/.test(String(es.yearLabel||'')+String(es.item||''))?' · 체험형 청년인턴 문항 · 정규직 신입 문항 데이터 없음':'')+'):</b>'+_warn+' '+esc(String(es.content).slice(0,300))+'… '+evBadge(es.source,es.reviews)+'</p>'})():'')
- +(sc?'<p class="small"><b>일정:</b> 접수 시기 '+esc(sc.when||'')+' (전년 패턴 · 근거 B) · '+esc(sc.exam||'')+' (필기일 출처 근거 '+evGrade(sc.exam||'',0)+')'+(()=>{const ds=String(sc.exam||'').match(/\d{1,2}\.\d{1,2}/g)||[];return ds.length?' → '+ds.map(dt=>{const t=expectedExamDate(dt);return dt+'은 '+t.getFullYear()+' 예상 '+(t.getMonth()+1)+'/'+t.getDate()}).join(' · ')+' (전년+364일 · 근거 C)':''})()+'</p>':'')+'</div>'}catch(e){}
+ +(sc?'<p class="small"><b>일정:</b> 접수 시기 '+esc(sc.when||'')+' (전년 패턴 · 근거 B) · '+esc(sc.exam||'')+' (필기일 출처 근거 '+evGrade(sc.exam||'',0)+')'+(()=>{const ds=String(sc.exam||'').match(/\d{1,2}\.\d{1,2}/g)||[];return ds.length?' → '+ds.map(dt=>{const t=expectedExamDate(dt);return dt+' → '+t.getFullYear()+' 예상 '+(t.getMonth()+1)+'/'+t.getDate()}).join(' · ')+' (전년+364일 · 근거 C)':''})()+'</p>':'')+'</div>'}catch(e){}
  try{h+=alioDetailHtml(o)}catch(e){}
  h+=recentAttHtml(o)+`<p class="small">최근 공고 ${d.latestYear}년 · 준비 데이터 수집 공고 ${d.notices}건 (공고 원문·후기 포함 · 알리오 집계와 다름) · 선택 직렬: ${selT}</p>`;
  const filtered=d.details.filter(x=>trackMatch(x.track,selT));
@@ -1613,7 +1616,7 @@ function ddayBadge(end,endTime){if(!end)return'';const today=kstToday();const d=
 function schedItemHTML(d){
  const when=d.status==='confirmed'&&d.applyStart?('접수 '+d.applyStart+' ~ '+(d.applyEnd||'')):d.when;
  return `<div class="sched-item"><span class="nm">${esc(d.n)}</span>${d.kind?'':`<span class="badge ${d.t==='pub'?'b-gray':'b-gold'}">${d.t==='pub'?'금융공기업':'은행권'}</span>`}${d.kind?'<span class="badge b-intern">🎒 '+esc(d.kind)+'</span>':''}${statusBadge(d.status)}${d.status==='confirmed'?ddayBadge(d.applyEnd,d.applyEndTime):''}
- <div class="when">${esc(when)} · ${d.exam?esc(d.exam)+(()=>{const ds=String(d.exam).match(/\d{1,2}\.\d{1,2}/g)||[];return ds.length&&/2026/.test(d.exam)?' → '+ds.map(dt=>{const tt=expectedExamDate(dt);return dt+'은 '+tt.getFullYear()+' 예상 '+(tt.getMonth()+1)+'/'+tt.getDate()}).join(' · ')+' (전년+364일 · 근거 C)':''})():(d.kind?'필기 없음(서류+면접)':'전년 필기일 미수집')}</div>
+ <div class="when">${esc(when)} · ${d.exam?esc(d.exam)+(()=>{const ds=String(d.exam).match(/\d{1,2}\.\d{1,2}/g)||[];return ds.length&&/2026/.test(d.exam)?' → '+ds.map(dt=>{const tt=expectedExamDate(dt);return dt+' → '+tt.getFullYear()+' 예상 '+(tt.getMonth()+1)+'/'+tt.getDate()}).join(' · ')+' (전년+364일 · 근거 C)':''})():(d.kind?'필기 없음(서류+면접)':'전년 필기일 미수집')}</div>
  <div class="note">${esc(d.note||'')}${d.source?' <span class="src">출처: '+esc(d.source)+'</span>':''}${d.url?' · <a href="'+esc(d.url)+'" target="_blank" rel="noopener">공고 원문 ↗</a>':''}</div></div>`}
 function pickSchedFilter(el){document.querySelectorAll('#schedFilters .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');schedFilter=el.dataset.f;renderSchedule()}
 function isExpired(d){if(!d.applyEnd)return false;const [y,mo,da]=d.applyEnd.split('-').map(Number);const [hh,mi]=(d.applyEndTime||'23:59').split(':').map(Number);return Date.now()>Date.UTC(y,mo-1,da,hh,mi)-9*3600000}
@@ -1787,10 +1790,12 @@ function renderUpcoming(){
  }
  list.sort((a,b)=>((a.owned?1:0)-(b.owned?1:0))||a.date-b.date);
  const capped=list;
- const shown=capped.slice(0,12);
- el.innerHTML=`<div class="upcoming-box"><h3>⏰ 다가오는 접수 — 30일 이내 (${capped.length}건)</h3>`+(!selCerts.has('ADP')&&!CERT_SCHEDULE.some(c=>c.cert==='ADP')?'<p class="small">ADP 일정 데이터 없음 (공식 일정 원문 확인 전이라 표시하지 않아요)</p>':'')+
-  (shown.length?shown.map(x=>`<div class="sched-item">${x.html}</div>`).join('')+(capped.length>shown.length?`<p class="small">외 ${capped.length-shown.length}건은 아래 일정표에서 확인하세요.</p>`:'')
-   :'<p class="small" style="margin:4px 0 0">30일 이내에 시작하거나 마감되는 접수가 없어요. 아래 일정표에서 다음 시기를 확인하세요.</p>')+
+ const ownedList=capped.filter(x=>x.owned),todoList=capped.filter(x=>!x.owned);
+ const shown=todoList.slice(0,12);
+ el.innerHTML=`<div class="upcoming-box"><h3>⏰ 다가오는 접수 — 30일 이내 (${capped.length}건${ownedList.length?' · 보유 '+ownedList.length+'건 접힘':''})</h3>`+(!selCerts.has('ADP')&&!CERT_SCHEDULE.some(c=>c.cert==='ADP')?'<p class="small">ADP 일정 데이터 없음 (공식 일정 원문 확인 전이라 표시하지 않아요)</p>':'')+
+  (shown.length?shown.map(x=>`<div class="sched-item">${x.html}</div>`).join('')+(todoList.length>shown.length?`<p class="small">외 ${todoList.length-shown.length}건은 아래 일정표에서 확인하세요.</p>`:'')
+   :'<p class="small" style="margin:4px 0 0">30일 이내에 시작하거나 마감되는 접수가 없어요. 아래 일정표에서 다음 시기를 확인하세요.</p>')
+  +(ownedList.length?`<details class="fold"><summary>보유 자격증 일정 ${ownedList.length}건 (이미 보유 · 해당 없음)</summary>`+ownedList.map(x=>`<div class="sched-item">${x.html}</div>`).join('')+'</details>':'')+
   `<p class="src" style="margin:8px 0 0">오늘(${fmt(today)}) 기준 · 채용 예상 일정은 월 단위 근사라 정확한 날짜가 아니에요. 자격증은 공식 시행계획 접수일 기준이고, 토익처럼 회차가 겹치면 접수 중인 가장 가까운 회차 1건만 보여줘요.</p></div>`}
 try{renderUpcoming();renderSchedule();renderCertSchedule();renderIcsPicker()}catch(e){}
 
@@ -1867,7 +1872,7 @@ markScrollableTables();
 
 </script>
 <script>
-const ASSET_V='20261224fix371';
+const ASSET_V='20261224fix372';
 // ===== 한눈에 (fix353): 내 조건 → 갈 만한 기업·자격증·적정선·빵꾸·컷·공고 한 번에 =====
 function goAo(preset){
  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};
@@ -1893,7 +1898,7 @@ function aoData(){return typeof ALLORGS!=='undefined'?ALLORGS:(typeof ALLORGS_HO
 function renderHome(){
  const el=document.getElementById('homeOut');if(!el)return;
  if(typeof ALLORGS==='undefined'&&typeof ALLORGS_HOME==='undefined'){
-  el.innerHTML='<div class="card"><h2>🏠 공기업 준비, 여기서 한 번에</h2><p class="small">전 공공기관 354곳·공고 75,445건 데이터를 불러오는 중이에요…</p></div>';
+  el.innerHTML='<div class="card"><h2>🏠 공기업 준비, 여기서 한 번에</h2><p class="small">전 공공기관 354곳·공고 75,468건(기준일 2026-12-24) 데이터를 불러오는 중이에요…</p></div>';
   if(!window.__homeLoading){window.__homeLoading=true;
    const sc=document.createElement('script');sc.src='allorgs_home.js?v='+ASSET_V;
    sc.onload=()=>{window.__homeLoading=false;renderHome()};
@@ -1901,7 +1906,7 @@ function renderHome(){
    setTimeout(()=>{if(typeof ALLORGS==='undefined'&&typeof ALLORGS_HOME==='undefined'&&!document.getElementById('tab-home').classList.contains('hidden'))el.innerHTML='<div class="card"><h2>🏠 공기업 준비, 여기서 한 번에</h2><p class="small">불러오기가 늦어요. 네트워크를 확인해 주세요.</p><button class="btn" onclick="window.__homeLoading=false;renderHome()">다시 시도</button> <button class="chip" onclick="show(\'cond\')">내 조건 바로 입력</button></div>'},8000);
    document.head.appendChild(sc)}
   return}
- aoLoadMyCerts();
+ aoLoadMyCerts();try{const _ht=document.getElementById('heroTotal');if(_ht)_ht.textContent=aoData().total.toLocaleString()+'건'}catch(e){}
  const cond=(()=>{try{return JSON.parse(localStorage.getItem('koalaCond')||'null')}catch(e){return null}})();
  const _miss=[!cond?.track?'직렬':'',!cond?.toeic?'토익':'',!cond?.gpa?'학점':'',!cond?.hankuk?'한능검':'',!aoMyCerts.length?'자격증':''].filter(Boolean);
  const condTxt=[cond?.track?'직렬 '+cond.track:'',cond?.toeic?'토익 '+cond.toeic:'',cond?.gpa?'학점 '+cond.gpa:'',
@@ -1992,6 +1997,8 @@ const AO_CERT_ALIAS={"정처기":"정보처리기사","정보처리":"정보처�
 const AO_GRADES=["부담 적음","보통","부담 큼"];
 const AO_FIN={"중소기업은행":"IBK기업은행","한국주택금융공사":"주택금융공사","(재)우체국금융개발원":"우체국금융개발원"};
 const aoFinKey=n=>AO_FIN[n]||(typeof DOC!=='undefined'&&DOC[n]?n:null);
+const aoDispName=n=>{const k=aoFinKey(n);return k&&k!==n?k+' (알리오: '+n+')':n};
+const aoDetailLink=n=>{const k=aoFinKey(n);return k?' <button class="chip" onclick="goDetail(\''+k+'\')">기업별 준비 보기 →</button>':''};
 const AO_TRACK_NCS={"IT·전산·디지털":"정보통신","금융·경영":"금융.보험","경제":"경영.회계.사무","법률":"법률.경찰.소방.교도.국방","통계·데이터":"경영.회계.사무"};
 let aoNcsTouched=false;
 const AO_GRADE_STYLE=["background:#e6f4ea;color:#137333","background:#fff4d6;color:#8a6d00","background:#fdecea;color:#b3261e"];
@@ -2106,7 +2113,8 @@ function aoPostingLine(org,x,showOrg,orgObj){
      hit.map(c=>esc(aoData().certs[c[0]][0])+(c[1]?' 최대 '+c[1]+'%':'')).join(', ')+'</span>';
   }}
  const _spec=/초빙|진료교수|의료요원|전문의/.test(x[1]||'')?' <span class="badge b-gray">(전문직 초빙)</span>':(/의사|약사|약무|의무직|한의사|치과의사|수의사|변호사|회계사|간호사/.test(x[1]||'')?' <span class="badge b-gray">(전문 자격 직무)</span>':''); const _nonreg=((x[6]||'').includes('비정규')||((x[7]||'').split(',').includes('경력')&&!(x[7]||'').split(',').includes('신입')))?' <span class="badge b-gray">(비정규·경력)</span>':'';
- return '<p class="small" style="font-size:15.5px;margin:8px 0">'+badge+_spec+_nonreg+' '+(showOrg?'<b>'+esc(org)+'</b> ':'')+esc(x[1])+(x[4]?' · '+x[4].toLocaleString()+'명':' · 인원 미표기')+extra
+ const _title=(/청년인턴|체험형/.test(String(x[6]||'')+String(x[7]||''))&&/공개채용/.test(x[1]||''))?'체험형 청년인턴 (알리오 공고명: '+x[1]+')':x[1];
+  return '<p class="small" style="font-size:15.5px;margin:8px 0">'+badge+_spec+_nonreg+' '+(showOrg?'<b>'+esc(org)+'</b> ':'')+esc(_title)+(x[4]?' · '+x[4].toLocaleString()+'명':' · 인원 미표기')+extra
   +'<br><span class="src">공고 기간 '+aoDate(x[2])+' ~ '+aoDate(x[3])+(x[5]?' · '+esc(x[5]):'')+(x[6]?' · '+esc(x[6]):'')+(x[7]?' · '+esc(x[7]):'')+(x[8]?' · '+esc(x[8]):'')+' · 알리오 공시</span> <span class="ev ev-a">근거 A</span> <a href="https://job.alio.go.kr/mobile2021/recruit/recruitView.do?idx='+x[0]+'" target="_blank" rel="noopener">잡알리오 공고 보기</a> <span class="src">공고 원문 링크 미확인 · 잡알리오 공고로 확인</span></p>'}
 function aoFillFilters(){
  const fill=(id,vals)=>{const el=document.getElementById(id);if(!el||el.options.length>1)return;
@@ -2184,7 +2192,7 @@ function aoAiDoc(org,ncs){
 function aoAiBadges(org,ncs){
  const bb=aoAiBbang(org,ncs),doc=aoAiDoc(org,ncs);
  return (bb?'<span class="badge" style="background:#681da8;color:#fff">🤖 AI 빵꾸 지수 '+bb.idx+' · '+bb.label+' (모델 추정)</span>':'')
-  +(doc.cls==='unknown'?'<span class="badge" style="background:#f1f3f4;color:#5f6368">🤖 AI 서류 합격가능성: 근거 데이터 없음 (실측 서류 데이터가 없어 퍼센트를 표시하지 않아요)</span>'
+  +(doc.cls==='none'?'<span class="badge" style="background:#137333;color:#fff">서류전형 없음 · 전원 필기 응시 (합격가능성 % 표시 안 함)</span>':doc.cls==='unknown'?'<span class="badge" style="background:#f1f3f4;color:#5f6368">🤖 AI 서류 합격가능성: 근거 데이터 없음 (실측 서류 데이터가 없어 퍼센트를 표시하지 않아요)</span>'
    :'<span class="badge" style="background:#0b57d0;color:#fff">🤖 AI 서류 합격가능성 '+doc.lo+'~'+doc.hi+'% (모델 추정 · 실측 합격률 없음 · 근거 C · 입력 정보량 '+doc.conf+')</span>');
 }
 function aoRecoScore(org,ncs,region){
@@ -2318,15 +2326,16 @@ function renderAllOrgs(){
  // 🤖 AI 모델 패널 (필터 범위 기준)
  {const bt=aoData().backtest;
   const bbTop=[...orgs].map(o=>({o,m:aoAiBbang(o,ncs)})).filter(x=>x.m).sort((a,b)=>b.m.idx-a.m.idx).slice(0,5);
-  const docTop=[...orgs].map(o=>({o,m:aoAiDoc(o,ncs)})).filter(x=>x.m.cls!=='unknown').sort((a,b)=>b.m.p-a.m.p).slice(0,5);
+  const docTop=[...orgs].map(o=>({o,m:aoAiDoc(o,ncs)})).filter(x=>!['unknown','none'].includes(x.m.cls)).sort((a,b)=>b.m.p-a.m.p).slice(0,5);
+   const docNone=[...orgs].filter(o=>aoDocClass(o[0])==='none');
   document.getElementById('aoAiModel').innerHTML='<div style="border:2px solid #681da8;border-radius:14px;padding:14px 16px;background:#faf5ff">'
    +'<h3 style="margin:0 0 6px">🤖 AI 모델 — 빵꾸 예상기업 · 서류 합격가능성</h3>'
    +'<p class="small" style="margin:4px 0"><b>빵꾸 모델</b>: 인원 추세·공고 빈도·서류배수·자격장벽·일정 겹침·비수도권·인턴 비중·계절성 8요소 방향 점수를 로지스틱 함수로 0~100 지수화했어요.'
    +(bt?' 백테스트 실측: '+bt.trainYears+' 특징 → '+bt.testYear+' 채용인원 상위 1/3 예측, 기관 '+bt.orgs+'곳, <b>AUC '+bt.auc+'</b>, 상위 50곳 적중 '+Math.round(bt.precisionAt50*100)+'% (기준선 '+Math.round(bt.baseRate*100)+'%). 경쟁률 자체를 예측한 게 아니에요.':'')+'</p>'
    +'<p class="small" style="margin:4px 0"><b>서류 합격가능성 모델</b>: 서류 분류(없음/적부/점수컷/스펙/미확인)·서류 부담·내 자격증 매칭·토익/학점/한국사·직렬 비중·빵꾸 신호를 가중합한 로지스틱 <b>모델 추정</b>이에요. <b>측정값이 아니고</b>, 합격/불합격 라벨 데이터가 없어 학습·검증하지 못했어요. 그래서 한 숫자가 아니라 구간으로 표시하고, 입력·데이터가 부족하면 신뢰도를 낮춰요. 자소서·논술 같은 정성 요소는 반영되지 않고, 응시자격 요건 충족을 전제로 해요.</p>'
    +'<p class="small" style="margin:4px 0">데이터: 알리오 공고 '+aoData().total.toLocaleString()+'건 · '+aoData().orgCount+'곳 · 자격증 사전 '+aoData().stats.certDict+'종 · 컷 기록 '+(typeof CUTDATA!=='undefined'?CUTDATA.entries.length:0)+'건. 미확인 기관은 지어내지 않고 중립 처리했어요.</p>'
-   +'<div class="row"><div><b>🤖 빵꾸 예상 상위 (현재 필터)</b>'+(bbTop.length?bbTop.map((x,i)=>'<p class="small" style="margin:4px 0">'+(i+1)+'. '+esc(x.o[0])+' — 지수 <b>'+x.m.idx+'</b> · '+x.m.label+' · 다음 공고 예상 '+x.m.month+'월</p>').join(''):'<p class="small">해당 기관 없음</p>')+'</div>'
-   +'<div><b>🤖 서류 합격가능성 상위 (내 조건 기준)</b>'+docTop.map((x,i)=>'<p class="small" style="margin:4px 0">'+(i+1)+'. '+esc(x.o[0])+' — <b>'+x.m.lo+'~'+x.m.hi+'%</b> · 입력 정보량 '+x.m.conf+'<br><span class="src">'+esc(x.m.factors.join(' · '))+'</span></p>').join('')+'</div></div>'
+   +'<div class="row"><div><b>🤖 빵꾸 예상 상위 (현재 필터)</b>'+(bbTop.length?bbTop.map((x,i)=>'<p class="small" style="margin:4px 0">'+(i+1)+'. '+esc(aoDispName(x.o[0]))+aoDetailLink(x.o[0])+' — 지수 <b>'+x.m.idx+'</b> · '+x.m.label+' · 다음 공고 예상 '+x.m.month+'월</p>').join(''):'<p class="small">해당 기관 없음</p>')+'</div>'
+   +'<div><b>🤖 서류 합격가능성 상위 (내 조건 기준)</b>'+docTop.map((x,i)=>'<p class="small" style="margin:4px 0">'+(i+1)+'. '+esc(aoDispName(x.o[0]))+aoDetailLink(x.o[0])+' — <b>'+x.m.lo+'~'+x.m.hi+'%</b> · 입력 정보량 '+x.m.conf+'<br><span class="src">'+esc(x.m.factors.join(' · '))+'</span></p>').join('')+(docNone.length?'<p class="small" style="margin:4px 0"><b>서류전형 없음 · 전원 필기 응시</b> (순위·% 제외): '+docNone.slice(0,8).map(o=>esc(aoDispName(o[0]))+aoDetailLink(o[0])).join(' · ')+(docNone.length>8?' 외 '+(docNone.length-8)+'곳':'')+'</p>':'')+'</div></div>'
    +(view==='aidoc'?'<p class="small" style="background:#fff4d6;padding:8px 10px;border-radius:8px"><b>⚠️ 검증 지표 없음</b> — 서류 합격가능성 순서는 모델 추정이고 실측 합격률 순위가 아니에요. 근거 데이터 없는 기관은 맨 뒤로 보냈어요.</p>':'')
    +'<p class="src">보기에서 “AI 빵꾸 예상 강한 순 / AI 서류 합격가능성 순 (모델 추정 · 실측 아님 · 검증 지표 없음)”으로 전체 기관을 정렬할 수 있어요. 최종 확인은 공고 원문에서 해 주세요.</p></div>'}
  // 기업 추천 (필터 적용 범위에서 점수순 상위 10)
@@ -2403,4 +2412,4 @@ function renderAllOrgs(){
  more.style.display=orgs.length>shownOrgs.length?'':'none';
  if(orgs.length>shownOrgs.length)more.textContent='기관 카드 더 보기 ('+shownOrgs.length+'/'+orgs.length+'곳)'}
 </script>
-<script>const PAGE_VERSION='2026-12-24-fix371';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+<script>const PAGE_VERSION='2026-12-24-fix372';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
