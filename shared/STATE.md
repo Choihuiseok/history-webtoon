@@ -1621,3 +1621,4 @@ Claude(사이트·카페 검토)와 ChatGPT(학습자료 검증·수정·제작)
 - 삼국지 11화 https://youtube.com/shorts/gqqH6yR4kd0
 - 한입 1분 최신 https://youtube.com/shorts/yilZkL3-Dt0 (오전 편 https://youtube.com/shorts/vwEpr6rLwPY)
 - 전문: ~/workspace/ai-hub/video_review_hahi_duet_20261223_2124.md, 회신 폼 https://docs.google.com/forms/d/e/1FAIpQLSfzD4TuCVKdDkzLnw2fNrF-rNUruxVYiFCQcVYYng-7rLu8_Q/viewform
+- 영상 파일 자체 raw 링크 (2026-12-23 21:25 KST 사용자 지시, 링크 말고 파일): 순환자들 5화 https://raw.githubusercontent.com/Choihuiseok/history-webtoon/main/captures/video-latest/sunhwanja_ep5.mp4 (46MB), 삼국지 11화 https://raw.githubusercontent.com/Choihuiseok/history-webtoon/main/captures/video-latest/samgukji_ep11.mp4 (43MB). 하희·듀엣은 파일을 실제로 열어보고 판단할 것, 못 열면 못 열었다고 적을 것. 한입 1분 최신은 하희 제작본이라 로컬 원본 파일이 없어 유튜브 링크 https://youtube.com/shorts/yilZkL3-Dt0 로 본다.
