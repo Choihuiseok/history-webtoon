@@ -185,5 +185,20 @@ try{
  if(formula&&Math.abs(25*1.1*1.1-+formula)>0.1)reg5.push('보정식 재계산 차이 >0.1%p');
 }catch(e){reg5.push('fix369 검사 오류 '+e.message)}
 console.log('회귀추가4 위반',reg5.length,reg5.join(' | '));
+const reg6=[];
+try{
+ w.eval("goCertSchedule('ADP')");
+ if(!d.getElementById('certSchedNotice').textContent.includes('ADP 시험일 데이터 없음'))reg6.push('ADP 시험일 데이터 없음 안내 없음');
+ w.eval("goCertSchedule('SQLD')");
+ if(d.getElementById('certSchedNotice').textContent.trim())reg6.push('SQLD인데 데이터 없음 안내 잔존');
+ if(!d.querySelector('[data-cert="SQLD"]'))reg6.push('SQLD 일정 카드 data-cert 없음');
+ d.getElementById('aoView').value='open';w.eval("goAoCert('ADP')");
+ if(d.getElementById('aoView').value!=='orgs')reg6.push('goAoCert aoView orgs 아님');
+ if(!html.includes('인정 기관 '+''+'\'')&&!html.includes('인정 기관 '))reg6.push('인정 기관 N곳 표시 코드 없음');
+ const layout=fs.readFileSync(path.join(repo,'tools/check_layout.py'),'utf8');
+ if(!layout.includes('urljoin(URL, "../version.json")'))reg6.push('check_layout urljoin 없음');
+ if(layout.includes('urlopen("https://choihuiseok.github.io'))reg6.push('check_layout 라이브 URL 고정 잔존');
+}catch(e){reg6.push('fix370 검사 오류 '+e.message)}
+console.log('회귀추가5 위반',reg6.length,reg6.join(' | '));
 console.log('근거 표기 위반',evViol.length,evViol.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length?0:1);
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length?0:1);

@@ -10,6 +10,7 @@ Playwright + 로컬 크롬으로 실측한다. playwright나 크롬이 없는
 python3 -m http.server 후 http://localhost:8000/job/ 을 넘긴다.
 """
 import sys
+from urllib.parse import urljoin
 
 URL = sys.argv[1] if len(sys.argv) > 1 else "https://choihuiseok.github.io/history-webtoon/job/"
 
@@ -88,7 +89,7 @@ try:
         footer = page.inner_text("#footVer")
         import json as _json, urllib.request as _u
         try:
-            _live = _json.load(_u.urlopen("https://choihuiseok.github.io/history-webtoon/version.json", timeout=15))
+            _live = _json.load(_u.urlopen(urljoin(URL, "../version.json"), timeout=15))
             if footer.strip() != _live.get("job"):
                 fails.append(f"푸터 {footer.strip()} != version.json {_live.get('job')}")
         except Exception as e:

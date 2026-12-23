@@ -255,7 +255,7 @@ details.bundle{scroll-margin-top:76px}
 <div class="card"><h2>🎓 2027 자격증 일정표</h2>
 <details class="fold"><summary>자격증 일정 안내 읽어보기</summary><p class="small">금융 IT 취준생이 많이 따는 자격증 6종과 토익의 <b>공식 시행계획 기준 확정 일정</b>이에요. 접수 기간이 4~5일로 짧으니 첫날 알람을 맞춰 두세요. 일정은 시행기관 사정으로 바뀔 수 있어 접수 전 공식 공고를 재확인하세요.</p></details>
 <div class="filter-row" id="certFilters"></div>
-<div id="certSchedOut"></div>
+<div id="certSchedNotice"></div><div id="certSchedOut"></div>
 <details class="fold"><summary>출처 보기</summary><p class="src">출처: 한국산업인력공단 큐넷 2027년도 국가기술자격검정 시행계획 공고(제2026-195호) · 한국방송통신전파진흥원(KCA) 연간시험일정 · 한국데이터산업진흥원 2027년 데이터자격검정 시행계획(2026-11-27 공고) · 국사편찬위원회 2027년도 한국사능력검정시험 시행 일정(2026-11-03 공지) · YBM 한국TOEIC위원회 2027년 TOEIC 정기시험 일정 안내(2026-11-02 공지)</p></details>
 </div>
 </section>
@@ -327,7 +327,7 @@ details.bundle{scroll-margin-top:76px}
 </details>
 <label class="small"><input type="checkbox" id="aoFin21" onchange="aoLimit=60;renderAllOrgs()"> 금융 21곳만 보기 (상세 데이터 있는 기관)</label><div id="aoReco" style="margin-top:16px"></div>
 <div id="aoOpenOut" style="margin-top:16px"></div>
-<div id="aoOrgOut" style="margin-top:16px"></div>
+<div id="aoCertFilterNotice"></div><div id="aoOrgOut" style="margin-top:16px"></div>
 <button class="chip" id="aoMore" style="margin-top:12px;display:none" onclick="aoLimit+=60;renderAllOrgs()">기관 카드 더 보기</button>
 <details class="fold" style="margin-top:14px"><summary>계산 방식·근거·한계 (펼쳐 보기)</summary>
 <p class="small">가점 신호는 알리오 공시 우대 문구(prefCn)·응시자격 텍스트를 파싱한 <b>계산값</b>이에요. 자격증 사전은 공고 문구에 실제로 등장한 자격증명을 전수 추출했어요. 직렬 분리는 공고 NCS가 1개이거나 가점 문구 줄에 직렬 키워드가 있을 때만 특정하고, 아니면 "직렬 구분 불가(공고 전체 문구)"로 표시해요.</p>
@@ -352,7 +352,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (별도 페이지 · 88개 기관 수록)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 <span id="footVer">2026-12-24-fix369</span> · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (별도 페이지 · 88개 기관 수록)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 <span id="footVer">2026-12-24-fix370</span> · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
 <script src="data.js?v=20261224fix367"></script><script src="alio.js?v=20261224fix367"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
@@ -652,8 +652,8 @@ function diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic,picks){
  const line=(label,arr)=>'<b>'+label+':</b> '+(arr.length?arr.map(x=>esc(x[0])+' <span class="ev ev-'+x[1].toLowerCase()+'">근거 '+x[1]+'</span>').join(' · '):'아직 뚜렷한 데이터 없음');
  const concl='<p class="small" style="font-size:16px">'+line('강점',strong)+'<br>'+line('약점',weak)+'<br>'+line('위험',risk)+'</p>';
  return '<div class="card"><h2>내 상태 진단</h2>'+concl+'<details class="fold"><summary>항목별 진단 표 보기</summary><table class="diag"><tr><th>항목</th><th>판정</th><th>근거</th></tr>'+rows.map(r=>'<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td><span class="ev ev-'+r[2].toLowerCase()+'">근거 '+r[2]+'</span></td></tr>').join('')+'</table></details>'+(bundle?'<details class="fold"><summary>추천 지원 묶음 상세 보기</summary>'+bundle+'</details>':'')+'<p class="small">근거 A=공고 원문·공시, B=전년 일정·실제 후기(건수 표시), C=2차 정리·추정·예상·임의 가정(근거 약함).</p></div>'}
-function goCertSchedule(name){certFilter=CERT_SCHEDULE.some(c=>c.cert===name)?name:'전체';show('schedule');try{renderCertSchedule()}catch(e){}}
-function goAoCert(name){window.__aoCertFilter=name;show('allorgs');const el=document.getElementById('aoCertInput');if(el)el.value=name;try{renderAllOrgs()}catch(e){}}
+function goCertSchedule(name){const has=CERT_SCHEDULE.some(c=>c.cert===name);certFilter=has?name:'전체';show('schedule');try{renderCertSchedule()}catch(e){}const n=document.getElementById('certSchedNotice');if(n)n.innerHTML=has?'':'<p class="small" style="background:#fff4d6;padding:10px 12px;border-radius:10px"><b>'+esc(name)+' 시험일 데이터 없음</b> · 시행처 공지를 확인하세요. 아래는 다른 자격증 일정이에요.</p>';setTimeout(()=>{const el=has?document.querySelector('[data-cert="'+CSS.escape(name)+'"]'):n;if(el)el.scrollIntoView({block:'start'})},60)}
+function goAoCert(name){window.__aoCertFilter=name;show('allorgs');const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};set('aoView','orgs');set('aoSearch','');set('aoRegion','');set('aoHire','');set('aoSe','');set('aoGrade','');set('aoDocClass','');set('aoNcs','');aoNcsTouched=true;const fin=document.getElementById('aoFin21');if(fin)fin.checked=false;const el=document.getElementById('aoCertInput');if(el)el.value=name;aoLimit=60;try{renderAllOrgs()}catch(e){}}
 function nextCertHtml(picks){
  if(!isITTrack())return '';
  const gains=nextCertGains(picks);
@@ -1742,7 +1742,7 @@ function renderCertSchedule(){
  document.getElementById('certFilters').innerHTML=names.map(n=>`<button class="chip${certFilter===n?' on':''}" onclick="certFilter='${n}';renderCertSchedule()">${n}</button>`).join('');
  document.getElementById('certSchedOut').innerHTML=CERT_SCHEDULE.filter(c=>certFilter==='전체'||c.cert===certFilter).map(c=>{
   const nx=nextCertApply(c);
-  return `<details class="fold cert-fold"${certFilter!=='전체'?' open':''}><summary><span class="cert-nm">🎓 ${esc(c.cert)}</span><span class="badge b-confirmed">✅ 확정 · 공식 시행계획</span><span class="src">${esc(c.rows.length)}회 일정 펼쳐보기</span>${nx?'<span class="cert-next">⏰ '+esc(nx.line)+'</span>':''}</summary>
+  return `<details class="fold cert-fold" data-cert="${esc(c.cert)}"${certFilter!=='전체'?' open':''}><summary><span class="cert-nm">🎓 ${esc(c.cert)}</span><span class="badge b-confirmed">✅ 확정 · 공식 시행계획</span><span class="src">${esc(c.rows.length)}회 일정 펼쳐보기</span>${nx?'<span class="cert-next">⏰ '+esc(nx.line)+'</span>':''}</summary>
    <p class="small" style="margin:6px 0">${esc(c.org)} · ${esc(c.note)}${c.url?' · <a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.urlLabel||'원문 ↗')+'</a>':''}</p>
    <div class="tbl-wrap"><table><thead><tr><th>회차</th><th>접수</th><th>시험</th><th>발표·기타</th></tr></thead><tbody>
    ${c.rows.map((r,i)=>`<tr${nx&&i===nx.i?' class="next-row"':''}><td class="year">${esc(r[0])}${nx&&i===nx.i?' ⏰':''}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}
@@ -1867,7 +1867,7 @@ markScrollableTables();
 
 </script>
 <script>
-const ASSET_V='20261224fix369';
+const ASSET_V='20261224fix370';
 // ===== 한눈에 (fix353): 내 조건 → 갈 만한 기업·자격증·적정선·빵꾸·컷·공고 한 번에 =====
 function goAo(preset){
  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};
@@ -2347,7 +2347,7 @@ function renderAllOrgs(){
   const shown=open.slice(0,20);
   openEl.innerHTML='<h3>'+(view==='closing'?'⏰ 마감 임박 공고 (7일 이내)':'📢 접수 중 공고')+' — '+open.length.toLocaleString()+'건'+(open.length>shown.length?' (마감 빠른 순 '+shown.length+'건 표시)':'')+'</h3>'
    +(shown.length?shown.map(x=>aoPostingLine(x[0],x.slice(1),true)).join(''):'<p class="small">조건에 맞는 접수 중 공고가 없어요. 검색어·필터를 바꿔 보세요.</p>')}
- const shownOrgs=orgs.slice(0,aoLimit);
+ const shownOrgs=orgs.slice(0,aoLimit);const _cfn=document.getElementById('aoCertFilterNotice');if(_cfn)_cfn.innerHTML=window.__aoCertFilter?'<p class="small" style="background:#e8f0fe;padding:10px 12px;border-radius:10px"><b>'+esc(window.__aoCertFilter)+' 인정 기관 '+orgs.length.toLocaleString()+'곳</b> · 기관 목록 보기예요. <button class="chip" onclick="document.getElementById(\'aoView\').value=\'open\';renderAllOrgs()">접수 중 보기</button> <button class="chip" onclick="window.__aoCertFilter=\'\';renderAllOrgs()">자격증 필터 해제</button></p>':'';
  document.getElementById('aoOrgOut').innerHTML='<h3>기관 카드 — '+orgs.length.toLocaleString()+'곳'+(orgs.length>shownOrgs.length?' ('+shownOrgs.length+'곳 표시)':'')+'</h3>'
   +(shownOrgs.length?shownOrgs.map(o=>{
     const sig=o[11],bb=o[14],matches=aoMyCertMatches(o);
@@ -2403,4 +2403,4 @@ function renderAllOrgs(){
  more.style.display=orgs.length>shownOrgs.length?'':'none';
  if(orgs.length>shownOrgs.length)more.textContent='기관 카드 더 보기 ('+shownOrgs.length+'/'+orgs.length+'곳)'}
 </script>
-<script>const PAGE_VERSION='2026-12-24-fix369';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+<script>const PAGE_VERSION='2026-12-24-fix370';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
