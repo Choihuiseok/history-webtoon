@@ -344,6 +344,12 @@ def main():
             org.append([str(nr.get("pbancBgngYmd") or ""),nr.get("recrutPbancTtl") or "",nr.get("recrutSeNm") or ""])
         else:
             org.append(None)
+        # 정규직 신입 직렬별 공고 수 (fix383: 직렬 필터 좁히기용)
+        regnew=collections.Counter()
+        for r in o["rows"]:
+            if "정규직" in split(r.get("hireTypeNmLst")) and str(r.get("recrutSeNm") or "") in ("신입","신입+경력"):
+                for v in split(r.get("ncsCdNmLst")): regnew[v]+=1
+        org.append([[ncs_idx[k],v] for k,v in regnew.most_common() if k in ncs_idx])
     regions=collections.Counter()
     for r in rows:
         for v in split(r.get("workRgnNmLst")): regions[v]+=1

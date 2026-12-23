@@ -45,7 +45,7 @@ try:
         if sw != 390:
             fails.append(f"scrollWidth {sw} != 390")
 
-        # 2) 전 공공기관: 정보통신 필터 + '분당' 검색 -> 전체 직렬 버튼 1개
+        # 2) 전 공공기관: '분당' 검색은 결과 1곳 이상 (fix381부터 분당서울대병원 매칭)
         page.evaluate("show('allorgs')")
         page.wait_for_timeout(2500)
         page.evaluate(
@@ -54,12 +54,36 @@ try:
             "const s=document.getElementById('aoSearch');s.value='분당';renderAllOrgs()"
         )
         page.wait_for_timeout(500)
-        btn = page.evaluate(
-            "[...document.querySelectorAll('button')]"
-            ".filter(b=>b.textContent.includes('전체 직렬에서 찾기')).length"
+        cards = page.evaluate("document.querySelectorAll('#aoOrgOut .org').length")
+        if cards < 1:
+            fails.append(f"'분당' 검색 기관 카드 {cards}곳")
+        # 2b) 정보통신 공고 0건 기관을 데이터로 골라 검색 -> 전체 직렬 버튼 1개
+        zero_org = page.evaluate(
+            "(()=>{const ti=ALLORGS.ncsTypes.indexOf('정보통신');"
+            "const o=ALLORGS.orgs.find(o=>!o[13].some(x=>x[0]===ti));return o?o[0]:''})()"
         )
-        if btn < 1:
-            fails.append(f"'분당' 검색 시 전체 직렬 버튼 {btn}개")
+        if zero_org:
+            page.evaluate(
+                f"document.getElementById('aoSearch').value={zero_org!r};renderAllOrgs()"
+            )
+            page.wait_for_timeout(500)
+            btn = page.evaluate(
+                "[...document.querySelectorAll('button')]"
+                ".filter(b=>b.textContent.includes('전체 직렬에서 찾기')).length"
+            )
+            if btn != 1:
+                fails.append(f"0곳 기관({zero_org}) 검색 시 전체 직렬 버튼 {btn}개")
+        # 2c) '금감원' 검색 -> 354곳 밖 안내 1개, 필터 안내 없음(필터 해제 상태)
+        page.evaluate(
+            "document.getElementById('aoNcs').value='';"
+            "document.getElementById('aoSearch').value='금감원';renderAllOrgs()"
+        )
+        page.wait_for_timeout(500)
+        sug = page.inner_text("#aoSuggest")
+        if "354곳 밖" not in sug and "곳 밖" not in sug:
+            fails.append("금감원 검색 354곳 밖 안내 없음")
+        if "직렬 필터 때문" in sug:
+            fails.append("금감원 검색에 필터 안내가 잘못 표시됨")
 
         # 3) 공유 링크 진입: 요약 카드 top <= 130
         page.goto(URL + "#cond?track=IT%C2%B7%EC%A0%84%EC%82%B0%C2%B7%EB%94%94%EC%A7%80%ED%84%B8&toeic=800&gpa=3.8",
@@ -109,4 +133,4 @@ except Exception as e:
 if fails:
     print("레이아웃 검사 실패:", " | ".join(fails))
     sys.exit(1)
-print("레이아웃 검사 통과: 홈 렌더·scrollWidth 390·분당 버튼·요약 top·IBK 175명")
+print("레이아웃 검사 통과: 홈 렌더·scrollWidth 390·분당 카드·0곳 버튼·금감원 안내·요약 top·IBK 175명")

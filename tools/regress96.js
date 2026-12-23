@@ -85,7 +85,8 @@ try{const _vj=JSON.parse(fs.readFileSync(path.join(repo,'version.json'),'utf8'))
  const _rawHtml=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');if(!_rawHtml.includes("PAGE_VERSION='"+_vj.job+"'"))reg2.push('PAGE_VERSION != version.json');
 }catch(e){reg2.push('버전 검사 오류 '+e.message)}
 if(!html.includes('전체 직렬에서 찾기'))reg2.push('검색 0곳 전체 직렬 버튼 없음');
-if(!/aoSearch.*aoNcs|aoNcs.*aoSearch/s.test(html.slice(html.indexOf('조건에 맞는 기관이 없어요'),html.indexOf('조건에 맞는 기관이 없어요')+600)))reg2.push('기관 0곳 분기에 직렬 필터 버튼 없음');
+if(!html.includes('aoOutsideOrg')||!html.includes('곳 밖이에요'))reg2.push('354곳 밖 기관 안내 없음');
+if(!html.includes('aoTodayStrip')||!html.includes('data-remain'))reg2.push('오늘 마감 띠·남은 시간 없음');
 if(!html.includes("getBoundingClientRect().top>120"))reg2.push('공유 진입 요약 재스크롤 없음');
 console.log('회귀추가 위반',reg2.length,reg2.join(' | '));
 

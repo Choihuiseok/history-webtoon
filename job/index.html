@@ -327,7 +327,7 @@ details.bundle{scroll-margin-top:76px}
 <div><label>채용구분</label><select id="aoSe" onchange="aoLimit=60;renderAllOrgs()"><option value="">전체 채용구분</option></select></div></div>
 <div class="row"><div><label>서류 부담 등급</label><select id="aoGrade" onchange="aoLimit=60;renderAllOrgs()"><option value="">전체 등급</option><option value="0">부담 적음</option><option value="1">보통</option><option value="2">부담 큼</option></select></div><div></div></div>
 </details>
-<label class="small"><input type="checkbox" id="aoFin21" onchange="aoLimit=60;renderAllOrgs()"> 금융 21곳만 보기 (상세 데이터 있는 기관)</label><div id="aoReco" style="margin-top:16px"></div>
+<label class="small"><input type="checkbox" id="aoRegNewOnly" onchange="aoLimit=60;renderAllOrgs()"> 이 직렬 정규직 신입 공고가 있던 곳만 (2021~2026)</label><br><label class="small"><input type="checkbox" id="aoFin21" onchange="aoLimit=60;renderAllOrgs()"> 금융 21곳만 보기 (상세 데이터 있는 기관)</label><div id="aoReco" style="margin-top:16px"></div>
 <div id="aoOpenOut" style="margin-top:16px"></div>
 <div id="aoCertFilterNotice"></div><div id="aoOrgOut" style="margin-top:16px"></div>
 <button class="chip" id="aoMore" style="margin-top:12px;display:none" onclick="aoLimit+=60;renderAllOrgs()">기관 카드 더 보기</button>
@@ -354,7 +354,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (별도 페이지 · 88개 기관 수록)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 <span id="footVer">2026-12-24-fix382</span> · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (별도 페이지 · 88개 기관 수록)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 <span id="footVer">2026-12-24-fix383</span> · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
 <script src="data.js?v=20261224fix367"></script><script src="alio.js?v=20261224fix367"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
@@ -1153,7 +1153,7 @@ function analyze(goDoc=true){
    return '<b>노릴 곳 '+picks.length+'곳:</b> '+picks.map(x=>{const r=bundleRatio(x.o);return '['+_tierOf(x)+'] <b>'+x.o+'</b>'+(r?' '+Number(r.v).toFixed(1)+':1'+(r.track?' (직렬)':ratioSrc(x.o,r.y).scope?' ※':'')+ratioRoundNote(x.o):'')+((x.o==='신용보증기금'||x.o==='기술보증기금')?' <span class="src">(📍지방이전 미기재)</span>':'')}).join(' · ')+(fit.some(x=>_tierOf(x)==='상대적 안정')?'':' · <b>상대적 안정 없음</b>')+' — 등급은 임의 기준이에요. <span class="src">(근거 C)</span><br><span class="src">※ 직렬별이 아닌 전체·다른 범위 집계라 '+esc(selTrack)+' 직렬 실제 경쟁과 다를 수 있어요</span>'+picks.map(whyLine).join('')+_condLine+_outside})():'<b>노릴 곳:</b> 조건을 더 입력하면 추천을 보여줘요.',
   `<b>가장 큰 부족:</b> ${_ncG?(()=>{const inFit=_ncG.det.filter(d=>fit.some(f=>d.startsWith(f.o+' ')));const _ps=new Set(picks.map(x=>x.o));const _orgOf=d=>(fit.find(f=>d.startsWith(f.o+' '))||{}).o;const inFitDisp=inFit.map(d=>_ps.has(_orgOf(d))?d:d.replace(_orgOf(d)+' ',_orgOf(d)+'(비교용) '));const _allCmp=inFit.length&&inFit.every(d=>!_ps.has(_orgOf(d)));if(_allCmp)return '노릴 곳 기준으로 더 딸 자격증 이득은 없어요 — 필기 준비가 우선이에요. (참고: '+_nc+'는 비교용 '+inFit.join(' · ')+')';return '다음 자격증 <b>'+_nc+'</b>'+(inFit.length?' — 추천 지원 묶음 중 '+inFitDisp.join(' · ')+' (아래 이득표 참고)':' — 추천 지원 묶음 안에서는 득이 없고, 전체 '+_ncG.det.length+'곳에서 인정이 늘어요 (아래 이득표 참고)')})():missing.length?josa(missing.join('·'),'이','가')+' 비어 있어 분석이 대략적이에요.':'입력 조건 기준 큰 빈틈은 없어요. 필기 과목 준비로 넘어가세요.'}${(()=>{try{if(!_nc)return '';const cs=CERT_SCHEDULE.find(c=>_nc.startsWith(c.cert)||c.cert.startsWith(_nc));if(!cs)return ' · 접수 일정 미확인(시행기관 공고 확인 전).';const today=kstToday();for(const r of cs.rows){const p=parseCertApply(r[1]);if(p&&p.start>=today)return ' · '+r[0]+' '+r[1]+' (접수 시작 D-'+Math.round((p.start-today)/86400000)+' · 일정 출처 '+cs.org.replace(/\s*\(.*\)$/,'')+')';if(p&&p.end>=today)return ' · '+r[0]+' '+r[1]+' (접수 중 · 마감 D-'+Math.round((p.end-today)/86400000)+' · 일정 출처 '+cs.org.replace(/\s*\(.*\)$/,'')+')'}return ''}catch(e){return ''}})()}${_toeicMiss.filter(m=>!m.inFit).length?' 토익 미달은 '+_toeicMiss.filter(m=>!m.inFit).map(m=>m.o+' '+m.req+' 기준 '+m.gap+'점 부족').join(' · ')+'뿐이라 추천 지원 묶음 준비를 막지 않아요.':''}`,
   summary3[3]];
- document.getElementById('docOut').innerHTML=`<div class="card" id="summaryCard" style="scroll-margin-top:120px"><h2>한눈에 요약</h2><p class="small" style="margin:4px 0">조건: ${selTrack} · 토익 ${toeic||'미입력'} · 학점 ${gpaDisp} · 한능검 ${hankukState==='unknown'?'선택 안 함':hankukState==='none'?'없음':hankuk+'급'} · 자격증 ${certState==='selected'?[...selCerts].join(', '):certState==='none'?'없음':'선택 안 함'} <button class="chip" onclick="show('cond');setTimeout(()=>{const e=document.getElementById('toeic');if(e){e.scrollIntoView&&e.scrollIntoView({block:'center'});e.focus()}},50)">수정</button></p>`+(fitTop?'<p class="small" style="font-size:16.5px"><b>이번 주 1순위:</b> '+((hankukCheckOrgs.length||_cond.length)?(hankukState==='unknown'?'한능검 보유 여부 입력 (캠코 등 지원 자격과 가점이 달라져요)':'한능검 2급 이상 취득 계획 — 제82회 접수 1.12~1.19'):esc(fitTop.o)+' 필기 — '+(()=>{const st=stageNow(fitTop.o,nextExamInfo(schedOf(fitTop.o)));return st?st.short+'부터':'필기 과목부터'})())+' (자세히: 아래 4번)</p>':'')+
+ document.getElementById('docOut').innerHTML=`<div class="card" id="summaryCard" style="scroll-margin-top:120px"><h2>한눈에 요약</h2><p class="small" style="margin:4px 0">조건: ${selTrack} · 토익 ${toeic||'미입력'} · 학점 ${gpaDisp} · 한능검 ${hankukState==='unknown'?'선택 안 함':hankukState==='none'?'없음':hankuk+'급'} · 자격증 ${certState==='selected'?[...selCerts].join(', '):certState==='none'?'없음':'선택 안 함'} <button class="chip" onclick="show('cond');setTimeout(()=>{const e=document.getElementById('toeic');if(e){e.scrollIntoView&&e.scrollIntoView({block:'center'});e.focus()}},50)">수정</button></p>`+(fitTop?'<p class="small" style="font-size:16.5px"><b>이번 주 1순위:</b> '+((hankukCheckOrgs.length||_cond.length)?(hankukState==='unknown'?'한능검 보유 여부 입력 (캠코 등 지원 자격과 가점이 달라져요)':'한능검 2급 이상 취득 계획 — 제82회 접수 1.12~1.19'):esc(fitTop.o)+' 필기 — '+(()=>{const st=stageNow(fitTop.o,nextExamInfo(schedOf(fitTop.o)));return st?st.short+'부터':'필기 과목부터'})())+' (자세히: 아래 4번)</p>':'')+(()=>{try{const _td=aoTodayDeadline(typeof AO_TRACK_NCS!=='undefined'?AO_TRACK_NCS[selTrack]:'');if(!_td.length)return '';const x=_td[0];const et=AO_KNOWN_END_TIME[x[1]];return '<p class="small" style="background:#fdecea;color:#b3261e;padding:8px 10px;border-radius:8px"><b>⏰ 오늘 '+(et?et+' 마감 · '+aoRemainTxt(et):'마감 · 마감 시각 미확인')+': '+esc(aoDispName(x[0]))+' '+esc(aoStripOrgTitle(x[0],x[2]))+(/체험형/.test(x[7]||'')?' (정규직 아님 · 알리오 근거 A)':' (알리오 근거 A)')+'</b>'+(_td.length>1?' · 오늘 마감 '+(_td.length-1)+'건 더 있음':'')+'</p>'}catch(e){return ''}})()+
  concl.map((t,i)=>`<p class="small" style="font-size:16.5px;margin:8px 0"><b>${i+1}.</b> ${t}</p>`).join('')+
  `<details class="fold"><summary>참고 통계 (서류 쉬운 곳·자격증 인정·서류 없는 곳)</summary>`+summary3.slice(0,3).map(t=>`<p class="small" style="margin:8px 0">${t}</p>`).join('')+`</details>`+`<button class="btn" style="padding:15px;font-size:17px" onclick="shareCond(this)">🔗 이 조건 링크 복사</button> <button class="chip" onclick="printSummary()">🖨️ 요약 PDF 저장(인쇄)</button><p class="src" style="margin:6px 0 0">링크에 토익·학점·한능검·자격증이 담겨요. 이름·학교 같은 정보는 담기지 않아요.</p></div>
  <a class="cafe-cta" href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">☕ 금융 AI·전산직 준비 코알라 카페에서 같이 준비하기 →<span>기관별 공고 분석·자격증 일정·질문게시판이 있어요</span></a>
@@ -1689,7 +1689,7 @@ function alioStale(){try{const a=new Date(ALIO_ASOF+'T00:00:00');return Math.rou
 function alioOpen(x){const t=kstToday();const today=''+t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0');if(!(x.begin<=today&&today<=x.end))return false;if(x.end===today&&x.endTime){const k=new Date(Date.now()+9*3600000);const hm=String(k.getUTCHours()).padStart(2,'0')+String(k.getUTCMinutes()).padStart(2,'0');if(hm>=x.endTime)return false}return true}
 function alioDday(x){const end=new Date(+x.end.slice(0,4),+x.end.slice(4,6)-1,+x.end.slice(6,8));return Math.round((end-kstToday())/86400000)}
 function isRestrictedTitle(t){return /장애인|보훈|고졸|제한경쟁/.test(String(t||''))}
-function alioDdayBadge(x){const d=alioDday(x);if(d<0)return '';let label='마감 D-'+d;if(d===0){if(x.endTime){const hm=x.endTime.slice(0,2)+':'+x.endTime.slice(2);label=alioOpen(x)?'오늘 '+hm+' 마감':'마감 ('+hm+')'}else label='오늘 마감 · 마감 시각 미확인'}return ' <span class="badge" style="'+(d<=3?'background:#b3261e;color:#fff;font-weight:700':'background:#eef2f8')+'">'+label+'</span>'}
+function alioDdayBadge(x){const d=alioDday(x);if(d<0)return '';let label='마감 D-'+d;if(d===0){if(x.endTime){const hm=x.endTime.slice(0,2)+':'+x.endTime.slice(2);label=alioOpen(x)?'오늘 '+hm+' 마감 · '+aoRemainTxt(hm):'마감 ('+hm+')'}else label='오늘 마감 · 마감 시각 미확인'}return ' <span class="badge" style="'+(d<=3?'background:#b3261e;color:#fff;font-weight:700':'background:#eef2f8')+'">'+label+'</span>'}
 function alioTitle(org,x){let t=x.title;if(x.kind==='체험형 인턴'&&/공개채용/.test(t)){const names0=[org,(typeof ALIO!=='undefined'&&ALIO[org])?ALIO[org].alioName:null].filter(Boolean);let t0=t;names0.forEach(n=>{t0=t0.split(n).join('')});t0=t0.replace(/\s+/g,' ').replace(/^[\s·\-–—]+/,'').trim()||t;return '체험형 청년인턴 (알리오 공고명: '+t0+')'}const names=[org,(typeof ALIO!=='undefined'&&ALIO[org])?ALIO[org].alioName:null].filter(Boolean);names.forEach(n=>{t=t.split(n).join('')});return t.replace(/\s+/g,' ').replace(/^[\s·\-–—]+/,'').trim()||x.title}
 function alioLine(org,x,hideBadge){return '<p class="small" style="font-size:16px;margin:6px 0">'+(hideBadge?'':'<span class="badge '+(x.kind.startsWith('정규직 신입')?'b-confirmed':x.kind==='체험형 인턴'?'b-expected':'b-gray')+'">'+esc(x.kind)+'</span> ')+'<b>'+esc(org)+'</b> '+esc(alioTitle(org,x))+(x.nope?' · '+x.nope+'명':'')+(x.itNote?' · '+esc(x.itNote):'')+(isRestrictedTitle(x.title)?' <span class="badge b-warn">제한 전형</span>':'')+alioDdayBadge(x)+'<br><span class="src">공고 기간 '+alioDate(x.begin)+' ~ '+alioDate(x.end)+' · 알리오 공시</span> <span class="ev ev-a">근거 A</span> <a href="https://job.alio.go.kr/mobile2021/recruit/recruitView.do?idx='+x.sn+'" target="_blank" rel="noopener">잡알리오 공고 보기</a>'+(x.url?' · <a href="'+esc(x.url)+'" target="_blank" rel="noopener">공고 원문 보기</a>':' <span class="src">공고 원문 링크 미확인 · 잡알리오 공고로 확인</span>')+'</p>'}
 function nextExpectedLine(stale){
@@ -1919,7 +1919,7 @@ markScrollableTables();
 
 </script>
 <script>
-const ASSET_V='20261224fix382';
+const ASSET_V='20261224fix383';
 // ===== 한눈에 (fix353): 내 조건 → 갈 만한 기업·자격증·적정선·빵꾸·컷·공고 한 번에 =====
 function goAo(preset){
  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};
@@ -1976,8 +1976,8 @@ function renderHome(){
  const topCerts=aoData().certs.filter(c=>c[1]>0).slice(0,20);
  const _sp=(()=>{try{const p=JSON.parse(localStorage.getItem('study-progress-v1')||'{}');return{done:Object.keys(p.done||{}).length,wrong:Object.keys(p.wrong||{}).length}}catch(e){return{done:0,wrong:0}}})();
  const card=(preset,icon,title,big,desc)=>'<button class="home-card" onclick="goAo(\''+preset+'\')"><b>'+icon+' '+title+'</b><span class="big">'+big+'</span><span>'+desc+'</span></button>';
- el.innerHTML=
- '<div class="card"><h2>🏠 공기업 준비, 여기서 한 번에</h2>'
+ el.innerHTML=aoTodayStrip(ncs)
+ +'<div class="card"><h2>🏠 공기업 준비, 여기서 한 번에</h2>'
  +'<p class="small"><b>내 조건:</b> '+esc(condTxt||'아직 입력 전이에요')+'</p>'
  +(()=>{try{const m=JSON.parse(localStorage.getItem('koalaTL')||'{}');const by={};Object.keys(m).forEach(k=>{const o=k.split('|')[0];by[o]=(by[o]||0)+1});const orgs=Object.keys(by);if(!orgs.length)return '';return '<p class="small">📌 <b>준비 진도:</b> '+orgs.map(o=>esc(o)+' '+by[o]+'/5').join(' · ')+' <button class="chip" onclick="show(\'doc\');setTimeout(()=>goBundle(\'bundle-plan\'),80)">이어서 하기 →</button> <span class="src">(이 기기에만 저장)</span></p>'}catch(e){return ''}})()
  +'<button class="btn" style="padding:14px;font-size:17px" onclick="show(\'cond\')">✏️ 내 조건 입력·바꾸기 (직렬·토익·학점·자격증)</button>'
@@ -2018,7 +2018,7 @@ function renderHome(){
  +'<button class="chip" onclick="goAo(\'bbang\')">빵꾸 신호 순으로 전부 보기 →</button> <button class="chip" onclick="goAo(\'cut\')">서류컷 있는 곳만 보기 →</button> <button class="chip" onclick="show(\'bbang\')">금융 21곳 빵꾸 분석 →</button></div>'
  +'</div>';
 }
-if(!document.getElementById('tab-home').classList.contains('hidden'))try{renderHome()}catch(e){}
+if(!document.getElementById('tab-home').classList.contains('hidden'))try{renderHome()}catch(e){} try{aoTodayBadge()}catch(e){}
 </script>
 
 <script>
@@ -2066,6 +2066,21 @@ const AO_KNOWN_END_TIME={308007:'18:00'}; // 공고 원문에서 확인한 마�
 function aoPostingOpen(x){const d=aoDday(x[4]);if(d<0)return false;if(d===0&&AO_KNOWN_END_TIME[x[1]]){const k=new Date(Date.now()+9*3600000);const hm=String(k.getUTCHours()).padStart(2,'0')+':'+String(k.getUTCMinutes()).padStart(2,'0');if(hm>=AO_KNOWN_END_TIME[x[1]])return false}return true}
 function aoOpenList(){const seen=new Set();return aoData().open.filter(x=>aoPostingOpen(x)).filter(x=>{const k=x[0]+'|'+String(x[2]||'').replace(/\s+/g,'');if(seen.has(k))return false;seen.add(k);return true})}
 function aoOpenCount(orgName){return aoOpenList().filter(x=>x[0]===orgName).length}
+function aoRemainTxt(et){if(!et)return '';const k=new Date(Date.now()+9*3600000);const now=k.getUTCHours()*60+k.getUTCMinutes();const end=(+et.slice(0,2))*60+(+et.slice(3,5));const d=end-now;if(d<=0)return '마감 시각 지남';return '약 '+Math.floor(d/60)+'시간 '+(d%60)+'분 남음'}
+function aoTodayDeadline(ncs){try{return aoOpenList().filter(x=>aoDday(x[4])===0&&/(^|,)정규직(,|$)|청년인턴/.test(x[7]||'')&&(x[8]||'').split(',').includes('신입')&&(!ncs||(x[9]||'').split(',').includes(ncs)))}catch(e){return []}}
+function aoTodayStrip(ncs){const list=aoTodayDeadline(ncs);if(!list.length)return '';
+ const x=list[0];const et=AO_KNOWN_END_TIME[x[1]];const exp=/체험형/.test(x[7]||'');
+ return '<p class="small" style="background:#fdecea;color:#b3261e;padding:10px 12px;border-radius:10px;margin:8px 0"><b>⏰ 오늘 마감 '+list.length+'건 · '+esc(aoDispName(x[0]))+' '+esc(aoStripOrgTitle(x[0],x[2]))+(et?' '+et+' 마감 · <span data-remain="'+et+'">'+aoRemainTxt(et)+'</span>':' 오늘 마감 · 마감 시각 미확인')+(exp?' (정규직 채용 아님)':'')+'</b> <a href="https://job.alio.go.kr/mobile2021/recruit/recruitView.do?idx='+x[1]+'" target="_blank" rel="noopener">공고 보기 →</a>'+(list.length>1?' <button class="chip" onclick="show(\'schedule\')">오늘 마감 '+(list.length-1)+'건 더 보기</button>':'')+'</p>'}
+function aoTodayBadge(){try{const b=document.querySelector('button[data-tab="schedule"]');if(!b)return;let _ncs='';try{const c=JSON.parse(localStorage.getItem('koalaCond')||'null');_ncs=c&&AO_TRACK_NCS[c.track]||''}catch(e){}const n=aoTodayDeadline(_ncs).length;let s=b.querySelector('.today-badge');
+ if(n){if(!s){s=document.createElement('span');s.className='badge today-badge';s.style.cssText='background:#fdecea;color:#b3261e';b.appendChild(s)}s.textContent='오늘 '+n}
+ else if(s)s.remove()}catch(e){}}
+setInterval(()=>{if(document.hidden)return;document.querySelectorAll('[data-remain]').forEach(e=>e.textContent=aoRemainTxt(e.dataset.remain));aoTodayBadge()},60000);
+const AO_OUTSIDE_ALIAS={'금감원':'금융감독원','한은':'한국은행','거래소':'한국거래소','예탁원':'한국예탁결제원','결제원':'금융결제원','신용정보원':'한국신용정보원','서울교통공사':'서울교통공사','서울메트로':'서울교통공사'};
+function aoOutsideOrg(q){if(!q)return '';const name=AO_OUTSIDE_ALIAS[q]||q;
+ try{if(aoData().orgs.some(o=>o[0]===name))return ''}catch(e){}
+ if(typeof DOC!=='undefined'&&DOC[name])return name;
+ if(name==='서울교통공사')return name;
+ return ''}
 function aoReasonChips(reasons){const pick=(label,test)=>{const r=reasons.find(test);if(!r)return '';const score=(r.match(/\(\+([0-9.]+)/)||[])[1];const head=r.split(' (')[0].replace(/\s+/g,' ');return '<span class="ao-reason-chip">'+label+' · '+esc(head.length>34?head.slice(0,34)+'…':head)+(score?' · +'+score+'점':'')+'</span>'};
  return '<div class="ao-reason-chips">'+pick('가점',r=>/자격증|가점/.test(r))+pick('인원',r=>/인원|비중|규모|연평균 공고/.test(r))+pick('서류',r=>/서류/.test(r))+pick('접수',r=>/^접수 중/.test(r))+'<span class="ao-reason-chip">출처 · 알리오 공시</span></div>'}
 function aoNorm(s){return String(s||"").replace(/주식회사|재단법인|사단법인/g,"").replace(/[\s()㈜]/g,"").toLowerCase()}
@@ -2158,7 +2173,7 @@ function aoGradeBadge(grade,score){
  return '<span class="badge" style="'+AO_GRADE_STYLE[grade]+'">서류 '+AO_GRADES[grade]+' (부담 점수 '+score+')</span>'}
 function aoPostingLine(org,x,showOrg,orgObj){
  const d=aoDday(x[3]);const _kstH=+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',hour12:false}).format(new Date());
- const _et=AO_KNOWN_END_TIME[x[0]];const _closedToday=d===0&&_et&&!aoPostingOpen([org,...x]);const badge=d<0||_closedToday?'<span class="badge b-gray">마감'+(_et?' ('+_et+')':'')+'</span>':d===0?'<span class="badge" style="background:#fdecea;color:#b3261e">'+(_et?'오늘 '+_et+' 마감':'오늘 마감 · 마감 시각 미확인'+(_kstH>=18?' · 18시 이후면 이미 마감됐을 수 있어요':''))+'</span>':d<=7?'<span class="badge" style="background:#fff4d6;color:#8a6d00">마감 D-'+d+'</span>':'<span class="badge b-confirmed">접수 중 · D-'+d+'</span>';
+ const _et=AO_KNOWN_END_TIME[x[0]];const _closedToday=d===0&&_et&&!aoPostingOpen([org,...x]);const badge=d<0||_closedToday?'<span class="badge b-gray">마감'+(_et?' ('+_et+')':'')+'</span>':d===0?'<span class="badge" style="background:#fdecea;color:#b3261e">'+(_et?'오늘 '+_et+' 마감 · <span data-remain="'+_et+'">'+aoRemainTxt(_et)+'</span>':'오늘 마감 · 마감 시각 미확인'+(_kstH>=18?' · 18시 이후면 이미 마감됐을 수 있어요':''))+'</span>':d<=7?'<span class="badge" style="background:#fff4d6;color:#8a6d00">마감 D-'+d+'</span>':'<span class="badge b-confirmed">접수 중 · D-'+d+'</span>';
  let extra='';
  if(x.length>9){
   extra+=' '+aoGradeBadge(x[9],x[10]);
@@ -2334,7 +2349,7 @@ function renderAllOrgs(){
  const nameOrgs=q?aoData().orgs.filter(o=>aoOrgMatch(o[0],q)):[];
  const qTrack=q?(AO_TRACK_KEYWORDS[q]||AO_TRACK_KEYWORDS[q.toUpperCase()]||Object.entries(AO_TRACK_LABEL).find(([k,v])=>v===q||v.split('·').includes(q))?.[0]||''):'';
  const qCertIdx=q?aoCertIdxByName(q):-1;
- const qCertOrgs=(q&&qCertIdx>=0&&!exactOrgs.length&&!nameOrgs.length)?aoData().orgs.filter(o=>o[12].some(e=>e[0]===qCertIdx)):[];
+ const qCertOrgs=(q&&!qTrack&&qCertIdx>=0&&!exactOrgs.length&&!nameOrgs.length)?aoData().orgs.filter(o=>o[12].some(e=>e[0]===qCertIdx)):[];
  const orgScope=exactOrgs.length?exactOrgs:qTrack?[]:nameOrgs.length?nameOrgs:qCertOrgs;
  const matchPosting=(org,x)=>(!q||(orgScope.length?orgScope.some(o=>o[0]===org):(qTrack?(x[8]||'').split(',').includes(qTrack):(x[1].includes(q)||(x[8]||'').split(',').map(aoTrackLabel).join(',').includes(q)))))
    &&(!region||(x[5]||'').split(',').includes(region))
@@ -2352,19 +2367,29 @@ function renderAllOrgs(){
    &&(grade===''||String(['passfail','none'].includes(aoDocClass(o[0]))?0:o[11][5])===grade)
    &&(!docClass||aoDocClass(o[0])===docClass)
    &&(!document.getElementById('aoFin21')?.checked||aoFinKey(o[0])));
+ const _regTrack=qTrack||ncs;
+ const _regCount=o=>{const e=(o[17]||[]).find(x=>aoData().ncsTypes[x[0]]===_regTrack);return e?e[1]:0};
+ const _regOrgs=_regTrack?orgs.filter(o=>_regCount(o)>0).length:orgs.filter(o=>(o[17]||[]).length).length;
+ if(document.getElementById('aoRegNewOnly')?.checked)orgs=orgs.filter(o=>_regTrack?_regCount(o)>0:(o[17]||[]).length>0);
+ if(qTrack&&view!=='bbang'&&view!=='aidoc')orgs=[...orgs].sort((a,b)=>{const n=o=>{const e=o[13].find(x=>aoData().ncsTypes[x[0]]===qTrack);return e?e[1]:0};return n(b)-n(a)});
+ if(qCertOrgs.length&&view!=='bbang'&&view!=='aidoc')orgs=[...orgs].sort((a,b)=>{const e=o=>o[12].find(x=>x[0]===qCertIdx)||[0,0,0];return ((e(b)[2]||0)-(e(a)[2]||0))||(e(b)[1]-e(a)[1])});
  if(view==='bbang')orgs=[...orgs].sort((a,b)=>((aoAiBbang(b,ncs)?.idx??-1)-(aoAiBbang(a,ncs)?.idx??-1)));
  if(view==='aidoc')orgs=[...orgs].sort((a,b)=>{const da=aoAiDoc(a,ncs),db=aoAiDoc(b,ncs);return ((da.cls==='unknown')-(db.cls==='unknown'))||db.p-da.p});
  // 검색 0건이면 비슷한 기관 후보
  const sug=document.getElementById('aoSuggest');
- if(q&&( !orgs.length || (ncs&&nameOrgs.some(o=>!orgs.includes(o))) )){
+ const _outside=q&&!orgs.length?aoOutsideOrg(q):'';
+ const _bothLine=(qTrack&&ncs&&qTrack!==ncs)?'<p class="small" style="background:#fff4d6;padding:10px 12px;border-radius:10px">지금: '+esc(aoTrackLabel(ncs))+' 필터 + &quot;'+esc(q)+'&quot; 검색 = 둘 다 해당 '+orgs.length.toLocaleString()+'곳 <button class="chip" onclick="aoNcsTouched=true;document.getElementById(\'aoNcs\').value=\''+qTrack+'\';document.getElementById(\'aoSearch\').value=\'\';aoLimit=60;renderAllOrgs()">'+esc(aoTrackLabel(qTrack))+' 필터로 바꾸기</button></p>':'';
+ if(_outside){
+  sug.innerHTML='<p class="small" style="background:#e8f0fe;padding:10px 12px;border-radius:10px"><b>'+esc(_outside)+'</b>은(는) 알리오 '+aoData().orgCount+'곳 밖이에요 (공고 원문 기준)'+(typeof DOC!=='undefined'&&DOC[_outside]?' → <button class="chip" onclick="goDetail(\''+_outside+'\')">금융공기업 21곳 기업별 준비에서 보기 →</button>':' — 이 사이트에 상세 데이터가 없어요')+'</p>';
+ }else if(q&&( !orgs.length || (ncs&&nameOrgs.some(o=>!orgs.includes(o))) )){
   const scored=aoData().orgs.map(o=>{
    const name=o[0];let s=0;
    for(const ch of q)if(name.includes(ch))s++;
    if(aoChosung(name).includes(aoChosung(q)))s+=3;
    return [s,name]}).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,6);
-  sug.innerHTML=(ncs?esc(aoTrackLabel(ncs))+' 직렬 필터로 0곳일 수 있어요. <button class="chip" onclick="aoNcsTouched=true;document.getElementById(\'aoNcs\').value=\'\';aoLimit=60;renderAllOrgs()">전체 직렬에서 찾기</button> ':'')+(scored.length?'검색 결과가 없어요. 비슷한 기관: '+scored.map(x=>
+  sug.innerHTML=_bothLine+(ncs&&!orgs.length?esc(aoTrackLabel(ncs))+' 직렬 필터 때문일 수 있어요. <button class="chip" onclick="aoNcsTouched=true;document.getElementById(\'aoNcs\').value=\'\';aoLimit=60;renderAllOrgs()">전체 직렬에서 찾기</button> ':'')+(scored.length?'검색 결과가 없어요. 비슷한 기관: '+scored.map(x=>
    '<button class="chip" onclick="document.getElementById(\'aoSearch\').value=\''+esc(x[1])+'\';aoLimit=60;renderAllOrgs()">'+esc(x[1])+'</button>').join(' '):'');
- }else sug.innerHTML='';
+ }else sug.innerHTML=_bothLine;
  // 요약 스트립
  const _bbRange=(()=>{let mn=99,mx=-99;aoData().orgs.forEach(o=>{if(o[14]){mn=Math.min(mn,o[14][0]);mx=Math.max(mx,o[14][0])}(o[15]||[]).forEach(t=>{mn=Math.min(mn,t[1]);mx=Math.max(mx,t[1])})});return mn+'~'+mx})();
  const _trackShareBadge=o=>{if(!ncs||!o[13]||!o[13].length)return '';const tot=o[13].reduce((a,x)=>a+x[1],0)||1;const mine=o[13].find(x=>aoData().ncsTypes[x[0]]===ncs);const pct=Math.round((mine?mine[1]:0)/tot*100);return pct<10?'<span class="badge b-warn">⚠ '+esc(aoTrackLabel(ncs))+' 공고 비중 '+pct+'% — 기관 전체 신호가 '+esc(aoTrackLabel(ncs))+' 지원에 그대로 적용되지 않음</span>':''};
@@ -2424,12 +2449,15 @@ function renderAllOrgs(){
   openEl.innerHTML='<h3>'+(view==='closing'?'⏰ 마감 임박 공고 (7일 이내)':'📢 접수 중 공고')+' — '+open.length.toLocaleString()+'건'+(open.length>shown.length?' (마감 빠른 순 '+shown.length+'건 표시)':'')+'</h3>'
    +(shown.length?shown.map(x=>aoPostingLine(x[0],x.slice(1),true)).join(''):'<p class="small">조건에 맞는 접수 중 공고가 없어요. 검색어·필터를 바꿔 보세요.</p>')}
  const shownOrgs=orgs.slice(0,aoLimit);const _cfn=document.getElementById('aoCertFilterNotice');if(_cfn)_cfn.innerHTML=window.__aoCertFilter?'<p class="small" style="background:#e8f0fe;padding:10px 12px;border-radius:10px"><b>'+esc(window.__aoCertFilter)+' 인정 기관 '+orgs.length.toLocaleString()+'곳</b> · 기관 목록 보기예요. <button class="chip" onclick="document.getElementById(\'aoView\').value=\'open\';renderAllOrgs()">접수 중 보기</button> <button class="chip" onclick="window.__aoCertFilter=\'\';renderAllOrgs()">자격증 필터 해제</button></p>':'';
- document.getElementById('aoOrgOut').innerHTML='<h3>기관 카드 — '+orgs.length.toLocaleString()+'곳'+(orgs.length>shownOrgs.length?' ('+shownOrgs.length+'곳 표시)':'')+'</h3>'
+ document.getElementById('aoOrgOut').innerHTML='<h3>기관 카드 — '+orgs.length.toLocaleString()+'곳'+(_regTrack?' ('+esc(aoTrackLabel(_regTrack))+' 정규직 신입 공고 있던 곳 '+_regOrgs.toLocaleString()+'곳)':'')+(orgs.length>shownOrgs.length?' ('+shownOrgs.length+'곳 표시)':'')+'</h3>'
   +(shownOrgs.length?shownOrgs.map(o=>{
     const sig=o[11],bb=o[14],matches=aoMyCertMatches(o);
     const topCerts=o[12].slice(0,8).map(e=>esc(aoData().certs[e[0]][0])+'('+e[1]+'건'+(e[2]?'·최대 '+e[2]+'%':'')+(e[3]?'':'·직렬 구분 불가')+')').join(', ');
     const trackBbang=(o[15]||[]).map(t=>esc(aoTrackLabel(aoData().ncsTypes[t[0]]))+' 빵꾸 '+t[1]+'점·예상 '+t[2]+'월').join(' · ');
-    return '<div class="org"><div class="ao-name">'+esc(aoDispName(o[0]))+'</div><div class="ao-badges">'
+    return '<div class="org">'
+    +(qTrack?(()=>{const e=o[13].find(x=>aoData().ncsTypes[x[0]]===qTrack);return '<p class="small" style="margin:0 0 6px"><span class="badge" style="background:#e8f0fe;color:#174ea6">🔎 '+esc(aoTrackLabel(qTrack))+' 공고 '+(e?e[1]:0).toLocaleString()+'건 (2021~2026 · 알리오 공시 · 근거 A)</span></p>'})():'')
+    +(qCertOrgs.length?(()=>{const e=o[12].find(x=>x[0]===qCertIdx);return e?'<p class="small" style="margin:0 0 6px"><span class="badge" style="background:#e8f0fe;color:#174ea6">🔎 '+esc(aoData().certs[qCertIdx][0])+': 공고 등장 '+e[1].toLocaleString()+'건 · '+(e[2]?'최대 가점 '+e[2]+'%':'가점 % 미확인')+' (최근 공고 · 알리오 공시 · 근거 A)</span></p>':''})():'')
+    +'<div class="ao-name">'+esc(aoDispName(o[0]))+'</div><div class="ao-badges">'
     +(aoOpenCount(o[0])?'<span class="badge b-confirmed">접수 중 '+aoOpenCount(o[0])+'건</span>':'')
      +aoAiBadges(o,ncs)+aoGradeBadgeFor(o)+aoClassBadge(o[0])+(()=>{if(!ncs)return '';const r=aoRecoScore(o,ncs,'');return r.tinyTrack?'<span class="badge b-warn">'+esc(aoTrackLabel(ncs))+' 채용 극소규모</span>':r.unknownTrack?'<span class="badge b-warn">'+esc(aoTrackLabel(ncs))+' 채용 규모 미확인</span>':r.smallTrack?'<span class="badge b-warn">'+esc(aoTrackLabel(ncs))+' 채용 소규모</span>':''})()+(bb&&bb[4]?'<span class="badge b-warn">📍 지방이전: '+esc(bb[4])+' (2026-12-23 발표)</span>':'')+(aoFinKey(o[0])?'<span class="badge" style="background:#e8f0fe;color:#174ea6">📚 상세 데이터 있음 → 기업별 준비 보기</span>':'<span class="badge b-gray">상세 데이터 없음 (알리오 공고만)</span>')
     +(()=>{const _tb=ncs?(o[15]||[]).find(t=>aoData().ncsTypes[t[0]]===ncs):null;
@@ -2474,9 +2502,9 @@ function renderAllOrgs(){
         +'<p class="small" style="margin:4px 0"><b>최근 공고</b></p>'
         +o[9].filter(x=>!_cand.length||x!==_cand[0]).map(x=>aoPostingLine(o[0],x,false)).join('')})()
     +'</details></div>'}).join('')
-   :'<p class="small">조건에 맞는 기관이 없어요.'+(()=>{const _n=document.getElementById('aoNcs')?.value||'';const _q2=(document.getElementById('aoSearch').value||'').trim();return (_q2&&_n)?' '+esc(_n)+' 직렬 필터 때문일 수 있어요. <button class="chip" onclick="aoNcsTouched=true;document.getElementById(\'aoNcs\').value=\'\';aoLimit=60;renderAllOrgs()">전체 직렬에서 찾기</button>':''})()+(()=>{const _q=(document.getElementById('aoSearch').value||'').trim();const _fin=['IBK기업은행','금융감독원','신용회복위원회','주택금융공사','한국거래소','한국예탁결제원','한국은행','우체국금융개발원','금융결제원','한국신용정보원'];const _hit=_fin.find(o=>_q&&(o.includes(_q)||_q.includes(o)));return _hit?' <b>'+esc(josaEunNeun(_hit))+'</b> 알리오 354곳 목록에 없어 이 탭 카드가 없어요 — <a href="#detail" onclick="show(\'detail\');return false">기업별 준비 탭</a>에서 상세 데이터를 보세요.':''})()+'</p>');
+   :'<p class="small">조건에 맞는 기관이 없어요.'+(_outside?' 위 안내를 보세요.':'')+'</p>');
  const more=document.getElementById('aoMore');
  more.style.display=orgs.length>shownOrgs.length?'':'none';
  if(orgs.length>shownOrgs.length)more.textContent='기관 카드 더 보기 ('+shownOrgs.length+'/'+orgs.length+'곳)'}
 </script>
-<script>const PAGE_VERSION='2026-12-24-fix382';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+<script>const PAGE_VERSION='2026-12-24-fix383';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
