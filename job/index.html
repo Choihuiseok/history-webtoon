@@ -245,7 +245,7 @@ details.bundle{scroll-margin-top:76px}
 <h3>판단 기준 — 뭘 보고 판단하나</h3>
 <div class="tbl-wrap"><table><thead><tr><th>축</th><th>보는 것</th><th>빵꾸 방향</th><th>데이터 상태</th></tr></thead><tbody>
 <tr><td class="year">① 채용 규모</td><td>IT 채용인원 증감률, 신설 직렬, 미모집 회차 뒤 재개</td><td>인원 급증·신설 직렬이면 경쟁률 하락 쪽. 9개년에서 가장 강한 신호</td><td>공고 원문·알리오 공시로 확보</td></tr>
-<tr><td class="year">② 지방이전·근무지</td><td>본사 소재지, 이전 완료/논의/후보 거론 여부</td><td>비서울 근무·이전 확정/논의면 지원 감소 쪽. 단 부산 기관도 최근 몰려 단독으론 약함</td><td>2026-12-23 정부 발표: 수도권 340곳 검토 중 174곳 이전·166곳 잔류, 2027년 하반기부터 순차 이전 (국토교통부 보도자료 · 근거 A)</td></tr>
+<tr><td class="year">② 지방이전·근무지</td><td>본사 소재지, 이전 완료 · 이전 발표(12/23) · 잔류 발표 · 발표 미기재</td><td>비서울 근무·이전 발표면 지원 감소 쪽. 단 부산 기관도 최근 몰려 단독으론 약함</td><td>2026-12-23 정부 발표: 수도권 340곳 검토 중 174곳 이전·166곳 잔류, 2027년 하반기부터 순차 이전 (국토교통부 보도자료 · 근거 A)</td></tr>
 <tr><td class="year">③ 일정 겹침</td><td>접수 기간 겹치는 기관 수, 필기일 겹침, 접수 기간 길이, 시즌/비시즌</td><td>겹침 많으면 자소서 분산, 비시즌 채용은 풀 자체가 작아 안 몰리는 쪽</td><td>2026 하반기 일부 기관만 산출 가능. 전 연도·전 기관 겹침은 접수일 데이터 불완전으로 산출 불가</td></tr>
 <tr><td class="year">④ 전형 장벽</td><td>논술 유무·비중, 코테, 필기 과목 수, 자소서 분량, 영어·한능검 요건, 서류 방식(적부/점수제/없음)</td><td>장벽 높으면 자기선별로 응시 감소 쪽. 적부·서류 없음은 반대</td><td>공고 원문으로 확보</td></tr>
 <tr><td class="year">⑤ 추세·시장</td><td>전년 경쟁률·응시인원 증감, 금융권 전체 채용 규모</td><td>응시 급증 추세면 반대, 꺾이면 빵꾸 쪽. 시장 전체가 줄면 기관당 응시 증가</td><td>직렬 경쟁률 공시는 6곳뿐. 금감원·거래소·예탁·신복위와 민간은행은 전 연도 미공개라 추세 검증 불가. 경쟁률 출처·계산 기준이 다른 해끼리는 증감 비교를 하지 않음</td></tr>
@@ -287,7 +287,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix187 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix188 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
 <script src="data.js?v=20261223fix169"></script><script src="alio.js?v=20261223fix169"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
@@ -1736,4 +1736,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix187';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix188';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
