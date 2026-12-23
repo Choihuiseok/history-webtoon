@@ -10,7 +10,7 @@ html=html.replace(/<script src="data\.js[^"]*"><\/script>/,'<script>'+data.repla
 const alio=fs.readFileSync(path.join(repo,'job/alio.js'),'utf8');
 html=html.replace(/<script src="alio\.js[^"]*"><\/script>/,'<script>'+alio+'</script>');
 html=html.replace(/<script>const PAGE_VERSION[\s\S]*?<\/script>/,'');
-const FORBIDDEN=['null','날조','기출부터','다음 회차','나중 회차','▸▸','알리오 보수 공시','알리오 공시 기반 계산값','추천 상위 3곳','토익 730 이상 만점','1순위: 경험 다듬기','근거 구절 미기재','필요 준비하세요','(큐넷 아님)'];
+const FORBIDDEN=['실측 기준','null','날조','기출부터','다음 회차','나중 회차','▸▸','알리오 보수 공시','알리오 공시 기반 계산값','추천 상위 3곳','토익 730 이상 만점','1순위: 경험 다듬기','근거 구절 미기재','필요 준비하세요','(큐넷 아님)'];
 const BASE72={'IBK기업은행':54,'신용보증기금':54,'한국자산관리공사':48,'한국조폐공사':18,'주택도시보증공사':12,'한국산업은행':6};
 const BASE24={'IBK기업은행':18,'신용보증기금':18,'한국조폐공사':6,'주택도시보증공사':4,'한국산업은행':2};
 const dom=new JSDOM(html,{url:'https://choihuiseok.github.io/history-webtoon/job/',runScripts:'dangerously',pretendToBeVisual:true});
