@@ -294,7 +294,7 @@ details.bundle{scroll-margin-top:76px}
 
 <section id="tab-allorgs" class="hidden"><div class="card"><h2>🏛️ 전 공공기관 — 검색 · 내 자격증 · 추천</h2>
 <p class="small" id="allorgsMeta">알리오 공시 데이터를 불러오는 중이에요…</p>
-<div id="aoSummary"></div>
+<div id="aoSummary"></div><div id="aoAiModel" style="margin-top:14px"></div>
 <div class="ao-searchbar"><label>기관 검색 (약칭·초성 가능: 한전, 건보, ㅎㄱㅈㄹ)</label>
 <input id="aoSearch" type="search" list="aoOrgList" placeholder="예: 한전, 국민건강보험공단, 병원, ㅎㄱㅈㄹㄱㅅ" oninput="aoLimit=60;renderAllOrgs()" style="font-size:17px;padding:12px">
 <datalist id="aoOrgList"></datalist>
@@ -307,7 +307,7 @@ details.bundle{scroll-margin-top:76px}
 <p class="small" id="aoCondInfo"></p>
 <div class="row"><div><label>직렬(NCS 전체)</label><select id="aoNcs" onchange="aoNcsTouched=true;aoLimit=60;renderAllOrgs()"><option value="">전체 직렬</option></select></div>
 <div><label>지역</label><select id="aoRegion" onchange="aoLimit=60;renderAllOrgs()"><option value="">전체 지역</option></select></div></div>
-<div class="row"><div><label>보기</label><select id="aoView" onchange="aoLimit=60;renderAllOrgs()"><option value="open">접수 중 공고 먼저</option><option value="orgs">기관 카드만</option><option value="closing">마감 임박순 (7일 이내)</option><option value="bbang">빵꾸 신호 강한 순 (방향성 · 순위 아님 · 계산값 C)</option></select></div>
+<div class="row"><div><label>보기</label><select id="aoView" onchange="aoLimit=60;renderAllOrgs()"><option value="open">접수 중 공고 먼저</option><option value="orgs">기관 카드만</option><option value="closing">마감 임박순 (7일 이내)</option><option value="bbang">🤖 AI 빵꾸 예상 강한 순 (모델 추정 · 방향성)</option><option value="aidoc">🤖 AI 서류 합격가능성 높은 순 (모델 추정)</option></select></div>
 <div><label>서류 분류</label><select id="aoDocClass" onchange="aoLimit=60;renderAllOrgs()"><option value="">전체 분류</option><option value="none">서류전형 없음</option><option value="passfail">적부 판정 (컷 없음)</option><option value="cut">서류 점수컷 있음</option><option value="spec">합격 스펙 복원만</option><option value="unknown">분류 데이터 없음</option></select></div></div>
 <details class="ao-detail"><summary>필터 더 보기 (고용형태 · 채용구분 · 서류 부담 등급)</summary>
 <div class="row"><div><label>고용형태</label><select id="aoHire" onchange="aoLimit=60;renderAllOrgs()"><option value="">전체 고용형태</option></select></div>
@@ -322,7 +322,7 @@ details.bundle{scroll-margin-top:76px}
 <p class="small">가점 신호는 알리오 공시 우대 문구(prefCn)·응시자격 텍스트를 파싱한 <b>계산값</b>이에요. 자격증 사전은 공고 문구에 실제로 등장한 자격증명을 전수 추출했어요. 직렬 분리는 공고 NCS가 1개이거나 가점 문구 줄에 직렬 키워드가 있을 때만 특정하고, 아니면 "직렬 구분 불가(공고 전체 문구)"로 표시해요.</p>
 <p class="small"><b>서류 부담 등급 산식</b> (낮을수록 부담 적음): 채용인원(50명↑ -2 · 20명↑ -1 · 9명↓ +1 · 3명↓ +2) + 서류배수(20배수↑ -2 · 10배수↑ -1 · 5배수↓ +1 · 3배수↓ +2, 서류 배수로 특정된 경우만) + 자격장벽(자격증 문구 +1) + 서류전형 있음 +1 + 고용형태(체험형인턴 -2 · 비정규/채용형 -1 · 정규직 +1) + 수도권만 근무 +1 + 공고 빈도 연 50건↑ -1. 합계 2점 이하 부담 적음 · 3~4점 보통 · 5점 이상 부담 큼. <b>실측 통과 확률이 아니에요.</b> 지원자 수·경쟁률·커트라인은 알리오 추출본에 없어요.</p>
 <p class="small"><b>기업 추천 점수</b>: 내 자격증 가점 가능 +3(자격증당, 최대 +6) + 희망 직렬 공고 비중 +2 + 지역 일치 +1 + 접수 중 공고 +2 + 부담 등급(적음 +2 · 보통 +1) + 빵꾸 방향 점수(최대 +3) + 채용 규모(전체 직렬일 때만 연평균 공고 50건↑ +1 · 직렬 선택 시 직렬 채용인원 비중으로 대체). 근거는 기업마다 표시해요. 가점 문구 없음/미확인 기관도 제외하지 않고 그 상태로 표시해요.</p>
-<p class="small"><b>빵꾸 방향 모델</b>: 인원 추세·공고 빈도·서류배수·자격장벽·일정 겹침·비수도권·인턴 비중·계절성 8개 요소의 방향 점수예요. 순위표가 아니라 방향성이에요. 백테스트(2021~2025 특징으로 2026년 채용인원 상위 1/3 기관 예측)는 아래 메타에 실측값을 표시해요.</p>
+<p class="small"><b>🤖 AI 모델</b>: 빵꾸 지수는 8요소 방향 점수의 로지스틱 변환(백테스트 AUC·적중률은 패널에 실측 표시), 서류 합격가능성은 서류 분류·부담·내 자격증·토익/학점/한국사·직렬 비중·빵꾸 신호의 가중합 로지스틱 추정이에요. 서류 모델은 합격/불합격 라벨이 없어 학습·검증 불가라 구간+신뢰도로만 표시하고 측정값이라고 하지 않아요.</p><p class="small"><b>빵꾸 방향 모델</b>: 인원 추세·공고 빈도·서류배수·자격장벽·일정 겹침·비수도권·인턴 비중·계절성 8개 요소의 방향 점수예요. 순위표가 아니라 방향성이에요. 백테스트(2021~2025 특징으로 2026년 채용인원 상위 1/3 기관 예측)는 아래 메타에 실측값을 표시해요.</p>
 <p class="small"><b>서류 분류 (먼저 판정)</b>: 전 기관을 적부 판정(컷 없음) / 서류 점수컷 있음 / 합격 스펙 복원만 / 분류 미확인으로 나눠요. 적부 기관은 컷 탐색 대상에서 빼고 서류 부담 최저로 표시해요(예: 한국수출입은행은 공고 원문 기준 접수인원 전원 서류전형 발표 없이 1차 필기 응시, 단 1차 필기에 외국어·자격증 정량평가 포함). 금융감독원·서울교통공사도 적부 확인됐지만 알리오 354곳 목록에 없어 이 탭에 카드가 없어요(금융감독원은 금융공기업 21곳 탭에서 확인). 점수컷이 있는 기관만 컷 수치를 출처·표본 수와 함께 보여주고, 컷 데이터가 없는 기관·직렬은 "컷 데이터 없음"으로 표시하고 부담 등급으로 대체해요. 합격 스펙 범위는 모집단 컷이 아니에요. 첨부 PDF 배점은 아직 파싱하지 않았어요.</p>
 </details>
 <p class="src" style="margin-top:14px">출처: 알리오(공공기관 경영정보 공개시스템) 채용정보 공시 · 데이터 기준일 <span id="aoAsof">2026-12-23</span> · 접수 중 여부는 기준일 공고 기간으로 계산해요. 기준일 뒤에 올라온 공고·마감 변경은 반영되지 않으니 지원 전 잡알리오 원문을 확인하세요.</p>
@@ -341,8 +341,8 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix347 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
-<script src="data.js?v=20261223fix347"></script><script src="alio.js?v=20261223fix347"></script>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix348 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<script src="data.js?v=20261223fix348"></script><script src="alio.js?v=20261223fix348"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
 const CERT_GROUPS=[
@@ -1988,6 +1988,64 @@ function aoFillFilters(){
   +(bt?'<br><span class="src">빵꾸 백테스트: '+bt.trainYears+' 특징 → '+bt.testYear+' 채용인원 상위 1/3, AUC '+bt.auc+', 상위 50곳 적중 '+Math.round(bt.precisionAt50*100)+'% (기준선 '+Math.round(bt.baseRate*100)+'%) · 방향성 모델 · 채용인원 상위 1/3 맞힘 기준이고, 경쟁률을 예측한 게 아니에요 (계산값 C)</span>':'');
   +'<br>자격증 사전 <b>'+st.certDict.toLocaleString()+'종</b> (공고 문구 전수 추출) · 자격증 등장 공고 '+st.postingsWithCert.toLocaleString()+'건 · 가점 문구 공고 '+st.gajeomPostings.toLocaleString()+'건 · 직렬 특정 가능 '+Math.round(100*st.separableMentions/Math.max(1,st.certMentions))+'% (자격증 등장 기준)'
   +(bt?'<br>빵꾸 모델 백테스트: '+bt.trainYears+' 특징 → '+bt.testYear+' 채용인원 상위 1/3 예측, 기관 '+bt.orgs+'곳, AUC '+bt.auc+', 상위 50곳 적중률 '+Math.round(bt.precisionAt50*100)+'% (기준선 '+Math.round(bt.baseRate*100)+'%) <span class="ev ev-c">방향성 모델 · 계산값</span>':'')}
+
+// ===== AI 모델 (fix348): 빵꾸 예상 + 서류 합격가능성 =====
+// 빵꾸: 기존 방향 점수(인원추세·공고빈도·서류배수·자격장벽·일정겹침·비수도권·인턴비중·계절성)를
+//       로지스틱 함수로 0~100 지수로 변환. 백테스트 실측은 ALLORGS.backtest에 표시.
+// 서류: 합격/불합격 라벨 데이터가 없어 학습·검증 불가 → 투명 가중합 로지스틱 추정.
+//       측정값이 아니며 구간(±폭)으로만 표시. 데이터 없는 요소는 중립 처리하고 신뢰도를 낮춤.
+function aoSigmoid(z){return 1/(1+Math.exp(-z))}
+function aoAiBbang(org,ncs){
+ const tb=ncs?(org[15]||[]).find(t=>ALLORGS.ncsTypes[t[0]]===ncs):null;
+ const bb=tb?[tb[1],tb[2],org[14]?org[14][2]:0]:org[14];
+ if(!bb)return null;
+ const idx=Math.round(100*aoSigmoid(bb[0]*0.55)); // 점수 -4~5 → 지수 약 10~94
+ const label=idx>=75?'빵꾸 신호 강함':idx>=60?'빵꾸 쪽':idx>=45?'중립':idx>=30?'반대쪽':'반대 신호 강함';
+ return {score:bb[0],idx,label,month:bb[1],trend:bb[2],track:!!tb};
+}
+function aoAiDoc(org,ncs){
+ const sig=org[11],cls=aoDocClass(org[0]);
+ let z=0;const f=[];let known=0,total=6;
+ // ① 서류 분류 (가장 큰 요소)
+ if(cls==='none'){z+=2.2;f.push('서류전형 없음 +');known++}
+ else if(cls==='passfail'){z+=1.9;f.push('적부 판정·컷 없음 +');known++}
+ else if(cls==='cut'){z-=0.2;f.push('점수컷 있음');known++}
+ else if(cls==='spec'){z-=0.1;f.push('합격 스펙 복원만');known++}
+ else f.push('서류 분류 데이터 없음 (중립 처리)');
+ // ② 서류 부담 등급·점수
+ if(!['none','passfail'].includes(cls)){z+=(1-sig[5])*0.55-(sig[6]-3)*0.12;f.push('서류 '+AO_GRADES[sig[5]]+'(부담 '+sig[6]+')');known++}
+ else known++;
+ // ③ 내 자격증 매칭
+ const matches=aoMyCertMatches(org).filter(m=>!ncs||!m.sep||m.tracks.includes(ncs));
+ if(aoMyCerts.length){known++;if(matches.length){z+=Math.min(1.1,matches.length*0.55);f.push('내 자격증 가점 가능 '+matches.map(m=>m.cert).join(',')+' +')}
+  else if(sig[0]>0){z-=0.35;f.push('가점 문구 있으나 내 자격증 매칭 없음 −')}
+  else f.push('가점 문구 없음/미확인 (중립)')}
+ else f.push('자격증 미입력 (중립 처리)');
+ // ④ 내 조건: 토익·학점·한국사
+ let cond=null;try{cond=JSON.parse(localStorage.getItem('koalaCond')||'null')}catch(e){}
+ if(cond&&(cond.toeic||cond.gpa||cond.hankuk)){known++;
+  if(cond.toeic){z+=(+cond.toeic-800)/500;f.push('토익 '+cond.toeic)}
+  if(cond.gpa){z+=(+cond.gpa-3.5)*0.5;f.push('학점 '+cond.gpa)}
+  if(cond.hankuk&&cond.hankuk!=='none'){z+=cond.hankuk==='1'?0.25:0.1;f.push('한국사 '+cond.hankuk+'급')}}
+ else f.push('토익·학점 미입력 (중립 처리)');
+ // ⑤ 직렬 비중
+ if(ncs){known++;const tot=org[13].reduce((a,x)=>a+x[1],0)||1;const mine=org[13].find(x=>ALLORGS.ncsTypes[x[0]]===ncs);
+  const share=mine?mine[1]/tot:0;z+=(share-0.15)*1.2;f.push(ncs+' 채용인원 비중 '+Math.round(share*100)+'%')}
+ else f.push('직렬 미선택 (중립 처리)');
+ // ⑥ 빵꾸 신호 (경쟁 완화 방향이면 서류 통과도 쉬워지는 쪽으로 약하게)
+ const bb=aoAiBbang(org,ncs);
+ if(bb){known++;z+=bb.score*0.09;f.push('빵꾸 신호 '+bb.score+'점')}
+ const p=aoSigmoid(z*0.8); // 과신 방지 축소
+ const conf=known>=5?'높음':known>=4?'보통':'낮음';
+ const width=conf==='높음'?8:conf==='보통'?13:18;
+ const lo=Math.max(3,Math.round(p*100-width)),hi=Math.min(95,Math.round(p*100+width));
+ return {p:Math.round(p*100),lo,hi,conf,factors:f,cls};
+}
+function aoAiBadges(org,ncs){
+ const bb=aoAiBbang(org,ncs),doc=aoAiDoc(org,ncs);
+ return (bb?'<span class="badge" style="background:#681da8;color:#fff">🤖 AI 빵꾸 지수 '+bb.idx+' · '+bb.label+' (모델 추정)</span>':'')
+  +'<span class="badge" style="background:#0b57d0;color:#fff">🤖 AI 서류 합격가능성 '+doc.lo+'~'+doc.hi+'% · 신뢰도 '+doc.conf+' (모델 추정·측정값 아님)</span>';
+}
 function aoRecoScore(org,ncs,region){
  const sig=org[11];
  const _tb=ncs?(org[15]||[]).find(t=>ALLORGS.ncsTypes[t[0]]===ncs):null;
@@ -2019,9 +2077,9 @@ function renderAllOrgs(){
  const meta=document.getElementById('allorgsMeta');if(!meta)return;
  if(typeof ALLORGS==='undefined'){
   if(aoLoading)return;aoLoading=true;
-  const sc=document.createElement('script');sc.src='allorgs.js?v=20261223fix347';
+  const sc=document.createElement('script');sc.src='allorgs.js?v=20261223fix348';
   sc.onload=()=>{
-   const sc2=document.createElement('script');sc2.src='cutdata.js?v=20261223fix347';
+   const sc2=document.createElement('script');sc2.src='cutdata.js?v=20261223fix348';
    sc2.onload=()=>{aoLoading=false;aoLoaded=true;aoLoadMyCerts();try{aoFillFilters()}catch(e){}renderAllOrgs()};
    sc2.onerror=sc2.onload;document.head.appendChild(sc2)};
   sc.onerror=()=>{aoLoading=false;meta.textContent='전 공공기관 데이터를 불러오지 못했어요. 새로고침해 주세요.'};
@@ -2069,7 +2127,8 @@ function renderAllOrgs(){
    &&(grade===''||String(['passfail','none'].includes(aoDocClass(o[0]))?0:o[11][5])===grade)
    &&(!docClass||aoDocClass(o[0])===docClass)
    &&(!document.getElementById('aoFin21')?.checked||aoFinKey(o[0])));
- if(view==='bbang')orgs=[...orgs].sort((a,b)=>((b[14]?b[14][0]:-9)-(a[14]?a[14][0]:-9)));
+ if(view==='bbang')orgs=[...orgs].sort((a,b)=>((aoAiBbang(b,ncs)?.idx??-1)-(aoAiBbang(a,ncs)?.idx??-1)));
+ if(view==='aidoc')orgs=[...orgs].sort((a,b)=>aoAiDoc(b,ncs).p-aoAiDoc(a,ncs).p);
  // 검색 0건이면 비슷한 기관 후보
  const sug=document.getElementById('aoSuggest');
  if(q&&!orgs.length){
@@ -2104,6 +2163,20 @@ function renderAllOrgs(){
     +'<br><span class="src">확인 시도했으나 불명 = 미확인 · 수집 대상 아님·아직 수집 안 함 = 데이터 없음</span>'
     +'<br><span class="src">📍 지방이전 (2026-12-23 발표 · 340곳 검토, 174곳 이전·166곳 수도권 잔류): 이 탭 354곳 중 배치 확인된 곳은 '+ALLORGS.orgs.filter(o=>o[14]&&o[14][4]).map(o=>o[0]+' '+o[14][4]).join(' · ')+' — 나머지 기관 배치는 부속 PDF 대조 전이라 표시하지 않아요 (미확인).</span>'
     +'<br><span class="src">컷 조사 범위: 확인 기록 '+(CUTDATA.entries.length+CUTDATA.checkedNoCut.length)+'건(컷·스펙 기록 '+CUTDATA.entries.length+'건 + 확인했으나 컷 비공개·없음 '+CUTDATA.checkedNoCut.length+'건) · 기관 분류 합계 '+(cc.none+cc.passfail+cc.cut+cc.spec+cc.unknown)+'곳 = 전체 '+ALLORGS.orgCount+'곳. 건수와 기관 수는 단위가 달라요.</span></p>'})():'');
+
+ // 🤖 AI 모델 패널 (필터 범위 기준)
+ {const bt=ALLORGS.backtest;
+  const bbTop=[...orgs].map(o=>({o,m:aoAiBbang(o,ncs)})).filter(x=>x.m).sort((a,b)=>b.m.idx-a.m.idx).slice(0,5);
+  const docTop=[...orgs].map(o=>({o,m:aoAiDoc(o,ncs)})).sort((a,b)=>b.m.p-a.m.p).slice(0,5);
+  document.getElementById('aoAiModel').innerHTML='<div style="border:2px solid #681da8;border-radius:14px;padding:14px 16px;background:#faf5ff">'
+   +'<h3 style="margin:0 0 6px">🤖 AI 모델 — 빵꾸 예상기업 · 서류 합격가능성</h3>'
+   +'<p class="small" style="margin:4px 0"><b>빵꾸 모델</b>: 인원 추세·공고 빈도·서류배수·자격장벽·일정 겹침·비수도권·인턴 비중·계절성 8요소 방향 점수를 로지스틱 함수로 0~100 지수화했어요.'
+   +(bt?' 백테스트 실측: '+bt.trainYears+' 특징 → '+bt.testYear+' 채용인원 상위 1/3 예측, 기관 '+bt.orgs+'곳, <b>AUC '+bt.auc+'</b>, 상위 50곳 적중 '+Math.round(bt.precisionAt50*100)+'% (기준선 '+Math.round(bt.baseRate*100)+'%). 경쟁률 자체를 예측한 게 아니에요.':'')+'</p>'
+   +'<p class="small" style="margin:4px 0"><b>서류 합격가능성 모델</b>: 서류 분류(없음/적부/점수컷/스펙/미확인)·서류 부담·내 자격증 매칭·토익/학점/한국사·직렬 비중·빵꾸 신호를 가중합한 로지스틱 <b>모델 추정</b>이에요. <b>측정값이 아니고</b>, 합격/불합격 라벨 데이터가 없어 학습·검증하지 못했어요. 그래서 한 숫자가 아니라 구간으로 표시하고, 입력·데이터가 부족하면 신뢰도를 낮춰요. 자소서·논술 같은 정성 요소는 반영되지 않고, 응시자격 요건 충족을 전제로 해요.</p>'
+   +'<p class="small" style="margin:4px 0">데이터: 알리오 공고 '+ALLORGS.total.toLocaleString()+'건 · '+ALLORGS.orgCount+'곳 · 자격증 사전 '+ALLORGS.stats.certDict+'종 · 컷 기록 '+(typeof CUTDATA!=='undefined'?CUTDATA.entries.length:0)+'건. 미확인 기관은 지어내지 않고 중립 처리했어요.</p>'
+   +'<div class="row"><div><b>🤖 빵꾸 예상 상위 (현재 필터)</b>'+(bbTop.length?bbTop.map((x,i)=>'<p class="small" style="margin:4px 0">'+(i+1)+'. '+esc(x.o[0])+' — 지수 <b>'+x.m.idx+'</b> · '+x.m.label+' · 다음 공고 예상 '+x.m.month+'월</p>').join(''):'<p class="small">해당 기관 없음</p>')+'</div>'
+   +'<div><b>🤖 서류 합격가능성 상위 (내 조건 기준)</b>'+docTop.map((x,i)=>'<p class="small" style="margin:4px 0">'+(i+1)+'. '+esc(x.o[0])+' — <b>'+x.m.lo+'~'+x.m.hi+'%</b> · 신뢰도 '+x.m.conf+'<br><span class="src">'+esc(x.m.factors.join(' · '))+'</span></p>').join('')+'</div></div>'
+   +'<p class="src">보기에서 “AI 빵꾸 예상 강한 순 / AI 서류 합격가능성 높은 순”으로 전체 기관을 정렬할 수 있어요. 최종 확인은 공고 원문에서 해 주세요.</p></div>'}
  // 기업 추천 (필터 적용 범위에서 점수순 상위 10)
  const recoPool=orgs.map(o=>({o,...aoRecoScore(o,ncs,region)}))
   .sort((a,b)=>b.score-a.score||b.o[8]-a.o[8]).slice(0,10);
@@ -2113,7 +2186,7 @@ function renderAllOrgs(){
   (aoMyCerts.length?'':' 자격증을 입력하면 가점 가능 기업이 위로 올라와요.')+'</p>'
   +recoPool.map((r,i)=>'<div class="ao-reco-row"><span class="ao-name" style="font-size:18px;font-weight:800">'+(i+1)+'. '+esc(r.o[0])+'</span><div class="ao-badges">'
    +'<span class="badge" style="background:#174ea6;color:#fff">추천 '+r.score+'점</span>'
-   +aoGradeBadgeFor(r.o)+aoClassBadge(r.o[0])+((window.__aoPicks||[]).includes(aoFinKey(r.o[0]))?'<span class="badge" style="background:#b3261e;color:#fff">★요약 노릴 곳</span>':'')+(aoFinKey(r.o[0])?'<span class="badge" style="background:#e8f0fe;color:#174ea6">📚 상세 데이터 있음 → 기업별 준비 보기</span>':'<span class="badge b-gray">상세 데이터 없음 (알리오 공고만)</span>')
+    +aoAiBadges(r.o,ncs)+aoGradeBadgeFor(r.o)+aoClassBadge(r.o[0])+((window.__aoPicks||[]).includes(aoFinKey(r.o[0]))?'<span class="badge" style="background:#b3261e;color:#fff">★요약 노릴 곳</span>':'')+(aoFinKey(r.o[0])?'<span class="badge" style="background:#e8f0fe;color:#174ea6">📚 상세 데이터 있음 → 기업별 준비 보기</span>':'<span class="badge b-gray">상세 데이터 없음 (알리오 공고만)</span>')
    +(r.o[8]?'<span class="badge b-confirmed">접수 중 '+r.o[8]+'건</span>':'')+_trackShareBadge(r.o)+'</div>'
    +'<p class="ao-key" style="font-size:15px">'+r.reasons.map(esc).join(' · ')+'<br>'+aoCutHtml(r.o[0],ncs)+'</p></div>').join('');
  const openEl=document.getElementById('aoOpenOut');
@@ -2130,7 +2203,7 @@ function renderAllOrgs(){
     const trackBbang=(o[15]||[]).map(t=>esc(ALLORGS.ncsTypes[t[0]])+' 빵꾸 '+t[1]+'점·예상 '+t[2]+'월').join(' · ');
     return '<div class="org"><div class="ao-name">'+esc(o[0])+'</div><div class="ao-badges">'
     +(o[8]?'<span class="badge b-confirmed">접수 중 '+o[8]+'건</span>':'')
-    +aoGradeBadgeFor(o)+aoClassBadge(o[0])+(bb&&bb[4]?'<span class="badge b-warn">📍 지방이전: '+esc(bb[4])+' (2026-12-23 발표)</span>':'')+(aoFinKey(o[0])?'<span class="badge" style="background:#e8f0fe;color:#174ea6">📚 상세 데이터 있음 → 기업별 준비 보기</span>':'<span class="badge b-gray">상세 데이터 없음 (알리오 공고만)</span>')
+     +aoAiBadges(o,ncs)+aoGradeBadgeFor(o)+aoClassBadge(o[0])+(bb&&bb[4]?'<span class="badge b-warn">📍 지방이전: '+esc(bb[4])+' (2026-12-23 발표)</span>':'')+(aoFinKey(o[0])?'<span class="badge" style="background:#e8f0fe;color:#174ea6">📚 상세 데이터 있음 → 기업별 준비 보기</span>':'<span class="badge b-gray">상세 데이터 없음 (알리오 공고만)</span>')
     +(()=>{const _tb=ncs?(o[15]||[]).find(t=>ALLORGS.ncsTypes[t[0]]===ncs):null;
       if(_tb)return '<span class="badge" style="background:#f3e8fd;color:#681da8">'+esc(ncs)+' 빵꾸 신호 '+_tb[1]+'점 (범위 '+_bbRange+' · 방향성 · 계산값 C) · 다음 공고 예상 '+_tb[2]+'월(전년 패턴)'+(bb?' · 기관 전체 '+bb[0]+'점':'')+'</span>';
       return bb?'<span class="badge" style="background:#f3e8fd;color:#681da8">빵꾸 신호 '+bb[0]+'점 (범위 '+_bbRange+' · 방향성 · 계산값 C) · 다음 공고 예상 '+bb[1]+'월(전년 패턴)</span>':''})()
@@ -2174,4 +2247,4 @@ function renderAllOrgs(){
  more.style.display=orgs.length>shownOrgs.length?'':'none';
  if(orgs.length>shownOrgs.length)more.textContent='기관 카드 더 보기 ('+shownOrgs.length+'/'+orgs.length+'곳)'}
 </script>
-<script>const PAGE_VERSION='2026-12-23-fix347';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+<script>const PAGE_VERSION='2026-12-23-fix348';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
