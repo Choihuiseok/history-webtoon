@@ -113,6 +113,18 @@ try{d.getElementById('toeic').value='800';d.getElementById('gpa').value='3.8';d.
  d.getElementById('hankuk').value='none';w.eval("analyze(true)");
  if(!d.getElementById('docOut').textContent.includes('취득 계획'))reg3.push('한능검 없음인데 취득 계획 없음');
 }catch(e){reg3.push('한능검 검사 오류 '+e.message)}
+
+try{const _ao=fs.readFileSync(path.join(repo,'job/allorgs.js'),'utf8');
+ const _types=JSON.parse(_ao.match(/"ncsTypes":(\[.*?\])/)[1]);
+ const _map=JSON.parse(html.match(/AO_TRACK_NCS=(\{[^}]+\})/)[1]);
+ for(const [k,v] of Object.entries(_map))if(!_types.includes(v))reg3.push('AO_TRACK_NCS '+k+' 값 '+v+'가 ncsTypes에 없음');
+ if(_map['금융·경영']!=='금융.보험')reg3.push('금융·경영 매핑 금융.보험 아님');
+ d.getElementById('toeic').value='800';d.getElementById('gpa').value='3.8';d.getElementById('hankuk').value='1';
+ w.eval("selTrack='IT·전산·디지털'; selCerts=new Set(['정보처리기사']); analyze(true)");
+ const _b=[...d.querySelectorAll('input[name="icsCert"]')];
+ if(_b.find(b=>b.value==='정보처리기사')?.checked)reg3.push('분석 후 정처기 ics 체크됨');
+ if(_b.find(b=>b.value==='한국사능력검정')?.checked)reg3.push('분석 후 한국사 ics 체크됨');
+}catch(e){reg3.push('ics/매핑 검사 오류 '+e.message)}
 console.log('회귀추가2 위반',reg3.length,reg3.join(' | '));
 
 console.log('근거 표기 위반',evViol.length,evViol.join(' | '));
