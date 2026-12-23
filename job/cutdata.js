@@ -244,7 +244,11 @@ const CUTDATA={
   {org:"전남광주통합특별시 공공기관 통합채용",type:"competition",track:"",year:2026,round:"2026 통합채용",spec:"총 응시 2,194명 (경쟁률 수치 미전달)",sample:2194,
    source:"공취모 후기 복원(전형별 경쟁률)",sourceUrl:"https://cafe.naver.com/article/3196226",note:"서류 분류 미판정, 단일 기관 아님·알리오 354곳 외"},
   {org:"서울시 공공기관 통합채용",type:"competition",track:"",year:2026,round:"2026 통합채용",spec:"총 응시 10,295명 (경쟁률 수치 미전달)",sample:10295,
-   source:"공취모 후기 복원(전형별 경쟁률)",sourceUrl:"https://cafe.naver.com/article/3168331",note:"서류 분류 미판정, 단일 기관 아님·알리오 354곳 외"},
+   source:"공취모 후기 복원(전형별 경쟁률)",sourceUrl:"https://cafe.naver.com/article/3168331",note:"서류 분류 미판정, 단일 기관 아님·알리오 354곳 외"},,
+  {org:"경기도 공공기관 통합채용",type:"competition",track:"",year:2026,round:"2026 통합채용",spec:"총 응시 9,634명·킨텍스 187:1 댓글 언급",sample:9634,
+   source:"공취모 후기 복원(전형별 경쟁률)",sourceUrl:"https://cafe.naver.com/article/3166014",note:"서류 분류 미판정, 단일 기관 아님·알리오 354곳 외"},
+  {org:"수원시 공공기관 통합채용",type:"competition",track:"",year:2026,round:"하반기 통합채용",spec:"총 응시 1,998명 (경쟁률 수치 미전달)",sample:1998,
+   source:"공취모 후기 복원(전형별 경쟁률)",sourceUrl:"https://cafe.naver.com/article/3209462",note:"서류 분류 미판정, 단일 기관 아님·알리오 354곳 외"},
  ],
  checkedNoCut:[
   {org:"한국광해광업공단",note:"공취모 서류 글 없음, 미확인"},
