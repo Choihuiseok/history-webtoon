@@ -46,8 +46,9 @@ for i in range(18):
         with urllib.request.urlopen(url + f'?t={int(time.time())}', timeout=15) as r:
             live = json.load(r)
         print('live', live)
-        if live.get('job') == v['job']:
-            print('라이브 반영 확인:', v['job']); break
+        lm = re.search(r'fix(\d+)', live.get('job', ''))
+        if lm and int(lm.group(1)) >= n:
+            print('라이브 반영 확인:', live['job'], '(내 fix', n, '포함)'); break
     except Exception as e:
         print('live check err', e)
     time.sleep(10)
