@@ -73,6 +73,18 @@ try:
         elif top > 130:
             fails.append(f"공유 진입 summaryCard top {top:.0f} > 130")
 
+        # 4) 기업별 IBK 카드: 신입 공채 고정 175명 (fix365 데이터 계약)
+        page.evaluate(
+            "document.getElementById('orgSel').value='IBK기업은행';"
+            "renderDetail();show('detail')"
+        )
+        page.wait_for_timeout(800)
+        detail = page.inner_text("#detailOut")
+        if "175명" not in detail:
+            fails.append("IBK 카드에 175명 없음 (ALIO_PIN 회귀 의심)")
+        if "정규직 신입 공채 없음" in detail:
+            fails.append("IBK 카드에 공채 없음 문구 (ALIO_PIN 회귀 의심)")
+
         if errors:
             fails.append(f"페이지 오류 {len(errors)}건: {errors[0]}")
         browser.close()
@@ -85,4 +97,4 @@ except Exception as e:
 if fails:
     print("레이아웃 검사 실패:", " | ".join(fails))
     sys.exit(1)
-print("레이아웃 검사 통과: 홈 렌더·scrollWidth 390·분당 버튼·요약 top")
+print("레이아웃 검사 통과: 홈 렌더·scrollWidth 390·분당 버튼·요약 top·IBK 175명")

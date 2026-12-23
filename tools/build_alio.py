@@ -36,7 +36,7 @@ for site,alio in mapped.items():
         if len(picked)>=6:break
     out[site]={'alioName':alio,'recent':picked}
 missing=['금융감독원','한국거래소','한국은행','신용회복위원회','한국예탁결제원','금융결제원','한국신용정보원']
-js='// 알리오 채용정보 API 추출본(2021~2026)에서 금융공기업 21곳 중 14곳의 최근 공고만 추림. 추출 기준일 '+ASOF+'. 진행 중 여부는 공고 종료일과 오늘 날짜로 브라우저에서 계산한다.\nconst ALIO_ASOF="'+ASOF+'";\nconst ALIO_MISSING='+json.dumps(missing,ensure_ascii=False)+';\nconst ALIO='+json.dumps(out,ensure_ascii=False)+';\n'
+js='// 알리오 채용정보 API 추출본(2021~2026)에서 금융공기업 21곳 중 14곳의 최근 공고만 추림. 추출 기준일 '+ASOF+'. 진행 중 여부는 공고 종료일과 오늘 날짜로 브라우저에서 계산한다.\n// 필수 상수(재생성 시 전부 있어야 함, fix365): ALIO_ASOF·ALIO_MISSING·ALIO·ALIO_HIST·ALIO_HIST_CHECKED·ALIO_PIN·ALIO_COMP26\n// 필수 상수(재생성 시 전부 있어야 함, fix365): ALIO_ASOF·ALIO_MISSING·ALIO·ALIO_HIST·ALIO_HIST_CHECKED·ALIO_PIN·ALIO_COMP26\nconst ALIO_ASOF="'+ASOF+'";\nconst ALIO_MISSING='+json.dumps(missing,ensure_ascii=False)+';\nconst ALIO='+json.dumps(out,ensure_ascii=False)+';\n'
 open(os.path.expanduser('~/workspace/webtoon-site/job/alio.js'),'w').write(js)
 for k,v in out.items():print(k,[(x['kind'],x['begin'],x['end'],x['title'][:30]) for x in v['recent'][:3]])
 print('bytes',len(js.encode()))
@@ -50,9 +50,9 @@ for site,alio in mapped.items():
     per={}
     for r in sorted(rs,key=lambda r:r['pbancBgngYmd']):
         y,m=r['pbancBgngYmd'][:4],int(r['pbancBgngYmd'][4:6])
-        kind='정규직' if 'R1010' in str(r.get('hireTypeLst') or '').split(',') else '채용형 인턴'
-        key=(kind,y,'상' if m<=6 else '하')
-        if key not in per: per[key]={'y':y,'h':key[2],'d':r['pbancBgngYmd'],'sn':r['recrutPblntSn'],'t':r['recrutPbancTtl'].strip(),'kind':kind}
+        _hk='정규직' if 'R1010' in str(r.get('hireTypeLst') or '').split(',') else '채용형 인턴'
+        key=(_hk,y,'상' if m<=6 else '하')
+        if key not in per: per[key]={'y':y,'h':key[2],'d':r['pbancBgngYmd'],'sn':r['recrutPblntSn'],'t':r['recrutPbancTtl'].strip(),'kind':_hk}
     hist[site]=sorted(per.values(),key=lambda x:x['d'])
 checked=['한국자산관리공사','신용보증기금','IBK기업은행','한국조폐공사','주택도시보증공사','한국산업은행']
 _ap=os.path.expanduser('~/workspace/webtoon-site/job/alio.js')
@@ -62,3 +62,43 @@ with open(_ap,'a') as f:
     f.write('const ALIO_HIST='+json.dumps(hist,ensure_ascii=False)+';\n')
     f.write('const ALIO_HIST_CHECKED='+json.dumps(checked,ensure_ascii=False)+';\n')
 for k,v in hist.items(): print(k,[(x['y'],x['h'],x['d'][4:]) for x in v])
+
+# --- ALIO_PIN / ALIO_COMP26 (fix365 복원): fix351 자동 재생성에서 수동 덧붙임이 덮어써져 사라졌던 상수 ---
+# PIN: 기준 연도(ASOF 연도) 공고 중 정규직(R1010)/채용형인턴(R1070)·신입·제한경쟁류 제외, 인원 최대 공고 고정.
+# COMP26: 기준 연도 공고(정정·재공고 중복 제거)의 kind별 구성 집계.
+_pin_excl = re.compile(r'보훈|장애|제한경쟁|고졸|기간제|계약직|대체|개방형|준정규|단시간|별정|임원|업무지원직|상담직|사무직원|업무직원|특성화고|변호사|회계사|자활|체험형|수시|일반직원|경력')
+_year = ASOF[:4]
+pin, comp = {}, {}
+for site, alio in mapped.items():
+    rs = [r for r in by.values() if r.get('instNm') == alio and str(r.get('pbancBgngYmd'))[:4] == _year]
+    seen, dedup = set(), []
+    for r in sorted(rs, key=lambda r: (str(r.get('pbancBgngYmd')), r['recrutPblntSn']), reverse=True):
+        n = norm(r['recrutPbancTtl'])
+        if n in seen:
+            continue
+        seen.add(n)
+        dedup.append(r)
+    c = {'정규직 신입': 0, '정규직 신입+경력': 0, '채용형 인턴': 0, '체험형 인턴': 0, '그 외': 0, 'total': len(dedup)}
+    for r in dedup:
+        k = kind(r)
+        c[k if k in c else '그 외'] += 1
+    comp[site] = c
+    cand = []
+    for r in dedup:
+        codes = set(str(r.get('hireTypeLst') or '').split(','))
+        if ('R1010' in codes or 'R1070' in codes) and r.get('recrutSeNm') == '신입' and not _pin_excl.search(r['recrutPbancTtl']):
+            cand.append(r)
+    if cand:
+        r = max(cand, key=lambda r: (r.get('recrutNope') or 0, str(r.get('pbancBgngYmd'))))
+        codes = set(str(r.get('hireTypeLst') or '').split(','))
+        pin[site] = {'sn': r['recrutPblntSn'], 'title': r['recrutPbancTtl'],
+                     'kind': '채용형 인턴' if ('R1070' in codes and 'R1010' not in codes) else '정규직 신입',
+                     'begin': r['pbancBgngYmd'], 'end': r['pbancEndYmd'], 'nope': r.get('recrutNope')}
+_lines = [l for l in open(_ap).read().splitlines(True) if not l.startswith(('const ALIO_PIN', 'const ALIO_COMP26'))]
+open(_ap, 'w').writelines(_lines)
+with open(_ap, 'a') as f:
+    f.write('const ALIO_PIN=' + json.dumps(pin, ensure_ascii=False) + ';\n')
+    f.write('const ALIO_COMP26=' + json.dumps(comp, ensure_ascii=False) + ';\n')
+print('ALIO_PIN', len(pin), 'ALIO_COMP26', len(comp))
+for k, v in pin.items():
+    print('PIN', k, v['nope'], v['title'][:40])

@@ -127,5 +127,38 @@ try{const _ao=fs.readFileSync(path.join(repo,'job/allorgs.js'),'utf8');
 }catch(e){reg3.push('ics/매핑 검사 오류 '+e.message)}
 console.log('회귀추가2 위반',reg3.length,reg3.join(' | '));
 
+
+// 회귀 추가3 (fix365, Claude 02:38 검토 4번): 데이터 계약·모순 문구·접근성·홈 로드
+const reg4=[];
+try{
+ const pinN=w.eval("typeof ALIO_PIN!=='undefined'?Object.keys(ALIO_PIN).length:0");
+ const compN=w.eval("typeof ALIO_COMP26!=='undefined'?Object.keys(ALIO_COMP26).length:0");
+ if(pinN<14)reg4.push('ALIO_PIN '+pinN+'곳 (<14)');
+ if(compN<14)reg4.push('ALIO_COMP26 '+compN+'곳 (<14)');
+ const ibk=w.eval("typeof ALIO_PIN!=='undefined'&&ALIO_PIN['IBK기업은행']?ALIO_PIN['IBK기업은행'].nope:0");
+ if(ibk!==175)reg4.push('IBK PIN 인원 '+ibk+' (!=175)');
+ const orgs=w.eval("Object.keys(DATA)");
+ for(const o of orgs){
+  d.getElementById('orgSel').value=o;w.eval('renderDetail()');
+  const t=d.getElementById('detailOut').textContent;
+  if(t.includes('정규직 신입 공채 없음')&&/정규직 신입/.test(t.split('공채 없음')[1]||''))reg4.push(o+' 공채 없음+정규직 신입 목록 모순');
+  if(t.includes('은(는)'))reg4.push(o+' 은(는) 잔존');
+  if(o==='IBK기업은행'&&!t.includes('175명'))reg4.push('IBK 카드 175명 없음');
+  if(o==='IBK기업은행'&&!t.includes('2026 알리오 공고 구성'))reg4.push('IBK 공고 구성 줄 없음');
+  if(o==='한국수출입은행'&&!t.includes('2019년 문항 · 최근 공고 2026년'))reg4.push('수은 자소서 시점 경고 없음');
+  if(o==='한국수출입은행'&&t.includes('최신 자소서 문항(2019년)'))reg4.push('수은 최신 자소서 문항 표기 잔존');
+  if(o==='금융감독원'&&t.includes('채용 사이트 주소 데이터 없음'))reg4.push('금감원 원문 링크 있는데 데이터 없음 문구');
+  if(o==='한국거래소'&&!t.includes('한국거래소는 알리오 미수록'))reg4.push('한국거래소 조사 오류');
+ }
+ if(!d.body.textContent.includes('별도 페이지 · 88개 기관 수록'))reg4.push('푸터 별도 페이지 문구 없음');
+ w.eval("show('allorgs')");
+ const cur=[...d.querySelectorAll('#mainNav button[aria-current="page"]')];
+ if(cur.length!==1||cur[0].dataset.tab!=='allorgs')reg4.push('aria-current allorgs 아님 ('+cur.length+')');
+ const homeLoads=(html.match(/sc\.src='allorgs\.js/g)||[]).length;
+ if(homeLoads!==1)reg4.push("allorgs.js 동적 로드 "+homeLoads+"곳 (!=1, 전 공공기관 탭만)");
+ if(!html.includes("sc.src='allorgs_home.js"))reg4.push('홈 allorgs_home.js 로드 없음');
+}catch(e){reg4.push('데이터 계약 검사 오류 '+e.message)}
+console.log('회귀추가3 위반',reg4.length,reg4.join(' | '));
+
 console.log('근거 표기 위반',evViol.length,evViol.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length?0:1);
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length?0:1);

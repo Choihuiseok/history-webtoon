@@ -14,7 +14,9 @@ def run(cmd, **kw):
 os.makedirs(os.path.expanduser('~/workspace/alio_extract'), exist_ok=True)
 run([sys.executable, 'tools/build_allorgs.py'])
 run([sys.executable, 'tools/build_alio.py'])
-for f in ('job/allorgs.js', 'job/alio.js'):
+run([sys.executable, 'tools/build_home.py'])
+run([sys.executable, 'tools/build_home.py'])
+for f in ('job/allorgs.js', 'job/alio.js', 'job/allorgs_home.js'):
     run(['node', '--check', f])
 # 데이터 요약
 head = open(os.path.join(REPO, 'job/allorgs.js'), encoding='utf-8').read(400)
@@ -32,8 +34,8 @@ n = int(m.group(2)) + 1 if m else 1
 v['job'] = f'{today}-fix{n}'
 open(vp, 'w').write(json.dumps(v, ensure_ascii=False) + '\n')
 print('version ->', v['job'], 'data diff:', diff or '(없음)')
-run(['git', 'add', 'job/allorgs.js', 'job/alio.js', 'version.json',
-     'tools/build_allorgs.py', 'tools/build_alio.py', 'tools/regen_alio.py'])
+run(['git', 'add', 'job/allorgs.js', 'job/alio.js', 'job/allorgs_home.js', 'version.json',
+     'tools/build_allorgs.py', 'tools/build_alio.py', 'tools/build_home.py', 'tools/regen_alio.py'])
 st = subprocess.run(['git', 'diff', '--cached', '--name-only'], cwd=REPO, capture_output=True, text=True).stdout.strip()
 if not st:
     print('커밋할 변경 없음'); raise SystemExit(0)
