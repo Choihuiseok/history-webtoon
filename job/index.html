@@ -354,7 +354,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (별도 페이지 · 88개 기관 수록)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 <span id="footVer">2026-12-24-fix379</span> · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (별도 페이지 · 88개 기관 수록)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 <span id="footVer">2026-12-24-fix380</span> · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
 <script src="data.js?v=20261224fix367"></script><script src="alio.js?v=20261224fix367"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
@@ -652,7 +652,7 @@ function diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic,picks){
  if(hankukState!=='grade')weak.push(['한능검 없음/미입력 — 캠코 지원자격부터 확인','A']);
  if(!gpa)weak.push(['학점 미입력 — 입력하면 보정 추정에 반영돼요','C']);
  if(picks&&picks.length){const hot=picks.filter(x=>{const r=bundleRatio(x.o);return r&&r.v>=80});if(hot.length)risk.push(['노릴 곳 중 '+hot.map(x=>{const r=bundleRatio(x.o);return x.o+' '+Number(r.v).toFixed(1)+':1'+(r.track?' (직렬)':ratioSrc(x.o,r.y).scope?' ※(집계 범위 다름)':'')}).join('·')+'는 최종 경쟁 80:1 이상으로 치열 — 서류 통과만 보고 안정으로 착각 금지','B'])}
- if((!opic||opic==='none')&&(fit||[]).some(x=>x.o==='한국수출입은행'))risk.push(['한국수출입은행은 TOEIC S&W가 1차 면접 필수(미응시 시 불합격) — 말하기 성적 미입력이라 지금 응시 계획부터 세워야 해요','A']);
+ if((!opic||opic==='none')){const _inFit=(fit||[]).some(x=>x.o==='한국수출입은행');const _outside=(window.__outsideOrgs||[]).includes('한국수출입은행');if(_inFit||_outside)risk.push(['한국수출입은행은 TOEIC S&W가 1차 면접 필수(미응시 시 불합격) — 말하기 성적 미입력이라 지금 응시 계획부터 세워야 해요'+(_inFit?'':' (점수 비교 밖 기관 · 지원 시)'),'A'])}
  risk.push(['2027 공고 시기는 전부 전년 패턴 추정이라 일정이 바뀔 수 있음','B']);
  const line=(label,arr)=>'<b>'+label+':</b> '+(arr.length?arr.map(x=>esc(x[0])+' <span class="ev ev-'+x[1].toLowerCase()+'">근거 '+x[1]+'</span>').join(' · '):'아직 뚜렷한 데이터 없음');
  const concl='<p class="small" style="font-size:16px">'+line('강점',strong)+'<br>'+line('약점',weak)+'<br>'+line('위험',risk)+(refDiag.length?'<br>'+line('참고(노릴 곳 아님 기준)',refDiag):'')+'</p>';
@@ -756,19 +756,24 @@ function alioHistLine(org){
 function ratioRoundNote(org){try{const r=latestRatio(org);if(!r)return '';const src=ratioSrc(org,r.y);const t=(src.short||'')+(src.full||'');const m=t.match(/(상반기|하반기)만/);if(!m)return '';const other=m[1]==='하반기'?'상반기':'하반기';return ' ('+r.y+' '+m[1]+' 수치 · '+other+' 수치 미확인)'}catch(e){return ''}}
 function tlLoad(){try{return JSON.parse(localStorage.getItem('koalaTL')||'{}')}catch(e){return{}}}
 function tlToggle(cb){const m=tlLoad();if(cb.checked)m[cb.dataset.tl]=1;else delete m[cb.dataset.tl];try{localStorage.setItem('koalaTL',JSON.stringify(m))}catch(e){}tlProgress()}
-function tlProgress(){try{const m=tlLoad();document.querySelectorAll('[data-tlprog]').forEach(el=>{const org=el.dataset.tlprog;const boxes=[...document.querySelectorAll('input[data-tl^="'+org+'|"]')];const done=boxes.filter(b=>m[b.dataset.tl]).length;el.textContent=org+' 타임라인 '+done+'/'+boxes.length+' 완료 (이 기기에만 저장)'});}catch(e){}}
-function downloadTimelineICS(org){try{const steps=(window.__tlSteps||{})[org]||[];if(!steps.length){alert('타임라인 데이터가 없어요. 분석을 다시 실행해 주세요.');return}
+function tlProgress(){try{const m=tlLoad();document.querySelectorAll('[data-tlprog]').forEach(el=>{const org=el.dataset.tlprog;const boxes=[...document.querySelectorAll('input[data-tl^="'+org+'|"]')];const done=boxes.filter(b=>m[b.dataset.tl]).length;el.textContent=org+' 타임라인 '+done+'/'+boxes.length+' 완료 (이 기기에만 저장)';const btn=document.querySelector('[data-icsbtn="'+org+'"]');if(btn)btn.textContent='📅 이 타임라인 캘린더에 넣기'+(done?' (완료 '+done+'단계 제외)':'')});}catch(e){}}
+function downloadTimelineICS(org){try{const all=(window.__tlSteps||{})[org]||[];if(!all.length){alert('타임라인 데이터가 없어요. 분석을 다시 실행해 주세요.');return}
+ const _tlm=tlLoad();const steps=all.filter(st=>!_tlm[org+'|'+st.date]);
+ if(!steps.length){alert('완료로 체크한 단계뿐이라 넣을 일정이 없어요.');return}
  const escI=t=>String(t||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
  const ymd=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
  const ev=steps.map((st,i)=>{const d=new Date(st.date+'T00:00:00');const e=new Date(d);e.setDate(e.getDate()+1);
-  return ['BEGIN:VEVENT','UID:koala-tl-'+i+'-'+ymd(d)+'@choihuiseok.github.io','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+ymd(d),'DTEND;VALUE=DATE:'+ymd(e),'SUMMARY:'+escI('[코알라] '+org+' · '+st.label+' 마감'),'DESCRIPTION:'+escI('전년 패턴 추정(근거 B) · 단계 나누기는 임의 가정(근거 C) · 공고 뜨면 다시 계산'),'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+escI(org+' 단계 마감 하루 전'),'END:VALARM','END:VEVENT'].join('\r\n')});
+  const isExam=/^필기/.test(st.label);
+  const alarms=isExam?['BEGIN:VALARM','TRIGGER:-P7D','ACTION:DISPLAY','DESCRIPTION:'+escI('필기 예상일 일주일 전 · 실제 공고로 날짜 확인'),'END:VALARM','BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+escI('필기 예상일 하루 전 · 실제 공고로 날짜 확인'),'END:VALARM']:['BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+escI(org+' 단계 마감 하루 전'),'END:VALARM'];
+  return ['BEGIN:VEVENT','UID:koala-tl-'+i+'-'+ymd(d)+'@choihuiseok.github.io','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+ymd(d),'DTEND;VALUE=DATE:'+ymd(e),'SUMMARY:'+escI(isExam?'[코알라] '+org+' 필기 예상일 (±1주 · 전년 패턴)':'[코알라] '+org+' · '+st.label+' 마감'),'DESCRIPTION:'+escI('전년 패턴 추정(근거 B) · 단계 나누기는 임의 가정(근거 C) · 공고 뜨면 다시 계산'),'URL:https://choihuiseok.github.io/history-webtoon/job/#doc',...alarms,'END:VEVENT'].join('\r\n')});
  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//koala-job//timeline//KO','CALSCALE:GREGORIAN',...ev,'END:VCALENDAR'].join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));a.download='koala-timeline.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}catch(e){alert('일정 파일을 만들지 못했어요.')}}
 function draftCount(ta){try{const t=ta.value;const utf=new TextEncoder().encode(t).length;const y=[...t].reduce((s,c)=>s+(c.charCodeAt(0)>127?2:1),0);
  const out=ta.parentElement.querySelector('.draft-count');const lim=+ta.dataset.limit||0,unit=ta.dataset.unit||'';
- const over=lim&&((unit==='바이트'&&y>lim)||(unit==='자'&&[...t].length>lim));
- if(out){out.textContent='공백 포함 '+[...t].length+'자 · 공백 제외 '+[...t.replace(/\s/g,'')].length+'자 · UTF-8 '+utf+'바이트 · 2바이트 기준 '+y+'바이트'+(lim?' · 제한 '+lim.toLocaleString()+unit+' 안팎'+(over?' — 초과했어요':''):' · 제한 데이터 없음');out.style.color=over?'#b3261e':''}
+ const over=lim&&((unit==='바이트'&&utf>lim&&y>lim)||(unit==='자'&&[...t].length>lim));
+ const maybe=lim&&unit==='바이트'&&((utf>lim)!==(y>lim));
+ if(out){out.textContent='공백 포함 '+[...t].length+'자 · 공백 제외 '+[...t.replace(/\s/g,'')].length+'자 · UTF-8 '+utf+'바이트 · 2바이트 기준 '+y+'바이트'+(lim?(unit==='바이트'?' · 제한 '+lim.toLocaleString()+'바이트 안팎 · UTF-8 기준 '+utf+'/'+lim.toLocaleString()+(utf>lim?' 초과':' 여유')+' · 2바이트 기준 '+y+'/'+lim.toLocaleString()+(y>lim?' 초과':' 여유')+(maybe?' — 입력창 방식에 따라 초과일 수 있어요':over?' — 초과했어요':''):' · 제한 '+lim.toLocaleString()+unit+' 안팎'+(over?' — 초과했어요':'')):' · 제한 데이터 없음');out.style.color=over?'#b3261e':maybe?'#b26a00':''}
  try{localStorage.setItem('koalaDraft:'+ta.dataset.org,t)}catch(e){}}catch(e){}}
 function printSummary(){document.querySelectorAll('#tab-doc details').forEach(d=>d.open=true);window.print()}
 function goDetailGroup(org,group){goDetail(org);setTimeout(()=>{const ds=[...document.querySelectorAll('#detailOut details')];const t=ds.find(d=>{const sm=d.querySelector('summary');return sm&&sm.textContent.startsWith(group)});if(t){t.open=true;t.scrollIntoView({block:'start'})}},80)}
@@ -796,7 +801,7 @@ function timelineHtml(fit){
    return '<li><label><input type="checkbox" data-tl="'+esc(key)+'" onchange="tlToggle(this)"'+(_tlm[key]?' checked':'')+'> '+fmt(t)+'까지 · '+label+'</label>'+(state?' ('+state+')':'')+'</li>'}).join('');
   const far=dday>150?'<br>필기까지 기간이 길어요. 첫 단계 전까지는 공통 과목(NCS·전공 개념)만 가볍게 유지하고, 자격증·어학 같은 다른 준비와 병행하세요 (근거 C).':'';
   const ovs=picksOverlaps(orgs).filter(o=>o.orgs.includes(x.o));const sameOv=ovs.find(o=>o.date.getTime()===exam.getTime());const otherOv=ovs.find(o=>o!==sameOv);const ovWarn=sameOv?'<br><span style="color:#b3261e;font-weight:700">⚠ '+(sameOv.date.getMonth()+1)+'/'+sameOv.date.getDate()+' '+esc(sameOv.orgs.join('·'))+' 필기 겹칠 수 있음 (전년 일정 기준'+(sameOv.orgs.includes('신용보증기금')?' · 신보 상반기 공채 불확실 · 입찰 단서':'')+')</span>':'';const ovNote=otherOv?'<br><span class="src">'+(otherOv.date.getMonth()>=6?'하반기':'상반기')+' 회차('+(otherOv.date.getMonth()+1)+'/'+otherOv.date.getDate()+' 예상)는 '+josa(otherOv.orgs.filter(o=>o!==x.o).join('·'),'과','와')+' 필기 겹칠 수 있음'+shinboOv(otherOv.orgs)+' — 그 회차 공고 때 결정하세요 (전년 일정 기준).</span>':'';
-  return '<div class="small" style="font-size:16px;margin:10px 0"><b>'+esc(x.o)+'</b> ('+nx.half+' 회차 기준)'+ovWarn+(x.o==='신용보증기금'&&nx.half==='상반기'?'<br><span style="color:#888">주의: 2027년은 신입 연 1회·하반기 가능성(입찰 단서, 확정 아님) — 상반기 공채가 없을 수도 있어요.</span>':'')+' — 예상 접수 '+esc(sc.when)+alioHistLine(x.o)+'<br>전년 필기일 패턴 기준 다음 필기 약 '+fmt(exam)+' ±1주 (오늘부터 '+dday+'일)<br>공고가 뜨면 접수 마감 전 약 2주 자소서 구간을 먼저 확보하세요 (기출 단계와 겹칠 수 있어요).<ul style="margin:6px 0;padding-left:20px">'+steps+'</ul><span class="src" data-tlprog="'+esc(x.o)+'">'+esc(x.o)+' 타임라인 완료 체크는 이 기기에만 저장돼요</span> <button class="chip" onclick="downloadTimelineICS(\''+esc(x.o)+'\')">📅 이 타임라인 캘린더에 넣기</button> <button class="chip" onclick="goDetailGroup(\''+esc(x.o)+'\',\'면접·실기\')">→ '+esc(x.o)+' 면접 질문 보기</button> <button class="chip" onclick="goDetailGroup(\''+esc(x.o)+'\',\'서류·자기소개서\')">→ 자소서 문항 보기</button>'+ovNote+far+'</div>'}).join('');
+  return '<div class="small" style="font-size:16px;margin:10px 0"><b>'+esc(x.o)+'</b> ('+nx.half+' 회차 기준)'+ovWarn+(x.o==='신용보증기금'&&nx.half==='상반기'?'<br><span style="color:#888">주의: 2027년은 신입 연 1회·하반기 가능성(입찰 단서, 확정 아님) — 상반기 공채가 없을 수도 있어요.</span>':'')+' — 예상 접수 '+esc(sc.when)+alioHistLine(x.o)+'<br>전년 필기일 패턴 기준 다음 필기 약 '+fmt(exam)+' ±1주 (오늘부터 '+dday+'일)<br>공고가 뜨면 접수 마감 전 약 2주 자소서 구간을 먼저 확보하세요 (기출 단계와 겹칠 수 있어요).<ul style="margin:6px 0;padding-left:20px">'+steps+'</ul><span class="src" data-tlprog="'+esc(x.o)+'">'+esc(x.o)+' 타임라인 완료 체크는 이 기기에만 저장돼요</span> <button class="chip" data-icsbtn="'+esc(x.o)+'" onclick="downloadTimelineICS(\''+esc(x.o)+'\')">📅 이 타임라인 캘린더에 넣기'+(()=>{const _d=Object.keys(_tlm).filter(k=>k.startsWith(x.o+'|')).length;return _d?' (완료 '+_d+'단계 제외)':''})()+'</button> <button class="chip" onclick="goDetailGroup(\''+esc(x.o)+'\',\'면접·실기\')">→ '+esc(x.o)+' 면접 질문 보기</button> <button class="chip" onclick="goDetailGroup(\''+esc(x.o)+'\',\'서류·자기소개서\')">→ 자소서 문항 보기</button>'+ovNote+far+'</div>'}).join('');
  return '<div class="card"><h2>필기일에서 거꾸로 짠 준비 타임라인 (노릴 곳 기준)</h2>'+rows+'<p class="small"><span class="ev ev-b">근거 B</span> 접수·필기 시기는 전년 패턴 추정이라 실제 공고와 다를 수 있어요. 경쟁률 수치는 회차가 다를 수 있으니 진단 카드의 회차 표기를 같이 보세요. <span class="ev ev-c">근거 C</span> D-90·60·30·14 단계 나누기는 임의 가정이고, 공부량은 데이터가 없어 제시하지 않아요. 공고가 뜨면 실제 필기일로 다시 계산하세요.</p></div>'}
 function unknownHtml(fit){
  const fitNames=(fit||[]).map(x=>x.o);
@@ -809,7 +814,19 @@ function unknownHtml(fit){
  if(fitNames.includes('한국수출입은행'))items.push(['한국수출입은행 TOEIC S&W 기준등급','1차 면접 필수인데 기준등급이 공고에 없어, 등급을 알면 지금 응시해야 하는지 정할 수 있어요','다음 공고 원문 확인, 없으면 수출입은행 채용 문의']);
  items.push(['기관별 학점 반영 배점','학점이 서류 점수에서 차지하는 비중을 알면 확률 보정(지금은 ±10% 임의 가정)이 실제에 가까워져요','기관별 공고 원문의 서류 평가 항목 확인']);
  items.push(['미공개 기관 자격증 인정 상한','인정 목록·상한이 미공개라 반영 개수를 셀 수 없는 기관은 추천 순위가 바뀔 수 있어요','다음 공고 원문의 자격증 가점 표 확인']);
-  const _orgOf=t=>fitNames.find(o=>t.startsWith(o))||null; const _link=t=>{const o=_orgOf(t);if(!o)return '';const pin=(typeof ALIO_PIN!=='undefined')?ALIO_PIN[o]:null;const rec=(typeof ALIO!=='undefined'&&ALIO[o]&&ALIO[o].recent)?ALIO[o].recent[0]:null;const sn=(pin&&pin.sn)||(rec&&rec.sn);return sn?' <a class="chip" href="https://job.alio.go.kr/mobile2021/recruit/recruitView.do?idx='+sn+'" target="_blank" rel="noopener">잡알리오에서 확인 →</a>':' <span class="src">링크 데이터 없음</span>'};
+  const _orgOf=t=>fitNames.find(o=>t.startsWith(o))||null;
+  const _cands=o=>{const pin=(typeof ALIO_PIN!=='undefined')?ALIO_PIN[o]:null;const rec=(typeof ALIO!=='undefined'&&ALIO[o]&&ALIO[o].recent)?ALIO[o].recent:[];return [pin,...rec].filter(x=>x&&x.sn)};
+  const _halfOf=x=>{const m=String(x.begin||'').match(/^(\d{4})(\d{2})/);return m?{y:m[1],half:+m[2]<=6?'상반기':'하반기'}:null};
+  const _a=(sn,label)=>' <a class="chip" href="https://job.alio.go.kr/mobile2021/recruit/recruitView.do?idx='+sn+'" target="_blank" rel="noopener">'+esc(label)+' →</a>';
+  const _link=t=>{const o=_orgOf(t);
+   if(!o)return fitNames.map(n=>{const c=_cands(n).find(x=>/정규직 신입/.test(x.kind||''))||_cands(n)[0];if(!c)return ' <span class="src">'+esc(n)+' 링크 데이터 없음</span>';const hf=_halfOf(c);return _a(c.sn,n+' '+(hf?hf.y+' '+hf.half+' ':'')+'공고')}).join('');
+   const cs=_cands(o);if(!cs.length)return ' <span class="src">링크 데이터 없음</span>';
+   const want=(t.match(/상반기|하반기/)||[])[0];
+   if(want){const hit=cs.find(x=>{const hf=_halfOf(x);return hf&&hf.half===want&&/정규직 신입/.test(x.kind||'')});
+    if(hit)return _a(hit.sn,'잡알리오에서 확인');
+    const c=cs.find(x=>/정규직 신입/.test(x.kind||''))||cs[0];const hf=_halfOf(c);
+    return _a(c.sn,'잡알리오 '+o+' 최근 공고'+(hf?'('+hf.y+' '+hf.half+')':'')+' 보기 · '+want+' 공고 링크 데이터 없음')}
+   return _a(cs[0].sn,'잡알리오에서 확인')};
  return '<div class="card"><h2>확인하면 판단이 바뀌는 미확인 정보</h2><p class="small">노릴 곳 기관과 관련된 것부터 보여줘요.'+(fitNames.length?' 지금 노릴 곳: '+fitNames.map(esc).join('·')+'.':'')+'</p>'+items.map(i=>'<p class="small" style="font-size:16px"><b>'+esc(i[0])+'</b> — '+esc(i[1])+'. <span class="src">확인 방법: '+esc(i[2])+'</span> <span class="ev ev-c">근거 C · 미확인</span>'+_link(i[0])+'</p>').join('')+'<p class="small">확인한 내용은 <a href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">카페 질문게시판</a>에 공유하면 다른 준비생에게도 도움이 돼요.</p></div>'}
 
 // ===== 경험→자소서·면접 대응표 (fix38) =====
@@ -860,8 +877,8 @@ function expInner(){
  +'<label>이 경험이 보여주는 역량 (복수 선택)</label><div class="chips" id="expTagChips">'+EXP_TAGS.map(([t])=>'<button type="button" class="chip" data-exptag="'+esc(t)+'" onclick="this.classList.toggle(\'on\')">'+esc(t)+'</button>').join('')+'</div>'
  +'<label>메모 — 상황·내 역할·결과·배운 점 (선택)</label><textarea id="expMemo" rows="3" placeholder="숫자로 쓸 수 있는 결과가 있으면 같이 적어 두세요. 학교명·지역·가족 같은 블라인드 정보는 적지 마세요."></textarea>'
  +'<button class="btn" style="margin-top:12px" onclick="expAdd()">경험 추가하기</button>'
- +'<p class="small" style="margin-top:14px"><b>경험표 백업:</b> 휴대폰을 바꾸거나 브라우저 데이터를 지우면 경험표가 사라져요. 아래 버튼으로 복사해 메모장 등에 보관하세요. 공유 링크에는 계속 들어가지 않아요.</p>'
- +'<button class="chip" onclick="expBackup()">경험표 복사(백업)</button> <span class="src" id="expBackupMsg"></span>'
+ +'<p class="small" style="margin-top:14px"><b>경험표 백업:</b> 휴대폰을 바꾸거나 브라우저 데이터를 지우면 경험표·자소서 초안·타임라인 진도가 사라져요. 아래 버튼으로 복사해 메모장 등에 보관하세요. 공유 링크에는 계속 들어가지 않아요.</p>'
+ +'<button class="chip" onclick="expBackup()">경험표·초안·진도 복사(백업)</button> <span class="src" id="expBackupMsg"></span>'
  +'<label>백업한 경험표 붙여넣어 복원 (지금 목록 뒤에 합쳐요 · 덮어쓰지 않아요)</label><textarea id="expRestore" rows="3" placeholder="복사해 둔 경험표 텍스트를 붙여넣으세요"></textarea>'
  +'<button class="chip" onclick="expRestoreAdd()">붙여넣어 복원</button> <span class="src" id="expRestoreMsg"></span>'
  +'<p class="small"'+(_expNoWarn?' style="color:#888"':'')+'>'+(_expNoWarn?'':'⚠️ ')+'<b>블라인드 주의:</b> 공공기관 자소서·면접은 학교명, 출신 지역, 가족 직업 같은 정보를 쓰면 불이익이 있을 수 있어요. 경험 메모에도 그런 정보는 빼고 적으세요. <span class="ev ev-c">근거 C</span> 기관별 블라인드 기준은 공고 원문이 최종 기준이에요.</p>'
@@ -917,9 +934,9 @@ function warnIntern(d){return /인턴/.test((d.item||'')+(d.yearLabel||''))?' <s
 function isIntern(d){return /인턴/.test((d.item||'')+(d.yearLabel||''))}
 function oldBadge(d){const y=d.year||0;return y&&y<=2023?' <span class="badge b-warn">⚠️ '+(2026-y)+'년 전 데이터 — 방식 변경 가능</span>':''}
 function clipHtml(t,n){t=String(t);return t.length<=n?esc(t):esc(t.slice(0,n))+'… <details class="fold" style="margin:6px 0"><summary>전체 보기</summary><p class="small">'+esc(t)+'</p></details>'}
-function interviewHtml(fit){
+function interviewHtml(fit){window.__lastFit=fit;
  const orgs=(fit||[]).slice(0,3); if(!orgs.length)return '';
- let h='<div class="card"><h2>면접 준비 — 노릴 곳 '+orgs.length+'곳</h2>'
+ let h='<div class="card" id="interviewOut"><h2>면접 준비 — 노릴 곳 '+orgs.length+'곳</h2>'
  +'<p class="small">기관별 최신 면접 방식·질문 키워드 데이터예요. 항목마다 출처 유형(공고 원문/후기 건수/2차 정리)·대상 직렬·시점을 붙였어요. 후기 1건은 응시자 1명의 경험이라 회차마다 주제·시간이 바뀔 수 있고, 전 직렬 공통 후기는 IT 개별 프로그램(코딩테스트 등)과 다를 수 있어요. 준비 순서는 <span class="ev ev-c">근거 C</span> 임의 기준이에요.</p>';
  const perOrg=[];
  h+=orgs.map(x=>{
@@ -1022,7 +1039,7 @@ function writtenHtml(fit){
  return h+'</div>'}
 
 let _expNoWarn=false; function expHtml(fit){_expFit=fit||[];_expNoWarn=true;return '<div id="expCard">'+expInner()+'</div>'}
-function expRerender(){const el=document.getElementById('expCard');if(el)el.innerHTML=expInner();try{const s=document.querySelector('#bundle-essay summary .sub');if(s)s.textContent=bundleSub3(_expFit);const ec=document.getElementById('essayCard');if(ec&&_expFit.length)ec.outerHTML=essayOrderHtml(_expFit)}catch(e){}}
+function expRerender(){const el=document.getElementById('expCard');if(el)el.innerHTML=expInner();try{const iv=document.getElementById('interviewOut');if(iv&&window.__lastFit)iv.outerHTML=interviewHtml(window.__lastFit)}catch(e){}try{const s=document.querySelector('#bundle-essay summary .sub');if(s)s.textContent=bundleSub3(_expFit);const ec=document.getElementById('essayCard');if(ec&&_expFit.length)ec.outerHTML=essayOrderHtml(_expFit)}catch(e){}}
 function expAdd(){
  const title=(document.getElementById('expTitle')?.value||'').trim();
  const memo=(document.getElementById('expMemo')?.value||'').trim();
@@ -1031,8 +1048,8 @@ function expAdd(){
  if(!tags.length){alert('역량 태그를 하나 이상 골라 주세요.');return}
  const l=loadExp();l.push({title,memo,tags});saveExp(l);expRerender()}
 function expDel(i){const l=loadExp();l.splice(i,1);saveExp(l);expRerender()}
-async function expBackup(){const t=JSON.stringify(loadExp());const msg=document.getElementById('expBackupMsg');try{await navigator.clipboard.writeText(t);if(msg)msg.textContent='복사했어요 ('+loadExp().length+'개). 메모장 등에 보관하세요.'}catch(e){const ta=document.getElementById('expRestore');if(ta){ta.value=t;ta.select()}if(msg)msg.textContent='자동 복사가 안 돼 아래 칸에 넣었어요. 길게 눌러 복사하세요.'}}
-function expRestoreAdd(){const ta=document.getElementById('expRestore');const msg=document.getElementById('expRestoreMsg');try{const arr=JSON.parse(ta?.value||'[]');if(!Array.isArray(arr))throw new Error('형식');const ok=arr.filter(e=>e&&typeof e.title==='string'&&e.title.trim()).map(e=>({title:e.title,memo:typeof e.memo==='string'?e.memo:'',tags:Array.isArray(e.tags)?e.tags.filter(t=>EXP_TAGS.some(([x])=>x===t)):[]}));if(!ok.length)throw new Error('빈 목록');saveExp([...loadExp(),...ok]);expRerender()}catch(e){if(msg)msg.textContent='복원하지 못했어요. 복사해 둔 텍스트 전체를 그대로 붙여넣었는지 확인하세요.'}}
+async function expBackup(){const drafts={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('koalaDraft:'))drafts[k.slice(11)]=localStorage.getItem(k)}}catch(e){}const t=JSON.stringify({v:2,exp:loadExp(),drafts,tl:tlLoad()});const msg=document.getElementById('expBackupMsg');try{await navigator.clipboard.writeText(t);if(msg)msg.textContent='복사했어요 (경험 '+loadExp().length+'개 · 초안 '+Object.keys(drafts).length+'개 · 진도 '+Object.keys(tlLoad()).length+'단계). 메모장 등에 보관하세요.'}catch(e){const ta=document.getElementById('expRestore');if(ta){ta.value=t;ta.select()}if(msg)msg.textContent='자동 복사가 안 돼 아래 칸에 넣었어요. 길게 눌러 복사하세요.'}}
+function expRestoreAdd(){const ta=document.getElementById('expRestore');const msg=document.getElementById('expRestoreMsg');try{const raw=JSON.parse(ta?.value||'[]');const arr=Array.isArray(raw)?raw:(raw&&Array.isArray(raw.exp)?raw.exp:null);if(!arr)throw new Error('형식');const ok=arr.filter(e=>e&&typeof e.title==='string'&&e.title.trim()).map(e=>({title:e.title,memo:typeof e.memo==='string'?e.memo:'',tags:Array.isArray(e.tags)?e.tags.filter(t=>EXP_TAGS.some(([x])=>x===t)):[]}));let dn=0,tn=0;if(raw&&!Array.isArray(raw)){try{if(raw.drafts&&typeof raw.drafts==='object')Object.entries(raw.drafts).forEach(([o,v])=>{if(typeof v==='string'&&v&&!localStorage.getItem('koalaDraft:'+o)){localStorage.setItem('koalaDraft:'+o,v);dn++}});if(raw.tl&&typeof raw.tl==='object'){const m=tlLoad();Object.keys(raw.tl).forEach(k=>{if(!m[k]){m[k]=1;tn++}});localStorage.setItem('koalaTL',JSON.stringify(m))}}catch(e){}}if(!ok.length&&!dn&&!tn)throw new Error('빈 목록');saveExp([...loadExp(),...ok]);expRerender();if(msg)msg.textContent='복원했어요 (경험 '+ok.length+'개 합침'+(dn?' · 초안 '+dn+'개':'')+(tn?' · 진도 '+tn+'단계':'')+'). 기존 내용은 덮어쓰지 않았어요.'}catch(e){if(msg)msg.textContent='복원하지 못했어요. 복사해 둔 텍스트 전체를 그대로 붙여넣었는지 확인하세요.'}}
 
 // ===== 결과 화면 5묶음 접기·앵커·기준 기관 칩 (fix48) =====
 function orgChips(names,label){if(!names||!names.length)return '';return '<span class="org-chips"><span>'+esc(label||'기준')+'</span>'+names.map(n=>'<span>'+esc(n)+'</span>').join('')+'</span>'}
@@ -1122,7 +1139,7 @@ function analyze(goDoc=true){
  const _outside=(()=>{try{const fitSet=new Set(fit.map(x=>x.o));
   const cand=results.filter(x=>!fitSet.has(x.o)&&!x.r.ineligible&&!x.r.hankukCheck&&(x.r.pct==null||!x.tr.seats)&&!(DOC[x.o]?.toeicRequired&&toeic&&toeic<DOC[x.o].toeicRequired));
   cand.sort((a,b)=>{const ra=bundleRatio(a.o)?.v,rb=bundleRatio(b.o)?.v;if(ra!=null&&rb!=null)return ra-rb;return (rb!=null)-(ra!=null)});
-  const top2=cand.slice(0,2);if(!top2.length)return '';
+  const top2=cand.slice(0,2);window.__outsideOrgs=top2.map(x=>x.o);if(!top2.length)return '';
   const desc=x=>{const r=bundleRatio(x.o);const parts=[DOC[x.o]?.type==='none'?'서류전형 없음':'서류 확률 미공개'];
    if(r)parts.push('최종 '+Number(r.v).toFixed(1)+':1'+(r.track?' (직렬)':''));
    if(!x.tr.seats)parts.push('선발 인원 미공개');
@@ -1308,11 +1325,11 @@ function renderDetailInner(){
   const isExam=title==='필기 과목·형식';
   const itemHtml=x=>isNondisclosed(x)
   ?`<div class="detail">• <b>${esc(x.yearLabel||x.year||'')} ${esc(x.track||'')} · ${esc(x.item)}</b>${yearBadge(x)} — ${esc(x.content)}</div>`
-  :`<div class="detail"><b>${esc(x.yearLabel||x.year||'')} ${esc(x.track||'')} · ${esc(x.item)}</b>${yearBadge(x)}\n${esc(x.content)}${byteNote(x.content)}\n<span class="src">${sourceHtml(x)}${x.reviews?' · 후기 '+x.reviews+'건':''}</span> ${evBadge(x.source,x.reviews)}</div>`;
+  :`<div class="detail"><b>${esc(x.yearLabel||x.year||'')} ${esc(x.track||'')} · ${esc(x.item)}</b>${yearBadge(x)}\n${esc(x.content)}${byteNote(x.content)}${title==='면접·실기'&&/면접.*(질문|키워드|주제|토론|PT)/.test(x.item||'')?expMatchChip(x.content):''}\n<span class="src">${sourceHtml(x)}${x.reviews?' · 후기 '+x.reviews+'건':''}</span> ${evBadge(x.source,x.reviews)}</div>`;
   const examWarn=(()=>{if(!isExam)return '';const subj=g.filter(x=>/과목|배점|문항/.test(x.item||''));const yrs=subj.map(x=>x.year).filter(Boolean);if(!yrs.length)return '';const latestExamY=Math.max(...yrs);const latestNoticeY=d.latestYear||0;
    if(o==='신용보증기금'&&latestExamY<=2021)return '<p class="small" style="color:#b3261e"><b>최신 배점은 비교표 기준 NCS 25·전공 75 (2026 공고) · 아래는 '+latestExamY+'년 구조예요.</b></p>';
    if(latestNoticeY-latestExamY>=2){const newer=(d.details||[]).filter(x=>/필기/.test(x.item||'')&&x.year&&x.year>latestExamY);return '<p class="small" style="color:#b3261e"><b>최근 2년 필기 과목·배점 데이터 없음 (최신 '+latestExamY+'년'+(newer.length?' · '+Math.max(...newer.map(x=>x.year))+'은 배수·변경만':'')+') · 비교표·공고 원문 확인</b></p>'}return ''})();
-  h+=`<details${isExam&&!g.every(isNondisclosed)?' open':''}><summary>${title} (${g.length}건 · 최신순${isExam&&g.length>5?' · 최근 5건 먼저 표시':''})</summary>`+examWarn;
+  h+=`<details${isExam&&!g.every(isNondisclosed)?' open':''}><summary>${title} (${g.length}건 · 최신순${isExam&&g.length>5?' · 최근 5건 먼저 표시':''})</summary>`+examWarn+(title==='면접·실기'&&!loadExp().length?'<p class="small">경험표에 경험을 넣으면 여기서 질문별 대응이 보여요 → <button class="chip" onclick="show(\'doc\');setTimeout(()=>goBundle(\'bundle-essay\'),80)">서류 분석 3단계 경험 등록</button></p>':'');
   if(isExam&&g.length>5){
    h+=g.slice(0,5).map(itemHtml).join('<hr class="sep">');
    h+=`<div class="detail-rest hidden" data-count="${g.length-5}"><hr class="sep">`+g.slice(5).map(itemHtml).join('<hr class="sep">')+`</div>`;
@@ -1956,6 +1973,7 @@ function renderHome(){
  el.innerHTML=
  '<div class="card"><h2>🏠 공기업 준비, 여기서 한 번에</h2>'
  +'<p class="small"><b>내 조건:</b> '+esc(condTxt||'아직 입력 전이에요')+'</p>'
+ +(()=>{try{const m=JSON.parse(localStorage.getItem('koalaTL')||'{}');const by={};Object.keys(m).forEach(k=>{const o=k.split('|')[0];by[o]=(by[o]||0)+1});const orgs=Object.keys(by);if(!orgs.length)return '';return '<p class="small">📌 <b>준비 진도:</b> '+orgs.map(o=>esc(o)+' '+by[o]+'/5').join(' · ')+' <button class="chip" onclick="show(\'doc\');setTimeout(()=>goBundle(\'bundle-plan\'),80)">이어서 하기 →</button> <span class="src">(이 기기에만 저장)</span></p>'}catch(e){return ''}})()
  +'<button class="btn" style="padding:14px;font-size:17px" onclick="show(\'cond\')">✏️ 내 조건 입력·바꾸기 (직렬·토익·학점·자격증)</button>'
  +'<div class="home-grid">'
  +card('reco','⭐',cond?.track?'내 조건으로 갈 만한 기업':'갈 만한 기업 (조건 미입력 · 전체 기준 예시)',aoData().orgCount+'곳 중 추천','내 자격증 가점·직렬·접수 중·서류 부담·빵꾸 신호를 합쳐 순위와 근거를 보여줘요')
@@ -2452,4 +2470,4 @@ function renderAllOrgs(){
  more.style.display=orgs.length>shownOrgs.length?'':'none';
  if(orgs.length>shownOrgs.length)more.textContent='기관 카드 더 보기 ('+shownOrgs.length+'/'+orgs.length+'곳)'}
 </script>
-<script>const PAGE_VERSION='2026-12-24-fix379';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+<script>const PAGE_VERSION='2026-12-24-fix380';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
