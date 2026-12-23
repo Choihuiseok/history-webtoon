@@ -286,8 +286,8 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix154 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
-<script src="data.js?v=20261223fix154"></script><script src="alio.js?v=20261223fix154"></script>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix155 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<script src="data.js?v=20261223fix155"></script><script src="alio.js?v=20261223fix155"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
 const CERT_GROUPS=[
@@ -1551,7 +1551,8 @@ function nextExpectedLine(stale){
   return '<p class="small" style="font-size:16px">'+(stale?'예상으로는 ':'')+'다음 공고가 가장 먼저 나올 것으로 보이는 곳: '+names+' — 전년 패턴 예상이라 확정 아님 (근거 B)</p>';
  }catch(e){return ''}}
 function renderAlioNow(){const el=document.getElementById('alioNowOut');if(!el||typeof ALIO==='undefined')return;
- if(alioStale()){el.innerHTML='<div class="card" style="border:2px solid #1b3a6b"><h3>📌 공식 공고 (알리오)</h3><p class="small" style="font-size:16px">알리오 추출 기준일 '+ALIO_ASOF+'에서 2일이 지나, 지금 접수 중인 공고를 단정하지 않아요. 잡알리오에서 직접 확인하세요.</p>'+nextExpectedLine(true)+'</div>';return}
+ const _staleDays=(()=>{try{return Math.round((kstToday()-new Date(ALIO_ASOF+'T00:00:00'))/86400000)}catch(e){return 0}})();
+ const _staleWarn=alioStale()?'<p class="small" style="font-size:16px;color:#b3261e"><b>알리오 추출 기준일 '+ALIO_ASOF+' · '+_staleDays+'일 지남 — 마감·신규 공고는 알리오에서 직접 확인하세요.</b> 아래 목록은 종료일이 지나지 않은 공고만 남긴 거예요.</p>':'';
  const open=[];Object.entries(ALIO).forEach(([org,v])=>v.recent.forEach(x=>{if(alioOpen(x))open.push([org,x])}));
  open.sort((a,b)=>a[1].end<b[1].end?-1:1);
  const groups=['정규직 신입','정규직 신입+경력','채용형 인턴','체험형 인턴','정규직 경력','구분 미확인','그 외'].map(k=>[k,open.filter(([,x])=>x.kind===k)]).filter(([,l])=>l.length);
@@ -1733,4 +1734,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix154';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix155';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
