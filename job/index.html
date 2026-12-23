@@ -287,8 +287,8 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix160 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
-<script src="data.js?v=20261223fix160"></script><script src="alio.js?v=20261223fix160"></script>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix161 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<script src="data.js?v=20261223fix161"></script><script src="alio.js?v=20261223fix161"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
 const CERT_GROUPS=[
@@ -1150,7 +1150,7 @@ function renderDetailInner(){
  const salRows=[...d.salary].sort(byYearDesc);
  const titleRows=[...d.latestTitles].sort((a,b)=>(b.year-a.year)||String(b.period||'').localeCompare(String(a.period||'')));
  let h=`<h3>${o}</h3>`;
- try{const RELOC={'한국은행':'세종 이전 대상 · 시기·범위 협의 중 (2026-12-23 발표)','예금보험공사':'세종 이전 대상 (2026-12-23 발표 · 시기 미확정)','서민금융진흥원':'세종 이전 대상 (2026-12-23 발표 · 시기 미확정)','신용회복위원회':'세종 이전 대상 (2026-12-23 발표 · 시기 미확정)','한국투자공사':'전북 이전 대상 (2026-12-23 발표 · 시기 미확정)','우체국금융개발원':'경북 이전 대상 (2026-12-23 발표 · 시기 미확정)','한국산업은행':'서울 잔류 확정 (2026-12-23 발표)','한국수출입은행':'서울 잔류 확정 (2026-12-23 발표)','IBK기업은행':'서울 잔류 확정 (2026-12-23 발표)','금융감독원':'서울 잔류 확정 (2026-12-23 발표)'};if(RELOC[o])h+='<p class="small"><span class="badge b-warn">📍 '+RELOC[o]+'</span></p>'}catch(e){}
+ try{const RELOC={'한국은행':'세종 이전 대상 · 시기·범위 협의 중 (2026-12-23 발표)','예금보험공사':'세종 이전 대상 (2026-12-23 발표 · 시기 미확정)','서민금융진흥원':'세종 이전 대상 (2026-12-23 발표 · 시기 미확정)','신용회복위원회':'세종 이전 대상 (2026-12-23 발표 · 시기 미확정)','한국투자공사':'전북 이전 대상 (2026-12-23 발표 · 시기 미확정)','우체국금융개발원':'경북 이전 대상 (2026-12-23 발표 · 시기 미확정)','한국산업은행':'서울 잔류 확정 (2026-12-23 발표)','한국수출입은행':'서울 잔류 확정 (2026-12-23 발표)','IBK기업은행':'서울 잔류 확정 (2026-12-23 발표)','금융감독원':'서울 잔류 확정 (2026-12-23 발표)'};if(RELOC[o])h+='<p class="small"><span class="badge b-warn">📍 '+RELOC[o]+'</span></p>';else if(o==='신용보증기금'||o==='기술보증기금')h+='<p class="small"><span class="badge b-gray">📍 지방이전 발표 본문에 기관명 없음 · 부속 PDF 대조 전</span></p>'}catch(e){}
  try{const rev=(d.details||[]).reduce((a,x)=>a+(x.reviews||0),0);h+='<p class="small">준비 정보 수준: 세부내용 '+(d.details||[]).length+'건 · 후기 '+rev+'건'+(rev===0?' — 공고 구조만 있고 기출·면접 후기는 아직 없어요 (근거 A 구조 / 없음 기출)':'')+'</p>'}catch(e){}
  try{const toeicV=document.getElementById('toeic')?.value,gpaV=document.getElementById('gpa')?.value,hkV=document.getElementById('hankuk')?.value;
  const mc=matchedCerts(o);const es=latestDetail(o,'자소서 문항');const sc=schedOf(o);
@@ -1735,4 +1735,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix160';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix161';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
