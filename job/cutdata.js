@@ -265,6 +265,22 @@ const CUTDATA={
    source:"공취모 후기 복원(전형별 경쟁률)",sourceUrl:"https://cafe.naver.com/article/3088743",note:"서류 분류 미판정"},
   {org:"강원랜드",type:"competition",track:"",year:2025,round:"2025 채용",spec:"총 지원 1,979명 (경쟁률 수치 미전달)",sample:1979,
    source:"공취모 후기 복원(전형별 경쟁률)",sourceUrl:"https://cafe.naver.com/article/3084892",note:"서류 분류 미판정"},
+  {org:"서울올림픽기념국민체육진흥공단",track:"경영.회계.사무",year:2026,round:"신입 경영",cut:96,unit:"점",maxScore:null,sample:45,
+   source:"공취모 후기 복원(스탭 복원표)",sourceUrl:"https://cafe.naver.com/article/3159519",note:"서류합격 45명. 행정92·체육92·건축74·기계40·전기79·IT48·지역행정92·지역체육65·지역IT50·8급사무61"},
+  {org:"서울올림픽기념국민체육진흥공단",track:"전기.전자",year:2026,round:"신입 전기",cut:79,unit:"점",maxScore:null,sample:45,
+   source:"공취모 후기 복원(스탭 복원표)",sourceUrl:"https://cafe.naver.com/article/3159519",note:"IT48·기계40·건축74"},
+  {org:"케이워터기술",type:"spec",track:"전기.전자",year:2026,round:"신입 전기",spec:"합격 쌍기사·토익 650~740, 불합격 토익910·기사1",sample:60,
+   source:"공취모 후기 복원(댓글 복원)",sourceUrl:"https://cafe.naver.com/article/3158406",note:"서류합격 60명. 토목 합격 기사1~2·기계 기사1·환경 기사3. 점수컷 없음, 알리오 354곳 외"},
+  {org:"한국교통안전공단",type:"spec",track:"경영.회계.사무",year:2026,round:"상반기 행정",spec:"합격 토익 885~960·컴활·한국사, 불합격 토익 860~920",sample:135,
+   source:"공취모 후기 복원(댓글 복원)",sourceUrl:"https://cafe.naver.com/article/3133202",note:"서류합격 135명. 기계·전기 합격 기사+토익630~915·철도 기사2. 점수컷 없음"},
+  {org:"중소벤처기업진흥공단",track:"경영.회계.사무",year:2026,round:"정규직 일반행정",cut:39.2,unit:"점",maxScore:null,sample:56,
+   source:"공취모 후기 복원(댓글 복원)",sourceUrl:"https://cafe.naver.com/article/3125981",note:"서류합격 56명. 일반행정 합격 39.2~44.6·불합격 34.1~40.2, 투자 합격38.3, 법무 합격36.4·불합격35.4, 전산 합격37.5~39.4"},
+  {org:"공무원연금공단",track:"보건.의료",year:2026,round:"신규 보건",cut:33.67,unit:"점",maxScore:null,sample:1,
+   source:"공취모 후기 복원(댓글 복원)",sourceUrl:"https://cafe.naver.com/article/3124477",note:"서류합격 40명. 통계 커트33.00(댓글 1건씩). 보건 합격 산업기사·한국사2·컴활2, 통계 합격 기사"},
+  {org:"코레일네트웍스(주)",type:"spec",track:"경영.회계.사무",year:2026,round:"상반기 수시 일반직",spec:"합격 토익875·한국사1·컴활1",sample:121,
+   source:"공취모 후기 복원(댓글 복원)",sourceUrl:"https://cafe.naver.com/article/3142255",note:"서류합격 121명. 역무직 합격 가점1~4점·토익790~960, 불합격 가점4%·어학없음. 점수컷 없음"},
+  {org:"국립공원공단",track:"경영.회계.사무",year:2026,round:"행정",cut:58,unit:"점",maxScore:null,sample:123,
+   source:"공취모 후기 복원(댓글 복원)",sourceUrl:"https://cafe.naver.com/article/3132455",note:"2026 갱신. 서류합격 123명. 행정 불합격58, 레인저 합격53·기사4, 자원52, 공원기술 합격25~79"},
  ],
  checkedNoCut:[
   {org:"한국광해광업공단",note:"공취모 서류 글 없음, 미확인"},
@@ -279,6 +295,7 @@ const CUTDATA={
   {org:"한국연구재단",note:"서류 글 없음, 미확인"},
   {org:"한국보건산업진흥원",note:"서류 글 없음, 미확인"},
   {org:"한국소비자원",note:"서류 글 없음, 미확인"},
-  {org:"한국고용정보원",note:"서류 글 없음, 미확인"}
+  {org:"한국고용정보원",note:"서류 글 없음, 미확인"},
+  {org:"국가철도공단",note:"2026 서류합격 127명 글 있으나 스펙표 비어 숫자 없음, 미확인 (article/3124893)"}
  ]
 };
