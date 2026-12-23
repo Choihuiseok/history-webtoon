@@ -287,7 +287,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix192 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix193 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
 <script src="data.js?v=20261223fix169"></script><script src="alio.js?v=20261223fix169"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
@@ -1654,14 +1654,14 @@ function renderUpcoming(){
   for(const r of c.rows){const p=parseCertApply(r[1]);if(!p)continue;
    if(p.end&&p.start<=today&&today<=p.end&&p.end<=limit){if(!open||p.end<open.p.end)open={r,p}}
    else if(p.start>=today&&p.start<=limit){if(!next||p.start<next.p.start)next={r,p}}}
-  const pick=open||next;if(!pick)continue;const{r,p}=pick;
-  if(open)list.push({date:p.end,html:`<span class="nm">🎓 ${esc(c.cert)} ${esc(r[0])}</span><span class="badge b-confirmed">✅ 확정</span><span class="dday">접수 중 · 마감 D-${days(p.end)}</span><div class="when">${esc(r[1])}</div>`});
-  else list.push({date:p.start,html:`<span class="nm">🎓 ${esc(c.cert)} ${esc(r[0])}</span><span class="badge b-confirmed">✅ 확정</span><span class="dday soon">접수 시작 D-${days(p.start)}</span><div class="when">${esc(r[1])}</div>`});
+  const pick=open||next;if(!pick)continue;const{r,p}=pick;const owned=selCerts.has(c.cert)||(c.cert==='한국사능력검정'&&['1','2'].includes(document.getElementById('hankuk')?.value));const ownTag=owned?' (보유 · 해당 없음)':'';
+  if(open)list.push({date:p.end,owned,html:`<span class="nm">🎓 ${esc(c.cert)} ${esc(r[0])}${ownTag}</span><span class="badge b-confirmed">✅ 확정</span><span class="dday">접수 중 · 마감 D-${days(p.end)}</span><div class="when">${esc(r[1])}</div>`});
+  else list.push({date:p.start,owned,html:`<span class="nm">🎓 ${esc(c.cert)} ${esc(r[0])}${ownTag}</span><span class="badge b-confirmed">✅ 확정</span><span class="dday soon">접수 시작 D-${days(p.start)}</span><div class="when">${esc(r[1])}</div>`});
  }
- list.sort((a,b)=>a.date-b.date);
+ list.sort((a,b)=>((a.owned?1:0)-(b.owned?1:0))||a.date-b.date);
  const capped=list;
  const shown=capped.slice(0,12);
- el.innerHTML=`<div class="upcoming-box"><h3>⏰ 다가오는 접수 — 30일 이내 (${capped.length}건)</h3>`+
+ el.innerHTML=`<div class="upcoming-box"><h3>⏰ 다가오는 접수 — 30일 이내 (${capped.length}건)</h3>`+(!selCerts.has('ADP')&&!CERT_SCHEDULE.some(c=>c.cert==='ADP')?'<p class="small">ADP 일정 데이터 없음 (공식 일정 원문 확인 전이라 표시하지 않아요)</p>':'')+
   (shown.length?shown.map(x=>`<div class="sched-item">${x.html}</div>`).join('')+(capped.length>shown.length?`<p class="small">외 ${capped.length-shown.length}건은 아래 일정표에서 확인하세요.</p>`:'')
    :'<p class="small" style="margin:4px 0 0">30일 이내에 시작하거나 마감되는 접수가 없어요. 아래 일정표에서 다음 시기를 확인하세요.</p>')+
   `<p class="src" style="margin:8px 0 0">오늘(${fmt(today)}) 기준 · 채용 예상 일정은 월 단위 근사라 정확한 날짜가 아니에요. 자격증은 공식 시행계획 접수일 기준이고, 토익처럼 회차가 겹치면 접수 중인 가장 가까운 회차 1건만 보여줘요.</p></div>`}
@@ -1736,4 +1736,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix192';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix193';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
