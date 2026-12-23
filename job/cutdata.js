@@ -325,6 +325,8 @@ const CUTDATA={
    source:"공취모 후기 복원(댓글 8·합격 댓글 3건)",sourceUrl:"https://cafe.naver.com/article/2936690",note:"스펙 복원만 있음. 점수컷 표 없음"},
   {org:"중소기업중앙회",type:"spec",track:"경영.회계.사무",year:2024,round:"정규직5급 채용연계형 인턴 일반사무",spec:"합격 학점3.4·토익900초반",sample:1,
    source:"공취모 후기 복원(서류합격16명 표제, 댓글 4·합격 1건)",sourceUrl:"https://cafe.naver.com/article/2950200",note:"스펙 복원만 있음. 점수컷 표 없음, 표본 1건"},
+  {org:"우리은행",type:"spec",track:"경영.회계.사무",year:2025,round:"신입행원 지역인재",spec:"합격 오픽IH·토익830·금융공기업 계약직 및 인턴 경력",sample:1,
+   source:"공취모 후기 복원(댓글 2·합격 1건)",sourceUrl:"https://cafe.naver.com/article/2981444",note:"스펙 복원만 있음. 점수컷 표 없음, 표본 1건"},
  ],
  checkedNoCut:[
   {org:"한국광해광업공단",note:"공취모 서류 글 없음, 미확인"},
@@ -744,6 +746,9 @@ const CUTDATA={
   {org:"한국무역협회",note:"검색 결과 없음, 미확인"},
   {org:"대한상공회의소",note:"검색 결과 없음, 미확인"},
   {org:"한국경영자총협회",note:"검색 결과 없음, 미확인"},
-  {org:"전국경제인연합회",note:"검색 결과 없음, 미확인"}
+  {org:"전국경제인연합회",note:"검색 결과 없음, 미확인"},
+  {org:"KB국민은행",note:"검색 결과 없음, 미확인"},
+  {org:"신한은행",note:"2019~2020 글뿐, 서류 숫자 없음, 미확인"},
+  {org:"하나은행",note:"검색 결과 없음, 미확인"}
  ]
 };
