@@ -65,5 +65,16 @@ for(const [org,v] of Object.entries(DATA))(v.details||[]).forEach((d,i)=>{
 // 겹침 목록 2027 예상일 요일 검사 (fix198): 토·일만 허용
 const _ov=[...html.matchAll(/2027 예상 (\d+)\/(\d+) · 근거 C/g)].map(m=>new Date(2027,+m[1]-1,+m[2]).getDay());
 if(_ov.length!==10||_ov.some(d=>d!==0&&d!==6))evViol.push('겹침 예상일 요일 '+_ov.join(','));
+// 회귀 3종 (fix356, Claude 23:38 검토 10번): 공유 링크 탭 유지·일정 예상일·study 링크
+const regViol=[];
+if(!html.includes("sharedBanner')?.classList.remove('hidden');try{analyze(false)}"))regViol.push('공유 보기 새로고침 시 analyze(true)로 탭 고정 위험');
+try{w.eval("show('schedule')");const st=d.getElementById('schedOut').textContent;
+ for(const line of st.split(/(?=IBK기업은행|예금보험공사|신용보증기금|금융감독원)/))if(/필기일 2026년[^]*10\.17/.test(line)&&!line.includes('2027 예상 10/16'))regViol.push('일정 탭 10.17 예상일 누락');
+ if(!st.includes('2027 예상 10/16'))regViol.push('일정 탭 2027 예상 10/16 없음');}catch(e){regViol.push('일정 검사 오류 '+e.message)}
+const studyHtml=fs.readFileSync(path.join(repo,'study/index.html'),'utf8');
+const certIds=[...fs.readFileSync(path.join(repo,'study/data.js'),'utf8').matchAll(/"id":\s*"([a-z]+)"/g)].map(m=>m[1]);
+for(const m of html.matchAll(/\.\.\/study\/\?cert=([a-z]+)/g))if(!certIds.includes(m[1]))regViol.push('study cert 값 없음 '+m[1]);
+if(!fs.existsSync(path.join(repo,'study/index.html')))regViol.push('study/index.html 없음');
+console.log('회귀3종 위반',regViol.length,regViol.join(' | '));
 console.log('근거 표기 위반',evViol.length,evViol.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length?0:1);
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length?0:1);

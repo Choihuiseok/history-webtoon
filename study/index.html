@@ -56,13 +56,15 @@ a{color:var(--navy2)}
 <div class="certs" id="certs"></div>
 <p class="small" id="notice"></p>
 <p class="small" id="basis"></p>
-<p class="small">문항 검증 상태: ChatGPT 전수 검증 완료(2026-12-22). 500문항 중 130문항의 수정이 반영됐고, 확인된 잔여 오류는 0건입니다. 다만 모든 오류가 없다는 보증은 아니에요.</p>
+<p class="small"><b>2027 응시자 안내:</b> 2027년부터 정보처리기사 필기는 4과목 80문항·2시간으로 개편돼요. 아래 문항은 개편 전 5과목 체계로 만든 복습용이라, 세부 출제기준 원문은 큐넷 공지에서 확인하세요.</p>
+<p class="small">문항 검증 상태: AI 검토 1회(2026-12-22) · 130문항 수정 반영 · 사람 검토 미실시. 틀린 문항을 찾으면 문항 아래 [오류 제보]로 알려 주세요.</p>
 </section>
 
 <section class="card" id="home">
 <h2 id="homeTitle">정보처리기사 단원별 풀기</h2>
 <p class="small" id="progressText"></p>
 <div class="bar"><i id="progressBar" style="width:0%"></i></div>
+<button class="btn ghost" id="majorSortBtn">겹치는 단원 위로 보기</button>
 <div id="units"></div>
 <button class="btn gold" id="randomBtn">전체 랜덤 20문제</button>
 <button class="btn ghost" id="wrongBtn">오답노트 풀기</button>
@@ -108,6 +110,15 @@ function renderCerts(){
   $("notice").textContent = D.notice + ` 현재 정보처리기사 ${total}문항 / 목표 ${cert.target}문항.`;
   $("basis").textContent = D.basis;
 }
+let majorSort=false;
+const _qp=new URLSearchParams(location.search);
+const _majors=(_qp.get("majors")||"").split(",").filter(Boolean);
+const _orgs=(_qp.get("orgs")||"").split(",").filter(Boolean);
+function unitOverlap(unit,subject){
+  const map=[["데이터베이스","데이터"],["DB","데이터"],["자료구조","자료구조"],["알고리즘","알고리즘"],["프로그래밍","프로그래밍"],["정보보안","보안"],["보안","보안"],["SW","소프트웨어"],["소프트웨어","소프트웨어"],["전산학",""],["빅데이터","데이터"],["AI","인공지능"],["네트워크","네트워크"],["OS","운영체제"],["컴퓨터구조","컴퓨터"]];
+  const hits=_majors.filter(m=>map.some(([k,v])=>m.includes(k)&&(v===""||unit.includes(v)||subject.includes(v))));
+  return hits;
+}
 function renderHome(){
   $("quiz").classList.add("hidden"); $("done").classList.add("hidden"); $("home").classList.remove("hidden");
   const qs = allQ(), doneCount = qs.filter(q=>prog.done[q.id]).length;
@@ -115,10 +126,11 @@ function renderHome(){
   $("progressText").textContent = `전체 ${qs.length}문항 중 ${doneCount}문항 풀이 완료 · 오답노트 ${wrongCount}문항`;
   $("progressBar").style.width = (qs.length ? doneCount/qs.length*100 : 0) + "%";
   $("units").innerHTML = cert.subjects.map((s,si)=>{
-    const rows = s.units.map(u=>{
+    const unitsSorted = majorSort ? [...s.units].sort((a,b)=>unitOverlap(b,s.name).length-unitOverlap(a,s.name).length) : s.units;
+    const rows = unitsSorted.map(u=>{
       const uq = s.questions.filter(q=>q.unit===u);
       const d = uq.filter(q=>prog.done[q.id]).length;
-      return `<button class="unit" data-si="${si}" data-unit="${u}"><span><b>${u}</b><br><span class="small">${s.name}</span></span><span class="meta">${uq.length}문항 · ${d} 완료</span></button>`;
+      const ov=unitOverlap(u,s.name); return `<button class="unit" data-si="${si}" data-unit="${u}"><span><b>${u}</b>${ov.length?` <span class="small" style="background:#fff3cd;border:1px solid #c9a227;border-radius:999px;padding:2px 8px">${_orgs.length?_orgs.join("·")+" ":""}전공 범위: ${ov.join("·")}</span>`:""}<br><span class="small">${s.name}</span></span><span class="meta">${uq.length}문항 · ${d} 완료</span></button>`;
     }).join("");
     return `<h2 style="margin-top:18px">${si+1}과목 ${s.name} <span class="small">${s.questions.length}문항</span></h2>${rows}`;
   }).join("");
@@ -136,7 +148,7 @@ function start(list){
 }
 function show(){
   const q = queue[pos];
-  $("qmeta").textContent = `${q.subject} · ${q.unit} · 난이도 ${q.level} · ${pos+1} / ${queue.length}`;
+  $("qmeta").innerHTML = `${q.subject} · ${q.unit} · 난이도 ${q.level} · ${pos+1} / ${queue.length} · <a href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">[오류 제보: 문항 ${q.id}]</a>`;
   $("quizBar").style.width = (pos/queue.length*100)+"%";
   $("qtext").textContent = q.q;
   $("result").classList.add("hidden"); $("explain").classList.add("hidden"); $("nextBtn").classList.add("hidden");
@@ -187,10 +199,12 @@ function renderJobContext(){
   const parts=[];
   if(q.get("from")) parts.push("공기업 취업 사이트에서 연결됐어요.");
   if(track) parts.push(`내 직렬은 <b>${track}</b>이에요.`);
+  if(_orgs.length) parts.push(`노릴 곳 <b>${_orgs.join("·")}</b> 전공 범위(${_majors.join("·")})와 겹치는 단원에 배지를 붙였어요.`);
   if(certs.length) parts.push(`내 자격증: <b>${certs.join(", ")}</b>`);
   parts.push(has?"정보처리기사를 이미 갖고 있어요. 아래 문항은 전공 필기 복습용으로 쓰세요.":"정보처리기사는 아직 내 자격증에 없어요. 취득하면 가점 가능한 기업을 취업 사이트에서 바로 계산할 수 있어요.");
   $("jobContext").innerHTML=`<h2>🏛️ 취업 사이트와 연결</h2><p class="small" style="font-size:14.5px">${parts.join(" ")}</p><p class="small"><a href="../job/#allorgs"><b>정보처리기사로 가점 가능한 기업 보기 →</b></a> · <a href="../job/#input">내 조건·자격증 바꾸기</a> · <a href="../job/#schedule">자격증 시험 일정</a></p>`;
 }
+$("majorSortBtn").onclick=()=>{majorSort=!majorSort;$("majorSortBtn").textContent=majorSort?"기본 순서로 보기":"겹치는 단원 위로 보기";renderHome()};
 renderJobContext(); renderCerts(); renderHome();
 </script>
 </body>
