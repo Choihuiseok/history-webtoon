@@ -38,4 +38,17 @@ console.log('72 picks',JSON.stringify(counts72));
 console.log('24 picks',JSON.stringify(counts24));
 console.log((eq(counts72,BASE72)?'72 기준선 O':'72 기준선 X')+' · '+(eq(counts24,BASE24)?'24 기준선 O':'24 기준선 X')+' · 금지 문구 '+viol.length+' · 불일치 '+mismatch);
 if(viol.length)console.log('위반:',viol.slice(0,20).join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch?0:1);
+// 근거 표기 검사 (2026-12-23 Claude 검토): details 전수에서 등급 과장·과소 표기를 잡는다
+const DATA=JSON.parse(data.trim().replace(/^const DATA=/,'').replace(/;$/,''));
+const evGrade=(src,reviews)=>{const t=String(src||'').replace(/https?:\/\/\S+/g,' ');
+ if(/2차|보도/.test(t))return 'C'; if(/후기|복원/.test(t))return reviews>=1?'B':'C';
+ return /공고 원문|알리오|공시/.test(t)?'A':'C'};
+const evViol=[];
+for(const [org,v] of Object.entries(DATA))(v.details||[]).forEach((d,i)=>{
+ const g=evGrade(d.source,d.reviews),title=String(d.item||''),content=String(d.content||'');
+ if((title.includes('(공고 원문)')||content.includes('[공고 원문'))&&g!=='A')evViol.push(org+' details '+i+' '+title+' 등급 '+g);
+ const head=content.slice(0,200).replace(/\([^)]*근거 C[^)]*\)/g,'');
+ if(g==='A'&&/복원|후기|추정/.test(head))evViol.push(org+' details '+i+' '+title+' 등급 A인데 복원·후기·추정 혼합');
+});
+console.log('근거 표기 위반',evViol.length,evViol.join(' | '));
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length?0:1);
