@@ -1,4 +1,4 @@
-// 서류합격컷/합격점수 데이터 (fix228 구조)
+// 서류합격컷/합격점수 데이터 (fix229 구조)
 // 공취모·독금사·합격후기·기관 공시에서 수집한 값만 넣는다. 없는 숫자는 만들지 않는다.
 // entry: {org, track(NCS 또는 직렬명), year, round, cut, unit, maxScore, sample(표본 수),
 //         source(출처 라벨), sourceUrl, note}
@@ -15,5 +15,33 @@ const CUTDATA={
   {org:"한국전력공사",track:"경영.회계.사무",year:2026,round:"하반기 사무직 전국권",cut:115,unit:"점",maxScore:120,sample:1,
    source:"합격후기 복원(링커리어 정리 글 인용)",sourceUrl:"https://community.linkareer.com/employment_data/5239380",
    note:"외국어 환산 100점+한국사·국어·IT·외국어 구사 각 5점 구조에서 후기 작성자가 전한 약 115점 선. 개인 후기 기준"},
+  {org:"한국동서발전(주)",track:"경영.회계.사무",year:2027,round:"상반기 사무상경",cut:65,unit:"점",maxScore:null,sample:45,
+   source:"공취모 후기 복원(합격발표·커트라인, 댓글 45)",sourceUrl:"https://cafe.naver.com/article/3229672",note:"전형 단계는 글 기준 확인 필요"},
+  {org:"한국동서발전(주)",track:"기계",year:2027,round:"상반기 발전기계",cut:75.29,unit:"점",maxScore:null,sample:45,
+   source:"공취모 후기 복원(합격발표·커트라인, 댓글 45)",sourceUrl:"https://cafe.naver.com/article/3229672",note:"발전전기 미확인"},
+  {org:"한국서부발전(주)",track:"경영.회계.사무",year:2026,round:"하반기 사무",cut:76.64,unit:"점",maxScore:null,sample:1,
+   source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3212007",note:"표본 수 글 기준 미확정"},
+  {org:"한국서부발전(주)",track:"기계",year:2026,round:"하반기 기계",cut:76.87,unit:"점",maxScore:null,sample:1,
+   source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3212007",note:""},
+  {org:"한국서부발전(주)",track:"전기.전자",year:2026,round:"하반기 전기",cut:95.31,unit:"점",maxScore:null,sample:1,
+   source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3212007",note:""},
+  {org:"한국서부발전(주)",track:"화학",year:2026,round:"하반기 화학",cut:95.31,unit:"점",maxScore:null,sample:1,
+   source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3212007",note:""},
+  {org:"한국서부발전(주)",track:"건설",year:2026,round:"하반기 토목",cut:93.69,unit:"점",maxScore:null,sample:1,
+   source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3212007",note:""},
+  {org:"한국토지주택공사",type:"spec",track:"경영.회계.사무",year:2026,round:"하반기 일반행정",spec:"토익 875~980",sample:"복원",
+   source:"공취모 후기 복원(합격스펙)",sourceUrl:"https://cafe.naver.com/article/3197345",note:"점수컷 없음"},
+  {org:"한국토지주택공사",type:"spec",track:"건설",year:2026,round:"하반기 토목",spec:"토익 770~880·기사",sample:"복원",
+   source:"공취모 후기 복원(합격스펙)",sourceUrl:"https://cafe.naver.com/article/3197345",note:"조경 675~890 쌍기사, 건축 545~930 쌍기사"},
+  {org:"한국토지주택공사",type:"spec",track:"전기.전자",year:2026,round:"하반기 전기",spec:"토익 485~925·쌍기사",sample:"복원",
+   source:"공취모 후기 복원(합격스펙)",sourceUrl:"https://cafe.naver.com/article/3197345",note:"회계 800~870, 전산 합격 토익 975(1건)"},
+  {org:"국민건강보험공단",type:"spec",track:"",year:2026,round:"하반기 전직렬",spec:"스펙 복원 글 참조",sample:"복원",
+   source:"공취모 후기 복원(합격스펙)",sourceUrl:"https://cafe.naver.com/article/3197158",note:"점수컷 없음"},
+  {org:"국민연금공단",type:"spec",track:"",year:2026,round:"하반기",spec:"스펙 복원·서류합격 90명",sample:"복원",
+   source:"공취모 후기 복원(합격스펙)",sourceUrl:"https://cafe.naver.com/article/3202882",note:"점수컷 없음"},
+  {org:"한국가스공사",type:"spec",track:"",year:2026,round:"하반기",spec:"스펙 복원·서류합격 140명",sample:"복원",
+   source:"공취모 후기 복원(합격스펙)",sourceUrl:"https://cafe.naver.com/article/3190427",note:"점수컷 없음"},
+  {org:"한국농어촌공사",type:"competition",track:"",year:2026,round:"하반기 서류",spec:"5급 행정 2.0·토목 1.2·지질 1.0·기전 2.3·전산 9.2·환경 2.7 / 6급 행정 1.5·토목 1.0·기전 1.0 (총 지원 11,830명)",sample:11830,
+   source:"공취모 후기 복원(전형별 경쟁률)",sourceUrl:"https://cafe.naver.com/article/3233635",note:"농학 2024 합격 토익 820 수준(articles/2938434)"},
  ]
 };
