@@ -88,5 +88,32 @@ if(!html.includes('전체 직렬에서 찾기'))reg2.push('검색 0곳 전체 �
 if(!/aoSearch.*aoNcs|aoNcs.*aoSearch/s.test(html.slice(html.indexOf('조건에 맞는 기관이 없어요'),html.indexOf('조건에 맞는 기관이 없어요')+600)))reg2.push('기관 0곳 분기에 직렬 필터 버튼 없음');
 if(!html.includes("getBoundingClientRect().top>120"))reg2.push('공유 진입 요약 재스크롤 없음');
 console.log('회귀추가 위반',reg2.length,reg2.join(' | '));
+
+// 회귀 추가2 (fix362, Claude 01:38 검토 10번): 비IT 직렬·범위 밖 입력·한능검 미선택
+const reg3=[];
+try{for(const tr of ['금융·경영','법률'])for(const toeic of [700,800])for(const hk of ['none','1']){
+ d.getElementById('toeic').value=String(toeic);d.getElementById('gpa').value='3.8';d.getElementById('hankuk').value=hk;
+ w.eval("selTrack='"+tr+"'; selCerts=new Set(); analyze(true)");
+ const t=d.getElementById('docOut').textContent;
+ if(t.includes('IT 직렬 실제 경쟁'))reg3.push(tr+' 각주 IT 직렬 잔존');
+ if(!t.includes(tr+' 직렬 실제 경쟁'))reg3.push(tr+' 각주 직렬명 없음');
+}}
+catch(e){reg3.push('비IT 검사 오류 '+e.message)}
+try{for(const [tv,gv] of [['1200','3.8'],['-50','3.8'],['800','5.2']]){
+ d.getElementById('toeic').value=tv;d.getElementById('gpa').value=gv;d.getElementById('hankuk').value='1';
+ w.eval("selTrack='IT·전산·디지털'; selCerts=new Set(); analyze(true)");
+ if(!d.getElementById('inputErr').textContent.includes('사이로 입력'))reg3.push('범위 밖 '+tv+'/'+gv+' 오류 문구 없음');
+ if(d.getElementById('docOut').textContent.includes('학점 5.2')||d.getElementById('docOut').textContent.includes('토익 1200')||d.getElementById('docOut').textContent.includes('토익 -50'))reg3.push('범위 밖 '+tv+'/'+gv+' 조건 칩 생성됨');
+}}catch(e){reg3.push('범위 밖 검사 오류 '+e.message)}
+try{d.getElementById('toeic').value='800';d.getElementById('gpa').value='3.8';d.getElementById('hankuk').value='';
+ w.eval("selTrack='IT·전산·디지털'; selCerts=new Set(); analyze(true)");
+ const t=d.getElementById('docOut').textContent;
+ if(t.includes('취득 계획'))reg3.push('한능검 미선택인데 취득 계획 표시');
+ if(!t.includes('한능검 보유 여부 입력'))reg3.push('한능검 미선택 보유 여부 입력 안내 없음');
+ d.getElementById('hankuk').value='none';w.eval("analyze(true)");
+ if(!d.getElementById('docOut').textContent.includes('취득 계획'))reg3.push('한능검 없음인데 취득 계획 없음');
+}catch(e){reg3.push('한능검 검사 오류 '+e.message)}
+console.log('회귀추가2 위반',reg3.length,reg3.join(' | '));
+
 console.log('근거 표기 위반',evViol.length,evViol.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length?0:1);
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length?0:1);
