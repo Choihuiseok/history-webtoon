@@ -62,5 +62,8 @@ for(const [org,v] of Object.entries(DATA))(v.details||[]).forEach((d,i)=>{
  const head=content.slice(0,200).replace(/\([^)]*근거 C[^)]*\)/g,'');
  if(g==='A'&&/복원|후기|추정/.test(head))evViol.push(org+' details '+i+' '+title+' 등급 A인데 복원·후기·추정 혼합');
 });
+// 겹침 목록 2027 예상일 요일 검사 (fix198): 토·일만 허용
+const _ov=[...html.matchAll(/2027 예상 (\d+)\/(\d+) · 근거 C/g)].map(m=>new Date(2027,+m[1]-1,+m[2]).getDay());
+if(_ov.length!==10||_ov.some(d=>d!==0&&d!==6))evViol.push('겹침 예상일 요일 '+_ov.join(','));
 console.log('근거 표기 위반',evViol.length,evViol.join(' | '));
 process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length?0:1);
