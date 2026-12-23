@@ -303,6 +303,8 @@ const CUTDATA={
    source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/2942812",note:"점수컷 없음. 표본 1건이라 구간을 넓게 봐야 함"},
   {org:"한국산업단지공단",type:"spec",track:"",year:2026,round:"신입",spec:"합격 스펙 복원 (서류합격 20명)",sample:20,
    source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/2951203",note:"점수컷 없음"},
+  {org:"국토안전관리원",type:"spec",track:"",year:2026,round:"신입",spec:"합격 스펙 복원 (서류합격 26명)",sample:26,
+   source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/2945032",note:"점수컷 없음"},
  ],
  checkedNoCut:[
   {org:"한국광해광업공단",note:"공취모 서류 글 없음, 미확인"},
@@ -344,6 +346,11 @@ const CUTDATA={
   {org:"건설근로자공제회",note:"최근 서류 글 없음, 미확인"},
   {org:"한국산업기술진흥원",note:"서류 글 없음, 미확인"},
   {org:"한국산업기술시험원",note:"최근 서류 글 없음, 미확인"},
-  {org:"한국산업기술기획평가원",note:"검색 결과 없음, 미확인"}
+  {org:"한국산업기술기획평가원",note:"검색 결과 없음, 미확인"},
+  {org:"항공안전기술원",note:"검색 결과 없음, 미확인"},
+  {org:"한국항공우주연구원",note:"검색 결과 없음, 미확인"},
+  {org:"한국환경산업기술원",note:"서류 글 없음, 미확인"},
+  {org:"국립생태원",note:"서류 글 없음, 미확인"},
+  {org:"한국수목원정원관리원",note:"서류합격 19명 글 있으나 숫자 없음, 미확인 (article/3020696)"}
  ]
 };
