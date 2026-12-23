@@ -74,7 +74,7 @@ details[open]>summary{border-bottom:2px solid var(--gold);margin-bottom:10px}
 /* 일정표·꾸미기 (2026-12-20) */
 header{position:relative;overflow:hidden}
 header::after{content:"🐨";position:absolute;right:18px;top:14px;font-size:64px;opacity:.16;line-height:1}
-.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;position:relative;z-index:1}
+.hero-pills{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin-top:10px;position:relative;z-index:1;padding-bottom:4px}.hero-pills>*{flex:none;white-space:nowrap}
 .hero-pills span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:700}
 .hero-pills span b{color:var(--gold)}
 .hero-pills a{background:var(--gold);color:#171200;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:800;text-decoration:none}
@@ -166,7 +166,7 @@ details.bundle{scroll-margin-top:76px}
 .ics-check{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:var(--ink);margin:0;cursor:pointer}
 .ics-check input{width:20px;height:20px;flex:none;accent-color:var(--navy)}
 .btn.sticky-btn{position:sticky;bottom:12px;z-index:4}
-#tab-cond{padding-bottom:96px}@media(min-width:700px){.btn.sticky-btn{position:static}#tab-cond{padding-bottom:24px}}.ev-b{background:#fff4d6}.ev{font-size:11px;padding:2px 7px;border-radius:99px;background:#eef;white-space:nowrap}section,.card{scroll-margin-top:76px}.ev-a{background:#e6f4ea}.ev-c{background:#fdecea}.diag td,.diag th{padding:6px 8px;text-align:left}@media(max-width:600px){.diag,.diag tbody,.diag tr,.diag td{display:block;width:100%}.diag th{display:none}.diag tr{border-bottom:1px solid var(--line,#e3e3e3);padding:8px 0}.diag td{padding:2px 0;border:0}}.todo{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer}.todo input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:var(--navy)}main{padding-top:8px}
+#tab-cond{padding-bottom:96px}#tab-cond .card{padding-bottom:88px}@media(min-width:700px){.btn.sticky-btn{position:static}#tab-cond{padding-bottom:24px}}.ev-b{background:#fff4d6}.ev{font-size:11px;padding:2px 7px;border-radius:99px;background:#eef;white-space:nowrap}section,.card{scroll-margin-top:76px}.ev-a{background:#e6f4ea}.ev-c{background:#fdecea}.diag td,.diag th{padding:6px 8px;text-align:left}@media(max-width:600px){.diag,.diag tbody,.diag tr,.diag td{display:block;width:100%}.diag th{display:none}.diag tr{border-bottom:1px solid var(--line,#e3e3e3);padding:8px 0}.diag td{padding:2px 0;border:0}}.todo{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer}.todo input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:var(--navy)}main{padding-top:8px}
 #tab-allorgs .ao-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
 #tab-allorgs .ao-stat{border:1.5px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center;background:#f8faff}
 #tab-allorgs .ao-stat b{display:block;font-size:22px;line-height:1.2;color:var(--navy)}
@@ -566,8 +566,8 @@ function prob(org,toeic,gpa,hankuk,certState,hankukState){
   if(d.toeic&&toeic){if(toeic>=d.toeic){p*=1.15;f.push('토익 배점 구간 충족 +15%')}else{p*=0.85;f.push('토익 배점 구간 미달 −15%')}}
   if(gpa>=3.8){p*=1.1;f.push('학점 3.8 이상 +10% (기관 배점 데이터 없음 · 임의 가정)')}else if(gpa&&gpa<3.0){p*=0.9;f.push('학점 3.0 미만 −10% (기관 배점 데이터 없음 · 임의 가정)')}}
  const scope=tr&&/전 직렬 합산|^전체/.test(tr.track)?'전 직렬 합산':(/IT/.test(d.basis||'')&&!tr?'IT 계산값 · 근거 C':null);
- if(base!=null&&!(basis||'').includes('÷'))basis+=' · 모수 미기록(응시·합격 수 없음)';
- const _by=(basis||'').match(/(20\d\d)/);if(_by&&+_by[1]<=2025)basis+=' ('+(2026-+_by[1])+'년 전 값 · 최근 회차와 다를 수 있음)';
+ if(base!=null&&!(basis||'').includes('÷'))basis+=(basis||'').includes('응시·합격 수 기반')?' · 모수 미기록(응시·합격 수 화면 미표기)':' · 모수 미기록(응시·합격 수 없음)';
+ const _by=(basis||'').match(/(20\d\d)/);if(_by&&2026-+_by[1]>=2)basis+=' ('+(2026-+_by[1])+'년 전 값 · 최근 회차와 다를 수 있음)';
  if(/전 직렬 합산/.test(basis||'')&&!(basis||'').includes('직렬 분리 아님'))basis+=' (직렬 분리 아님)';
  return{pct:Math.min(99,Math.round(p*10)/10),base:base,corrected:f.some(x=>/[+−]\d+%/.test(x)),type:d.type,scope:scope,label:'보정 추정 서류합격 확률 (임의 가정)',basis:basis+trackNote+(f.length?' · 보정(임의 가정): '+f.join(', '):'')};
 }
@@ -1996,7 +1996,7 @@ function aoRecoScore(org,ncs,region){
  const gradeAdd=['passfail','none'].includes(cls)?2:sig[5]===0?2:sig[5]===1?1:0;score+=gradeAdd;
  reasons.push(cls==='none'?'서류전형 없음, 부담 최저 (+2)':cls==='passfail'?'서류 적부 판정·컷 없음, 부담 최저 (+2)':'서류 '+AO_GRADES[sig[5]]+(gradeAdd?' (+'+gradeAdd+')':'')+' · '+AO_CLASS_LABEL[cls]);
  if(bb){const add=Math.max(0,Math.min(3,bb[0]));score+=add;
-  reasons.push((ncs&&_tb?ncs+' 빵꾸 신호 ':'빵꾸 신호 ')+bb[0]+'점 (방향성 · 계산값 C)'+(ncs&&_tb&&org[14]?' · 기관 전체 '+org[14][0]+'점':'')+(add?' (+'+add+')':'')+' · 다음 공고 예상 '+bb[1]+'월 · 규모 '+(bb[2]>0?'증가':bb[2]<0?'감소':'유지')+' (참고·점수 없음)')}
+  reasons.push((ncs&&_tb?ncs+' 빵꾸 신호 ':'빵꾸 신호 ')+bb[0]+'점 ('+(add?'+'+add+' · ':'')+'범위 '+(()=>{let mn=99,mx=-99;ALLORGS.orgs.forEach(o=>{if(o[14]){mn=Math.min(mn,o[14][0]);mx=Math.max(mx,o[14][0])}(o[15]||[]).forEach(t=>{mn=Math.min(mn,t[1]);mx=Math.max(mx,t[1])})});return mn+'~'+mx})()+' · 방향성 · 계산값 C)'+(ncs&&_tb&&org[14]?' · 기관 전체 '+org[14][0]+'점':'')+' · 다음 공고 예상 '+bb[1]+'월 · 규모 '+(bb[2]>0?'증가':bb[2]<0?'감소':'유지')+' (참고·점수 없음)')}
  if(!ncs&&org[1]/6>=50){score+=1;reasons.push('연평균 공고 '+Math.round(org[1]/6)+'건 (+1)')}
  const _fk=aoFinKey(org[0]);if(_fk&&DOC[_fk]?.certNote)reasons.push('가점 단계: '+DOC[_fk].certNote);
  return {score,reasons,matches}}
@@ -2158,4 +2158,4 @@ function renderAllOrgs(){
  more.style.display=orgs.length>shownOrgs.length?'':'none';
  if(orgs.length>shownOrgs.length)more.textContent='기관 카드 더 보기 ('+shownOrgs.length+'/'+orgs.length+'곳)'}
 </script>
-<script>const PAGE_VERSION='2026-12-23-fix344';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+<script>const PAGE_VERSION='2026-12-23-fix345';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
