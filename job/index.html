@@ -287,7 +287,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix174 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix175 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
 <script src="data.js?v=20261223fix169"></script><script src="alio.js?v=20261223fix169"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
@@ -603,6 +603,7 @@ function picksOverlaps(fit){const byDate={};(fit||[]).forEach(x=>{(String(schedO
 function ovLabel(o){const [pm,pd]=o.dt.split('.').map(Number);const m=o.date.getMonth()+1,d=o.date.getDate();const moved=(m!==pm||d!==pd);const half=m<=6?'상반기':'하반기';
  return {half,short:m+'/'+d,full:m+'/'+d+(moved?' (전년 '+pm+'/'+pd+'이 '+o.date.getFullYear()+'년엔 일요일이라 토요일로 맞춘 추정 · 근거 C)':' (전년 같은 날짜 · 근거 B)')}} 
 function commonMajor(orgs){try{const sets=orgs.map(o=>(typeof WRITTEN!=='undefined'&&WRITTEN[o])?WRITTEN[o].major:null).filter(Boolean);if(sets.length<2)return[];const norm=k=>k.split('·');const first=sets[0].flatMap(norm);return [...new Set(first.filter(k=>sets.slice(1).every(m=>m.flatMap(norm).includes(k))))]}catch(e){return[]}}
+function shinboOv(orgs){return (orgs||[]).includes('신용보증기금')?' (신보 상반기 공채 불확실 · 입찰 단서)':''}
 function shinboCaveat(org,nx){if(org!=='신용보증기금'||!nx||nx.half!=='상반기')return '';let h2='10/16';try{const ds=(String(schedOf(org)?.exam||'').match(/\d{1,2}\.\d{1,2}/g)||[]).filter(d=>+d.split('.')[0]>6);if(ds.length){const t=nextDateOfMd(ds[0]);if(t)h2=(t.getMonth()+1)+'/'+t.getDate()}}catch(e){}return ' — 신용보증기금은 2027년 상반기 공채 자체가 불확실해요(입찰 단서, 확정 아님) · 하반기 회차(예상 '+h2+')도 함께 보세요'}
 function stageNow(org,nx){try{if(!nx)return null;const w=(typeof WRITTEN!=='undefined'&&WRITTEN[org])?WRITTEN[org]:null;const ncsFirst=w&&w.ncsWeight!=null&&w.majorWeight!=null&&w.ncsWeight>=w.majorWeight;const days=Math.round((nx.date-kstToday())/86400000);
  const labels=ncsFirst?[['NCS 영역별 유형 익히기 + 전공 개념 소량','NCS 영역별 유형 익히기'],['NCS 시간 재고 풀기 + 전공 기출 키워드','NCS 시간 재고 풀기'],['전공 주관식·기출 정리 + NCS 실전 모의','전공 주관식·기출 정리'],['실전 모의·약점 보완','실전 모의·약점 보완']]:[['전공 개념 1회독 + NCS 소량 병행','전공 개념 1회독'],['기출 키워드·유형 정리 (NCS 소량 병행)','기출 키워드·유형 정리'],['전공 서술형 답안 쓰기 연습 + NCS 실전 모의','전공 서술형 답안 연습'],['실전 모의·약점 보완','실전 모의·약점 보완']];
@@ -617,7 +618,7 @@ function examFirstAction(fit,fitTop,picks){
   const ovDate=nearOv?nearOv.date:null, exDate=nx?nx.date:null;
   if(ovDate&&(!exDate||ovDate<exDate)){
    const cm=commonMajor(nearOv.orgs);
-   return nearOv.orgs.join(' vs ')+' 필기 겹침 예상 '+(ovDate.getMonth()+1)+'/'+ovDate.getDate()+' — 공고가 뜨면 결정하고, 그 전까지 두 곳 공통인 '+(cm.length?'전공('+cm.join('·')+')':'과목')+'부터 시작하세요 (근거 B·전년 일정 / 근거 C). 아래 \'이번 주 할 일\' 1번과 같아요.'}
+   return nearOv.orgs.join(' vs ')+shinboOv(nearOv.orgs)+' 필기 겹침 예상 '+(ovDate.getMonth()+1)+'/'+ovDate.getDate()+' — 공고가 뜨면 결정하고, 그 전까지 두 곳 공통인 '+(cm.length?'전공('+cm.join('·')+')':'과목')+'부터 시작하세요 (근거 B·전년 일정 / 근거 C). 아래 \'이번 주 할 일\' 1번과 같아요.'}
   if(_eff){
    if(_eff.o==='한국조폐공사')return '<b>한국조폐공사</b>는 다음 공고가 2027년 가을 전후 예상(2028년도 채용분)이라 지금은 공통 전공만 가볍게 보세요. 아래 \'이번 주 할 일\' 1번과 같아요.';
    const w=(typeof WRITTEN!=='undefined'&&WRITTEN[_eff.o])?WRITTEN[_eff.o]:null;
@@ -690,7 +691,7 @@ function timelineHtml(fit){
    const state=t<now?'이미 지난 단계 — 지금부터 압축해서 따라잡기':(d===0?'':'오늘부터 '+left+'일 뒤까지');
    return '<li>'+fmt(t)+'까지 · '+label+(state?' ('+state+')':'')+'</li>'}).join('');
   const far=dday>150?'<br>필기까지 기간이 길어요. 첫 단계 전까지는 공통 과목(NCS·전공 개념)만 가볍게 유지하고, 자격증·어학 같은 다른 준비와 병행하세요 (근거 C).':'';
-  const ovs=picksOverlaps(orgs).filter(o=>o.orgs.includes(x.o));const sameOv=ovs.find(o=>o.date.getTime()===exam.getTime());const otherOv=ovs.find(o=>o!==sameOv);const ovWarn=sameOv?'<br><span style="color:#b3261e;font-weight:700">⚠ '+(sameOv.date.getMonth()+1)+'/'+sameOv.date.getDate()+' '+esc(sameOv.orgs.join('·'))+' 필기 겹칠 수 있음 (전년 일정 기준)</span>':'';const ovNote=otherOv?'<br><span class="src">'+(otherOv.date.getMonth()>=6?'하반기':'상반기')+' 회차('+(otherOv.date.getMonth()+1)+'/'+otherOv.date.getDate()+' 예상)는 '+josa(otherOv.orgs.filter(o=>o!==x.o).join('·'),'과','와')+' 필기 겹칠 수 있음 — 그 회차 공고 때 결정하세요 (전년 일정 기준).</span>':'';
+  const ovs=picksOverlaps(orgs).filter(o=>o.orgs.includes(x.o));const sameOv=ovs.find(o=>o.date.getTime()===exam.getTime());const otherOv=ovs.find(o=>o!==sameOv);const ovWarn=sameOv?'<br><span style="color:#b3261e;font-weight:700">⚠ '+(sameOv.date.getMonth()+1)+'/'+sameOv.date.getDate()+' '+esc(sameOv.orgs.join('·'))+' 필기 겹칠 수 있음 (전년 일정 기준)'+shinboOv(sameOv.orgs)+'</span>':'';const ovNote=otherOv?'<br><span class="src">'+(otherOv.date.getMonth()>=6?'하반기':'상반기')+' 회차('+(otherOv.date.getMonth()+1)+'/'+otherOv.date.getDate()+' 예상)는 '+josa(otherOv.orgs.filter(o=>o!==x.o).join('·'),'과','와')+' 필기 겹칠 수 있음'+shinboOv(otherOv.orgs)+' — 그 회차 공고 때 결정하세요 (전년 일정 기준).</span>':'';
   return '<div class="small" style="font-size:16px;margin:10px 0"><b>'+esc(x.o)+'</b> ('+nx.half+' 회차 기준)'+ovWarn+(x.o==='신용보증기금'&&nx.half==='상반기'?'<br><span style="color:#888">주의: 2027년은 신입 연 1회·하반기 가능성(입찰 단서, 확정 아님) — 상반기 공채가 없을 수도 있어요.</span>':'')+' — 예상 접수 '+esc(sc.when)+alioHistLine(x.o)+'<br>전년 필기일 패턴 기준 다음 필기 약 '+fmt(exam)+' ±1주 (오늘부터 '+dday+'일)<br>공고가 뜨면 접수 마감 전 약 2주 자소서 구간을 먼저 확보하세요 (기출 단계와 겹칠 수 있어요).<ul style="margin:6px 0;padding-left:20px">'+steps+'</ul>필기 다음 날부터 기업별 준비 탭의 면접 질문 데이터로 면접 준비를 연결하세요.'+ovNote+far+'</div>'}).join('');
  return '<div class="card"><h2>필기일에서 거꾸로 짠 준비 타임라인 (노릴 곳 기준)</h2>'+rows+'<p class="small"><span class="ev ev-b">근거 B</span> 접수·필기 시기는 전년 패턴 추정이라 실제 공고와 다를 수 있어요. 경쟁률 수치는 회차가 다를 수 있으니 진단 카드의 회차 표기를 같이 보세요. <span class="ev ev-c">근거 C</span> D-90·60·30·14 단계 나누기는 임의 가정이고, 공부량은 데이터가 없어 제시하지 않아요. 공고가 뜨면 실제 필기일로 다시 계산하세요.</p></div>'}
 function unknownHtml(fit){
@@ -1735,4 +1736,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix174';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix175';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
