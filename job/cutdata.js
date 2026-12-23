@@ -327,6 +327,8 @@ const CUTDATA={
    source:"공취모 후기 복원(서류합격16명 표제, 댓글 4·합격 1건)",sourceUrl:"https://cafe.naver.com/article/2950200",note:"스펙 복원만 있음. 점수컷 표 없음, 표본 1건"},
   {org:"우리은행",type:"spec",track:"경영.회계.사무",year:2025,round:"신입행원 지역인재",spec:"합격 오픽IH·토익830·금융공기업 계약직 및 인턴 경력",sample:1,
    source:"공취모 후기 복원(댓글 2·합격 1건)",sourceUrl:"https://cafe.naver.com/article/2981444",note:"스펙 복원만 있음. 점수컷 표 없음, 표본 1건"},
+  {org:"한국거래소",type:"spec",track:"정보통신",year:2024,round:"신입직원 정규직 IT",spec:"합격 학점3.5·정보처리기사·기업은행 인턴",sample:1,
+   source:"공취모 후기 복원(서류합격53명 표제, 댓글 4·합격 1건)",sourceUrl:"https://cafe.naver.com/article/2916514",note:"스펙 복원만 있음. 점수컷 표 없음, 표본 1건"},
  ],
  checkedNoCut:[
   {org:"한국광해광업공단",note:"공취모 서류 글 없음, 미확인"},
@@ -761,6 +763,9 @@ const CUTDATA={
   {org:"케이뱅크",note:"검색 결과 없음, 미확인"},
   {org:"카카오뱅크",note:"검색 결과 없음, 미확인"},
   {org:"토스뱅크",note:"검색 결과 없음, 미확인"},
-  {org:"한국증권금융",note:"검색 결과 없음, 미확인"}
+  {org:"한국증권금융",note:"검색 결과 없음, 미확인"},
+  {org:"한국예탁결제원",note:"검색 결과 없음, 미확인"},
+  {org:"금융결제원",note:"검색 결과 없음, 미확인"},
+  {org:"한국금융투자협회",note:"검색 결과 없음, 미확인"}
  ]
 };
