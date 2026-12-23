@@ -287,7 +287,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix194 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix195 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
 <script src="data.js?v=20261223fix169"></script><script src="alio.js?v=20261223fix169"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
@@ -489,7 +489,8 @@ function prob(org,toeic,gpa,hankuk,certState,hankukState){
  const tr=trackDocRate(org);
  let base=d.base,basis=d.basis,trackNote='';
  if(tr){base=tr.rate;basis=tr.year+(halfOf(tr)?' '+halfOf(tr):'')+' '+tr.track+' 서류 합격률 '+tr.rate+'% (응시·합격 수 기반 계산값 · 행별 출처 미기록 · 근거 C, '+(/전 직렬 합산|^전체/.test(tr.track)?'선택 직렬 분리 아님':'선택 직렬 실측')+')'}
- else if(base!=null&&!(/IT/.test(basis||'')&&isITTrack())){trackNote=' · 선택 직렬('+selTrack+') 실측이 없어 기존 기준(주로 IT·전 직렬 합산) 참고용'}
+ else if(base!=null&&/(ICT|IT|전산|디지털|인공지능|정보보안)/.test(basis||'')&&isITTrack()){trackNote=' · (선택 직렬 해당)'}
+ else if(base!=null){trackNote=' · 선택 직렬('+selTrack+') 실측이 없어 기존 기준(주로 IT·전 직렬 합산) 참고용'}
  if(base==null)return{pct:null,label:'미공개',basis:(d.basis?d.basis+' · ':'')+'선택 직렬('+selTrack+') 지원자·합격자 수 비공개로 계산 불가. '+d.note};
  let p=base,f=[];
  if(d.type==='score'){const mRows=matchedCertRows(org);const mDoc=mRows.filter(x=>!x.hankuk&&x.rows.some(r=>/서류/.test(r.적용단계||''))).length;const hankukDoc=mRows.some(x=>x.hankuk&&x.rows.some(r=>/서류/.test(r.적용단계||'')));const hankukOnly=mDoc===0&&hankukDoc;
@@ -1736,4 +1737,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix194';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix195';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
