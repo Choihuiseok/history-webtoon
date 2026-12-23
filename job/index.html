@@ -169,10 +169,10 @@ details.bundle{scroll-margin-top:76px}
 #tab-cond{padding-bottom:96px}@media(min-width:700px){.btn.sticky-btn{position:static}#tab-cond{padding-bottom:24px}}.ev-b{background:#fff4d6}.ev{font-size:11px;padding:2px 7px;border-radius:99px;background:#eef;white-space:nowrap}section,.card{scroll-margin-top:76px}.ev-a{background:#e6f4ea}.ev-c{background:#fdecea}.diag td,.diag th{padding:6px 8px;text-align:left}@media(max-width:600px){.diag,.diag tbody,.diag tr,.diag td{display:block;width:100%}.diag th{display:none}.diag tr{border-bottom:1px solid var(--line,#e3e3e3);padding:8px 0}.diag td{padding:2px 0;border:0}}.todo{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer}.todo input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:var(--navy)}main{padding-top:8px}
 </style></head><body>
 <header><h1>🐨 금융공기업 취업 <b>코알라</b></h1>
-<p>내 조건을 넣으면 금융공기업 21곳의 서류 합격 가능성과 필기·면접 준비법을 보여줘요. <span style="font-size:13.5px;opacity:.85">기관과 무관한 비공식 정리예요. 최종 확인은 공고 원문에서 해 주세요.</span></p><div class="hero-pills"><span>🏦 금융공기업 <b>21곳</b></span><span>📅 2027 채용일정표</span><span>🎓 자격증·토익 일정표 <b>7종</b></span><span class="prep-count">📚 준비 정보 집계 중</span><a href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">☕ 카페에서 같이 준비하기 →</a><a href="../study/">✏️ 자격증 학습 문제풀기 →</a></div></header>
+<p>내 조건을 넣으면 금융공기업 21곳의 서류 합격 가능성과 필기·면접 준비법을 보여줘요. <span style="font-size:13.5px;opacity:.85">기관과 무관한 비공식 정리예요. 최종 확인은 공고 원문에서 해 주세요.</span></p><div class="hero-pills"><span>🏦 금융공기업 <b>21곳</b></span><span>📅 2027 채용일정표</span><span>🎓 자격증·토익 일정표 <b>7종</b></span><span class="prep-count">📚 준비 정보 집계 중</span><a href="#allorgs" onclick="show('allorgs');return false">🏛️ 전 공공기관 <b>354곳</b> 공고 →</a><a href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">☕ 카페에서 같이 준비하기 →</a><a href="../study/">✏️ 자격증 학습 문제풀기 →</a></div></header>
 <div class="nav-wrap"><nav id="mainNav">
 <button data-tab="cond" class="on">내 조건</button><button data-tab="schedule">📅 일정</button><button data-tab="doc">서류 분석</button><button data-tab="rec">부담 적은 기업</button>
-<button data-tab="detail">기업별 준비</button><button data-tab="bbang">빵꾸 예측</button><button data-tab="study">스터디</button>
+<button data-tab="detail">기업별 준비</button><button data-tab="bbang">빵꾸 예측</button><button data-tab="allorgs">🏛️ 전 공공기관</button><button data-tab="study">스터디</button>
 </nav><span class="nav-more" id="navMore" aria-hidden="true">›</span></div>
 <main>
 <div id="sharedBanner" class="shared-banner hidden"><span id="sharedBannerText">🔗 공유받은 조건으로 보는 중이에요. 저장된 내 조건은 바뀌지 않았어요.</span><button class="chip" onclick="sharedBack()">내 조건으로 돌아가기</button><button class="chip shared-save" onclick="sharedSave()">이 조건 저장하기</button></div>
@@ -274,6 +274,21 @@ details.bundle{scroll-margin-top:76px}
 <h3>빵꾸 후보 — 요인별 신호</h3>
 <div id="bbangOut"></div></div></section>
 
+
+<section id="tab-allorgs" class="hidden"><div class="card"><h2>🏛️ 전 공공기관 채용공고</h2>
+<p class="small" id="allorgsMeta">알리오 공시 데이터를 불러오는 중이에요…</p>
+<p class="small">금융공기업 21곳 심층 분석(서류·필기·면접)은 기존 탭 그대로예요. 이 탭은 <b>전 공공기관 공고·일정 1차 확대</b>로, 기관별 공고 수·채용인원·최근 공고만 보여줘요. <b>경쟁률·서류 배점·필기 과목은 이 탭 데이터에 없어요 (데이터 없음/미확인)</b> — 공고 원문에서 확인하세요.</p>
+<label>기관명·공고 제목 검색</label><input id="aoSearch" type="search" placeholder="예: 한국전력, 병원, 정보통신" oninput="aoLimit=60;renderAllOrgs()">
+<div class="row"><div><label>지역</label><select id="aoRegion" onchange="aoLimit=60;renderAllOrgs()"><option value="">전체 지역</option></select></div>
+<div><label>고용형태</label><select id="aoHire" onchange="aoLimit=60;renderAllOrgs()"><option value="">전체 고용형태</option></select></div></div>
+<div class="row"><div><label>채용구분</label><select id="aoSe" onchange="aoLimit=60;renderAllOrgs()"><option value="">전체 채용구분</option></select></div>
+<div><label>보기</label><select id="aoView" onchange="aoLimit=60;renderAllOrgs()"><option value="open">접수 중 공고 먼저</option><option value="orgs">기관 카드만</option><option value="closing">마감 임박순 (7일 이내)</option></select></div></div>
+<div id="aoOpenOut" style="margin-top:16px"></div>
+<div id="aoOrgOut" style="margin-top:16px"></div>
+<button class="chip" id="aoMore" style="margin-top:12px;display:none" onclick="aoLimit+=60;renderAllOrgs()">기관 카드 더 보기</button>
+<p class="src" style="margin-top:14px">출처: 알리오(공공기관 경영정보 공개시스템) 채용정보 공시 · 데이터 기준일 <span id="aoAsof">2026-12-23</span> · 접수 중 여부는 기준일 공고 기간으로 계산해요. 기준일 뒤에 올라온 공고·마감 변경은 반영되지 않으니 지원 전 잡알리오 원문을 확인하세요.</p>
+</div></section>
+
 <section id="tab-study" class="hidden"><div class="card"><h2>면접스터디 모임 모집</h2>
 <p class="small">정적 사이트라 글은 이 기기에만 임시 저장돼요. 실제 모집은 카페에 글을 올리는 방식으로 연결해요.</p>
 <label>기업·직렬</label><input id="stOrg" placeholder="예: IBK기업은행 IT">
@@ -287,8 +302,8 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix226 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
-<script src="data.js?v=20261223fix226"></script><script src="alio.js?v=20261223fix226"></script>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix227 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<script src="data.js?v=20261223fix227"></script><script src="alio.js?v=20261223fix227"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
 const CERT_GROUPS=[
@@ -367,12 +382,12 @@ function renderUpcoming(){
   (shown.length?shown.map(x=>`<div class="sched-item">${x.html}</div>`).join('')+(capped.length>shown.length?`<p class="small">외 ${capped.length-shown.length}건은 아래 일정표에서 확인하세요.</p>`:'')
    :'<p class="small" style="margin:4px 0 0">30일 이내에 시작하거나 마감되는 접수가 없어요. 아래 일정표에서 다음 시기를 확인하세요.</p>')+
   `<p class="src" style="margin:8px 0 0">오늘(${fmt(today)}) 기준 · 채용 예상 일정은 월 단위 근사라 정확한 날짜가 아니에요. 자격증은 공식 시행계획 접수일 기준이고, 토익처럼 회차가 겹치면 접수 중인 가장 가까운 회차 1건만 보여줘요.</p></div>`}
-try{renderUpcoming();renderSchedule();renderCertSchedule()}catch(e){} if(tab==='detail')try{renderDetail()}catch(e){} if(tab==='bbang')try{renderBbang()}catch(e){}
+try{renderUpcoming();renderSchedule();renderCertSchedule()}catch(e){} if(tab==='detail')try{renderDetail()}catch(e){} if(tab==='bbang')try{renderBbang()}catch(e){} if(tab==='allorgs')try{renderAllOrgs()}catch(e){}
 if((tab==='rec'||tab==='doc')&&!document.getElementById(tab==='rec'?'recOut':'docOut').innerHTML.trim()){
  try{analyze(false)}catch(e){const el=document.getElementById(tab==='rec'?'recOut':'docOut');
   el.innerHTML='<div class="card"><h2>'+(tab==='rec'?'서류 부담 적은 기업':'서류 분석')+'</h2><p class="small">내용을 불러오지 못했어요. 새로고침하거나 내 조건 탭에서 분석하기를 눌러 주세요.</p><button class="btn" onclick="show(\'cond\')">내 조건 입력하러 가기</button></div>'}}
 document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
-['cond','schedule','doc','rec','detail','bbang','study'].forEach(t=>document.getElementById('tab-'+t).classList.toggle('hidden',t!==tab));window.scrollTo(0,0)}
+['cond','schedule','doc','rec','detail','bbang','allorgs','study'].forEach(t=>document.getElementById('tab-'+t).classList.toggle('hidden',t!==tab));window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
 const esc=s=>String(s??'').replace(/(\d+\.\d+):1/g,(m,v)=>Number(v).toFixed(1)+':1').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // 서류 유형·실측 합격률 (finance-5yr 종합_비교표 기준)
@@ -1045,7 +1060,7 @@ function analyze(goDoc=true){
 function updateDetailHash(){const o=document.getElementById('orgSel').value;if(o&&DATA[o])try{history.replaceState(null,'','#detail/'+encodeURIComponent(o))}catch(e){}}
 function goDetail(o){document.getElementById('orgSel').value=o;document.getElementById('detailTrack').value=selTrack;renderDetail();show('detail');try{history.pushState(null,'','#detail/'+encodeURIComponent(o))}catch(e){}} // 뒤로 가기로 이전 화면 복귀
 function openDetailFromHash(){const m=String(location.hash||'').match(/^#detail\/(.+)$/);if(!m)return false;let o;try{o=decodeURIComponent(m[1])}catch(e){return false}if(!DATA[o])return false;document.getElementById('orgSel').value=o;renderDetail();show('detail');return true}
-function openTabFromHash(){const m=String(location.hash||'').match(/^#(schedule|doc|rec|detail|bbang|study|input)$/);if(m&&m[1]==='input'){show('cond');return true}if(!m)return false;show(m[1]);return true} // 구 docpass/·calendar/ 페이지가 ../job/#doc·#schedule로 연결됨
+function openTabFromHash(){const m=String(location.hash||'').match(/^#(schedule|doc|rec|detail|bbang|allorgs|study|input)$/);if(m&&m[1]==='input'){show('cond');return true}if(!m)return false;show(m[1]);return true} // 구 docpass/·calendar/ 페이지가 ../job/#doc·#schedule로 연결됨
 window.addEventListener('hashchange',()=>{if(!openCondFromHash()&&!openTabFromHash())openDetailFromHash()});
 window.addEventListener('popstate',()=>{if(openDetailFromHash()||openTabFromHash())return;if(/^#(cond|input)$/.test(location.hash))show('cond')});
 // 기업별 준비
@@ -1756,4 +1771,63 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix226';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script>
+<script>
+// ===== 전 공공기관 탭 (fix227) — allorgs.js는 탭을 열 때만 불러온다 =====
+let aoLimit=60, aoLoaded=false, aoLoading=false;
+function aoDate(d){return d&&d.length===8?(+d.slice(4,6))+'/'+(+d.slice(6,8)):d}
+function aoDday(end){const t=kstToday();const e=new Date(+end.slice(0,4),+end.slice(4,6)-1,+end.slice(6,8));return Math.round((e-t)/86400000)}
+function aoPostingLine(org,x,showOrg){
+ const d=aoDday(x[3]);const badge=d<0?'<span class="badge b-gray">마감</span>':d===0?'<span class="badge" style="background:#fdecea;color:#b3261e">오늘 마감</span>':d<=7?'<span class="badge" style="background:#fff4d6;color:#8a6d00">마감 D-'+d+'</span>':'<span class="badge b-confirmed">접수 중 · D-'+d+'</span>';
+ return '<p class="small" style="font-size:15.5px;margin:8px 0">'+badge+' '+(showOrg?'<b>'+esc(org)+'</b> ':'')+esc(x[1])+(x[4]?' · '+x[4].toLocaleString()+'명':' · 인원 미표기')
+  +'<br><span class="src">공고 기간 '+aoDate(x[2])+' ~ '+aoDate(x[3])+(x[5]?' · '+esc(x[5]):'')+(x[6]?' · '+esc(x[6]):'')+(x[7]?' · '+esc(x[7]):'')+(x[8]?' · '+esc(x[8]):'')+' · 알리오 공시</span> <span class="ev ev-a">근거 A</span> <a href="https://job.alio.go.kr/mobile2021/recruit/recruitView.do?idx='+x[0]+'" target="_blank" rel="noopener">잡알리오 공고 보기</a></p>'}
+function aoFillFilters(){
+ const fill=(id,vals)=>{const el=document.getElementById(id);if(!el||el.options.length>1)return;vals.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;el.appendChild(o)})};
+ fill('aoRegion',ALLORGS.regions);fill('aoHire',ALLORGS.hireTypes);fill('aoSe',ALLORGS.seTypes);
+ document.getElementById('aoAsof').textContent=ALLORGS.asof;
+ const y=ALLORGS.years;
+ document.getElementById('allorgsMeta').innerHTML='<b>'+ALLORGS.orgCount+'개 기관 · 공고 '+ALLORGS.total.toLocaleString()+'건</b> (2021년 '+y['2021'].toLocaleString()+' · 2022년 '+y['2022'].toLocaleString()+' · 2023년 '+y['2023'].toLocaleString()+' · 2024년 '+y['2024'].toLocaleString()+' · 2025년 '+y['2025'].toLocaleString()+' · 2026년 '+y['2026'].toLocaleString()+'건, 중복 제거) · 기준일('+ALLORGS.asof+') 접수 중 <b>'+ALLORGS.open.length+'건</b> <span class="ev ev-a">근거 A · 알리오 공시</span>'}
+function renderAllOrgs(){
+ const meta=document.getElementById('allorgsMeta');if(!meta)return;
+ if(typeof ALLORGS==='undefined'){
+  if(aoLoading)return;aoLoading=true;
+  const sc=document.createElement('script');sc.src='allorgs.js?v=20261223fix227';
+  sc.onload=()=>{aoLoading=false;aoLoaded=true;try{aoFillFilters()}catch(e){}renderAllOrgs()};
+  sc.onerror=()=>{aoLoading=false;meta.textContent='전 공공기관 데이터를 불러오지 못했어요. 새로고침해 주세요.'};
+  document.head.appendChild(sc);return}
+ if(!aoLoaded){aoLoaded=true;try{aoFillFilters()}catch(e){}}
+ const q=(document.getElementById('aoSearch').value||'').trim();
+ const region=document.getElementById('aoRegion').value, hire=document.getElementById('aoHire').value,
+       se=document.getElementById('aoSe').value, view=document.getElementById('aoView').value;
+ const matchPosting=(org,x)=>(!q||org.includes(q)||x[1].includes(q)||(x[8]||'').includes(q))
+   &&(!region||(x[5]||'').split(',').includes(region))
+   &&(!hire||(x[6]||'').split(',').includes(hire))
+   &&(!se||(x[7]||'').split(',').includes(se));
+ // 접수 중 목록 (기준일 기준, 오늘 날짜로 마감 재계산해 지난 건 제외)
+ let open=ALLORGS.open.filter(x=>aoDday(x[4])>=0&&matchPosting(x[0],x.slice(1)));
+ if(view==='closing')open=open.filter(x=>aoDday(x[4])<=7);
+ open.sort((a,b)=>a[4]<b[4]?-1:a[4]>b[4]?1:0);
+ const openEl=document.getElementById('aoOpenOut');
+ if(view==='orgs'){openEl.innerHTML=''}
+ else{
+  const shown=open.slice(0,50);
+  openEl.innerHTML='<h3>'+(view==='closing'?'⏰ 마감 임박 공고 (7일 이내)':'📢 접수 중 공고')+' — '+open.length.toLocaleString()+'건'+(open.length>shown.length?' (마감 빠른 순 '+shown.length+'건 표시)':'')+'</h3>'
+   +(shown.length?shown.map(x=>aoPostingLine(x[0],x.slice(1),true)).join(''):'<p class="small">조건에 맞는 접수 중 공고가 없어요. 검색어·필터를 바꿔 보세요.</p>')}
+ // 기관 카드
+ const orgs=ALLORGS.orgs.filter(o=>(!q||o[0].includes(q)||o[9].some(x=>x[1].includes(q))||o[5].some(n=>n.includes(q)))
+   &&(!region||o[10].includes(region))&&(!hire||o[6].includes(hire))&&(!se||o[7].includes(se)));
+ const shownOrgs=orgs.slice(0,aoLimit);
+ document.getElementById('aoOrgOut').innerHTML='<h3>기관 카드 — '+orgs.length.toLocaleString()+'곳'+(orgs.length>shownOrgs.length?' ('+shownOrgs.length+'곳 표시)':'')+'</h3>'
+  +(shownOrgs.length?shownOrgs.map(o=>'<div class="org"><b>'+esc(o[0])+'</b>'
+    +(o[8]?'<span class="badge b-confirmed">접수 중 '+o[8]+'건</span>':'')
+    +'<p class="small" style="margin:6px 0">2021~2026 공고 '+o[1].toLocaleString()+'건 · 채용인원 합계 '+o[2].toLocaleString()+'명 (공고 표기 인원 합산 · 실제 선발 인원과 다를 수 있어요)<br>'
+    +'연도별 공고: '+o[3].map((c,i)=>(2021+i)+'년 '+c).join(' · ')+'<br>'
+    +'주요 지역: '+(o[4].join(', ')||'데이터 없음')+' · 주요 NCS 직무: '+(o[5].join(', ')||'데이터 없음')+'<br>'
+    +'<span class="src">경쟁률·서류 배점·필기 과목: 데이터 없음/미확인 (이 탭 미수집)</span></p>'
+    +'<p class="small" style="margin:4px 0"><b>최근 공고</b></p>'+o[9].map(x=>aoPostingLine(o[0],x,false)).join('')+'</div>').join('')
+   :'<p class="small">조건에 맞는 기관이 없어요.</p>');
+ const more=document.getElementById('aoMore');
+ more.style.display=orgs.length>shownOrgs.length?'':'none';
+ if(orgs.length>shownOrgs.length)more.textContent='기관 카드 더 보기 ('+shownOrgs.length+'/'+orgs.length+'곳)'}
+</script>
+<script>const PAGE_VERSION='2026-12-23-fix227';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
