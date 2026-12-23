@@ -287,7 +287,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix171 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix172 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
 <script src="data.js?v=20261223fix169"></script><script src="alio.js?v=20261223fix169"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
@@ -953,7 +953,7 @@ function analyze(goDoc=true){
  const high=[...results].filter(x=>!x.r.ineligible&&(x.r.pct!=null||DOC[x.o]?.type==='none')).sort((a,b)=>burden(a)-burden(b)||((b.r.pct??0)-(a.r.pct??0))).slice(0,5);
  const fitParts=x=>{const r=bundleRatio(x.o);const eff=effCertCount(x.o,x.m.length);
   const _cn=DOC[x.o]?.certNote||'';const _stage=/서류/.test(_cn)&&!/필기에서만|필기·면접/.test(_cn)?'서류 반영':/필기/.test(_cn)?'필기 가점':/면접/.test(_cn)?'면접·기타':'단계 미확인';
-  return [['자격증 '+eff+'개 · '+_stage,eff*30,'실제 이득: '+(_cn||'실제 가점 크기 미확인')+(_stage!=='서류 반영'&&eff>0?' — 점수는 서류 반영과 같은 30점으로 계산 중 (근거 C)':'')],
+  return [['자격증 '+eff+'개 · '+_stage,eff*30,'실제 이득: '+(_cn||'실제 가점 크기 미확인')+(_stage!=='서류 반영'&&eff>0?' — '+_stage+' · 서류 통과와 무관 · 점수 보정 근거 C (점수는 서류 반영과 같은 30점으로 계산 중)':'')],
    ['선택 직렬 채용 확인',x.tr.found?25:0,x.tr.found?(x.tr.names[0]||''):'직렬 데이터 없음'],
    ['선발 인원 '+(x.tr.seats||0)+'명',Math.min(x.tr.seats,50)*0.4,'최근 공고 직렬 합산'],
    ['서류 확률 '+(x.r.pct!=null?'약 '+x.r.pct+'%':'미공개'),x.r.pct!=null?Math.min(x.r.pct,60)*0.5:0,''],
@@ -1735,4 +1735,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix171';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix172';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
