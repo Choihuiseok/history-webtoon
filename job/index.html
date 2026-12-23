@@ -286,8 +286,8 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix151 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
-<script src="data.js?v=20261223fix151"></script><script src="alio.js?v=20261223fix151"></script>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix152 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<script src="data.js?v=20261223fix152"></script><script src="alio.js?v=20261223fix152"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
 const CERT_GROUPS=[
@@ -572,7 +572,7 @@ function diagnosisHtml(toeic,gpa,hankuk,hankukState,fit,opic,picks){
  const certOrgs2=Object.keys(DOC).filter(o=>docMatchedCount(o)>0);if(certOrgs2.length)strong.push(['자격증 반영 기관 '+certOrgs2.length+'곳(자격증이 서류 점수에 들어가는 곳)','A']);
  if(!toeic)weak.push(['토익 미입력이라 영어 기준 기관 판정 불가','A']);else if(toeic<800)weak.push(['토익 '+toeic+'는 한국거래소'+((picks||[]).some(p=>p.o==='한국거래소')?'':'(노릴 곳 아님)')+' 800 구간 미달 (배점 구간으로 보임 · 공고 원문 재확인 전)','C']);else if(toeic<900)weak.push(['토익 '+toeic+'는 한국거래소'+((picks||[]).some(p=>p.o==='한국거래소')?'':'(노릴 곳 아님)')+' 900 구간 미달 (배점 구간으로 보임 · 공고 원문 재확인 전)','C']);
  if(opic&&opic!=='none')weak.push(['말하기 성적이 오픽뿐 — 거래소 우대는 토익스피킹 기준이라 인정 미확인, 수출입은행은 TOEIC S&W 필수','C']);
- try{if(isITTrack()&&!selCerts.has('정보보안기사'))weak.push(['정보보안 계열 자격증 없음 — 다음 자격증 이득 1순위와 연결해 보세요','A'])}catch(e){}
+ try{if(isITTrack()){const _wg=nextCertGains(picks||[]).filter(x=>!PRO_CERTS.has(x.c));if(_wg.length)weak.push(['다음 자격증 1순위 '+_wg[0].c+' 미보유 — 요약 3번 참고','A'])}}catch(e){}
  if(hankukState!=='grade')weak.push(['한능검 없음/미입력 — 캠코 지원자격부터 확인','A']);
  if(!gpa)weak.push(['학점 미입력 — 입력하면 보정 추정에 반영돼요','C']);
  if(picks&&picks.length){const hot=picks.filter(x=>{const r=bundleRatio(x.o);return r&&r.v>=80});if(hot.length)risk.push(['노릴 곳 중 '+hot.map(x=>{const r=bundleRatio(x.o);return x.o+' '+r.v+':1'+(r.track?' (직렬)':ratioSrc(x.o,r.y).scope?' ※(집계 범위 다름)':'')}).join('·')+'는 최종 경쟁 80:1 이상으로 치열 — 서류 통과만 보고 안정으로 착각 금지','B'])}
@@ -1733,4 +1733,4 @@ let tblRaf=0;
 new MutationObserver(()=>{if(tblRaf)return;tblRaf=requestAnimationFrame(()=>{tblRaf=0;markScrollableTables()})}).observe(document.body,{childList:true,subtree:true});
 markScrollableTables();
 
-</script><script>const PAGE_VERSION='2026-12-23-fix151';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>const PAGE_VERSION='2026-12-23-fix152';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
