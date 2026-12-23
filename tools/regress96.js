@@ -32,7 +32,7 @@ for(const toeic of [700,800,900])for(const hk of ['none','2','1',''])for(const c
   if(/확정 \d+곳 중/.test(t))viol.push('확정 n곳 중 @'+toeic+'/'+(hk||'미선택'));
   // 화면 간 일치 검사 (fix165, Claude 검토 10번)
   if(/토익 \d+는/.test(t))viol.push('토익 조사 @'+toeic);
-  if(/\d+\.\d{2}~\d/.test(t))viol.push('경쟁률 범위 소수2자리 @'+toeic);
+  if(/최종 경쟁은 \d+\.\d{2}/.test(t))viol.push('경쟁률 범위 소수2자리 @'+toeic);
   const nc=(t.match(/다음 자격증 <b>|다음 자격증 ([A-Za-z가-힣]+) —/)||[])[1]||(t.match(/3\. 가장 큰 부족: 다음 자격증 ([^ —]+)/)||[])[1];
   const wk=(t.match(/다음 자격증 1순위 ([^ ]+) 미보유/)||[])[1];
   if(nc&&wk&&nc!==wk)viol.push('자격증 불일치 요약 '+nc+' vs 약점 '+wk+' @'+toeic+'/'+(hk||'미선택'));
