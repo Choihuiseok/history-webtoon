@@ -323,6 +323,8 @@ const CUTDATA={
    source:"공취모 후기 복원(댓글 3·합격 댓글 1건)",sourceUrl:"https://cafe.naver.com/article/3048707",note:"스펙 복원만 있음. 점수컷 표 없음, 표본 1건"},
   {org:"NH농협은행",type:"spec",track:"경영.회계.사무",year:2024,round:"6급 신규직원 일반(서울·경북·경남)",spec:"합격 서울 토익955 / 경북 국립4년제 무스펙 / 경남 국립4년제 무스펙",sample:3,
    source:"공취모 후기 복원(댓글 8·합격 댓글 3건)",sourceUrl:"https://cafe.naver.com/article/2936690",note:"스펙 복원만 있음. 점수컷 표 없음"},
+  {org:"중소기업중앙회",type:"spec",track:"경영.회계.사무",year:2024,round:"정규직5급 채용연계형 인턴 일반사무",spec:"합격 학점3.4·토익900초반",sample:1,
+   source:"공취모 후기 복원(서류합격16명 표제, 댓글 4·합격 1건)",sourceUrl:"https://cafe.naver.com/article/2950200",note:"스펙 복원만 있음. 점수컷 표 없음, 표본 1건"},
  ],
  checkedNoCut:[
   {org:"한국광해광업공단",note:"공취모 서류 글 없음, 미확인"},
@@ -735,6 +737,9 @@ const CUTDATA={
   {org:"NH투자증권",note:"검색 결과 없음, 미확인"},
   {org:"NH농협생명",note:"검색 결과 없음, 미확인"},
   {org:"NH농협손해보험",note:"검색 결과 없음, 미확인"},
-  {org:"NH농협캐피탈",note:"검색 결과 없음, 미확인"}
+  {org:"NH농협캐피탈",note:"검색 결과 없음, 미확인"},
+  {org:"새마을금고중앙회",note:"2023 서류 글 댓글0, 서류 숫자 없음, 미확인"},
+  {org:"신용협동조합중앙회",note:"검색 결과 없음, 미확인"},
+  {org:"산림조합중앙회",note:"검색 결과 없음, 미확인"}
  ]
 };
