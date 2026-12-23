@@ -199,13 +199,14 @@ def main():
         for r in recent_rows:
             for name,e in r["_certs"].items():
                 if name not in cert_idx: continue
-                a=cert_agg.setdefault(name,{"n":0,"pct":None,"sep":0,"tracks":set()})
+                a=cert_agg.setdefault(name,{"n":0,"pct":None,"sep":0,"tracks":set(),"trackN":collections.Counter()})
                 a["n"]+=1
                 if e["pct"]: a["pct"]=max(a["pct"] or 0,e["pct"])
                 if e["separable"]:
-                    a["sep"]=1; a["tracks"].update(t for t in e["tracks"] if t in ncs_idx)
+                    a["sep"]=1; a["tracks"].update(t for t in e["tracks"] if t in ncs_idx); a["trackN"].update(t for t in e["tracks"] if t in ncs_idx)
         cert_entries=sorted([[cert_idx[n],a["n"],a["pct"],a["sep"],
-                              sorted(ncs_idx[t] for t in a["tracks"])[:4]] for n,a in cert_agg.items()],
+                              sorted(ncs_idx[t] for t in a["tracks"])[:4],
+                              sorted([[ncs_idx[k],v] for k,v in a["trackN"].items()],key=lambda x:-x[1])[:6]] for n,a in cert_agg.items()],
                             key=lambda x:-x[1])[:60]
         signals=[rate("_gajeom"),cert_rate,rate("_scoreword"),rate("_doc"),rep_mult,grade,score,n_recent]
         recent=sorted(o["rows"],key=lambda r:(str(r.get("pbancBgngYmd")),str(r.get("recrutPblntSn"))),reverse=True)[:3]
@@ -307,6 +308,16 @@ def main():
             tf=bbang_features(rs,"2026")
             if tf: track_rows.append([ncs_idx[t],tf["score"],tf["topMonth"],tf["direction"],cnt])
         org.append(track_rows)
+        # 최근 정규·신입 공고 1건 (전체 이력 기준, fix346)
+        new_rows=[r for r in o["rows"] if ("정규직" in str(r.get("hireTypeNmLst") or "")
+                  or "채용형" in str(r.get("hireTypeNmLst") or ""))
+                  and str(r.get("recrutSeNm") or "") in ("신입","신입+경력")
+                  and not re.search(r"기간제|대체인력|단기계약|계약직|체험형|휴직|위촉",str(r.get("recrutPbancTtl") or ""))]
+        if new_rows:
+            nr=max(new_rows,key=lambda r:(str(r.get("pbancBgngYmd")),str(r.get("recrutPblntSn"))))
+            org.append([str(nr.get("pbancBgngYmd") or ""),nr.get("recrutPbancTtl") or "",nr.get("recrutSeNm") or ""])
+        else:
+            org.append(None)
     regions=collections.Counter()
     for r in rows:
         for v in split(r.get("workRgnNmLst")): regions[v]+=1
