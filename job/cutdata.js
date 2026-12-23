@@ -299,6 +299,8 @@ const CUTDATA={
    source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3007445",note:"점수컷 없음"},
   {org:"한국전력거래소",type:"spec",track:"",year:2026,round:"신입",spec:"합격 스펙 복원 1건 (서류합격 6명)",sample:6,
    source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3017535",note:"점수컷 없음. 표본 1건이라 구간을 넓게 봐야 함"},
+  {org:"한국해양교통안전공단",type:"spec",track:"",year:2026,round:"신입",spec:"합격 스펙 복원 1건 (서류합격 23명)",sample:23,
+   source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/2942812",note:"점수컷 없음. 표본 1건이라 구간을 넓게 봐야 함"},
  ],
  checkedNoCut:[
   {org:"한국광해광업공단",note:"공취모 서류 글 없음, 미확인"},
@@ -318,6 +320,9 @@ const CUTDATA={
   {org:"한국무역보험공사",note:"서류합격 30명 글 있으나 숫자 없음, 미확인 (article/3113393)"},
   {org:"한국석유관리원",note:"서류합격 20명 글 있으나 숫자 없음, 미확인 (article/2885535)"},
   {org:"서울주택도시개발공사",note:"숫자 없음, 미확인 (article/3023095). 알리오 354곳 외"},
-  {org:"LH이앤에스",note:"서류 글 없음, 미확인. 알리오 354곳 외"}
+  {org:"LH이앤에스",note:"서류 글 없음, 미확인. 알리오 354곳 외"},
+  {org:"해양환경공단",note:"최근 서류 글 없음, 미확인"},
+  {org:"한국콘텐츠진흥원",note:"서류합격 20명 글 있으나 숫자 없음, 미확인 (article/2936271)"},
+  {org:"그랜드코리아레저(주)",note:"검색 결과 없음, 미확인"}
  ]
 };
