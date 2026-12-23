@@ -112,11 +112,16 @@ function renderCerts(){
 }
 let majorSort=false;
 const _qp=new URLSearchParams(location.search);
-const _majors=(_qp.get("majors")||"").split(",").filter(Boolean);
+const _paired=(_qp.get("majors")||"").split(";").filter(Boolean).map(seg=>{const i=seg.indexOf(":");return i<0?{org:"",majors:seg.split(/[|,]/).filter(Boolean)}:{org:seg.slice(0,i),majors:seg.slice(i+1).split("|").filter(Boolean)}});
+const _majors=[...new Set(_paired.flatMap(p=>p.majors))];
 const _orgs=(_qp.get("orgs")||"").split(",").filter(Boolean);
 function unitOverlap(unit,subject){
   const map=[["데이터베이스","데이터"],["DB","데이터"],["자료구조","자료구조"],["알고리즘","알고리즘"],["프로그래밍","프로그래밍"],["정보보안","보안"],["보안","보안"],["SW","소프트웨어"],["소프트웨어","소프트웨어"],["전산학",""],["빅데이터","데이터"],["AI","인공지능"],["네트워크","네트워크"],["OS","운영체제"],["컴퓨터구조","컴퓨터"]];
-  const hits=_majors.filter(m=>map.some(([k,v])=>m.includes(k)&&(v===""||unit.includes(v)||subject.includes(v))));
+  const hits=[];
+  for(const p of _paired)for(const m of p.majors){
+    if(m==="전산학"||m==="시사")continue;
+    if(map.some(([k,v])=>m.includes(k)&&v!==""&&(unit.includes(v)||subject.includes(v))))hits.push({org:p.org,major:m});
+  }
   return hits;
 }
 function renderHome(){
@@ -130,7 +135,7 @@ function renderHome(){
     const rows = unitsSorted.map(u=>{
       const uq = s.questions.filter(q=>q.unit===u);
       const d = uq.filter(q=>prog.done[q.id]).length;
-      const ov=unitOverlap(u,s.name); return `<button class="unit" data-si="${si}" data-unit="${u}"><span><b>${u}</b>${ov.length?` <span class="small" style="background:#fff3cd;border:1px solid #c9a227;border-radius:999px;padding:2px 8px">${_orgs.length?_orgs.join("·")+" ":""}전공 범위: ${ov.join("·")}</span>`:""}<br><span class="small">${s.name}</span></span><span class="meta">${uq.length}문항 · ${d} 완료</span></button>`;
+      const ov=unitOverlap(u,s.name); return `<button class="unit" data-si="${si}" data-unit="${u}"><span><b>${u}</b>${ov.length?` <span class="small" style="background:#fff3cd;border:1px solid #c9a227;border-radius:999px;padding:2px 8px">전공 범위: ${[...new Set(ov.map(x=>(x.org?x.org.replace("한국자산관리공사","캠코").replace("신용보증기금","신보").replace("IBK기업은행","IBK")+" ":"")+x.major))].join(" · ")}</span>`:""}<br><span class="small">${s.name}</span></span><span class="meta">${uq.length}문항 · ${d} 완료</span></button>`;
     }).join("");
     return `<h2 style="margin-top:18px">${si+1}과목 ${s.name} <span class="small">${s.questions.length}문항</span></h2>${rows}`;
   }).join("");
@@ -199,7 +204,7 @@ function renderJobContext(){
   const parts=[];
   if(q.get("from")) parts.push("공기업 취업 사이트에서 연결됐어요.");
   if(track) parts.push(`내 직렬은 <b>${track}</b>이에요.`);
-  if(_orgs.length) parts.push(`노릴 곳 <b>${_orgs.join("·")}</b> 전공 범위(${_majors.join("·")})와 겹치는 단원에 배지를 붙였어요.`);
+  if(_orgs.length) parts.push(`노릴 곳 <b>${_orgs.join("·")}</b> 전공 범위와 겹치는 단원에 기관별로 배지를 붙였어요. 전산학·시사처럼 범위가 넓은 키워드는 단원 배지에서 뺐어요.`);
   if(certs.length) parts.push(`내 자격증: <b>${certs.join(", ")}</b>`);
   parts.push(has?"정보처리기사를 이미 갖고 있어요. 아래 문항은 전공 필기 복습용으로 쓰세요.":"정보처리기사는 아직 내 자격증에 없어요. 취득하면 가점 가능한 기업을 취업 사이트에서 바로 계산할 수 있어요.");
   $("jobContext").innerHTML=`<h2>🏛️ 취업 사이트와 연결</h2><p class="small" style="font-size:14.5px">${parts.join(" ")}</p><p class="small"><a href="../job/#allorgs"><b>정보처리기사로 가점 가능한 기업 보기 →</b></a> · <a href="../job/#input">내 조건·자격증 바꾸기</a> · <a href="../job/#schedule">자격증 시험 일정</a></p>`;

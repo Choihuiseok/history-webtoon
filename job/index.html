@@ -352,7 +352,7 @@ details.bundle{scroll-margin-top:76px}
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
 <a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix354 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
-<script src="data.js?v=20261223fix356"></script><script src="alio.js?v=20261223fix356"></script>
+<script src="data.js?v=20261223fix357"></script><script src="alio.js?v=20261223fix357"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
 const CERT_GROUPS=[
@@ -981,8 +981,8 @@ function writtenHtml(fit){
  const knownNames=orgs.filter(x=>WRITTEN[x.o]&&WRITTEN[x.o].ncsAreas.length>=2).map(x=>x.o); const unknownNames=orgs.filter(x=>!(WRITTEN[x.o]&&WRITTEN[x.o].ncsAreas.length>=2)).map(x=>x.o);
  h+=commonAreas.length?'<p class="small" style="font-size:16px"><b>공통 영역:</b> '+esc(commonAreas.join('·'))+' ('+esc(knownNames.join('·'))+' 공통'+(unknownNames.length?' · '+esc(unknownNames.join('·'))+' 영역 미확인':'')+' · 근거 C)</p>'
   :'<p class="small">NCS는 기관마다 있지만 영역이 확인된 곳이 부족해 공통 영역은 아직 계산하지 않아요 (미확인).</p>';
- try{const _maj=[...new Set(orgs.flatMap(x=>(WRITTEN[x.o]?.major||[])))];const _sp2=(()=>{try{const p=JSON.parse(localStorage.getItem('study-progress-v1')||'{}');return{done:Object.keys(p.done||{}).length,wrong:Object.keys(p.wrong||{}).length}}catch(e){return{done:0,wrong:0}}})();
- h+='<p class="small" style="font-size:16px"><b>문제풀이 진도:</b> '+( _sp2.done?'정보처리기사 '+_sp2.done+'/500 · 오답 '+_sp2.wrong+' <a href="../study/?cert=jeongcheogi&from=job-written&orgs='+encodeURIComponent(orgs.map(x=>x.o).join(','))+'&majors='+encodeURIComponent(_maj.join(','))+'"><b>이어 풀기 →</b></a>':'아직 안 풀었어요 <a href="../study/?cert=jeongcheogi&from=job-written&orgs='+encodeURIComponent(orgs.map(x=>x.o).join(','))+'&majors='+encodeURIComponent(_maj.join(','))+'"><b>노릴 곳 전공 범위 배지 보고 풀기 →</b></a>')+' <span class="src">(노릴 곳 '+orgs.map(x=>esc(x.o)).join('·')+' 전공: '+esc(_maj.join('·'))+')</span></p>'}catch(e){}
+ try{const _maj=[...new Set(orgs.flatMap(x=>(WRITTEN[x.o]?.major||[]).flatMap(m=>m.split('·'))))];const _paired=orgs.map(x=>x.o+':'+(WRITTEN[x.o]?.major||[]).flatMap(m=>m.split('·')).join('|')).join(';');const _sp2=(()=>{try{const p=JSON.parse(localStorage.getItem('study-progress-v1')||'{}');return{done:Object.keys(p.done||{}).length,wrong:Object.keys(p.wrong||{}).length}}catch(e){return{done:0,wrong:0}}})();
+ h+='<p class="small" style="font-size:16px"><b>문제풀이 진도:</b> '+( _sp2.done?'정보처리기사 '+_sp2.done+'/500 · 오답 '+_sp2.wrong+' <a href="../study/?cert=jeongcheogi&from=job-written&orgs='+encodeURIComponent(orgs.map(x=>x.o).join(','))+'&majors='+encodeURIComponent(_paired)+'"><b>이어 풀기 →</b></a>':'아직 안 풀었어요 <a href="../study/?cert=jeongcheogi&from=job-written&orgs='+encodeURIComponent(orgs.map(x=>x.o).join(','))+'&majors='+encodeURIComponent(_paired)+'"><b>노릴 곳 전공 범위 배지 보고 풀기 →</b></a>')+' <span class="src">(노릴 곳 '+orgs.map(x=>esc(x.o)).join('·')+' 전공: '+esc(_maj.join('·'))+')</span></p>'}catch(e){}
  return h+'</div>'}
 
 let _expNoWarn=false; function expHtml(fit){_expFit=fit||[];_expNoWarn=true;return '<div id="expCard">'+expInner()+'</div>'}
@@ -1448,7 +1448,7 @@ function openCondFromHash(){const m=String(location.hash||'').match(/^#cond\?(.+
   sharedMode=true;resetSharedBanner();try{sessionStorage.setItem('koalaShared',JSON.stringify(cond))}catch(e){} // 새로고침해도 공유 보기 유지(탭 닫으면 사라짐), 저장된 내 조건은 건드리지 않음
   applyCond(cond);
   document.getElementById('sharedBanner')?.classList.remove('hidden');
-  analyze(true);try{history.replaceState(null,'','#doc')}catch(e){}return true}catch(e){sharedMode=false;return false}}
+  analyze(true);try{history.replaceState(null,'','#doc')}catch(e){}setTimeout(()=>{const e=document.getElementById('summaryCard');if(e&&e.scrollIntoView)e.scrollIntoView({block:'start'})},80);return true}catch(e){sharedMode=false;return false}}
 function clearCond(){['toeic','gpa'].forEach(k=>document.getElementById(k).value='');['opic','hankuk'].forEach(k=>document.getElementById(k).value='');
  selCerts.clear();const cn=document.getElementById('certNone');if(cn)cn.checked=false;
  selTrack='IT·전산·디지털';document.querySelectorAll('#tracks .chip').forEach(x=>x.classList.toggle('on',x.dataset.v===selTrack));document.getElementById('detailTrack').value=selTrack;
@@ -1842,7 +1842,7 @@ markScrollableTables();
 
 </script>
 <script>
-const ASSET_V='20261223fix356';
+const ASSET_V='20261223fix357';
 // ===== 한눈에 (fix353): 내 조건 → 갈 만한 기업·자격증·적정선·빵꾸·컷·공고 한 번에 =====
 function goAo(preset){
  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};
@@ -2244,7 +2244,7 @@ function renderAllOrgs(){
  {const seenKey=new Set();open=open.filter(x=>{const k=x[0]+'|'+x[2].replace(/\s+/g,'');if(seenKey.has(k))return false;seenKey.add(k);return true})}
  let orgs=ALLORGS.orgs.filter(o=>(!q||(orgScope.length?orgScope.includes(o):(o[9].some(x=>x[1].includes(q))||o[5].some(n=>n.includes(q)))))
    &&(!region||o[10].includes(region))&&(!hire||o[6].includes(hire))&&(!se||o[7].includes(se))
-   &&(!ncs||o[13].some(x=>ALLORGS.ncsTypes[x[0]]===ncs))
+   &&(!ncs||exactOrgs.includes(o)||o[13].some(x=>ALLORGS.ncsTypes[x[0]]===ncs))
    &&(grade===''||String(['passfail','none'].includes(aoDocClass(o[0]))?0:o[11][5])===grade)
    &&(!docClass||aoDocClass(o[0])===docClass)
    &&(!document.getElementById('aoFin21')?.checked||aoFinKey(o[0])));
@@ -2258,8 +2258,8 @@ function renderAllOrgs(){
    for(const ch of q)if(name.includes(ch))s++;
    if(aoChosung(name).includes(aoChosung(q)))s+=3;
    return [s,name]}).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,6);
-  sug.innerHTML=scored.length?'검색 결과가 없어요. 비슷한 기관: '+scored.map(x=>
-   '<button class="chip" onclick="document.getElementById(\'aoSearch\').value=\''+esc(x[1])+'\';aoLimit=60;renderAllOrgs()">'+esc(x[1])+'</button>').join(' '):'';
+  sug.innerHTML=(ncs?esc(ncs)+' 직렬 필터로 0곳일 수 있어요. <button class="chip" onclick="aoNcsTouched=true;document.getElementById(\'aoNcs\').value=\'\';aoLimit=60;renderAllOrgs()">전체 직렬에서 찾기</button> ':'')+(scored.length?'검색 결과가 없어요. 비슷한 기관: '+scored.map(x=>
+   '<button class="chip" onclick="document.getElementById(\'aoSearch\').value=\''+esc(x[1])+'\';aoLimit=60;renderAllOrgs()">'+esc(x[1])+'</button>').join(' '):'');
  }else sug.innerHTML='';
  // 요약 스트립
  const _bbRange=(()=>{let mn=99,mx=-99;ALLORGS.orgs.forEach(o=>{if(o[14]){mn=Math.min(mn,o[14][0]);mx=Math.max(mx,o[14][0])}(o[15]||[]).forEach(t=>{mn=Math.min(mn,t[1]);mx=Math.max(mx,t[1])})});return mn+'~'+mx})();
