@@ -252,7 +252,9 @@ const CUTDATA={
   {org:"한국부동산원",type:"competition",track:"",year:2026,round:"상반기",spec:"총 응시 2,069명 (경쟁률 수치 미전달)",sample:2069,
    source:"공취모 후기 복원(전형별 경쟁률)",sourceUrl:"https://cafe.naver.com/article/3114644",note:"서류 분류 미판정"},
   {org:"국민연금공단",type:"competition",track:"",year:2026,round:"상반기",spec:"총 응시 2,283명 (경쟁률 수치 미전달)",sample:2283,
-   source:"공취모 후기 복원(전형별 경쟁률)",sourceUrl:"https://cafe.naver.com/article/3118846",note:"점수컷 없음"},
+   source:"공취모 후기 복원(전형별 경쟁률)",sourceUrl:"https://cafe.naver.com/article/3118846",note:"점수컷 없음"},,
+  {org:"한국도로공사서비스(주)",type:"competition",track:"",year:2026,round:"상반기",spec:"총 응시 4,107명 (경쟁률 수치 미전달)",sample:4107,
+   source:"공취모 후기 복원(전형별 경쟁률)",sourceUrl:"https://cafe.naver.com/article/3116495",note:"서류 분류 미판정"},
  ],
  checkedNoCut:[
   {org:"한국광해광업공단",note:"공취모 서류 글 없음, 미확인"},
