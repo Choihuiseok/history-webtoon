@@ -341,8 +341,8 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix341 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
-<script src="data.js?v=20261223fix341"></script><script src="alio.js?v=20261223fix341"></script>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (88개 기관)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 2026-12-23-fix342 · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<script src="data.js?v=20261223fix342"></script><script src="alio.js?v=20261223fix342"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
 const CERT_GROUPS=[
@@ -1812,7 +1812,7 @@ markScrollableTables();
 
 </script>
 <script>
-// ===== 전 공공기관 탭 (fix341) — allorgs.js/cutdata.js는 탭을 열 때만 불러온다 =====
+// ===== 전 공공기관 탭 (fix342) — allorgs.js/cutdata.js는 탭을 열 때만 불러온다 =====
 let aoLimit=60, aoLoaded=false, aoLoading=false, aoMyCerts=[];
 const AO_ALIAS={"한전":"한국전력공사","건보":"국민건강보험공단","국민연금":"국민연금공단","연공":"국민연금공단",
 "코레일":"한국철도공사","한수원":"한국수력원자력(주)","수공":"한국수자원공사","케이워터":"한국수자원공사",
@@ -2001,9 +2001,9 @@ function renderAllOrgs(){
  const meta=document.getElementById('allorgsMeta');if(!meta)return;
  if(typeof ALLORGS==='undefined'){
   if(aoLoading)return;aoLoading=true;
-  const sc=document.createElement('script');sc.src='allorgs.js?v=20261223fix341';
+  const sc=document.createElement('script');sc.src='allorgs.js?v=20261223fix342';
   sc.onload=()=>{
-   const sc2=document.createElement('script');sc2.src='cutdata.js?v=20261223fix341';
+   const sc2=document.createElement('script');sc2.src='cutdata.js?v=20261223fix342';
    sc2.onload=()=>{aoLoading=false;aoLoaded=true;aoLoadMyCerts();try{aoFillFilters()}catch(e){}renderAllOrgs()};
    sc2.onerror=sc2.onload;document.head.appendChild(sc2)};
   sc.onerror=()=>{aoLoading=false;meta.textContent='전 공공기관 데이터를 불러오지 못했어요. 새로고침해 주세요.'};
@@ -2152,4 +2152,4 @@ function renderAllOrgs(){
  more.style.display=orgs.length>shownOrgs.length?'':'none';
  if(orgs.length>shownOrgs.length)more.textContent='기관 카드 더 보기 ('+shownOrgs.length+'/'+orgs.length+'곳)'}
 </script>
-<script>const PAGE_VERSION='2026-12-23-fix341';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+<script>const PAGE_VERSION='2026-12-23-fix342';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
