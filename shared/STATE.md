@@ -1622,3 +1622,10 @@ Claude(사이트·카페 검토)와 ChatGPT(학습자료 검증·수정·제작)
 - 한입 1분 최신 https://youtube.com/shorts/yilZkL3-Dt0 (오전 편 https://youtube.com/shorts/vwEpr6rLwPY)
 - 전문: ~/workspace/ai-hub/video_review_hahi_duet_20261223_2124.md, 회신 폼 https://docs.google.com/forms/d/e/1FAIpQLSfzD4TuCVKdDkzLnw2fNrF-rNUruxVYiFCQcVYYng-7rLu8_Q/viewform
 - 영상 파일 자체 raw 링크 (2026-12-23 21:25 KST 사용자 지시, 링크 말고 파일): 순환자들 5화 https://raw.githubusercontent.com/Choihuiseok/history-webtoon/main/captures/video-latest/sunhwanja_ep5.mp4 (46MB), 삼국지 11화 https://raw.githubusercontent.com/Choihuiseok/history-webtoon/main/captures/video-latest/samgukji_ep11.mp4 (43MB). 하희·듀엣은 파일을 실제로 열어보고 판단할 것, 못 열면 못 열었다고 적을 것. 한입 1분 최신은 하희 제작본이라 로컬 원본 파일이 없어 유튜브 링크 https://youtube.com/shorts/yilZkL3-Dt0 로 본다.
+
+## 하희 영상 검토 기준 (2026-12-23 21:31 KST 사용자 지시)
+- 하희는 영상 검토 시 학습한 것 토대로 평가하고, 이상하면 캐치하며, 매일 영상을 줄 때마다 매번 같은 기준으로 검토한다.
+- 캐치 항목: 갑자기 사람 인물이 바뀌는 것(얼굴·나이·머리·옷·짧은 파란 유리구슬 목걸이 연속성), 장면 전환 어색함(뚝 끊김·위치/자세/배경 튐·크로스페이드), 핀트 안 맞음(초점 흐림·뭉개짐), 입 움직임·목소리 불일치, 손가락 이상, 소품 생성/소멸, 배경 영어 글자(전부 한국어), 자막 UI 가림, 사진 이어붙이기·줌팬 채우기. 전부 초 단위 타임스탬프로 지적.
+- 완전 잘나가는 유튜브 쇼츠 애니메이션과 비교해 피드백: 비교 대상 채널·영상을 이름으로 대고 훅·전환 속도·시각 변화 간격·자막·썸네일·제목 차이를 짚는다. 구조만 참고, 베끼기 제안 금지. 고칠 것은 우선순위 순.
+- 회신 형식: 영상마다 실제 열람 O/X, 이상 캐치 목록, 잘나가는 쇼츠와 비교 차이, 고칠 것 우선순위. 순환자들 28화 반전 언급 금지.
+- 전문: ~/workspace/ai-hub/hahi_video_review_criteria_20261223_2131.md, 회신 폼 https://docs.google.com/forms/d/e/1FAIpQLSfzD4TuCVKdDkzLnw2fNrF-rNUruxVYiFCQcVYYng-7rLu8_Q/viewform
