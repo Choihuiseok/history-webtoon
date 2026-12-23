@@ -289,6 +289,14 @@ const CUTDATA={
    source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3093041",note:"ICT120.41·토목125·건축130"},
   {org:"중소기업은행",type:"passfail",track:"",year:2026,round:"IBK기업은행 신입",spec:"서류 적부 판정, 컷 없음 (서류합격 160명)",sample:160,
    source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3104976",note:"적부 판정으로 재분류. 컷 탐색 제외, 서류 부담 최저"},
+  {org:"주택도시보증공사",type:"spec",track:"",year:2026,round:"신입",spec:"합격 스펙 복원 (서류합격 82명)",sample:82,
+   source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3009087",note:"점수컷 없음"},
+  {org:"한전KDN",track:"경영.회계.사무",year:2026,round:"신입 사무",cut:85,unit:"점",maxScore:null,sample:99,
+   source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3006599",note:"서류합격 99명. 전산77·건축설비73.931·정보보호35.059"},
+  {org:"한전KDN",track:"정보통신",year:2026,round:"신입 전산",cut:77,unit:"점",maxScore:null,sample:99,
+   source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3006599",note:"건축설비73.931·정보보호35.059"},
+  {org:"소상공인시장진흥공단",type:"spec",track:"",year:2026,round:"신입",spec:"합격 스펙 복원 (서류합격 85명)",sample:85,
+   source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3007445",note:"점수컷 없음"},
  ],
  checkedNoCut:[
   {org:"한국광해광업공단",note:"공취모 서류 글 없음, 미확인"},
@@ -305,6 +313,7 @@ const CUTDATA={
   {org:"한국소비자원",note:"서류 글 없음, 미확인"},
   {org:"한국고용정보원",note:"서류 글 없음, 미확인"},
   {org:"국가철도공단",note:"2026 서류합격 127명 글 있으나 스펙표 비어 숫자 없음, 미확인 (article/3124893)"},
-  {org:"한국무역보험공사",note:"서류합격 30명 글 있으나 숫자 없음, 미확인 (article/3113393)"}
+  {org:"한국무역보험공사",note:"서류합격 30명 글 있으나 숫자 없음, 미확인 (article/3113393)"},
+  {org:"한국석유관리원",note:"서류합격 20명 글 있으나 숫자 없음, 미확인 (article/2885535)"}
  ]
 };
