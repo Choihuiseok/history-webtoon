@@ -281,6 +281,14 @@ const CUTDATA={
    source:"공취모 후기 복원(댓글 복원)",sourceUrl:"https://cafe.naver.com/article/3142255",note:"서류합격 121명. 역무직 합격 가점1~4점·토익790~960, 불합격 가점4%·어학없음. 점수컷 없음"},
   {org:"국립공원공단",track:"경영.회계.사무",year:2026,round:"행정",cut:58,unit:"점",maxScore:null,sample:123,
    source:"공취모 후기 복원(댓글 복원)",sourceUrl:"https://cafe.naver.com/article/3132455",note:"2026 갱신. 서류합격 123명. 행정 불합격58, 레인저 합격53·기사4, 자원52, 공원기술 합격25~79"},
+  {org:"한전원자력연료주식회사",type:"spec",track:"",year:2026,round:"신입",spec:"합격 스펙 복원 (서류합격 109명)",sample:109,
+   source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3113685",note:"점수컷 없음"},
+  {org:"한국남동발전(주)",track:"경영.회계.사무",year:2026,round:"신입 사무",cut:120,unit:"점",maxScore:null,sample:130,
+   source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3093041",note:"서류합격 130명. 전기130·ICT120.41·토목125·건축130"},
+  {org:"한국남동발전(주)",track:"전기.전자",year:2026,round:"신입 전기",cut:130,unit:"점",maxScore:null,sample:130,
+   source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3093041",note:"ICT120.41·토목125·건축130"},
+  {org:"중소기업은행",type:"passfail",track:"",year:2026,round:"IBK기업은행 신입",spec:"서류 적부 판정, 컷 없음 (서류합격 160명)",sample:160,
+   source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3104976",note:"적부 판정으로 재분류. 컷 탐색 제외, 서류 부담 최저"},
  ],
  checkedNoCut:[
   {org:"한국광해광업공단",note:"공취모 서류 글 없음, 미확인"},
@@ -296,6 +304,7 @@ const CUTDATA={
   {org:"한국보건산업진흥원",note:"서류 글 없음, 미확인"},
   {org:"한국소비자원",note:"서류 글 없음, 미확인"},
   {org:"한국고용정보원",note:"서류 글 없음, 미확인"},
-  {org:"국가철도공단",note:"2026 서류합격 127명 글 있으나 스펙표 비어 숫자 없음, 미확인 (article/3124893)"}
+  {org:"국가철도공단",note:"2026 서류합격 127명 글 있으나 스펙표 비어 숫자 없음, 미확인 (article/3124893)"},
+  {org:"한국무역보험공사",note:"서류합격 30명 글 있으나 숫자 없음, 미확인 (article/3113393)"}
  ]
 };
