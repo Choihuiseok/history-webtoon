@@ -24,7 +24,7 @@ for(const toeic of [700,800,900])for(const hk of ['none','2','1',''])for(const c
   const t=d.getElementById('docOut').textContent.replace(/\s+/g,' ');
   combos++;
   const counts=hk===''?counts24:counts72;
-  const m=t.match(/노릴 곳: (.+?) — 등급·순위는/);
+  const m=t.match(/노릴 곳: (.+?) — 등급/);
   if(m)[...m[1].matchAll(/\[[^\]]+\] ([^·]+?)(?: \d| ·|$)/g)].forEach(x=>{const o=x[1].trim();counts[o]=(counts[o]||0)+1});
   else mismatch++;
   for(const p of FORBIDDEN)if(t.includes(p))viol.push(p+' @'+toeic+'/'+(hk||'미선택')+'/'+certs.length+'/'+gpa);
