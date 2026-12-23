@@ -1,4 +1,4 @@
-// 서류합격컷/합격점수 데이터 (fix230 구조)
+// 서류합격컷/합격점수 데이터 (fix231 구조)
 // 공취모·독금사·합격후기·기관 공시에서 수집한 값만 넣는다. 없는 숫자는 만들지 않는다.
 // entry: {org, track(NCS 또는 직렬명), year, round, cut, unit, maxScore, sample(표본 수),
 //         source(출처 라벨), sourceUrl, note}
@@ -91,5 +91,29 @@ const CUTDATA={
    source:"공취모 후기 복원(합격스펙)",sourceUrl:"https://cafe.naver.com/article/3189067",note:"점수컷 없음"},
   {org:"국민건강보험공단",type:"competition",track:"",year:2026,round:"하반기 서류",spec:"행정6급나 4.8·행정6급다 7.7·건강 6.5·요양 7.4·전산 12.6·합계 5.4 (총 지원 13,665명)",sample:13665,
    source:"공취모 후기 복원(전형별 경쟁률)",sourceUrl:"https://cafe.naver.com/article/3233392",note:""},
+  {org:"한국전력기술주식회사",track:"경영.회계.사무",year:2026,round:"하반기 사무",cut:116,unit:"점",maxScore:null,sample:24,
+   source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3196286",note:"댓글 24 기준 복원, 기계 합격 토익 790~915·토목 795~895"},
+  {org:"한국전력기술주식회사",track:"",year:2026,round:"하반기 고졸",cut:28,unit:"점",maxScore:null,sample:24,
+   source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3196286",note:"댓글 24 기준 복원, 기계 합격 토익 790~915·토목 795~895"},
+  {org:"한국전력기술주식회사",track:"전기.전자",year:2026,round:"하반기 전기",cut:123.44,unit:"점",maxScore:null,sample:24,
+   source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3196286",note:"댓글 24 기준 복원, 기계 합격 토익 790~915·토목 795~895"},
+  {org:"한국전력기술주식회사",track:"건설",year:2026,round:"하반기 건축",cut:113,unit:"점",maxScore:null,sample:24,
+   source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3196286",note:"댓글 24 기준 복원, 기계 합격 토익 790~915·토목 795~895"},
+  {org:"한국전력기술주식회사",track:"정보통신",year:2026,round:"하반기 전산",cut:121,unit:"점",maxScore:null,sample:24,
+   source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3196286",note:"댓글 24 기준 복원, 기계 합격 토익 790~915·토목 795~895"},
+  {org:"한국전력기술주식회사",track:"화학",year:2026,round:"하반기 화공",cut:126,unit:"점",maxScore:null,sample:24,
+   source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3196286",note:"댓글 24 기준 복원, 기계 합격 토익 790~915·토목 795~895"},
+  {org:"한국전력기술주식회사",track:"건설",year:2026,round:"하반기 지질",cut:101,unit:"점",maxScore:null,sample:24,
+   source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3196286",note:"댓글 24 기준 복원, 기계 합격 토익 790~915·토목 795~895"},
+  {org:"한국산업안전보건공단",track:"환경.에너지.안전",year:2026,round:"하반기 산업위생 광주",cut:79,unit:"점",maxScore:null,sample:1,
+   source:"공취모 후기 복원",sourceUrl:"https://cafe.naver.com/article/3189747",note:"1건 사례"},
+  {org:"기술보증기금",type:"spec",track:"",year:2026,round:"정규직",spec:"스펙 복원·서류합격 117명",sample:"복원",
+   source:"공취모 후기 복원(합격스펙)",sourceUrl:"https://cafe.naver.com/article/3151968",note:"점수컷 없음"},
+  {org:"한국자산관리공사",type:"spec",track:"",year:2025,round:"합격 스펙",spec:"경제 토익 795~825·건축 790~825·IT 865",sample:"복원",
+   source:"공취모 후기 복원(합격스펙)",sourceUrl:"https://cafe.naver.com/article/2999204",note:"점수컷 없음"},
+  {org:"한국산업안전보건공단",type:"competition",track:"",year:2026,round:"하반기 서류",spec:"일반 6.9·6급 고졸 4.1 (총 지원 6,118명)",sample:6118,
+   source:"공취모 후기 복원(전형별 경쟁률)",sourceUrl:"https://cafe.naver.com/article/3231953",note:""},
+  {org:"한국도로교통공단",type:"spec",track:"",year:2026,round:"정규직",spec:"스펙 복원·서류합격 117명",sample:"복원",
+   source:"공취모 후기 복원(합격스펙)",sourceUrl:"https://cafe.naver.com/article/3123230",note:"점수컷 없음"},
  ]
 };
