@@ -1,0 +1,10 @@
+{
+  "name": "history-webtoon",
+  "private": true,
+  "scripts": {
+    "regress": "node tools/regress96.js"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.1"
+  }
+}

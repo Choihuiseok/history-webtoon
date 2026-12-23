@@ -130,7 +130,8 @@ function renderHome(){
   const wrongCount = qs.filter(q=>prog.wrong[q.id]).length;
   $("progressText").textContent = `전체 ${qs.length}문항 중 ${doneCount}문항 풀이 완료 · 오답노트 ${wrongCount}문항`;
   $("progressBar").style.width = (qs.length ? doneCount/qs.length*100 : 0) + "%";
-  $("units").innerHTML = cert.subjects.map((s,si)=>{
+  const _topGroup = majorSort ? (()=>{const all=[];cert.subjects.forEach((s,si)=>s.units.forEach(u=>{const ov=unitOverlap(u,s.name);const oc=new Set(ov.map(x=>x.org)).size;if(oc>=2)all.push({si,s,u,oc,ov})}));all.sort((a,b)=>b.oc-a.oc||b.ov.length-a.ov.length);if(!all.length)return "";const mx=all[0].oc;return `<h2 style="margin-top:18px">노릴 곳 ${mx}곳 모두 겹치는 단원 먼저</h2>`+all.filter(x=>x.oc===mx).map(x=>{const uq=x.s.questions.filter(q=>q.unit===x.u);const d=uq.filter(q=>prog.done[q.id]).length;return `<button class="unit" data-si="${x.si}" data-unit="${x.u}"><span><b>${x.u}</b> <span class="small" style="background:#fff3cd;border:1px solid #c9a227;border-radius:999px;padding:2px 8px">겹치는 기관 ${x.oc}곳</span><br><span class="small">${x.s.name}</span></span><span class="meta">${uq.length}문항 · ${d} 완료</span></button>`}).join("")})() : "";
+  $("units").innerHTML = _topGroup + cert.subjects.map((s,si)=>{
     const _oc=u=>new Set(unitOverlap(u,s.name).map(x=>x.org)).size; const unitsSorted = majorSort ? [...s.units].sort((a,b)=>_oc(b)-_oc(a)||unitOverlap(b,s.name).length-unitOverlap(a,s.name).length) : s.units;
     const rows = unitsSorted.map(u=>{
       const uq = s.questions.filter(q=>q.unit===u);

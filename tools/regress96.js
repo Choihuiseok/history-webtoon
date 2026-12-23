@@ -2,7 +2,7 @@
 // 조합: 토익 700·800·900 × 한능검(없음·2급·1급·선택 안 함) × 자격증 4종 × 학점 3.3·3.8, IT 직렬 = 96
 // 출력 분리: 72(선택 안 함 제외) / 24(선택 안 함)
 const fs=require('fs'),path=require('path');
-let JSDOM; try{({JSDOM}=require('jsdom'))}catch(e){console.error('jsdom 필요: NODE_PATH로 jsdom 설치 경로를 지정하세요');process.exit(2)}
+let JSDOM; try{({JSDOM}=require('jsdom'))}catch(e){console.error('jsdom 없음: 저장소 루트에서 npm ci 먼저 실행하세요 (코드 실패 아님)');process.exit(2)}
 const repo=path.join(__dirname,'..');
 let html=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
 const data=fs.readFileSync(path.join(repo,'job/data.js'),'utf8');
@@ -10,7 +10,7 @@ html=html.replace(/<script src="data\.js[^"]*"><\/script>/,'<script>'+data.repla
 const alio=fs.readFileSync(path.join(repo,'job/alio.js'),'utf8');
 html=html.replace(/<script src="alio\.js[^"]*"><\/script>/,'<script>'+alio+'</script>');
 html=html.replace(/<script>const PAGE_VERSION[\s\S]*?<\/script>/,'');
-const FORBIDDEN=['실측 기준','null','날조','기출부터','다음 회차','나중 회차','▸▸','알리오 보수 공시','알리오 공시 기반 계산값','추천 상위 3곳','토익 730 이상 만점','1순위: 경험 다듬기','근거 구절 미기재','필요 준비하세요','(큐넷 아님)'];
+const FORBIDDEN=['실측 기준','근거 C, 선택 직렬 실측','null','날조','기출부터','다음 회차','나중 회차','▸▸','알리오 보수 공시','알리오 공시 기반 계산값','추천 상위 3곳','토익 730 이상 만점','1순위: 경험 다듬기','근거 구절 미기재','필요 준비하세요','(큐넷 아님)'];
 const BASE72={'IBK기업은행':54,'신용보증기금':54,'한국자산관리공사':48,'한국조폐공사':18,'주택도시보증공사':12,'한국산업은행':6};
 const BASE24={'IBK기업은행':18,'신용보증기금':18,'한국조폐공사':6,'주택도시보증공사':4,'한국산업은행':2};
 const dom=new JSDOM(html,{url:'https://choihuiseok.github.io/history-webtoon/job/',runScripts:'dangerously',pretendToBeVisual:true});
@@ -39,7 +39,7 @@ for(const toeic of [700,800,900])for(const hk of ['none','2','1',''])for(const c
   if(t.includes('정보보안 계열 자격증 없음'))viol.push('옛 약점 문구 @'+toeic);
   if(t.includes('※예요'))viol.push('※예요 @'+toeic);
   if(t.includes('(아래 이득표 참고) .'))viol.push('구두점 겹침 @'+toeic);
-  if(t.includes('기준) (신보')||t.includes('마감 오늘')||/기관명 없음 \d/.test(t))viol.push('표시 어색 @'+toeic+'/'+(hk||'미선택'));
+  if(t.includes('기준) (신보')||/마감 오늘(?!\s*\(\d)/.test(t)||/기관명 없음 \d/.test(t))viol.push('표시 어색 @'+toeic+'/'+(hk||'미선택'));
   if(/\d+\.\d{2}:1/.test(t))viol.push('경쟁률 소수2자리 @'+toeic+'/'+(hk||'미선택'));
   const _seg=(t.match(/노릴 곳 \d+곳: (.+?) — 등급/)||[])[1]||'';if(/(신용보증기금|기술보증기금)/.test(_seg)&&!_seg.includes('지방이전 미기재'))viol.push('지방이전 배지 없음 @'+toeic+'/'+(hk||'미선택'));
  }catch(e){errors++;console.log('ERR',toeic,hk,e.message)}
@@ -76,5 +76,17 @@ const certIds=[...fs.readFileSync(path.join(repo,'study/data.js'),'utf8').matchA
 for(const m of html.matchAll(/\.\.\/study\/\?cert=([a-z]+)/g))if(!certIds.includes(m[1]))regViol.push('study cert 값 없음 '+m[1]);
 if(!fs.existsSync(path.join(repo,'study/index.html')))regViol.push('study/index.html 없음');
 console.log('회귀3종 위반',regViol.length,regViol.join(' | '));
+
+// 회귀 추가 (fix359, Claude 00:38 검토 1·2·3·10번)
+const reg2=[];
+try{const _vj=JSON.parse(fs.readFileSync(path.join(repo,'version.json'),'utf8'));
+ const _fv=(html.match(/id="footVer">([^<]+)</)||[])[1];
+ if(_fv!==_vj.job)reg2.push('푸터 버전 '+_fv+' != version.json '+_vj.job);
+ const _rawHtml=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');if(!_rawHtml.includes("PAGE_VERSION='"+_vj.job+"'"))reg2.push('PAGE_VERSION != version.json');
+}catch(e){reg2.push('버전 검사 오류 '+e.message)}
+if(!html.includes('전체 직렬에서 찾기'))reg2.push('검색 0곳 전체 직렬 버튼 없음');
+if(!/aoSearch.*aoNcs|aoNcs.*aoSearch/s.test(html.slice(html.indexOf('조건에 맞는 기관이 없어요'),html.indexOf('조건에 맞는 기관이 없어요')+600)))reg2.push('기관 0곳 분기에 직렬 필터 버튼 없음');
+if(!html.includes("getBoundingClientRect().top>120"))reg2.push('공유 진입 요약 재스크롤 없음');
+console.log('회귀추가 위반',reg2.length,reg2.join(' | '));
 console.log('근거 표기 위반',evViol.length,evViol.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length?0:1);
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length?0:1);
