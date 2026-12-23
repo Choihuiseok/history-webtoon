@@ -14,7 +14,7 @@ def kind(r):
     if 'R1060' in codes and 'R1010' not in codes:return '체험형 인턴'
     if '체험형' in t or '청년인턴' in t:return '체험형 인턴'
     if 'R1070' in codes and 'R1010' not in codes:return '채용형 인턴'
-    if re.search(r'계약직|기간제|대체|경력|전문직|개방형|준정규|단시간|장애인|보훈|고졸|별정|임원',t):return '그 외'
+    if re.search(r'계약직|기간제|대체|경력|전문직(?!행원)|개방형|준정규|단시간|장애인|보훈|고졸|별정|임원',t):return '그 외'
     if 'R1010' in codes and r.get('recrutSeNm')=='신입':return '정규직 신입'
     if 'R1010' in codes and r.get('recrutSeNm')=='신입+경력':return '정규직 신입+경력'
     if 'R1010' in codes and r.get('recrutSeNm')=='경력':return '정규직 경력'
