@@ -65,7 +65,7 @@ for(const [org,v] of Object.entries(DATA))(v.details||[]).forEach((d,i)=>{
  if(g==='A'&&/복원|후기|추정/.test(head))evViol.push(org+' details '+i+' '+title+' 등급 A인데 복원·후기·추정 혼합');
 });
 // 겹침 목록 2027 예상일 요일 검사 (fix198): 토·일만 허용
-const _ov=[...html.matchAll(/2027 예상 (\d+)\/(\d+) · 근거 C/g)].map(m=>new Date(2027,+m[1]-1,+m[2]).getDay());
+const _ov=[...html.matchAll(/2027 예상 (\d+)\/(\d+) \(근거 C · 전년\+364일\)/g)].map(m=>new Date(2027,+m[1]-1,+m[2]).getDay());
 if(_ov.length!==10||_ov.some(d=>d!==0&&d!==6))evViol.push('겹침 예상일 요일 '+_ov.join(','));
 // 회귀 3종 (fix356, Claude 23:38 검토 10번): 공유 링크 탭 유지·일정 예상일·study 링크
 const regViol=[];
