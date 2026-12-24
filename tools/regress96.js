@@ -242,6 +242,7 @@ try{
  if(!html.includes('시각 미확인 숨기기'))reg8.push('시각 미확인 토글 없음');
  if(!html.includes('aoToggleUnk')||html.includes('__hideUnkTime=!window.__hideUnkTime;renderHome'))reg8.push('토글 renderHome 재호출 잔존');
  if(html.indexOf('id="summaryToday"')<html.indexOf('sumWhy'))reg8.push('summaryToday 위치 오류');
+ if(!html.includes('난이도 순 아님'))reg8.push('난이도 순 아님 경고 없음');
 }catch(e){reg8.push('fix400 검사 오류 '+e.message)}
 console.log('회귀추가7 위반',reg8.length,reg8.join(' | '));
 if(!html.includes('문항 원문 미확정'))evViol.push('evBadge 문항 원문 미확정 표기 코드 없음');
