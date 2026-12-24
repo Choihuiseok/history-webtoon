@@ -239,7 +239,7 @@ try{
  if(!html.includes('직렬 무관'))reg8.push('직렬 무관 칩 없음');
  if(!html.includes('시험일 원문 확인')||!html.includes("(시험 '"))reg8.push('자격증 띠 시험일 표기 없음');
  if(!html.includes('공유받은 조건으로 본 결과예요')||!html.includes('sharedToMine'))reg8.push('공유받은 조건 안내 없음');
- if(!html.includes('시각 미확인 숨기기'))reg8.push('시각 미확인 토글 없음');
+ if(!html.includes('전체 목록의 시각 미확인 숨기기'))reg8.push('시각 미확인 토글 없음');
  if(!html.includes('aoToggleUnk')||html.includes('__hideUnkTime=!window.__hideUnkTime;renderHome'))reg8.push('토글 renderHome 재호출 잔존');
  if(html.indexOf('id="summaryToday"')<html.indexOf('sumWhy'))reg8.push('summaryToday 위치 오류');
  if(!html.includes('난이도 순 아님'))reg8.push('난이도 순 아님 경고 없음');
@@ -251,7 +251,7 @@ try{
  if(!html.includes('trackStickyLine')||!html.includes('(기본값)'))reg9.push('직렬 기본값 표시 없음');
  if(!html.includes('reloc-chip')||!html.includes('body.compact-hero #relocBanner'))reg9.push('지방이전 배너 compact 없음');
  if(!html.includes('aoNextLine')||!html.includes('다음 마감:'))reg9.push('다음 마감 줄 없음');
- if(!html.includes('오늘 마감(시각 미확인)'))reg9.push('오늘 마감 접기 없음');
+ if(!html.includes('오늘 마감(시각 미확인 · 띠 표시)'))reg9.push('오늘 마감 접기 없음');
  if(!html.includes('한국자산관리공사는 한능검 2급 이상 필수라 빠졌어요'))reg9.push('캠코 빠짐 안내 없음');
  if(!html.includes('둘 다 순위·합격 가능성이 아니에요'))reg9.push('빵꾸 척도 안내 없음');
  if(!html.includes('ALIO_MISSING.map'))reg9.push('미수록 7곳 이름 없음');
