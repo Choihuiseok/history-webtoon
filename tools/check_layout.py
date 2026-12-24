@@ -57,22 +57,20 @@ try:
         cards = page.evaluate("document.querySelectorAll('#aoOrgOut .org').length")
         if cards < 1:
             fails.append(f"'분당' 검색 기관 카드 {cards}곳")
-        # 2b) 정보통신 공고 0건 기관을 데이터로 골라 검색 -> 전체 직렬 버튼 1개
-        zero_org = page.evaluate(
-            "(()=>{const ti=ALLORGS.ncsTypes.indexOf('정보통신');"
-            "const o=ALLORGS.orgs.find(o=>!o[13].some(x=>x[0]===ti));return o?o[0]:''})()"
+        # 2b) 기관명 정확 검색은 직렬 필터를 우회하므로(의도된 동작),
+        #     결과 0곳 검색어 + 직렬 필터에서 전체 직렬 버튼 1개인지 본다
+        page.evaluate(
+            "document.getElementById('aoNcs').value='정보통신';"
+            "document.getElementById('aoSearch').value='없는기관검색어';renderAllOrgs()"
         )
-        if zero_org:
-            page.evaluate(
-                f"document.getElementById('aoSearch').value={zero_org!r};renderAllOrgs()"
-            )
-            page.wait_for_timeout(500)
-            btn = page.evaluate(
-                "[...document.querySelectorAll('button')]"
-                ".filter(b=>b.textContent.includes('전체 직렬에서 찾기')).length"
-            )
-            if btn != 1:
-                fails.append(f"0곳 기관({zero_org}) 검색 시 전체 직렬 버튼 {btn}개")
+        page.wait_for_timeout(500)
+        btn = page.evaluate(
+            "[...document.querySelectorAll('button')]"
+            ".filter(b=>b.textContent.includes('전체 직렬에서 찾기')).length"
+        )
+        if btn != 1:
+            fails.append(f"0곳 검색+직렬 필터 시 전체 직렬 버튼 {btn}개")
+
         # 2c) '금감원' 검색 -> 354곳 밖 안내 1개, 필터 안내 없음(필터 해제 상태)
         page.evaluate(
             "document.getElementById('aoNcs').value='';"
