@@ -355,7 +355,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (별도 페이지 · 88개 기관 수록)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 <span id="footVer">2026-12-24-fix407</span> · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (별도 페이지 · 88개 기관 수록)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 <span id="footVer">2026-12-24-fix408</span> · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
 <script src="data.js?v=20261224fix367"></script><script src="alio.js?v=20261224fix367"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
@@ -2299,7 +2299,7 @@ function aoPostingLine(org,x,showOrg,orgObj){
    if(hit.length)extra+='<span class="badge" style="background:#174ea6;color:#fff">내 자격증 가점 가능: '+
      hit.map(c=>esc(aoData().certs[c[0]][0])+(c[1]?' 최대 '+c[1]+'%':'')).join(', ')+'</span>';extra=extra.replace('</span><span class="badge" style="background:#174ea6','</span> · <span class="badge" style="background:#174ea6');
   }}
- const _spec=/초빙|진료교수|의료요원|전문의/.test(x[1]||'')?' <span class="badge b-gray">(전문직 초빙)</span>':(/의사|약사|약무|의무직|한의사|치과의사|수의사|변호사|회계사|간호사/.test(x[1]||'')?' <span class="badge b-gray">(전문 자격 직무)</span>':''); const _isNonreg=(x[6]||'').includes('비정규'),_isCareerOnly=(x[7]||'').split(',').includes('경력')&&!(x[7]||'').split(',').includes('신입');const _nonreg=(_isNonreg||_isCareerOnly)?' <span class="badge b-gray">('+(_isNonreg&&_isCareerOnly?'비정규·경력':_isNonreg?'비정규':'경력')+')</span>':'';
+ const _spec=/초빙|진료교수|의료요원|전문의/.test(x[1]||'')?' <span class="badge b-gray">(전문직 초빙)</span>':(/의사|약사|약무|의무직|한의사|치과의사|수의사|변호사|회계사|간호사/.test(x[1]||'')?' <span class="badge b-gray">(전문 자격 직무)</span>':''); const _hireParts=(x[6]||'').split(','),_isNonreg=_hireParts.some(v=>v.includes('비정규')),_isReg=_hireParts.includes('정규직'),_isCareerOnly=(x[7]||'').split(',').includes('경력')&&!/신입/.test(x[7]||'');const _nonreg=(_isReg&&_isNonreg)?' <span class="badge b-gray">(정규직·비정규 혼합'+(_isCareerOnly?'·경력':'')+')</span>':(_isNonreg||_isCareerOnly)?' <span class="badge b-gray">('+(_isNonreg&&_isCareerOnly?'비정규·경력':_isNonreg?'비정규':'경력')+')</span>':'';
  const _cleanOrg=(typeof aoStripLegal==='function'?aoStripLegal(org):String(org))||org;
  const _orgDisp=typeof aoDispName==='function'?aoDispName(org):_cleanOrg;
  const _stripOrg=t=>typeof aoStripOrgTitle==='function'?aoStripOrgTitle(org,t):String(t||'');
@@ -2473,7 +2473,7 @@ function renderAllOrgs(){
    &&(grade===''||String(x[9])===grade);
  let open=aoOpenList().filter(x=>matchPosting(x[0],x.slice(1)));
  if(view==='closing')open=open.filter(x=>aoDday(x[4])<=7);
- if(view!=='closing'&&(ncs||condTxt.startsWith('내 조건'))){const _rk=x=>{const hire=(x[7]||'').split(','),se=(x[8]||'').split(',');if(hire.includes('정규직')&&se.includes('신입'))return 0;if(hire.includes('정규직'))return 1;if(/청년인턴|채용형/.test(x[7]||'')&&se.includes('신입'))return 2;if(/체험형/.test(x[7]||''))return 3;return 4};open.sort((a,b)=>(_rk(a)-_rk(b))||((ncs&&(b[9]||'').split(',').includes(ncs)?1:0)-(ncs&&(a[9]||'').split(',').includes(ncs)?1:0))||(a[4]<b[4]?-1:a[4]>b[4]?1:0))}else open.sort((a,b)=>a[4]<b[4]?-1:a[4]>b[4]?1:0);
+ if(view!=='closing'&&(ncs||condTxt.startsWith('내 조건'))){const _rk=x=>{const hire=(x[7]||'').split(','),se=(x[8]||'').split(',');if(hire.includes('정규직')&&/신입/.test(x[8]||''))return 0;if(hire.includes('정규직'))return 1;if(/채용형/.test(x[7]||''))return 2;if(/체험형|청년인턴/.test(x[7]||''))return 3;return 4};open.sort((a,b)=>(_rk(a)-_rk(b))||((ncs&&(b[9]||'').split(',').includes(ncs)?1:0)-(ncs&&(a[9]||'').split(',').includes(ncs)?1:0))||(a[4]<b[4]?-1:a[4]>b[4]?1:0))}else open.sort((a,b)=>a[4]<b[4]?-1:a[4]>b[4]?1:0);
  {const seenKey=new Set();open=open.filter(x=>{const k=x[0]+'|'+x[2].replace(/\s+/g,'');if(seenKey.has(k))return false;seenKey.add(k);return true})}
  let orgs=aoData().orgs.filter(o=>(!window.__aoCertFilter||o[12].some(e=>aoData().certs[e[0]][0]===window.__aoCertFilter))&&(!q||(orgScope.length?orgScope.includes(o):(qTrack?o[13].some(x=>aoData().ncsTypes[x[0]]===qTrack):(o[9].some(x=>x[1].includes(q))||o[5].some(n=>aoTrackLabel(n).includes(q))))))
    &&(!region||o[10].includes(region))&&(!hire||o[6].includes(hire))&&(!se||o[7].includes(se))
@@ -2560,10 +2560,11 @@ function renderAllOrgs(){
  if(view==='orgs'){openEl.innerHTML=''}
  else{
   const shown=open.slice(0,20);
-  openEl.innerHTML='<h3>'+(view==='closing'?'⏰ 마감 임박 공고 (7일 이내)':'📢 접수 중 공고')+' — '+open.length.toLocaleString()+'건'+(open.length>shown.length?' ('+(view!=='closing'&&(ncs||condTxt.startsWith('내 조건'))?'정규직 신입·내 직렬 먼저, 그다음 마감 빠른 순 ':'마감 빠른 순 ')+shown.length+'건 표시 · 전체 '+open.length.toLocaleString()+'건)':'')+'</h3>'
+  openEl.innerHTML='<h3>'+(view==='closing'?'⏰ 마감 임박 공고 (7일 이내)':'📢 접수 중 공고')+' — '+open.length.toLocaleString()+'건'+(open.length>shown.length?' ('+(view!=='closing'&&(ncs||condTxt.startsWith('내 조건'))?'정렬: 정규직 신입 → 정규직 → 채용형 → 체험형 → 그 외 · 내 직렬 먼저 · 마감순 ':'마감 빠른 순 ')+shown.length+'건 표시 · 전체 '+open.length.toLocaleString()+'건)':'')+'</h3>'
    +(shown.length?shown.map(x=>aoPostingLine(x[0],x.slice(1),true)).join(''):'<p class="small">조건에 맞는 접수 중 공고가 없어요. 검색어·필터를 바꿔 보세요.</p>')}
+ if(view==='open'&&(ncs||condTxt.startsWith('내 조건'))){const _best={};open.forEach(x=>{const hire=(x[7]||'').split(',');const r=hire.includes('정규직')&&/신입/.test(x[8]||'')?0:hire.includes('정규직')?1:/채용형/.test(x[7]||'')?2:/체험형|청년인턴/.test(x[7]||'')?3:4;const cur=_best[x[0]];if(!cur||r<cur[0]||(r===cur[0]&&x[4]<cur[1]))_best[x[0]]=[r,x[4]]});orgs=[...orgs].sort((a,b)=>{const A=_best[a[0]],B=_best[b[0]];if(A&&B)return (A[0]-B[0])||(A[1]<B[1]?-1:A[1]>B[1]?1:0);return (A?0:1)-(B?0:1)})}
  const shownOrgs=orgs.slice(0,aoLimit);const _cfn=document.getElementById('aoCertFilterNotice');if(_cfn)_cfn.innerHTML=window.__aoCertFilter?'<p class="small" style="background:#e8f0fe;padding:10px 12px;border-radius:10px"><b>'+esc(window.__aoCertFilter)+' 인정 기관 '+orgs.length.toLocaleString()+'곳</b> · 기관 목록 보기예요. <button class="chip" onclick="document.getElementById(\'aoView\').value=\'open\';renderAllOrgs()">접수 중 보기</button> <button class="chip" onclick="window.__aoCertFilter=\'\';renderAllOrgs()">자격증 필터 해제</button></p>':'';
- document.getElementById('aoOrgOut').innerHTML='<h3>기관 카드 — '+orgs.length.toLocaleString()+'곳'+(_regTrack?' ('+esc(aoTrackLabel(_regTrack))+' 정규직 신입 공고 있던 곳 '+_regOrgs.toLocaleString()+'곳)':'')+(orgs.length>shownOrgs.length?' ('+shownOrgs.length+'곳 표시)':'')+'</h3>'
+ document.getElementById('aoOrgOut').innerHTML='<h3>기관 카드 — '+orgs.length.toLocaleString()+'곳'+(view==='open'&&(ncs||condTxt.startsWith('내 조건'))?' <span class="src">정렬: 접수 중 정규직 신입 → 정규직 → 채용형 → 체험형 → 그 외 · 마감순 (접수 중 없는 기관은 뒤)</span>':'')+(_regTrack?' ('+esc(aoTrackLabel(_regTrack))+' 정규직 신입 공고 있던 곳 '+_regOrgs.toLocaleString()+'곳)':'')+(orgs.length>shownOrgs.length?' ('+shownOrgs.length+'곳 표시)':'')+'</h3>'
   +(shownOrgs.length?shownOrgs.map(o=>{
     const sig=o[11],bb=o[14],matches=aoMyCertMatches(o);
     const topCerts=o[12].slice(0,8).map(e=>esc(aoData().certs[e[0]][0])+'('+e[1]+'건'+(e[2]?'·최대 '+e[2]+'%':'')+(e[3]?'':'·직렬 구분 불가')+')').join(', ');
@@ -2622,4 +2623,4 @@ function renderAllOrgs(){
  if(orgs.length>shownOrgs.length)more.textContent='기관 카드 더 보기 ('+shownOrgs.length+'/'+orgs.length+'곳)'}
 try{aoEnsureTodayData()}catch(e){}
 </script>
-<script>const PAGE_VERSION='2026-12-24-fix407';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+<script>const PAGE_VERSION='2026-12-24-fix408';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
