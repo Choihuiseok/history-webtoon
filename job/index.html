@@ -1989,7 +1989,7 @@ function renderHome(){
   if(!window.__homeLoading){window.__homeLoading=true;
    window.aoLoadHomeData().then(ok=>{window.__homeLoading=false;if(ok){renderHome();try{aoTodayBadge();aoFillSummaryToday()}catch(e){}}else el.innerHTML='<div class="card"><h2>🏠 한눈에</h2><p class="small">데이터를 불러오지 못했어요. 새로고침해 주세요.</p></div>'});
    setTimeout(()=>{if(typeof ALLORGS==='undefined'&&typeof ALLORGS_HOME==='undefined'&&!document.getElementById('tab-home').classList.contains('hidden'))el.innerHTML='<div class="card"><h2>🏠 공기업 준비, 여기서 한 번에</h2><p class="small">불러오기가 늦어요. 네트워크를 확인해 주세요.</p><button class="btn" onclick="window.__homeLoading=false;renderHome()">다시 시도</button> <button class="chip" onclick="show(\'cond\')">내 조건 바로 입력</button></div>'},8000);
-   document.head.appendChild(sc)}
+  }
   return}
  aoLoadMyCerts();try{const _ht=document.getElementById('heroTotal');if(_ht)_ht.textContent=aoData().total.toLocaleString()+'건'}catch(e){}
  const cond=(()=>{try{return JSON.parse(localStorage.getItem('koalaCond')||'null')}catch(e){return null}})();
