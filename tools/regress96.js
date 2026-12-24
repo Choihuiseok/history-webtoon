@@ -69,7 +69,7 @@ const _ov=[...html.matchAll(/2027 예상 (\d+)\/(\d+) · 근거 C/g)].map(m=>new
 if(_ov.length!==10||_ov.some(d=>d!==0&&d!==6))evViol.push('겹침 예상일 요일 '+_ov.join(','));
 // 회귀 3종 (fix356, Claude 23:38 검토 10번): 공유 링크 탭 유지·일정 예상일·study 링크
 const regViol=[];
-if(!html.includes("sharedBanner')?.classList.remove('hidden');try{analyze(false)}"))regViol.push('공유 보기 새로고침 시 analyze(true)로 탭 고정 위험');
+if(!html.includes("sharedBanner')?.classList.remove('hidden');try{analyze(false);aoEnsureTodayData()}"))regViol.push('공유 보기 새로고침 시 analyze(true)로 탭 고정 위험');
 try{w.eval("show('schedule')");const st=d.getElementById('schedOut').textContent;
  for(const line of st.split(/(?=IBK기업은행|예금보험공사|신용보증기금|금융감독원)/))if(/필기일 2026년[^]*10\.17/.test(line)&&!line.includes('2027 예상 10/16'))regViol.push('일정 탭 10.17 예상일 누락');
  if(!st.includes('2027 예상 10/16'))regViol.push('일정 탭 2027 예상 10/16 없음');}catch(e){regViol.push('일정 검사 오류 '+e.message)}
@@ -204,6 +204,21 @@ try{
  if(layout.includes('urlopen("https://choihuiseok.github.io'))reg6.push('check_layout 라이브 URL 고정 잔존');
 }catch(e){reg6.push('fix370 검사 오류 '+e.message)}
 console.log('회귀추가5 위반',reg6.length,reg6.join(' | '));
+const reg7=[];
+try{
+ for(const id of ['stOrg','stBody','stContact'])if(!d.querySelector('label[for="'+id+'"]'))reg7.push(id+' label 없음');
+ if(!html.includes('링크에 직렬·토익·말하기·학점(만점)·한능검·자격증(없음 체크 포함)·지역이 담겨요'))reg7.push('공유 안내 항목 불일치');
+ if(!html.includes('[data-remain]::after{content:attr(data-printed)'))reg7.push('인쇄 남은시간 숨김 없음');
+ if(!html.includes("'URL:'+(url||'https://choihuiseok.github.io/history-webtoon/job/#schedule')"))reg7.push('ICS URL 없음');
+ if(!html.includes('[확정·체험형·정규직 아님]'))reg7.push('ICS 체험형 표기 없음');
+ if(!html.includes("sharedMode)_ncs=AO_TRACK_NCS[selTrack]"))reg7.push('공유 직렬 배지 우선 없음');
+ const rec=d.getElementById('recOut').textContent;
+ if(rec.includes('[상대적 안정]'))reg7.push('#rec 상대적 안정 단독 표기 잔존');
+ w.eval("renderIcsPicker()");
+ const orgs=[...d.querySelectorAll('input[name="icsOrg"]')];
+ if(!orgs.some(b=>b.checked))reg7.push('ICS 기본 선택 0개');
+}catch(e){reg7.push('fix391 검사 오류 '+e.message)}
+console.log('회귀추가6 위반',reg7.length,reg7.join(' | '));
 if(!html.includes('문항 원문 미확정'))evViol.push('evBadge 문항 원문 미확정 표기 코드 없음');
 console.log('근거 표기 위반',evViol.length,evViol.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length?0:1);
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length?0:1);
