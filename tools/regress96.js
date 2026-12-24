@@ -219,6 +219,29 @@ try{
  if(!orgs.some(b=>b.checked))reg7.push('ICS 기본 선택 0개');
 }catch(e){reg7.push('fix391 검사 오류 '+e.message)}
 console.log('회귀추가6 위반',reg7.length,reg7.join(' | '));
+const reg8=[];
+try{
+ const home=fs.readFileSync(path.join(repo,'job/allorgs_home.js'),'utf8');
+ const total=+(home.match(/"total":\s*(\d+)/)||[])[1];
+ for(const m of html.matchAll(/75,4\d\d/g)){const v=+m[0].replace(',','');if(total&&v!==total)reg8.push('하드코딩 총건수 '+m[0]+' != ALLORGS_HOME.total '+total)}
+ d.getElementById('toeic').value='800';d.getElementById('gpa').value='3.8';d.getElementById('hankuk').value='1';
+ w.eval("selTrack='IT·전산·디지털'; selCerts=new Set(['정보처리기사','SQLD']); analyze(true)");
+ const sc=d.getElementById('summaryCard');
+ const firsts=[...sc.querySelectorAll('.sum-first')].map(e=>e.textContent);
+ if(firsts.some(t=>/\d\.\s+(근거↓|…)/.test(t)||/최종 경쟁은 \d+\.\s/.test(t)))reg8.push('요약 첫 문장 소수점 절단: '+firsts.join(' / '));
+ if(sc.querySelectorAll(':scope > details').length!==2)reg8.push('summaryCard 직계 details '+sc.querySelectorAll(':scope > details').length+'개 (2개 기대)');
+ if(!d.getElementById('sumWhy'))reg8.push('sumWhy 없음');
+ const t3=firsts[2]||'';
+ if(t3.includes('ADP')&&!sc.innerHTML.includes('시행기관 원문에서 일정 확인'))reg8.push('ADP 시행기관 원문 링크 없음');
+ const wk=sc.textContent;
+ if(/예상(?!\s*(\d+\/\d+\s*)?B 전년 패턴)/.test([...sc.querySelectorAll('.sum-first')].map(e=>e.textContent).join(' ')))reg8.push('요약 예상 뒤 근거 배지 없음');
+ if(!html.includes('18시 지남, 이미 마감됐을 수 있어요'))reg8.push('오늘 마감 띠 18시 경고 없음');
+ if(!html.includes('직렬 무관'))reg8.push('직렬 무관 칩 없음');
+ if(!html.includes('시험일 원문 확인')||!html.includes("(시험 '"))reg8.push('자격증 띠 시험일 표기 없음');
+ if(!html.includes('공유받은 조건으로 본 결과예요')||!html.includes('sharedToMine'))reg8.push('공유받은 조건 안내 없음');
+ if(!html.includes('시각 미확인 숨기기'))reg8.push('시각 미확인 토글 없음');
+}catch(e){reg8.push('fix400 검사 오류 '+e.message)}
+console.log('회귀추가7 위반',reg8.length,reg8.join(' | '));
 if(!html.includes('문항 원문 미확정'))evViol.push('evBadge 문항 원문 미확정 표기 코드 없음');
 console.log('근거 표기 위반',evViol.length,evViol.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length?0:1);
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length?0:1);
