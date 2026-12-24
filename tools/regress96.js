@@ -240,6 +240,8 @@ try{
  if(!html.includes('시험일 원문 확인')||!html.includes("(시험 '"))reg8.push('자격증 띠 시험일 표기 없음');
  if(!html.includes('공유받은 조건으로 본 결과예요')||!html.includes('sharedToMine'))reg8.push('공유받은 조건 안내 없음');
  if(!html.includes('시각 미확인 숨기기'))reg8.push('시각 미확인 토글 없음');
+ if(!html.includes('aoToggleUnk')||html.includes('__hideUnkTime=!window.__hideUnkTime;renderHome'))reg8.push('토글 renderHome 재호출 잔존');
+ if(html.indexOf('id="summaryToday"')<html.indexOf('sumWhy'))reg8.push('summaryToday 위치 오류');
 }catch(e){reg8.push('fix400 검사 오류 '+e.message)}
 console.log('회귀추가7 위반',reg8.length,reg8.join(' | '));
 if(!html.includes('문항 원문 미확정'))evViol.push('evBadge 문항 원문 미확정 표기 코드 없음');
