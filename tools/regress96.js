@@ -234,7 +234,7 @@ try{
  const t3=firsts[2]||'';
  if(t3.includes('ADP')&&!sc.innerHTML.includes('시행기관 원문에서 일정 확인'))reg8.push('ADP 시행기관 원문 링크 없음');
  const wk=sc.textContent;
- if(/예상(?!\s*(\d+\/\d+\s*)?B 전년 패턴)/.test([...sc.querySelectorAll('.sum-first')].map(e=>e.textContent).join(' ')))reg8.push('요약 예상 뒤 근거 배지 없음');
+ if(/예상(?!\s*(\d+\/\d+\s*)?C \+364일 추정)/.test([...sc.querySelectorAll('.sum-first')].map(e=>e.textContent).join(' ')))reg8.push('요약 예상 뒤 근거 배지 없음');
  if(!html.includes('18시 지남, 이미 마감됐을 수 있어요'))reg8.push('오늘 마감 띠 18시 경고 없음');
  if(!html.includes('직렬 무관'))reg8.push('직렬 무관 칩 없음');
  if(!html.includes('시험일 원문 확인')||!html.includes("(시험 '"))reg8.push('자격증 띠 시험일 표기 없음');
@@ -245,6 +245,19 @@ try{
  if(!html.includes('난이도 순 아님'))reg8.push('난이도 순 아님 경고 없음');
 }catch(e){reg8.push('fix400 검사 오류 '+e.message)}
 console.log('회귀추가7 위반',reg8.length,reg8.join(' | '));
+const reg9=[];
+try{
+ if(html.indexOf('id="tracks"')>html.indexOf('id="toeic"'))reg9.push('직렬이 토익보다 아래');
+ if(!html.includes('trackStickyLine')||!html.includes('(기본값)'))reg9.push('직렬 기본값 표시 없음');
+ if(!html.includes('reloc-chip')||!html.includes('body.compact-hero #relocBanner'))reg9.push('지방이전 배너 compact 없음');
+ if(!html.includes('aoNextLine')||!html.includes('다음 마감:'))reg9.push('다음 마감 줄 없음');
+ if(!html.includes('오늘 마감(시각 미확인)'))reg9.push('오늘 마감 접기 없음');
+ if(!html.includes('한국자산관리공사는 한능검 2급 이상 필수라 빠졌어요'))reg9.push('캠코 빠짐 안내 없음');
+ if(!html.includes('둘 다 순위·합격 가능성이 아니에요'))reg9.push('빵꾸 척도 안내 없음');
+ if(!html.includes('ALIO_MISSING.map'))reg9.push('미수록 7곳 이름 없음');
+ if(html.includes('예상 <span class="ev ev-b">B 전년 패턴'))reg9.push('날짜 예상 B 배지 잔존');
+}catch(e){reg9.push('fix403 검사 오류 '+e.message)}
+console.log('회귀추가8 위반',reg9.length,reg9.join(' | '));
 if(!html.includes('문항 원문 미확정'))evViol.push('evBadge 문항 원문 미확정 표기 코드 없음');
 console.log('근거 표기 위반',evViol.length,evViol.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length?0:1);
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length?0:1);
