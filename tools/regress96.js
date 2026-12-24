@@ -52,12 +52,14 @@ console.log((eq(counts72,BASE72)?'72 기준선 O':'72 기준선 X')+' · '+(eq(c
 if(viol.length)console.log('위반:',viol.slice(0,20).join(' | '));
 // 근거 표기 검사 (2026-12-23 Claude 검토): details 전수에서 등급 과장·과소 표기를 잡는다
 const DATA=JSON.parse(data.trim().replace(/^const DATA=/,'').replace(/;$/,''));
-const evGrade=(src,reviews)=>{const t=String(src||'').replace(/https?:\/\/\S+/g,' ');
+const evGrade=(src,reviews,content,item)=>{if(/자소서/.test(String(item||''))&&/미열람|확정 불가|원문 대조 필요/.test(String(content||'')))return 'C'; // 문항 원문 미확정은 근거 A 금지 (fix390)
+ const t=String(src||'').replace(/https?:\/\/\S+/g,' ');
  if(/2차|보도/.test(t))return 'C'; if(/후기|복원/.test(t))return reviews>=1?'B':'C';
  return /공고 원문|알리오|공시/.test(t)?'A':'C'};
 const evViol=[];
 for(const [org,v] of Object.entries(DATA))(v.details||[]).forEach((d,i)=>{
- const g=evGrade(d.source,d.reviews),title=String(d.item||''),content=String(d.content||'');
+ const g=evGrade(d.source,d.reviews,d.content,d.item),title=String(d.item||''),content=String(d.content||'');
+ if(/자소서/.test(title)&&/미열람|확정 불가|원문 대조 필요/.test(content)&&g!=='C')evViol.push(org+' details '+i+' '+title+' 문항 원문 미확정인데 등급 '+g);
  if((title.includes('(공고 원문)')||content.includes('[공고 원문'))&&g!=='A')evViol.push(org+' details '+i+' '+title+' 등급 '+g);
  const head=content.slice(0,200).replace(/\([^)]*근거 C[^)]*\)/g,'');
  if(g==='A'&&/복원|후기|추정/.test(head))evViol.push(org+' details '+i+' '+title+' 등급 A인데 복원·후기·추정 혼합');
@@ -202,5 +204,6 @@ try{
  if(layout.includes('urlopen("https://choihuiseok.github.io'))reg6.push('check_layout 라이브 URL 고정 잔존');
 }catch(e){reg6.push('fix370 검사 오류 '+e.message)}
 console.log('회귀추가5 위반',reg6.length,reg6.join(' | '));
+if(!html.includes('문항 원문 미확정'))evViol.push('evBadge 문항 원문 미확정 표기 코드 없음');
 console.log('근거 표기 위반',evViol.length,evViol.join(' | '));
 process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length?0:1);
