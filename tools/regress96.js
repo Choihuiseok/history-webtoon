@@ -41,7 +41,7 @@ for(const toeic of [700,800,900])for(const hk of ['none','2','1',''])for(const c
   if(t.includes('(아래 이득표 참고) .'))viol.push('구두점 겹침 @'+toeic);
   if(t.includes('기준) (신보')||/마감 오늘(?!\s*\(\d)/.test(t)||/기관명 없음 \d/.test(t))viol.push('표시 어색 @'+toeic+'/'+(hk||'미선택'));
   if(/\d+\.\d{2}:1/.test(t))viol.push('경쟁률 소수2자리 @'+toeic+'/'+(hk||'미선택'));
-  const _seg=(t.match(/노릴 곳 \d+곳: (.+?) — 등급/)||[])[1]||'';if(/(신용보증기금|기술보증기금)/.test(_seg)&&!_seg.includes('지방이전 미기재'))viol.push('지방이전 배지 없음 @'+toeic+'/'+(hk||'미선택'));
+  const _seg=(t.match(/노릴 곳 \d+곳: (.+?) — 등급/)||[])[1]||'';if(/(신용보증기금|기술보증기금)/.test(_seg)&&!/(대구 본사|부산 본사)/.test(_seg))viol.push('지방이전 배지 없음 @'+toeic+'/'+(hk||'미선택'));
  }catch(e){errors++;console.log('ERR',toeic,hk,e.message)}
 }
 const eq=(a,b)=>JSON.stringify(Object.entries(a).sort())===JSON.stringify(Object.entries(b).sort());
