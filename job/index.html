@@ -355,7 +355,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (별도 페이지 · 88개 기관 수록)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 <span id="footVer">2026-12-24-fix396</span> · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (별도 페이지 · 88개 기관 수록)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 <span id="footVer">2026-12-24-fix397</span> · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
 <script src="data.js?v=20261224fix367"></script><script src="alio.js?v=20261224fix367"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
@@ -1588,7 +1588,7 @@ window.aoLoadHomeData=function(){if(typeof ALLORGS!=='undefined'||typeof ALLORGS
  if(window.__aoHomePromise)return window.__aoHomePromise;
  window.__aoHomePromise=new Promise(res=>{const ex=document.querySelector('script[src^="allorgs_home.js"]');
   if(ex){let t=0;const iv=setInterval(()=>{if(typeof ALLORGS_HOME!=='undefined'||typeof ALLORGS!=='undefined'){clearInterval(iv);res(true)}else if(++t>40){clearInterval(iv);res(false)}},250);return}
-  const sc=document.createElement('script');sc.src='allorgs_home.js?v='+(typeof ASSET_V!=='undefined'?ASSET_V:'20261224fix396');
+  const sc=document.createElement('script');sc.src='allorgs_home.js?v='+(typeof ASSET_V!=='undefined'?ASSET_V:'20261224fix397');
   sc.onload=()=>res(true);sc.onerror=()=>{window.__aoHomePromise=null;res(false)};document.head.appendChild(sc)});
  return window.__aoHomePromise};
 let __booted=false;function bootInit(){if(__booted)return;__booted=true;if(!openCondFromHash()){let __sh=null;try{__sh=JSON.parse(sessionStorage.getItem('koalaShared')||'null')}catch(e){}if(__sh){sharedMode=true;resetSharedBanner();applyCond(__sh);document.getElementById('sharedBanner')?.classList.remove('hidden');try{analyze(false);aoEnsureTodayData()}catch(e){}try{if(!openTabFromHash())openDetailFromHash()}catch(e){}return}document.getElementById('sharedBanner')?.classList.add('hidden');restoreCond();try{analyze(false)}catch(e){}try{if(!openTabFromHash()&&!openDetailFromHash())show('home')}catch(e){}}}
@@ -1989,7 +1989,7 @@ markScrollableTables();
 
 </script>
 <script>
-const ASSET_V='20261224fix396';
+const ASSET_V='20261224fix397';
 // ===== 한눈에 (fix353): 내 조건 → 갈 만한 기업·자격증·적정선·빵꾸·컷·공고 한 번에 =====
 function goAo(preset){
  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};
@@ -2145,7 +2145,9 @@ function certWeekStrip(){try{const today=kstToday();const out=[];
  const check=(certName,need,reason)=>{if(!need)return;const cs=CERT_SCHEDULE.find(c=>c.cert===certName);if(!cs)return;
   for(const r of cs.rows){const p=parseCertApply(r[1]);if(!p)continue;
    const dEnd=p.end?Math.round((p.end-today)/86400000):-1,dStart=Math.round((p.start-today)/86400000);
-   if(dEnd>=0&&dEnd<=7){out.push('⏳ '+certName+' '+r[0]+' 접수 '+(p.end.getMonth()+1)+'/'+p.end.getDate()+' '+' 마감 (D-'+dEnd+' · '+reason+')');return}
+   if(dEnd>=0&&dEnd<=7){const _hm=(String(r[1]).match(/(\d{1,2})시 마감/)||[])[1];const _et=_hm?String(_hm).padStart(2,'0')+':00':'';
+    if(dEnd===0&&_et){const _k=new Date(Date.now()+9*3600000);const _now=String(_k.getUTCHours()).padStart(2,'0')+':'+String(_k.getUTCMinutes()).padStart(2,'0');if(_now>=_et)continue}
+    out.push('⏳ '+certName+' '+r[0]+' 접수 '+(p.end.getMonth()+1)+'/'+p.end.getDate()+(_et?' '+_et:'')+' 마감'+(dEnd===0&&_et?' · <span data-remain="'+_et+'">'+aoRemainTxt(_et)+'</span>':'')+' (D-'+dEnd+' · '+reason+')');return}
    if(dStart>0&&dStart<=7){out.push('⏳ '+certName+' '+r[0]+' 접수 '+(p.start.getMonth()+1)+'/'+p.start.getDate()+' 시작 (D-'+dStart+' · '+reason+')');return}}};
  check('토익(TOEIC)',!toeicV||toeicV<800,!toeicV?'토익 미입력':'토익 '+toeicV+' · 지원 자격 기준 확인');
  check('한국사능력검정',!hankukV,'한능검 미입력');
@@ -2602,4 +2604,4 @@ function renderAllOrgs(){
  if(orgs.length>shownOrgs.length)more.textContent='기관 카드 더 보기 ('+shownOrgs.length+'/'+orgs.length+'곳)'}
 try{aoEnsureTodayData()}catch(e){}
 </script>
-<script>const PAGE_VERSION='2026-12-24-fix396';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+<script>const PAGE_VERSION='2026-12-24-fix397';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
