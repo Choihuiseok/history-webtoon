@@ -3,7 +3,7 @@
 
 jsdom(regress96)은 레이아웃을 계산하지 못하므로, 화면 위치·넘침은
 Playwright + 로컬 크롬으로 실측한다. playwright나 크롬이 없는
-환경에서는 skip하고 exit 0 (코드 실패와 구분).
+환경에서는 skip을 출력하고 exit 1 (통과로 처리하지 않음, fix437).
 
 사용: python3 tools/check_layout.py [사이트URL]
 기본 URL은 로컬 파일이 아니라 라이브 사이트다. 로컬 확인은
@@ -18,7 +18,7 @@ try:
     from playwright.sync_api import sync_playwright
 except ImportError:
     print("skip: playwright 없음 (pip install playwright 후 재실행)")
-    sys.exit(0)
+    sys.exit(1)
 
 fails = []
 try:
@@ -30,7 +30,7 @@ try:
                 browser = pw.chromium.launch()
             except Exception as e:
                 print(f"skip: 크롬 실행 불가 ({e})")
-                sys.exit(0)
+                sys.exit(1)
         page = browser.new_page(viewport={"width": 390, "height": 844})
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
@@ -126,7 +126,7 @@ except SystemExit:
     raise
 except Exception as e:
     print(f"skip: 검사 실행 불가 ({e})")
-    sys.exit(0)
+    sys.exit(1)
 
 if fails:
     print("레이아웃 검사 실패:", " | ".join(fails))

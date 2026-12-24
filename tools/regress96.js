@@ -5,6 +5,11 @@ const fs=require('fs'),path=require('path');
 let JSDOM; try{({JSDOM}=require('jsdom'))}catch(e){console.error('jsdom 없음: 저장소 루트에서 npm ci 먼저 실행하세요 (코드 실패 아님)');process.exit(2)}
 const repo=path.join(__dirname,'..');
 let html=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
+// fix437: 인라인 스크립트 문법 검사 (문법 오류 시 탭 전체가 죽어도 회귀가 통과하던 문제 방지)
+{const vm=require('vm');const scripts=[...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]);let bad=0;
+ scripts.forEach((code,i)=>{try{new vm.Script(code)}catch(e){bad++;console.log('인라인 스크립트 문법 오류 #'+i+': '+e.message)}});
+ console.log('인라인 스크립트 문법 검사',scripts.length+'개 · 오류',bad+'개');
+ if(bad){console.log('문법 오류로 회귀 검사 실패');process.exit(1)}}
 const data=fs.readFileSync(path.join(repo,'job/data.js'),'utf8');
 html=html.replace(/<script src="data\.js[^"]*"><\/script>/,'<script>'+data.replace(/<\/script>/g,'<\\/script>')+'</script>');
 const alio=fs.readFileSync(path.join(repo,'job/alio.js'),'utf8');
