@@ -195,7 +195,7 @@ details.bundle{scroll-margin-top:76px}
 .home-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:760px){.home-grid{grid-template-columns:1fr 1fr}.home-cols{grid-template-columns:1fr}}
 #tab-allorgs button.chip,#tab-allorgs a.chip{min-height:40px;display:inline-flex;align-items:center;padding:0 10px}#tab-allorgs p a{display:inline-flex;align-items:center;min-height:40px;padding:0 6px}
-.print-only{display:none}#summaryCard p{max-width:46em}@media print{.print-only{display:block}nav,.hero,#sharedBanner,.reloc-banner,button,.anchor-nav,.cafe-cta{display:none!important}body.print-summary #relocBanner,body.print-summary main>section:not(#tab-doc),body.print-summary #tab-doc>*:not(#docOut),body.print-summary #docOut>*:not(#summaryCard){display:none!important}body.print-summary #tab-doc{display:block!important}body.print-summary #summaryCard details:not(#sumWhy),body.print-summary #summaryCard button,body.print-summary #summaryCard .saved-note{display:none!important}.bundle{break-before:page}body{font-size:11pt}details{break-inside:avoid}[data-remain]{font-size:0}[data-remain]::after{content:attr(data-printed);font-size:11pt}}
+.print-only{display:none}#summaryCard p{max-width:46em}@media print{.print-only{display:block}nav,.hero,#sharedBanner,.reloc-banner,button,.anchor-nav,.cafe-cta{display:none!important}body.print-summary #relocBanner,body.print-summary main>section:not(#tab-doc),body.print-summary #tab-doc>*:not(#docOut),body.print-summary #docOut>*:not(#summaryCard){display:none!important}body.print-summary #tab-doc{display:block!important}body.print-summary #summaryCard details:not(#sumWhy),body.print-summary #summaryCard button,body.print-summary #summaryCard .saved-note{display:none!important}body.print-summary header,body.print-summary .foot-links,body.print-summary #summaryCard a{display:none!important}body.print-summary #summaryCard,body.print-summary #sumWhy{break-before:auto;page-break-before:auto;break-inside:auto}body.print-summary footer{font-size:9pt;margin-top:8px}.bundle{break-before:page}body{font-size:11pt}details{break-inside:avoid}[data-remain]{font-size:0}[data-remain]::after{content:attr(data-printed);font-size:11pt}}
 </style></head><body>
 <header><h1>🐨 금융공기업 취업 <b>코알라</b></h1>
 <p>내 조건 하나로 <b>전 공공기관 354곳</b> 중 갈 만한 기업·필요한 자격증·서류 적정선·빵꾸 예상·서류컷·접수 중 공고를 한 번에 보고, 금융공기업 21곳은 서류 합격 가능성과 필기·면접 준비법까지 보여줘요. <span style="font-size:13.5px;opacity:.85">기관과 무관한 비공식 정리예요. 최종 확인은 공고 원문에서 해 주세요.</span></p><div class="hero-pills"><span>🏦 금융공기업 <b>21곳</b></span><span>📅 2027 채용일정표</span><span>🎓 자격증 사전 <b>1,146종</b></span><span>📢 공고 <b id="heroTotal">집계 중</b> (2021~2026 · 기준일 2026-12-24)</span><span class="prep-count">📚 준비 정보 집계 중</span><a href="#allorgs" onclick="show('allorgs');return false">🏛️ 전 공공기관 <b>354곳</b> 공고 →</a><a href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">☕ 카페에서 같이 준비하기 →</a><a href="../study/?cert=jeongcheogi&from=job">✏️ 자격증 학습 문제풀기 (정보처리기사 500문항) →</a></div><button id="heroCondBtn" class="btn" style="display:none;margin-top:12px;padding:15px;font-size:17px" onclick="show('cond')">▶ 내 조건으로 어디를 노릴지 30초 분석</button><script>try{if(!localStorage.getItem('koalaCond'))document.getElementById('heroCondBtn').style.display=''}catch(e){}</script></header>
@@ -355,7 +355,7 @@ details.bundle{scroll-margin-top:76px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (별도 페이지 · 88개 기관 수록)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br><span class="src">버전 <span id="footVer">2026-12-24-fix416</span> · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<span class="foot-links"><a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (별도 페이지 · 88개 기관 수록)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br></span><span class="src">버전 <span id="footVer">2026-12-24-fix417</span> · 분석 데이터 기준일 2026-12-23 · 알리오 공고 기준일 <span id="alioAsofFoot">2026-12-23</span></span></footer>
 <script src="data.js?v=20261224fix367"></script><script src="alio.js?v=20261224fix367"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF}catch(e){}
@@ -2006,7 +2006,7 @@ markScrollableTables();
 
 </script>
 <script>
-const ASSET_V='20261224fix416';
+const ASSET_V='20261224fix417';
 // ===== 한눈에 (fix353): 내 조건 → 갈 만한 기업·자격증·적정선·빵꾸·컷·공고 한 번에 =====
 function goAo(preset){
  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};
@@ -2636,4 +2636,4 @@ function renderAllOrgs(){
  if(orgs.length>shownOrgs.length)more.textContent='기관 카드 더 보기 ('+shownOrgs.length+'/'+orgs.length+'곳)'}
 try{aoEnsureTodayData()}catch(e){}
 </script>
-<script>const PAGE_VERSION='2026-12-24-fix416';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+<script>const PAGE_VERSION='2026-12-24-fix417';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
