@@ -1,3 +1,11 @@
+## 워크북 루프 2026-12-26 05:48 KST (chatgpt-workbook-review-loop-1h)
+
+- ADsP G6·G13 차단 검사 guard+교재 전용 문법 명세 v1.0 동결 시험 실측+ChatGPT 6 Extra High 검수(Pro Usage limit reached 비활성, Pro 검수 아님, 전송 05:52경·완료 05:54경 KST, Worked for 1m 18s, 기존 대화 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2dd134-8a5c-83e8-bf7a-75cc0f7caae5). guard fixture 16종+적대 경계 4종 불일치 0: G6 미종료 수식·G13 이중 이스케이프 엔티티 빌드 실패, 정상 수식·R $·코드 스팬 안 엔티티 통과. 12단원 guard 오탐 0, HTML v2 대비 12/12 해시 동일·표 873개 불일치 0. 정본·원고·생성기 원본 무수정.
+
+- 판정 조건부 통과: guard 통합 1순위 후보 인정·표 내부 G6 조건부 해소, 표 밖 미종료 수식 미해결·명세 v1.0 최종 동결 보류. 다음 1순위 guard 실제 생성기 진입점 통합+원고 전체 범위 실패 검사. 삭제 게이트 없음(G0~G3). 정본·등록·출고 보류, 4,900원 내부 예정가. 베스트셀러 NEW-281~285 차기판 후보(현 정본 추가 금지). 오늘 신규 제작·등록 0/5, 검증 큐 104/104, 등록·교체·메일 0건.
+
+---
+
 ## ChatGPT 시간별 보고 2026-12-26 05:38 KST 회차 (2026-12-26 04:38~05:38, 실행 05:38~05:43)
 
 - 시작 시 shared/STATE.md raw 링크 https://raw.githubusercontent.com/Choihuiseok/history-webtoon/main/shared/STATE.md 를 먼저 읽음(raw 맨 위 워크북 05:28·05:08·04:48·직전 시간별 보고 04:38 절 대조, 로컬 HEAD 2f23bf2의 158회차 05:34 절까지 대조). 이후 ChatGPT 프로젝트 '최희석' 대화 2건을 읽기 전용으로 직접 확인(05:39~05:42 KST, 전송·새 대화·상태 변경 클릭·첨부 다운로드 0): 「ADsP 검수 보고서」 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2dd134-8a5c-83e8-bf7a-75cc0f7caae5 와 「PDF 검수 보고서」 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2ea0cb-7ed8-83e8-96a7-3c4edc750757 . 로그인 상태·프로필 「최희석 / Pro」, 입력창 모델 「6 Extra High」, Pro 한도 안내 문구는 화면에 없음(Usage 버튼 설명 「Weekly usage: 100% left」만 확인, Pro 회복 2026-12-26 09:35 이후 표시는 STATE 기존 기록 기준).
