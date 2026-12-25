@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>빅데이터분석기사 실기 연습</title>
+<style>
+:root{--bg:#0d1117;--panel:#151b26;--panel2:#1a2233;--ink:#e8ecf4;--mut:#9aa7bd;--gold:#c9a227;--line:#2a3550;--ok:#3fb97c;--bad:#e06c6c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1c2942 0,var(--bg) 60%);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;font-size:17px;line-height:1.65}
+header{max-width:920px;margin:0 auto;padding:44px 20px 8px}
+.eyebrow{letter-spacing:.22em;font-size:12px;color:var(--gold);font-weight:700}
+h1{font-family:Georgia,"Nanum Myeongjo",serif;font-size:clamp(28px,5vw,40px);margin:10px 0 8px;font-weight:600}
+.sub{color:var(--mut);max-width:640px}
+.rule{height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:22px 0}
+main{max-width:920px;margin:0 auto;padding:0 20px 70px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tab{background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:15px;cursor:pointer;min-height:44px}
+.tab.on{color:#0d1117;background:var(--gold);border-color:var(--gold);font-weight:700}
+.progress{color:var(--mut);font-size:14px;margin:6px 0 14px}
+.bar{height:6px;background:var(--panel2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.prob{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:left;color:var(--ink);cursor:pointer;font-size:16px;min-height:96px}
+.prob:hover{border-color:var(--gold)}
+.prob .t{font-size:12px;letter-spacing:.14em;color:var(--gold);font-weight:700}
+.prob .done{color:var(--ok);font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:16px}
+.panel h2{font-family:Georgia,"Nanum Myeongjo",serif;font-weight:600;margin:4px 0 10px;font-size:24px}
+.desc{color:#cfd8ea;white-space:pre-wrap}
+textarea{width:100%;min-height:260px;background:#0a0e15;color:#e8ecf4;border:1px solid var(--line);border-radius:12px;padding:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;line-height:1.6;tab-size:4}
+textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+button.act{background:var(--gold);color:#0d1117;border:0;border-radius:12px;padding:13px 22px;font-size:16px;font-weight:700;cursor:pointer;min-height:48px}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:13px 20px;font-size:15px;cursor:pointer;min-height:48px}
+button:disabled{opacity:.5}
+pre.out{background:#0a0e15;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:14.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.verdict{font-size:18px;font-weight:800;margin:12px 0 4px}
+.verdict.ok{color:var(--ok)} .verdict.bad{color:var(--bad)}
+.hidden{display:none}
+.note{color:var(--mut);font-size:14px}
+a{color:var(--gold)}
+@media(max-width:640px){body{font-size:16px}header{padding-top:30px}.panel{padding:18px}textarea{min-height:220px;font-size:14px}.btns button{flex:1}}
+</style>
+</head>
+<body>
+<header>
+<div class="eyebrow">BIG DATA ANALYST · PRACTICAL</div>
+<h1>빅데이터분석기사 실기 연습</h1>
+<p class="sub">브라우저에서 파이썬을 직접 실행하고 바로 채점받는 연습 공간입니다. 작업형 제1·2·3유형 자체 제작 문제 <b id="totalCount"></b>개를 제공합니다. 기출문제를 복사하지 않았으며, 합격 보장 문구는 없습니다.</p>
+<div class="rule"></div>
+<p class="note"><a href="../">← 자격증 문제 사이트로 돌아가기</a> · 실행 엔진: Pyodide(브라우저 내 파이썬, 서버 비용 없음) · 첫 실행 시 로딩에 수 초 걸릴 수 있습니다.</p>
+</header>
+<main>
+<div class="tabs" id="tabs"></div>
+<p class="progress" id="progressText"></p>
+<div class="bar"><i id="progressBar" style="width:0%"></i></div>
+<div style="height:16px"></div>
+<div class="list" id="list"></div>
+
+<section class="panel hidden" id="workspace">
+<div class="eyebrow" id="wsType"></div>
+<h2 id="wsTitle"></h2>
+<p class="desc" id="wsDesc"></p>
+<p class="note">코드를 완성해 <b>answer</b> 변수에 답을 저장하세요. [실행]은 출력만 확인하고, [제출·채점]은 answer 값을 허용 오차 안에서 비교합니다.</p>
+<textarea id="editor" spellcheck="false" aria-label="파이썬 코드 입력"></textarea>
+<div class="btns">
+<button class="act" id="runBtn">실행</button>
+<button class="act" id="submitBtn">제출·채점</button>
+<button class="ghost" id="resetBtn">처음 코드로</button>
+<button class="ghost" id="solBtn">해설·모범답안</button>
+<button class="ghost" id="closeBtn">목록으로</button>
+</div>
+<p class="verdict hidden" id="verdict"></p>
+<pre class="out hidden" id="output"></pre>
+<div class="hidden" id="solutionBox">
+<p class="desc" id="explain"></p>
+<pre class="out" id="solution"></pre>
+</div>
+</section>
+<p class="note" style="margin-top:28px">한계: 순수 파이썬(math·statistics 등 표준 라이브러리)만 로드해 가볍게 유지했습니다. pandas·scikit-learn은 포함하지 않았으므로, 실제 시험 환경의 라이브러리 사용법은 별도로 연습하세요. 제2유형은 result.csv 제출 대신 예측 지표·예측값을 채점하는 단순화한 형태입니다.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script>
+const PROBLEMS = [{"id": "t1-1", "type": 1, "title": "결측을 제외한 평균 매출", "desc": "sales 목록에는 결측을 뜻하는 None이 섞여 있다. None을 제외한 값들의 평균을 answer에 저장하라.", "starter": "sales = [120, None, 150, 90, None, 210, 180, 130]\nanswer = None\nprint(answer)", "solution": "sales = [120, None, 150, 90, None, 210, 180, 130]\nvals = [x for x in sales if x is not None]\nanswer = sum(vals) / len(vals)\nprint(answer)", "explain": "결측(None)을 먼저 제거한 뒤 평균을 구한다. 분모는 전체 개수가 아니라 유효한 값의 개수다.", "tol": 0.001, "expected": 146.66666666666666}, {"id": "t1-2", "type": 1, "title": "지역별 합계 중 최댓값", "desc": "rows는 (지역, 금액) 쌍이다. 지역별 금액 합계를 구하고, 그중 가장 큰 합계를 answer에 저장하라.", "starter": "rows = [('서울',30),('부산',20),('서울',45),('대구',50),('부산',35),('대구',10),('서울',15)]\nanswer = None\nprint(answer)", "solution": "rows = [('서울',30),('부산',20),('서울',45),('대구',50),('부산',35),('대구',10),('서울',15)]\ntot = {}\nfor k, v in rows:\n    tot[k] = tot.get(k, 0) + v\nanswer = max(tot.values())\nprint(answer)", "explain": "딕셔너리로 그룹별 합계를 누적한 뒤 최댓값을 고른다. 서울 90, 부산 55, 대구 60이다.", "tol": 0.001, "expected": 90}, {"id": "t1-3", "type": 1, "title": "상위 구간 개수 세기", "desc": "scores에서 80점 이상인 값의 개수를 answer에 저장하라.", "starter": "scores = [55, 82, 91, 77, 80, 64, 88, 73, 95, 80, 69, 84]\nanswer = None\nprint(answer)", "solution": "scores = [55, 82, 91, 77, 80, 64, 88, 73, 95, 80, 69, 84]\nanswer = sum(1 for s in scores if s >= 80)\nprint(answer)", "explain": "조건을 만족하는 원소만 1로 세는 제너레이터 합이 간결하다. 80점 자체도 포함한다.", "tol": 0.001, "expected": 7}, {"id": "t1-4", "type": 1, "title": "월별 주문 수의 최댓값", "desc": "dates는 'YYYY-MM-DD' 문자열 목록이다. 월(YYYY-MM)별 개수를 세고 가장 많은 달의 개수를 answer에 저장하라.", "starter": "dates = ['2026-01-03','2026-01-20','2026-02-02','2026-03-11','2026-02-15','2026-02-28','2026-03-01']\nanswer = None\nprint(answer)", "solution": "dates = ['2026-01-03','2026-01-20','2026-02-02','2026-03-11','2026-02-15','2026-02-28','2026-03-01']\ncnt = {}\nfor d in dates:\n    m = d[:7]\n    cnt[m] = cnt.get(m, 0) + 1\nanswer = max(cnt.values())\nprint(answer)", "explain": "문자열 앞 7자리(YYYY-MM)가 월 키가 된다. 2월이 3건으로 가장 많다.", "tol": 0.001, "expected": 3}, {"id": "t1-5", "type": 1, "title": "중복 제거 후 중앙값", "desc": "values에서 중복을 제거한 뒤 중앙값을 answer에 저장하라.", "starter": "values = [10, 20, 20, 30, 40, 40, 40, 50, 60]\nanswer = None\nprint(answer)", "solution": "import statistics\nvalues = [10, 20, 20, 30, 40, 40, 40, 50, 60]\nanswer = statistics.median(sorted(set(values)))\nprint(answer)", "explain": "set으로 중복을 없애면 [10,20,30,40,50,60]이 되고 중앙값은 35다.", "tol": 0.001, "expected": 35.0}, {"id": "t2-1", "type": 2, "title": "단순선형회귀 예측 오차", "desc": "x_train, y_train으로 최소제곱 직선을 적합하고, x_test에 대한 예측값과 y_test의 RMSE를 answer에 저장하라.", "starter": "x_train = [1,2,3,4,5,6]\ny_train = [3,5,6,8,10,11]\nx_test = [7,8,9]\ny_test = [13,15,16]\nanswer = None\nprint(answer)", "solution": "import math\nx_train = [1,2,3,4,5,6]\ny_train = [3,5,6,8,10,11]\nx_test = [7,8,9]\ny_test = [13,15,16]\nn = len(x_train)\nmx = sum(x_train)/n; my = sum(y_train)/n\nslope = sum((x-mx)*(y-my) for x,y in zip(x_train,y_train)) / sum((x-mx)**2 for x in x_train)\nintercept = my - slope*mx\npred = [intercept + slope*x for x in x_test]\nanswer = math.sqrt(sum((p-y)**2 for p,y in zip(pred,y_test))/len(y_test))\nprint(answer)", "explain": "기울기는 공분산/분산, 절편은 평균을 지나는 직선으로 구한다. RMSE는 오차 제곱 평균의 제곱근이다.", "tol": 0.001, "expected": 0.3097801136626778}, {"id": "t2-2", "type": 2, "title": "평균 예측 베이스라인 MAE", "desc": "y_train의 평균으로 y_test를 모두 예측할 때의 MAE(평균절대오차)를 answer에 저장하라.", "starter": "y_train = [10, 12, 14, 16]\ny_test = [11, 15, 20]\nanswer = None\nprint(answer)", "solution": "y_train = [10, 12, 14, 16]\ny_test = [11, 15, 20]\nbase = sum(y_train)/len(y_train)\nanswer = sum(abs(base-y) for y in y_test)/len(y_test)\nprint(answer)", "explain": "모델을 만들기 전 기준선이다. 평균 13으로 예측하면 오차는 2,2,7이다.", "tol": 0.001, "expected": 3.6666666666666665}, {"id": "t2-3", "type": 2, "title": "최근접 이웃 분류 정확도", "desc": "train은 (특성, 라벨) 목록이다. 각 test 특성에 대해 가장 가까운 train 라벨로 예측하고 정확도를 answer에 저장하라.", "starter": "train = [(1,0),(2,0),(3,0),(8,1),(9,1),(10,1)]\ntest = [(2.4,0),(7.6,1),(4.9,0),(9.2,1)]\nanswer = None\nprint(answer)", "solution": "train = [(1,0),(2,0),(3,0),(8,1),(9,1),(10,1)]\ntest = [(2.4,0),(7.6,1),(4.9,0),(9.2,1)]\ncorrect = 0\nfor x, y in test:\n    nearest = min(train, key=lambda t: abs(t[0]-x))\n    if nearest[1] == y:\n        correct += 1\nanswer = correct/len(test)\nprint(answer)", "explain": "1-최근접 이웃은 거리(절댓값 차이)가 가장 작은 훈련점의 라벨을 쓴다.", "tol": 0.001, "expected": 1.0}, {"id": "t2-4", "type": 2, "title": "두 특성 회귀의 예측값", "desc": "y = a + b*x1 + c*x2 형태를 최소제곱으로 적합하라. 정규방정식을 직접 풀어 (x1,x2)=(4,2)에서의 예측값을 answer에 저장하라. 힌트: 행렬 연산은 순수 파이썬으로 구현해도 된다.", "starter": "X = [(1,0),(2,1),(3,1),(4,3),(5,2),(6,4)]\ny = [5,8,10,15,14,19]\nanswer = None\nprint(answer)", "solution": "X = [(1,0),(2,1),(3,1),(4,3),(5,2),(6,4)]\ny = [5,8,10,15,14,19]\n# 설계행렬 A=[1,x1,x2], 정규방정식 (A^T A)w = A^T y 를 가우스 소거로 푼다\nA = [[1,a,b] for a,b in X]\nm = 3\nM = [[sum(A[r][i]*A[r][j] for r in range(len(A))) for j in range(m)] + [sum(A[r][i]*y[r] for r in range(len(A)))] for i in range(m)]\nfor i in range(m):\n    piv = M[i][i]\n    M[i] = [v/piv for v in M[i]]\n    for r in range(m):\n        if r != i:\n            f = M[r][i]\n            M[r] = [v - f*u for v,u in zip(M[r], M[i])]\nw = [M[i][m] for i in range(m)]\nanswer = w[0] + w[1]*4 + w[2]*2\nprint(answer)", "explain": "다중회귀는 정규방정식으로 계수를 구한다. 절편 열(1)을 빼먹지 않는 것이 중요하다.", "tol": 0.001, "expected": 12.800000000000004}, {"id": "t2-5", "type": 2, "title": "임계값 분류의 F1 점수", "desc": "probs는 양성 확률, labels는 실제 라벨이다. 임계값 0.5 이상을 양성으로 예측할 때 F1 점수를 answer에 저장하라.", "starter": "probs = [0.9,0.8,0.4,0.6,0.3,0.7,0.2,0.55]\nlabels = [1,1,0,0,0,1,0,1]\nanswer = None\nprint(answer)", "solution": "probs = [0.9,0.8,0.4,0.6,0.3,0.7,0.2,0.55]\nlabels = [1,1,0,0,0,1,0,1]\ntp = sum(1 for p,y in zip(probs,labels) if p>=0.5 and y==1)\nfp = sum(1 for p,y in zip(probs,labels) if p>=0.5 and y==0)\nfn = sum(1 for p,y in zip(probs,labels) if p<0.5 and y==1)\nprec = tp/(tp+fp); rec = tp/(tp+fn)\nanswer = 2*prec*rec/(prec+rec)\nprint(answer)", "explain": "정밀도와 재현율의 조화평균이 F1이다. TP=4, FP=1, FN=0이다.", "tol": 0.001, "expected": 0.888888888888889}, {"id": "t3-1", "type": 3, "title": "두 집단 평균 차이의 t 통계량", "desc": "a, b 두 집단에 대해 합동분산을 이용한 독립표본 t 통계량(평균 a − 평균 b 기준)을 answer에 저장하라.", "starter": "a = [12,15,14,13,16]\nb = [9,10,11,8,12]\nanswer = None\nprint(answer)", "solution": "import math, statistics\na = [12,15,14,13,16]\nb = [9,10,11,8,12]\nna, nb = len(a), len(b)\nva, vb = statistics.variance(a), statistics.variance(b)\nsp2 = ((na-1)*va + (nb-1)*vb) / (na+nb-2)\nanswer = (statistics.mean(a)-statistics.mean(b)) / math.sqrt(sp2*(1/na+1/nb))\nprint(answer)", "explain": "합동분산으로 표준오차를 구해 평균 차이를 나눈다. 분산은 표본분산(ddof=1)이다.", "tol": 0.001, "expected": 4.0}, {"id": "t3-2", "type": 3, "title": "피어슨 상관계수", "desc": "x와 y의 피어슨 상관계수를 answer에 저장하라.", "starter": "x = [1,2,3,4,5]\ny = [2,4,5,4,6]\nanswer = None\nprint(answer)", "solution": "import math\nx = [1,2,3,4,5]\ny = [2,4,5,4,6]\nn = len(x); mx = sum(x)/n; my = sum(y)/n\nnum = sum((a-mx)*(b-my) for a,b in zip(x,y))\nden = math.sqrt(sum((a-mx)**2 for a in x) * sum((b-my)**2 for b in y))\nanswer = num/den\nprint(answer)", "explain": "공분산을 두 표준편차의 곱으로 나눈 값이며 -1과 1 사이다.", "tol": 0.001, "expected": 0.8528028654224417}, {"id": "t3-3", "type": 3, "title": "회귀 기울기와 유의성 재료", "desc": "x, y 단순선형회귀의 기울기를 answer에 저장하라.", "starter": "x = [2,4,6,8,10]\ny = [5,9,11,15,19]\nanswer = None\nprint(answer)", "solution": "x = [2,4,6,8,10]\ny = [5,9,11,15,19]\nn = len(x); mx = sum(x)/n; my = sum(y)/n\nanswer = sum((a-mx)*(b-my) for a,b in zip(x,y)) / sum((a-mx)**2 for a in x)\nprint(answer)", "explain": "기울기는 Sxy/Sxx다. x가 1 늘 때 y가 평균 얼마나 느는지를 뜻한다.", "tol": 0.001, "expected": 1.7}, {"id": "t3-4", "type": 3, "title": "2×2 카이제곱 통계량", "desc": "관측도수 표 [[30,10],[15,25]]의 카이제곱 통계량을 answer에 저장하라. 연속성 보정은 하지 않는다.", "starter": "table = [[30,10],[15,25]]\nanswer = None\nprint(answer)", "solution": "table = [[30,10],[15,25]]\nrows = [sum(r) for r in table]\ncols = [table[0][j]+table[1][j] for j in range(2)]\ntotal = sum(rows)\nanswer = 0\nfor i in range(2):\n    for j in range(2):\n        exp = rows[i]*cols[j]/total\n        answer += (table[i][j]-exp)**2/exp\nprint(answer)", "explain": "기대도수는 행합×열합/총합이다. (관측−기대)²/기대를 모든 칸에 합한다.", "tol": 0.001, "expected": 11.42857142857143}, {"id": "t3-5", "type": 3, "title": "일원분산분석 F 통계량", "desc": "세 집단 g1,g2,g3에 대해 일원분산분석 F 통계량을 answer에 저장하라.", "starter": "g1 = [5,6,7,6]\ng2 = [8,9,7,8]\ng3 = [11,12,10,11]\nanswer = None\nprint(answer)", "solution": "g1 = [5,6,7,6]\ng2 = [8,9,7,8]\ng3 = [11,12,10,11]\ngroups = [g1,g2,g3]\nallv = [v for g in groups for v in g]\ngrand = sum(allv)/len(allv)\nssb = sum(len(g)*(sum(g)/len(g)-grand)**2 for g in groups)\nssw = sum(sum((v-sum(g)/len(g))**2 for v in g) for g in groups)\nanswer = (ssb/2) / (ssw/9)\nprint(answer)", "explain": "F는 집단 간 평균제곱(자유도 2)을 집단 내 평균제곱(자유도 9)으로 나눈 값이다.", "tol": 0.001, "expected": 38.0}];
+const TYPE_NAMES = {1:"작업형 제1유형 · 전처리·집계",2:"작업형 제2유형 · 예측 모델링",3:"작업형 제3유형 · 통계 분석"};
+const KEY = "bigdata-practical-v1";
+let solved = JSON.parse(localStorage.getItem(KEY) || "{}");
+let filter = 0, current = null, pyodide = null, pyLoading = null;
+
+document.getElementById("totalCount").textContent = PROBLEMS.length;
+
+function renderTabs(){
+  const tabs = document.getElementById("tabs");
+  tabs.innerHTML = "";
+  [[0,"전체"],["1",TYPE_NAMES[1]],["2",TYPE_NAMES[2]],["3",TYPE_NAMES[3]]].forEach(([v,label])=>{
+    const b=document.createElement("button"); b.className="tab"+(String(filter)===String(v)?" on":""); b.textContent=label;
+    b.onclick=()=>{filter=v;renderTabs();renderList();}; tabs.appendChild(b);
+  });
+}
+function renderProgress(){
+  const n = PROBLEMS.filter(p=>solved[p.id]).length;
+  document.getElementById("progressText").textContent = `완료 ${n} / ${PROBLEMS.length}문제`;
+  document.getElementById("progressBar").style.width = (n/PROBLEMS.length*100)+"%";
+}
+function renderList(){
+  const list=document.getElementById("list"); list.innerHTML="";
+  PROBLEMS.filter(p=>!filter||String(p.type)===String(filter)).forEach(p=>{
+    const b=document.createElement("button"); b.className="prob";
+    b.innerHTML=`<div class="t">${TYPE_NAMES[p.type]}</div><div style="margin:6px 0">${p.title}</div>`+(solved[p.id]?'<div class="done">✓ 완료</div>':'');
+    b.onclick=()=>openProblem(p); list.appendChild(b);
+  });
+  renderProgress();
+}
+function openProblem(p){
+  current=p;
+  document.getElementById("workspace").classList.remove("hidden");
+  document.getElementById("wsType").textContent=TYPE_NAMES[p.type];
+  document.getElementById("wsTitle").textContent=p.title;
+  document.getElementById("wsDesc").textContent=p.desc;
+  document.getElementById("editor").value=p.starter;
+  document.getElementById("verdict").className="verdict hidden";
+  document.getElementById("output").className="out hidden";
+  document.getElementById("solutionBox").classList.add("hidden");
+  document.getElementById("explain").textContent=p.explain;
+  document.getElementById("solution").textContent=p.solution;
+  document.getElementById("workspace").scrollIntoView({behavior:"smooth"});
+}
+async function ensurePy(){
+  if(pyodide) return pyodide;
+  if(!pyLoading){
+    showOut("파이썬 실행 환경을 불러오는 중입니다…");
+    pyLoading = loadPyodide().then(py=>{pyodide=py;return py;});
+  }
+  return pyLoading;
+}
+function showOut(text){
+  const o=document.getElementById("output"); o.textContent=text; o.className="out";
+}
+async function runCode(){
+  const code=document.getElementById("editor").value;
+  const py=await ensurePy();
+  let out="";
+  py.setStdout({batched:s=>{out+=s+"\n";}});
+  py.setStderr({batched:s=>{out+=s+"\n";}});
+  try{
+    await py.runPythonAsync(code);
+    const ans = py.globals.get("answer");
+    return {out, ans: (ans===undefined?null:ans)};
+  }catch(e){
+    return {out: out + String(e), ans:null, error:true};
+  }
+}
+document.getElementById("runBtn").onclick=async()=>{
+  const r=await runCode(); showOut(r.out||"(출력 없음)");
+};
+document.getElementById("submitBtn").onclick=async()=>{
+  if(!current) return;
+  const r=await runCode(); showOut(r.out||"(출력 없음)");
+  const v=document.getElementById("verdict"); v.classList.remove("hidden");
+  const ok = !r.error && typeof r.ans==="number" && Math.abs(r.ans-current.expected) <= current.tol;
+  if(ok){
+    v.className="verdict ok"; v.textContent="정답입니다.";
+    solved[current.id]=true; localStorage.setItem(KEY,JSON.stringify(solved)); renderList();
+  }else{
+    v.className="verdict bad";
+    v.textContent = r.error ? "실행 오류가 있습니다. 출력을 확인하세요." : "아직 정답이 아닙니다. answer 값과 허용 오차를 확인하세요.";
+  }
+};
+document.getElementById("resetBtn").onclick=()=>{ if(current) document.getElementById("editor").value=current.starter; };
+document.getElementById("solBtn").onclick=()=>document.getElementById("solutionBox").classList.toggle("hidden");
+document.getElementById("closeBtn").onclick=()=>{document.getElementById("workspace").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"});};
+// Tab 키로 들여쓰기
+document.getElementById("editor").addEventListener("keydown",e=>{
+  if(e.key==="Tab"){e.preventDefault();const t=e.target;const s=t.selectionStart;t.setRangeText("    ",s,t.selectionEnd,"end");}
+});
+renderTabs(); renderList();
+</script>
+</body>
+</html>
