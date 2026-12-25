@@ -90,7 +90,12 @@ a{color:var(--gold2)}
 
 <section class="card">
 <h2>자격증 선택</h2>
+<input id="certSearch" type="search" placeholder="자격증 검색 (예: 빅분기, 보안, 한국사)" aria-label="자격증 검색"
+ style="width:100%;min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:rgba(0,0,0,.3);color:var(--ink);font-size:16px;padding:13px 16px;margin-bottom:12px">
+<div class="modes" id="certFilter" style="margin-bottom:12px"></div>
 <div class="certs" id="certs"></div>
+<p class="small" id="certNote" style="margin-top:12px"></p>
+<div id="roadmap"></div>
 <p class="small" id="notice" style="margin-top:14px"></p>
 <p class="small" id="basis"></p>
 <h2 style="margin-top:20px">필기 / 실기</h2>
@@ -164,20 +169,37 @@ function subjects(){ return mode === "written" ? cert.subjects : (cert.practical
 function allQ(){ return subjects().flatMap(s => s.questions.map(q => ({...q, subject:s.name, context:(s.contexts||{})[q.unit]||""}))); }
 function certCount(c, m){ return (m==="written" ? c.subjects : (c.practical||[])).reduce((a,s)=>a+s.questions.length,0); }
 
+let certQuery = "", certFilter = "전체";
+const CERT_ALIAS = {"빅분기":"빅데이터분석기사","정처기":"정보처리기사","보안":"정보보안기사","컴활":"컴퓨터활용능력","한능검":"한국사능력검정"};
 function renderCerts(){
-  $("certs").innerHTML = D.certs.map(c => {
+  $("certFilter").innerHTML = ["전체","풀 수 있음","준비 중"].map(f =>
+    `<button class="mode ${certFilter===f?'on':''}" data-f="${f}">${f}</button>`).join("");
+  document.querySelectorAll("#certFilter .mode").forEach(b => b.onclick = () => { certFilter = b.dataset.f; renderCerts(); });
+  const q = (CERT_ALIAS[certQuery.trim()] || certQuery.trim()).toLowerCase();
+  const list = D.certs.filter(c => {
+    const w = certCount(c,"written");
+    if (certFilter === "풀 수 있음" && !w) return false;
+    if (certFilter === "준비 중" && w) return false;
+    return !q || c.name.toLowerCase().includes(q);
+  });
+  $("certs").innerHTML = list.length ? list.map(c => {
     const w = certCount(c,"written"), p = certCount(c,"practical");
     const label = w ? `필기 ${w.toLocaleString()}문항${p ? " · 실기 " + p + "문항" : ""}` : (c.status || "준비 중");
     return `<button class="cert ${c.id===cert.id?'on':''}" data-id="${c.id}" ${w?'':'disabled'}>${esc(c.name)} <span class="n">${label}</span></button>`;
-  }).join("");
+  }).join("") : `<p class="small">검색 결과가 없습니다. 다른 이름으로 찾아보세요.</p>`;
   document.querySelectorAll(".cert").forEach(b => b.onclick = () => {
     cert = D.certs.find(c => c.id === b.dataset.id);
     if (!certCount(cert,"practical")) mode = "written";
     renderAll();
   });
+  $("certNote").textContent = cert.note || "";
+  const rm = D.certs.filter(c => c.roadmap);
+  $("roadmap").innerHTML = `<h2 style="margin-top:20px">확장 로드맵 (준비 중 · 문항 0개)</h2>` +
+    rm.map(c => `<p class="small" style="margin:6px 0"><b style="color:var(--ink)">${esc(c.name)}</b> — 과목: ${c.subjects.map(s=>esc(s.name)).join(" · ")}</p>`).join("");
   $("notice").textContent = D.notice;
   $("basis").textContent = D.basis;
 }
+$("certSearch").addEventListener("input", e => { certQuery = e.target.value; renderCerts(); });
 function renderModes(){
   const p = certCount(cert,"practical");
   $("modes").innerHTML =

@@ -87,18 +87,53 @@ def main():
                       "questions": sqld_qs}]
     print(f"SQLD 필기: {len(sqld_qs)}문항")
 
+    # 과목 배열 형식(data-src/<파일>.json = [{name,units,questions}]) 자격증
+    def load_subjects(fname, label):
+        subs = json.loads((SRC / fname).read_text(encoding="utf-8"))
+        for s in subs:
+            for q in s["questions"]:
+                if q["unit"] not in s["units"]:
+                    problems.append(f"{label} {q['id']} 단원 오류: {q['unit']}")
+            validate(s["questions"], label, problems, seen_id, seen_q)
+        print(f"{label} 필기: {sum(len(s['questions']) for s in subs)}문항")
+        return subs
+
+    bigdata_subjects = load_subjects("bigdata.json", "빅데이터분석기사")
+    infosec_subjects = load_subjects("infosec.json", "정보보안기사")
+    history_subjects = load_subjects("history.json", "한국사능력검정")
+
+    # 확장 로드맵: 문항 0, 과목 구조만 표시 (없는 문항을 있는 것처럼 표기 금지)
+    roadmap = [
+        ("comhwal1", "컴퓨터활용능력 1급", ["컴퓨터 일반", "스프레드시트 일반", "데이터베이스 일반"]),
+        ("linux2", "리눅스마스터 2급", ["리눅스 일반", "리눅스 운영 및 관리", "리눅스 활용"]),
+        ("network2", "네트워크관리사 2급", ["TCP/IP", "네트워크 일반", "NOS", "네트워크 운용기기"]),
+        ("dasp", "DAsP", ["데이터 이해", "데이터 처리 기술 이해", "데이터 분석 기획", "데이터 분석"]),
+        ("jeongcheo-gineung", "정보처리기능사", ["전자계산기 일반", "패키지 활용", "PC 운영체제", "정보통신 일반"]),
+        ("programming-gineung", "프로그래밍기능사", ["전자계산기 일반", "프로그래밍 일반", "데이터베이스 일반"]),
+        ("adp", "ADP", ["데이터 이해", "데이터 처리 기술 이해", "데이터 분석 기획", "데이터 분석", "데이터 시각화"]),
+        ("sqlp", "SQLP", ["데이터 모델링의 이해", "SQL 기본 및 활용", "SQL 고급 활용 및 튜닝"]),
+    ]
+
     data = {
         "certs": [
             {"id": "jeongcheogi", "name": "정보처리기사", "target": 5000,
              "subjects": subjects, "practical": practical},
+            {"id": "bigdata", "name": "빅데이터분석기사", "subjects": bigdata_subjects, "practical": [],
+             "note": "필기 4과목 각 20문항 실제 시험 비중을 반영해 자체 제작했습니다. 실기는 별도 연습 페이지에서 코드 실행으로 연습하세요."},
+            {"id": "infosec", "name": "정보보안기사", "subjects": infosec_subjects, "practical": [],
+             "note": "필기 5과목 각 20문항 실제 시험 비중을 반영해 자체 제작했습니다. 실기(필답형)는 준비 중입니다."},
             {"id": "adsp", "name": "ADsP", "subjects": adsp_subjects, "practical": []},
             {"id": "sqld", "name": "SQLD", "subjects": sqld_subjects, "practical": []},
-            {"id": "bigdata", "name": "빅데이터분석기사", "status": "준비 중", "subjects": [], "practical": []},
-            {"id": "infosec", "name": "정보보안기사", "status": "준비 중", "subjects": [], "practical": []},
-            {"id": "korean-history", "name": "한국사능력검정", "status": "준비 중", "subjects": [], "practical": []},
+            {"id": "korean-history", "name": "한국사능력검정", "subjects": history_subjects, "practical": [],
+             "note": "심화 시대별 출제 비중 경향을 반영한 자체 제작 문항입니다. 실제 시험은 5지선다이며, 여기서는 4지선다로 연습합니다."},
+        ] + [
+            {"id": cid, "name": name, "status": "준비 중 · 문항 0개",
+             "subjects": [{"name": s, "units": [s], "questions": []} for s in subs],
+             "practical": [], "roadmap": True}
+            for cid, name, subs in roadmap
         ],
-        "notice": "전부 자체 제작 문항입니다. 실제 기출문항을 복사하지 않았습니다.",
-        "basis": "정보처리기사는 과목당 1,000문항(총 5,000)이 목표이며, 현재 보유 문항 수만 표기합니다. 실기 문항은 별도로 셉니다.",
+        "notice": "전부 자체 제작 문항입니다. 실제 기출문항을 복사하지 않았습니다. 최근 기출의 출제 경향·단원 비중·함정 유형을 분석해 구성에 반영했습니다.",
+        "basis": "정보처리기사는 과목당 1,000문항(총 5,000)이 목표이며, 현재 보유 문항 수만 표기합니다. 실기 문항은 별도로 셉니다. 준비 중 자격증은 문항이 0개입니다.",
     }
     (ROOT / "data.js").write_text(
         "window.STUDY_DATA=" + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
