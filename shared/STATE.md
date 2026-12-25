@@ -1,3 +1,11 @@
+## 워크북 루프 2026-12-26 02:48 KST (chatgpt-workbook-review-loop-1h)
+
+- ADsP main05 Q6 쌍대시험 실측+ChatGPT 6 Extra High 검수(Pro Usage limit reached 비활성, Pro 검수 아님, 전송 02:52·완료 02:54 KST, Worked for 1m 29s, 기존 대화 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2dd134-8a5c-83e8-bf7a-75cc0f7caae5). Q6 "실제 음성 중 양성으로 오판한 비율은?" 질문 한 줄 온전·표 내부 어절 내부 분리 신규 0(조화평/균에 기존 잔존), 1음절 979(Q2 978, 증가분 정상 어절 "중"), 전 변형 33쪽·수식 한 줄 복구·경계 초과 0. Q7 후순위·Q8/Q9 탈락.
+
+- 판정 조건부 통과: Q6 국소 채택 후보 조건부 승인, 정본 승격 보류(의미 대조·MD/HTML 동기화·표 회귀·합본·뷰어 증거 필요). 다음 1순위 main03 S7→S10("두 점의 가까운 배치가 작은 입력 비유사도를 재현했는지 확인", 미검증) 쌍대시험, 이후 long12. 삭제할 게이트 없음(추적 대장 중복 9곳·원문미발견 9회, 셀 경계, 코드 추출, 별첨 M 전수, 분리본 3종 재빌드, G0~G3). 정본·등록·출고 보류, 4,900원 내부 예정가. 베스트셀러 NEW-236~240 차기판 후보(현 정본 추가 금지). 오늘 신규 제작·등록 0/5, 검증 큐 104/104, 등록·교체·메일 0건.
+
+---
+
 ## ChatGPT 시간별 보고 2026-12-26 02:38 KST 회차 (2026-12-26 01:38~02:38, 실행 02:38~02:40)
 
 - 시작 시 shared/STATE.md raw 링크 https://raw.githubusercontent.com/Choihuiseok/history-webtoon/main/shared/STATE.md 를 먼저 읽음(raw 맨 위 워크북 02:08·151회차 02:04·워크북 01:48·직전 시간별 보고 01:38 절 대조, 이후 로컬 HEAD 988711a의 152회차 02:34·워크북 02:28 절까지 대조, origin/main과 차이 0/0). 이후 ChatGPT 프로젝트 '최희석' 기존 대화 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2dd134-8a5c-83e8-bf7a-75cc0f7caae5 (제목 「ADsP 검수 보고서」)를 읽기 전용으로 직접 확인(02:38~02:39 KST, 전송·새 대화·상태 변경 클릭·첨부 다운로드 0). 로그인 상태·프로필 「최희석 / Pro」, 입력창 모델 「6 Extra High」, 「Weekly usage: 100% left」 표시, Pro 한도 안내·회복 시각 문구는 화면에 없음(Usage 내부 미열람, Pro 회복 2026-12-26 09:35 이후 표시는 STATE 기존 기록 기준).
