@@ -82,10 +82,13 @@ def main():
     sqld_units = json.loads((SRC / "sqld.json").read_text(encoding="utf-8"))
     sqld_qs = [q for u in sqld_units for q in u["questions"]]
     validate(sqld_qs, "SQLD", problems, seen_id, seen_q)
-    sqld_subjects = [{"name": "SQL 기본 및 활용", "units": [u["unit"] for u in sqld_units],
+    sqld_modeling = json.loads((SRC / "sqld_modeling.json").read_text(encoding="utf-8"))
+    for s in sqld_modeling:
+        validate(s["questions"], "SQLD모델링", problems, seen_id, seen_q)
+    sqld_subjects = sqld_modeling + [{"name": "SQL 기본 및 활용", "units": [u["unit"] for u in sqld_units],
                       "contexts": {u["unit"]: u.get("context", "") for u in sqld_units},
                       "questions": sqld_qs}]
-    print(f"SQLD 필기: {len(sqld_qs)}문항")
+    print(f"SQLD 필기: 모델링 {sum(len(s['questions']) for s in sqld_modeling)} + SQL {len(sqld_qs)}문항")
 
     # 과목 배열 형식(data-src/<파일>.json = [{name,units,questions}]) 자격증
     def load_subjects(fname, label):

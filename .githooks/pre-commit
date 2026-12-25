@@ -1,0 +1,29 @@
+#!/bin/sh
+# STATE.md 덮어쓰기 방지: 커밋하려는 STATE.md가 직전 커밋의 절반 미만으로
+# 줄어들면 차단하고, STATE_HEAD.json과 해시가 다르면 차단한다.
+set -e
+cd "$(git rev-parse --show-toplevel)"
+
+if git diff --cached --name-only | grep -qx "shared/STATE.md"; then
+  new_size=$(git show :shared/STATE.md | wc -c)
+  old_size=$(git show HEAD:shared/STATE.md 2>/dev/null | wc -c || echo 0)
+  if [ "$old_size" -gt 0 ] && [ "$new_size" -lt $((old_size / 2)) ]; then
+    echo "차단: shared/STATE.md가 ${old_size} → ${new_size}바이트로 절반 미만 축소됩니다." >&2
+    echo "의도한 축소라면 git commit --no-verify 로 우회하세요." >&2
+    exit 1
+  fi
+  if [ -f shared/STATE_HEAD.json ]; then
+    python3 - <<'PY'
+import hashlib, json, subprocess, sys
+data = subprocess.check_output(["git", "show", ":shared/STATE.md"])
+try:
+    head = json.loads(subprocess.check_output(["git", "show", ":shared/STATE_HEAD.json"]))
+except Exception:
+    head = json.load(open("shared/STATE_HEAD.json", encoding="utf-8"))
+if head.get("bytes") != len(data) or head.get("sha256") != hashlib.sha256(data).hexdigest():
+    print("차단: STATE.md 해시가 STATE_HEAD.json과 다릅니다.", file=sys.stderr)
+    print("python3 tools/state_guard.py init 후 HEAD를 함께 커밋하세요.", file=sys.stderr)
+    sys.exit(1)
+PY
+  fi
+fi

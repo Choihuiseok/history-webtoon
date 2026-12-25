@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://choihuiseok.github.io/history-webtoon/sitemap.xml

@@ -161,7 +161,7 @@ try { prog = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem("study
 catch(e){ prog = {done:{},wrong:{}}; }
 let cert = D.certs[0], mode = "written", levelFilter = "전체";
 prog.stats = prog.stats || {};
-let queue = [], pos = 0, score = 0, sessionWrong = [];
+let queue = [], pos = 0, score = 0, sessionWrong = [], gradedPos = new Set();
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function save(){ localStorage.setItem(KEY, JSON.stringify(prog)); }
@@ -242,13 +242,14 @@ function renderHome(){
   try { sess = JSON.parse(localStorage.getItem("study-session") || "null"); } catch(e){}
   const rb = $("resumeBtn");
   if (sess && sess.cert === cert.id && sess.mode === mode && sess.pos < sess.ids.length){
-    rb.textContent = `이어서 풀기 (${sess.pos+1}/${sess.ids.length}번째부터)`;
+    const gradedSet = new Set(sess.graded||[]); let nextPos = sess.pos; while (nextPos < sess.ids.length && gradedSet.has(nextPos)) nextPos++;
+    rb.textContent = `이어서 풀기 (${Math.min(nextPos+1,sess.ids.length)}/${sess.ids.length}번째부터)`;
     rb.classList.remove("hidden");
     rb.onclick = () => {
       const byId = Object.fromEntries(allQ().map(q=>[q.id,q]));
       const list = sess.ids.map(id=>byId[id]).filter(Boolean);
       if (!list.length){ localStorage.removeItem("study-session"); renderHome(); return; }
-      queue = list; pos = Math.min(sess.pos, list.length-1); score = sess.score||0; sessionWrong = [];
+      queue = list; pos = Math.min(sess.pos, list.length-1); score = sess.score||0; gradedPos = new Set(sess.graded||[]); sessionWrong = (sess.wrongIds||[]).map(id=>byId[id]).filter(Boolean); while (pos < list.length && gradedPos.has(pos)) pos++; if (pos >= list.length){ localStorage.removeItem('study-session'); renderHome(); return; }
       $("home").classList.add("hidden"); $("done").classList.add("hidden"); $("quiz").classList.remove("hidden");
       show(); window.scrollTo(0,0);
     };
@@ -262,12 +263,12 @@ function renderHome(){
 function shuffle(a){ a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 function saveSession(){
   if (pos < queue.length)
-    localStorage.setItem("study-session", JSON.stringify({cert:cert.id, mode, ids:queue.map(q=>q.id), pos, score}));
+    localStorage.setItem("study-session", JSON.stringify({cert:cert.id, mode, ids:queue.map(q=>q.id), pos, score, graded:[...gradedPos], wrongIds:sessionWrong.map(q=>q.id)}));
   else localStorage.removeItem("study-session");
 }
 function start(list){
   if (!list.length){ alert("풀 문제가 없어요. 난이도 필터를 확인해 보세요."); return; }
-  queue = list; pos = 0; score = 0; sessionWrong = []; saveSession();
+  queue = shuffle(list); pos = 0; score = 0; sessionWrong = []; gradedPos = new Set(); saveSession();
   $("home").classList.add("hidden"); $("done").classList.add("hidden"); $("quiz").classList.remove("hidden");
   show(); window.scrollTo(0,0);
 }
@@ -294,12 +295,13 @@ function show(){
   }
 }
 function finishGrade(ok, resultText, explainHtml){
+  if (gradedPos.has(pos)) return; gradedPos.add(pos);
   const q = queue[pos];
   prog.done[q.id] = true;
   const st = prog.stats[q.id] = prog.stats[q.id] || {tries:0, correct:0};
   st.tries++; if (ok) st.correct++;
   if (ok){ score++; delete prog.wrong[q.id]; } else { prog.wrong[q.id] = true; sessionWrong.push(q); }
-  save();
+  save(); saveSession();
   const r = $("result");
   r.textContent = resultText;
   r.className = "result " + (ok ? "ok" : "bad");
