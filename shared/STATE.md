@@ -1,3 +1,11 @@
+## 워크북 루프 2026-12-26 01:48 KST (chatgpt-workbook-review-loop-1h)
+
+- ADsP main03 p21 S5 의미 보존 축약 쌍대시험 실측(S5~S16)+ChatGPT 6 Extra High 검수(Pro Locked/Usage limit reached 비활성, Pro 검수 아님, 전송 01:51·완료 01:53 KST, 기존 대화 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2dd134-8a5c-83e8-bf7a-75cc0f7caae5). S5 875·37 재/현하는지, S7 875·37 재현/하는지 어절 내부 분리(분절 0건 분류 오류 정정), S10~S16도 분리 잔존으로 문장 축약만으로 2열 파손 0건 미달성. 전 변형 35쪽·토큰 한 줄 복구·경계 초과 0.
+
+- 판정 조건부 통과: S7 국소 1순위 후보·정본 채택 보류, 의미 6요소 조건부 통과. 다음 1순위 main05 분수식 쌍대시험, 2순위 long12, S7 재확인 병행, 다른 표 확대 금지. 삭제할 게이트 없음(추적 대장·코드 추출·별첨 M·분리본 재빌드·G0~G3). 정본·등록·출고 보류, 4,900원 내부 예정가. 베스트셀러 NEW-221~225 차기판 후보(현 정본 추가 금지). 오늘 신규 제작·등록 0/5, 검증 큐 104/104, 등록·교체·메일 0건.
+
+---
+
 ## ChatGPT 시간별 보고 2026-12-26 01:38 KST 회차 (2026-12-26 00:38~01:38, 실행 01:38~01:41)
 
 - 시작 시 shared/STATE.md raw 링크 https://raw.githubusercontent.com/Choihuiseok/history-webtoon/main/shared/STATE.md 를 먼저 읽음(raw 맨 위 워크북 01:08·149회차 01:04·워크북 00:48·직전 시간별 보고 00:38 절 대조, 이후 로컬 HEAD 7688c79의 150회차 01:34·워크북 01:28 절까지 대조, origin/main과 차이 0/0). 이후 ChatGPT 프로젝트 '최희석' 기존 대화 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2dd134-8a5c-83e8-bf7a-75cc0f7caae5 (제목 「ADsP 검수 보고서」)를 읽기 전용으로 직접 확인(01:39~01:41 KST, 전송·새 대화·상태 변경 클릭·첨부 다운로드 0). 로그인 상태·프로필 「최희석 / Pro」, 입력창 모델 「6 Extra High」, 「Weekly usage: 100% left」 표시, Pro 한도 안내·회복 시각 문구는 화면에 없음(Usage 내부 미열람, Pro 회복 2026-12-26 09:35 이후 표시는 STATE 기존 기록 기준).
