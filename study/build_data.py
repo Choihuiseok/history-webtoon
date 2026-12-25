@@ -50,6 +50,9 @@ def main():
         extra2 = SRC / f"extra2_subject{si}.json"
         if extra2.exists():
             qs += json.loads(extra2.read_text(encoding="utf-8"))
+        extra3 = SRC / f"extra3_subject{si}.json"
+        if extra3.exists():
+            qs += json.loads(extra3.read_text(encoding="utf-8"))
         for q in qs:
             if q["unit"] not in units:
                 problems.append(f"정처기 {si}과목 {q['id']} 단원 오류: {q['unit']}")
