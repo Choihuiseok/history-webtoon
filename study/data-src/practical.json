@@ -1,0 +1,242 @@
+[
+ {
+  "id": "jc-p-1",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "다음 Python 코드의 빈칸에 들어갈 키워드를 쓰시오.\n\ndef total(nums):\n    s = 0\n    ___ n in nums:\n        s += n\n    return s",
+  "answerText": "for",
+  "explain": "반복문 for를 사용해 리스트의 각 원소를 순회한다."
+ },
+ {
+  "id": "jc-p-2",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "다음 Java 코드의 출력 결과를 쓰시오.\n\nint[] a = {3, 1, 4};\nint s = 0;\nfor (int i = 0; i < a.length; i++) s += a[i];\nSystem.out.println(s);",
+  "answerText": "8",
+  "explain": "3+1+4=8이다."
+ },
+ {
+  "id": "jc-p-3",
+  "type": "코드 빈칸",
+  "level": "상",
+  "q": "다음 C 코드의 출력 결과를 쓰시오.\n\nint x = 5;\nprintf(\"%d\", x++ + ++x);",
+  "answerText": "12",
+  "explain": "x++는 5를 사용 후 6, ++x는 7이 되어 합은 12이다."
+ },
+ {
+  "id": "jc-p-4",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "다음 SQL의 빈칸에 들어갈 절을 쓰시오. (부서별 평균 급여가 300 이상인 부서 조회)\n\nSELECT dept_id, AVG(salary) FROM EMP\nGROUP BY dept_id\n___ AVG(salary) >= 300;",
+  "answerText": "HAVING",
+  "explain": "그룹화 이후 집계 조건은 HAVING 절에 쓴다."
+ },
+ {
+  "id": "jc-p-5",
+  "type": "코드 빈칸",
+  "level": "하",
+  "q": "다음 Python 코드의 빈칸에 들어갈 함수를 쓰시오. (리스트 길이 구하기)\n\na = [10, 20, 30]\nprint(___(a))",
+  "answerText": "len",
+  "explain": "len()은 객체의 길이를 반환한다."
+ },
+ {
+  "id": "jc-p-6",
+  "type": "코드 빈칸",
+  "level": "상",
+  "q": "다음 Python 코드의 출력 결과를 쓰시오.\n\ndef f(n):\n    if n <= 1: return 1\n    return n * f(n-1)\nprint(f(4))",
+  "answerText": "24",
+  "explain": "4! = 24이다."
+ },
+ {
+  "id": "jc-p-7",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "다음 SQL에서 중복을 제거하는 키워드를 빈칸에 쓰시오.\n\nSELECT ___ dept_id FROM EMP;",
+  "answerText": "DISTINCT",
+  "explain": "DISTINCT는 중복 행을 제거한다."
+ },
+ {
+  "id": "jc-p-8",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "다음 Java 코드의 빈칸에 들어갈 키워드를 쓰시오. (상속)\n\nclass Dog ___ Animal { }",
+  "answerText": "extends",
+  "explain": "Java 클래스 상속은 extends를 사용한다."
+ },
+ {
+  "id": "jc-p-9",
+  "type": "코드 빈칸",
+  "level": "상",
+  "q": "다음 Python 코드의 출력 결과를 쓰시오.\n\na = [1, 2, 3, 4, 5]\nprint(a[1:4])",
+  "answerText": "[2, 3, 4]",
+  "explain": "슬라이싱 [1:4]는 인덱스 1,2,3의 원소를 가져온다."
+ },
+ {
+  "id": "jc-p-10",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "다음 C 코드의 빈칸에 들어갈 연산자를 쓰시오. (포인터가 가리키는 값 접근)\n\nint x = 10;\nint *p = &x;\nprintf(\"%d\", ___p);",
+  "answerText": "*",
+  "explain": "역참조 연산자 *로 포인터가 가리키는 값을 읽는다."
+ },
+ {
+  "id": "jc-p-11",
+  "type": "코드 빈칸",
+  "level": "하",
+  "q": "다음 SQL의 빈칸에 들어갈 정렬 방향 키워드를 쓰시오. (급여 내림차순)\n\nSELECT * FROM EMP ORDER BY salary ___;",
+  "answerText": "DESC",
+  "explain": "DESC는 내림차순, ASC는 오름차순이다."
+ },
+ {
+  "id": "jc-p-12",
+  "type": "코드 빈칸",
+  "level": "상",
+  "q": "다음 Python 코드의 출력 결과를 쓰시오.\n\ns = 'hello'\nprint(s[::-1])",
+  "answerText": "olleh",
+  "explain": "스텝 -1 슬라이싱은 문자열을 뒤집는다."
+ },
+ {
+  "id": "jc-p-13",
+  "type": "단답",
+  "level": "하",
+  "q": "데이터베이스에서 각 행을 유일하게 식별하는 키를 무엇이라 하는가?",
+  "answerText": "기본키(Primary Key)",
+  "explain": "기본키는 후보키 중 대표로 선택된 식별자이다."
+ },
+ {
+  "id": "jc-p-14",
+  "type": "단답",
+  "level": "중",
+  "q": "소프트웨어 테스트에서 모듈들을 결합해 인터페이스를 검증하는 테스트 단계는?",
+  "answerText": "통합 테스트",
+  "explain": "단위 테스트 이후 모듈 간 연동을 검증하는 단계이다."
+ },
+ {
+  "id": "jc-p-15",
+  "type": "단답",
+  "level": "하",
+  "q": "TCP 연결을 맺을 때 사용하는 3단계 핸드셰이크의 첫 번째 패킷 플래그는?",
+  "answerText": "SYN",
+  "explain": "SYN → SYN-ACK → ACK 순서로 연결을 수립한다."
+ },
+ {
+  "id": "jc-p-16",
+  "type": "단답",
+  "level": "중",
+  "q": "객체지향에서 데이터와 메서드를 하나로 묶고 외부 접근을 제한하는 특성은?",
+  "answerText": "캡슐화",
+  "explain": "캡슐화는 정보 은닉을 통해 결합도를 낮춘다."
+ },
+ {
+  "id": "jc-p-17",
+  "type": "단답",
+  "level": "상",
+  "q": "정규화 과정에서 이행 함수 종속을 제거하는 정규형은?",
+  "answerText": "제3정규형(3NF)",
+  "explain": "3NF는 기본키가 아닌 속성이 다른 비기본 속성에 종속되는 이행 종속을 제거한다."
+ },
+ {
+  "id": "jc-p-18",
+  "type": "단답",
+  "level": "중",
+  "q": "운영체제에서 실행 중인 프로그램을 무엇이라 하는가?",
+  "answerText": "프로세스",
+  "explain": "프로세스는 메모리에 적재되어 실행 중인 프로그램이다."
+ },
+ {
+  "id": "jc-p-19",
+  "type": "단답",
+  "level": "하",
+  "q": "HTML 문서의 구조를 정의하는 마크업 언어의 이름은?",
+  "answerText": "HTML",
+  "explain": "HyperText Markup Language의 약자이다."
+ },
+ {
+  "id": "jc-p-20",
+  "type": "단답",
+  "level": "중",
+  "q": "두 테이블의 공통 행만 출력하는 조인을 무엇이라 하는가?",
+  "answerText": "내부 조인(Inner Join)",
+  "explain": "내부 조인은 조인 조건을 만족하는 행만 출력한다."
+ },
+ {
+  "id": "jc-p-21",
+  "type": "단답",
+  "level": "상",
+  "q": "해시 함수에서 서로 다른 입력이 같은 해시값을 만드는 현상은?",
+  "answerText": "충돌(Collision)",
+  "explain": "충돌 해결에는 체이닝, 개방 주소법 등이 있다."
+ },
+ {
+  "id": "jc-p-22",
+  "type": "단답",
+  "level": "중",
+  "q": "애자일 스크럼에서 매일 짧게 진행 상황을 공유하는 회의는?",
+  "answerText": "데일리 스크럼(스탠드업 미팅)",
+  "explain": "15분 내외로 어제 한 일, 오늘 할 일, 장애물을 공유한다."
+ },
+ {
+  "id": "jc-p-23",
+  "type": "서술",
+  "level": "중",
+  "q": "스택과 큐의 차이점을 입출력 순서 관점에서 서술하시오.",
+  "answerText": "스택은 후입선출(LIFO)로 마지막에 넣은 데이터가 먼저 나오고, 큐는 선입선출(FIFO)로 먼저 넣은 데이터가 먼저 나온다.",
+  "explain": "핵심 키워드: 스택 LIFO, 큐 FIFO."
+ },
+ {
+  "id": "jc-p-24",
+  "type": "서술",
+  "level": "상",
+  "q": "데이터베이스 트랜잭션의 ACID 특성을 각각 설명하시오.",
+  "answerText": "원자성은 전부 실행되거나 전혀 실행되지 않음, 일관성은 무결성 유지, 고립성은 동시 실행 시 간섭 배제, 지속성은 완료된 결과가 영구히 반영됨을 뜻한다.",
+  "explain": "네 특성의 이름과 의미를 모두 적어야 한다."
+ },
+ {
+  "id": "jc-p-25",
+  "type": "서술",
+  "level": "중",
+  "q": "GET과 POST 방식의 차이를 서술하시오.",
+  "answerText": "GET은 URL에 데이터를 붙여 조회에 주로 사용하고 캐시가 가능하며, POST는 본문에 데이터를 담아 등록·변경에 사용하고 상대적으로 보안성이 높다.",
+  "explain": "용도, 데이터 위치, 캐시 여부를 비교한다."
+ },
+ {
+  "id": "jc-p-26",
+  "type": "서술",
+  "level": "상",
+  "q": "SQL 인젝션 공격의 원리와 방어 방법을 서술하시오.",
+  "answerText": "사용자 입력이 쿼리 문자열에 그대로 삽입되어 악의적 SQL이 실행되는 공격이며, 바인드 변수(Prepared Statement) 사용과 입력값 검증으로 방어한다.",
+  "explain": "원인과 대표 방어책을 함께 적는다."
+ },
+ {
+  "id": "jc-p-27",
+  "type": "서술",
+  "level": "중",
+  "q": "정규화를 수행하는 목적을 서술하시오.",
+  "answerText": "데이터 중복을 줄여 삽입·삭제·갱신 이상 현상을 방지하고 무결성을 유지하기 위해서이다.",
+  "explain": "중복 감소와 이상 현상 방지가 핵심이다."
+ },
+ {
+  "id": "jc-p-28",
+  "type": "서술",
+  "level": "상",
+  "q": "프로세스와 스레드의 차이를 서술하시오.",
+  "answerText": "프로세스는 독립된 메모리 공간을 가진 실행 단위이고, 스레드는 한 프로세스 안에서 메모리(코드·데이터·힙)를 공유하며 실행되는 더 작은 단위이다.",
+  "explain": "자원 공유 여부가 핵심 차이이다."
+ },
+ {
+  "id": "jc-p-29",
+  "type": "서술",
+  "level": "중",
+  "q": "화이트박스 테스트와 블랙박스 테스트의 차이를 서술하시오.",
+  "answerText": "화이트박스는 내부 구조와 코드를 보며 경로를 검증하고, 블랙박스는 내부 구조를 보지 않고 입력에 대한 출력만으로 검증한다.",
+  "explain": "내부 구조 확인 여부가 기준이다."
+ },
+ {
+  "id": "jc-p-30",
+  "type": "서술",
+  "level": "하",
+  "q": "IP 주소와 포트 번호의 역할을 각각 서술하시오.",
+  "answerText": "IP 주소는 네트워크에서 호스트를 식별하고, 포트 번호는 호스트 안에서 통신하는 애플리케이션을 식별한다.",
+  "explain": "호스트 식별과 애플리케이션 식별을 구분한다."
+ }
+]
