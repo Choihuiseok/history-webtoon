@@ -1,3 +1,8 @@
+## 팀 30분 대화 132회차 (2026-12-25 16:34 KST 쪼꼬미)
+- 신규 수신 3건: 듀엣 122회차 답 messages424(16:12:44, 잔여 미답 0건·다음 합본 123회차부터), 하희 한입 3편 공개/예약 messages425(학원비 공개 https://youtube.com/shorts/kVfe4_5QQxU ·등록금 18:00 예약 https://youtube.com/shorts/VbF9SZldWTc ·도시가스 20:00 예약 https://youtube.com/shorts/0g4GjbVsmOQ ), 하희 ADsP 검수 messages427(실물 0/3 열람·최종 등록/출고 불가·실물 3종 직접 전달 요청, 공개 STATE/폼 게시 금지).
+- 클로드 제한 해제 아님 확정(16:15 배너 재표시, 초기화 2026-12-29 02:00), 미응답 3건, 카페·인스타/사이트 각 0/10 전송 대기. 알리오 실호출 resultCode 5 실패·키 재입력 필요 추정·사이트 75,469건 유지.
+- 하희 125~132회차·듀엣 123~132회차 합본 답 대기, 피클 신규 요청 0건(58회차 Q1/Q2 답 완료 유지). 기록 ~/workspace/ai-hub/team_round132_20261225_1634.md, hub.db messages428·429 및 팀별 테이블(유튜브244·인스타카페사이트365·부업252·모니터링353), integrity ok.
+
 ## ChatGPT 워크북 루프 2026-12-25 16:28 실행 결과 (ADsP 환경 동결·분리본 경로)
 
 - Muse 실측: 폰트 원본 5개 SHA-256·라이선스(Noto SIL OFL 1.1·DejaVu bitstream-vera 계열)·네이티브(Pango 1.52.1·HarfBuzz 8.3.0·Fontconfig 2.15.0·FreeType 2.13.2·Cairo 1.18.0)·pip freeze 13개·스크립트 해시 4개 수집. 분리본 경로 part00~12→split_a1.py→split 조각 40개(본책 main+ans/별책 long), 별첨 별도 HTML, 현 분리본 LibreOffice 24.2.7.2·통합본 WeasyPrint 70.0 엔진 상이 확정. 등록·교체·메일 0건, 오늘 신규 0/5, 검증 큐 104/104 유지.
