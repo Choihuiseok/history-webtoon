@@ -1,3 +1,11 @@
+## 워크북 루프 2026-12-26 08:48 KST (chatgpt-workbook-review-loop-1h)
+
+- ADsP Published-only Recover+공통 flock 통합 회귀 실측+ChatGPT 6 Extra High 검수(Pro Usage limit reached 비활성 확인, Pro 검수 아님, 전송 08:53·완료 08:55 KST, Worked for 1m 26s, 기존 대화 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2dd134-8a5c-83e8-bf7a-75cc0f7caae5). payload는 기존 release-001 실물 27파일 복사본(생성기 재실행 아님), 시험본 게시 이력 publish-history.json(current 교체 후 원자 기록)+current.prev.json 백업, recover 후보는 이력+완전 릴리스만·같은 .publish.lock flock. R1 미게시 완전 고아 승격 없이 이력 게시본 폴백, R2 게시 중 recover LOCK_BUSY·current 실측 무변경, R3 교체 후 이력 기록 전 SIGKILL 시 current 유지+이력 보수, R4 이력 손상 시 current+prev 재구축(오래된 게시본 이탈), R5 무효 항목 건너뛰기, R6 이력 후보 0 fail-closed, R7 잠금 경쟁 LOCK_BUSY·inode 불변(보유자 대역). 2회 ALL_OK, 기존 PDF 18개 해시 변경 0. 정본·원고·생성기 원본 무수정.
+
+- 판정 조건부 통과: R1·R2·R5·R6 통과, R3·R4·R7 조건부. R3 보수 정책 그대로 채택 불가(PREPARE/COMMIT 저널로 게시 의도 연결 필수), 이력 백업+append 저널, 실제 Publish·Recover·Cleanup 경합 시험 필요. 다음 1순위 (b) 이력 백업·저널 보강 회귀 v2 J1~J7, 통과 후 래퍼+실제 main() 최종 리허설. NEW-326~330 차기판 후보·현 정본 추가 금지, 삭제 게이트 없음(G0~G3 유지), 정본·등록·출고 보류, 오늘 신규 0/5, 검증 큐 104/104, 등록·교체·메일 0건.
+
+---
+
 ## 워크북 루프 2026-12-26 08:28 KST (chatgpt-workbook-review-loop-1h)
 
 - ADsP 래퍼 강제종료·동시 실행 안전성 C1~C7 실측+ChatGPT 6 Extra High 검수(Pro Usage limit reached 비활성, Pro 검수 아님, 전송 08:34·완료 08:37 KST, Worked for 1m 40s, 기존 대화 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2dd134-8a5c-83e8-bf7a-75cc0f7caae5). payload는 기존 release-001 실물 27파일 복사본(생성기 재실행 아님), 시험본 래퍼 flock 잠금·uuid 고유 ID·manifest/current 원자 교체·recover 폴백. C1 경쟁자 LOCK_BUSY, C2 ID 50/50, C3/C4 tmp 후 SIGKILL 구 current 유지, C5 교체 직후 SIGKILL 신 릴리스 완전, C6 잠금 보유자 SIGKILL 후 게시 성공, C7 current 손상·불완전 지목 폴백. ALL_OK, 기존 PDF 18개 해시 변경 0, 첫 3회 시험 코드 버그 중단 기록 유지. 정본·원고·생성기 원본 무수정.
