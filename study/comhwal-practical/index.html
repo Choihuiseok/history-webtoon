@@ -78,6 +78,16 @@ table.sheet td.hl{background:#ffe699}
 select.ctl,input.ctl{padding:9px 10px;border:1px solid var(--line);border-radius:9px;font-size:15.5px;margin:4px 6px 4px 0;background:#050f28;color:#fff}
 label.ctl{display:inline-block;margin:6px 10px 6px 0;color:var(--mut);font-size:14.5px}
 @media(max-width:560px){.accwrap{grid-template-columns:118px 1fr}}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:800;margin-left:8px}
+.badge.easy{border-color:var(--ok);color:var(--ok)} .badge.hard{border-color:var(--bad);color:var(--bad)}
+details.help{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0;line-height:1.8}
+details.help summary{cursor:pointer;font-weight:800;color:var(--gold2);font-size:16px}
+.fnhelp{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:10px}
+.fnhelp div{background:#050f28;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px}
+.fnhelp code{color:var(--gold2)}
+.step{display:flex;gap:12px;align-items:flex-start;margin:12px 0}.step b{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);border-radius:50%;width:30px;height:30px;flex:0 0 30px;display:flex;align-items:center;justify-content:center}
+input.search{width:100%;background:#050f28;color:#fff;border:2px solid var(--line);border-radius:12px;padding:13px 15px;font-size:16px;margin:10px 0}
+@media(max-width:560px){.btn{width:100%;margin:8px 0 0;padding:16px}.tab{flex:1;padding:12px 8px}input.formula{font-size:17px}}
 </style>
 </head>
 <body>
@@ -115,6 +125,9 @@ function truthy(v){return typeof v==="boolean"?v:num(v)!==0}
 function parseDate(v){const m=String(v).match(/(\d{4})-(\d{1,2})-(\d{1,2})/);return m?new Date(+m[1],+m[2]-1,+m[3]):null}
 function critMatch(v,crit){
   if(typeof crit==="string"){const m=crit.match(/^(>=|<=|<>|>|<|=)(.*)$/);
+    if(m&&/^\d{4}-\d{1,2}-\d{1,2}$/.test(m[2])&&/^\d{4}-/.test(String(v))){
+      const a=String(v),b=m[2];
+      switch(m[1]){case">=":return a>=b;case"<=":return a<=b;case">":return a>b;case"<":return a<b;case"<>":return a!==b;case"=":return a===b}}
     if(m){const rhs=isNaN(parseFloat(m[2]))?m[2]:parseFloat(m[2]);
       switch(m[1]){case">=":return num(v)>=num(rhs);case"<=":return num(v)<=num(rhs);case">":return num(v)>num(rhs);case"<":return num(v)<num(rhs);case"<>":return str(v)!==str(rhs);case"=":return str(v)===str(rhs)}}
     if(crit.includes("*")){const re=new RegExp("^"+crit.replace(/[.+^${}()|[\]\\]/g,"\\$&").replace(/\*/g,".*")+"$");return re.test(str(v))}}
@@ -136,15 +149,17 @@ function evalFormula(formula,table){
   const peek=()=>toks[pos],next=()=>toks[pos++];
   function expr(){return comparison()}
   function comparison(){let l=concat();while(peek()&&peek().t==="op"&&[">=","<=",">","<","=","<>"].includes(peek().v)){const op=next().v,r=concat();
-    if(op==="=")l=(typeof l==="number"||typeof r==="number")&&!isNaN(parseFloat(l))&&!isNaN(parseFloat(r))&&String(l).trim()!==""&&String(r).trim()!==""?num(l)===num(r):str(l)===str(r);
-    else if(op==="<>")l=str(l)!==str(r);
-    else if(op===">=")l=num(l)>=num(r);else if(op==="<=")l=num(l)<=num(r);
-    else if(op===">")l=num(l)>num(r);else l=num(l)<num(r)}return l}
-  function concat(){let l=add();while(peek()&&peek().v==="&"){next();l=str(l)+str(add())}return l}
-  function add(){let l=mul();while(peek()&&(peek().v==="+"||peek().v==="-")){const op=next().v,r=mul();l=op==="+"?num(l)+num(r):num(l)-num(r)}return l}
-  function mul(){let l=unary();while(peek()&&(peek().v==="*"||peek().v==="/")){const op=next().v,r=unary();l=op==="*"?num(l)*num(r):num(l)/num(r)}return l}
-  function unary(){if(peek()&&peek().v==="-"){next();return -num(unary())}if(peek()&&peek().v==="+"){next();return num(unary())}return postfix()}
-  function postfix(){let v=primary();while(peek()&&peek().v==="%"){next();v=num(v)/100}return v}
+    l=bin(l,r,(a,b)=>{
+      if(op==="=")return(typeof a==="number"||typeof b==="number")&&!isNaN(parseFloat(a))&&!isNaN(parseFloat(b))&&String(a).trim()!==""&&String(b).trim()!==""?num(a)===num(b):str(a)===str(b);
+      if(op==="<>")return str(a)!==str(b);
+      if(op===">=")return num(a)>=num(b);if(op==="<=")return num(a)<=num(b);
+      if(op===">")return num(a)>num(b);return num(a)<num(b)})}return l}
+  function bin(l,r,f){if(l&&l.__range||r&&r.__range){const a=flat(l),b=flat(r);return{__range:[a.map((v,i)=>f(v,b.length===1?b[0]:b[i]))]}}return f(l,r)}
+  function concat(){let l=add();while(peek()&&peek().t==="op"&&peek().v==="&"){next();const r=add();l=bin(l,r,(a,b)=>str(a)+str(b))}return l}
+  function add(){let l=mul();while(peek()&&peek().t==="op"&&(peek().v==="+"||peek().v==="-")){const op=next().v,r=mul();l=bin(l,r,(a,b)=>op==="+"?num(a)+num(b):num(a)-num(b))}return l}
+  function mul(){let l=unary();while(peek()&&peek().t==="op"&&(peek().v==="*"||peek().v==="/")){const op=next().v,r=unary();l=bin(l,r,(a,b)=>op==="*"?num(a)*num(b):num(a)/num(b))}return l}
+  function unary(){if(peek()&&peek().t==="op"&&peek().v==="-"){next();return -num(unary())}if(peek()&&peek().t==="op"&&peek().v==="+"){next();return num(unary())}return postfix()}
+  function postfix(){let v=primary();while(peek()&&peek().t==="op"&&peek().v==="%"){next();v=num(v)/100}return v}
   function primary(){const tk=next();if(!tk)throw new Error("수식이 비어 있습니다");
     if(tk.t==="num")return tk.v;
     if(tk.t==="str")return tk.v;
@@ -162,6 +177,15 @@ function evalFormula(formula,table){
             try{const v=expr();return v}finally{toks.splice(0,toks.length,...saveT);pos=saveP}};
           if(tk.v==="IFERROR"){try{return ev(slices[0])}catch(e){return slices[1]?ev(slices[1]):0}}
           return truthy(ev(slices[0]))?ev(slices[1]):(slices[2]?ev(slices[2]):false)}
+        if(tk.v==="ROW"||tk.v==="COLUMN"||tk.v==="OFFSET"){
+          const refTok=next();const rp=refTok&&parseRef(refTok.v||"");
+          if(!rp)throw new Error(tk.v+": 셀 참조가 필요합니다");
+          if(tk.v==="ROW"){if(peek()&&peek().v===")")next();return rp.r+1}
+          if(tk.v==="COLUMN"){if(peek()&&peek().v===")")next();return rp.c+1}
+          const oargs=[];while(peek()&&peek().v===","){next();oargs.push(expr())}
+          if(!peek()||next().v!==")")throw new Error("함수 괄호 오류");
+          const rr=rp.r+num(oargs[0]||0),cc=rp.c+num(oargs[1]||0);
+          return table[rr]&&table[rr][cc]!==undefined?table[rr][cc]:0}
         const args=[];
         if(!(peek()&&peek().v===")")){args.push(expr());while(peek()&&peek().v===","){next();args.push(expr())}}
         if(!peek()||next().v!==")")throw new Error("함수 괄호 오류");
@@ -198,6 +222,8 @@ function callFn(name,args){
     case"SMALL":return A[0].map(num).sort((a,b)=>a-b)[num(args[1])-1];
     case"RANK":case"RANK.EQ":{const sorted=A[1].map(num).sort((a,b)=>num(args[2]||0)?a-b:b-a);return sorted.indexOf(num(args[0]))+1}
     case"VLOOKUP":{const rows=args[1].__range;const col=num(args[2])-1;
+      if(args[3]===true||num(args[3])===1){let best=null;for(const row of rows)if(num(row[0])<=num(args[0]))best=row;
+        if(best)return best[col];throw new Error("VLOOKUP: 찾는 값이 없습니다")}
       for(const row of rows)if(str(row[0])===str(args[0]))return row[col];
       throw new Error("VLOOKUP: 찾는 값이 없습니다")}
     case"HLOOKUP":{const rows=args[1].__range;const row=num(args[2])-1;
@@ -235,6 +261,31 @@ function callFn(name,args){
       if(/^0(\.0+)?$/.test(f)){const dec=(f.split(".")[1]||"").length;return num(v).toFixed(dec)}
       const d=parseDate(v);if(d)return f.replace("yyyy",d.getFullYear()).replace("mm",String(d.getMonth()+1).padStart(2,"0")).replace("dd",String(d.getDate()).padStart(2,"0"));
       return str(v)}
+    case"IFS":{for(let i=0;i<args.length;i+=2)if(truthy(args[i]))return args[i+1];throw new Error("IFS: 참인 조건이 없습니다")}
+    case"SWITCH":{for(let i=1;i+1<args.length;i+=2)if(str(args[0])===str(args[i]))return args[i+1];return args.length%2===0?args[args.length-1]:null}
+    case"CHOOSE":return args[num(args[0])];
+    case"REPLACE":return str(args[0]).slice(0,num(args[1])-1)+str(args[3])+str(args[0]).slice(num(args[1])-1+num(args[2]));
+    case"REPT":return str(args[0]).repeat(num(args[1]));
+    case"UPPER":return str(args[0]).toUpperCase();
+    case"LOWER":return str(args[0]).toLowerCase();
+    case"TRIM":return str(args[0]).trim().replace(/\s+/g," ");
+    case"SUBSTITUTE":return str(args[0]).split(str(args[1])).join(str(args[2]));
+    case"FIND":case"SEARCH":{const i=str(args[1]).indexOf(str(args[0]));if(i<0)throw new Error(name+": 찾을 수 없습니다");return i+1}
+    case"VALUE":return num(args[0]);
+    case"WEEKDAY":{const d=parseDate(args[0]);return d?d.getDay()+1:0}
+    case"DSUM":case"DCOUNT":case"DAVERAGE":case"DMAX":case"DMIN":{
+      const db=args[0].__range,crit=args[2].__range,head=db[0];
+      const fi=typeof args[1]==="number"?num(args[1])-1:head.indexOf(str(args[1]));
+      if(fi<0)throw new Error(name+": 필드를 찾을 수 없습니다");
+      const sel=db.slice(1).filter(row=>crit.slice(1).some(cr=>crit[0].every((h,ci)=>{
+        if(cr[ci]===""||cr[ci]===undefined)return true;
+        const di=head.indexOf(h);return di>=0&&critMatch(row[di],cr[ci])})));
+      const vals=sel.map(r=>num(r[fi]));
+      if(name==="DSUM")return vals.reduce((a,v)=>a+v,0);
+      if(name==="DCOUNT")return sel.length;
+      if(name==="DAVERAGE")return vals.reduce((a,v)=>a+v,0)/vals.length;
+      if(name==="DMAX")return Math.max(...vals);
+      return Math.min(...vals)}
     default:throw new Error("지원하지 않는 함수: "+name)}}
 </script>
 <script>
@@ -242,6 +293,9 @@ function callFn(name,args){
 const SALES=[["이름","부서","매출","입사일"],["김민준","영업",720,"2021-03-02"],["이서연","영업",480,"2022-07-15"],["박지훈","개발",650,"2020-01-20"],["최유나","개발",390,"2023-11-01"],["정태양","영업",810,"2019-05-13"],["한지민","인사",540,"2021-09-27"]];
 const PROD=[["상품","단가","수량"],["키보드",45000,12],["마우스",28000,25],["모니터",320000,4],["의자",150000,7]];
 const GRADE=[["등급","보너스율"],["A",0.2],["B",0.1],["C",0.05]];
+const RATE=[["등급","A","B","C"],["보너스율",0.2,0.1,0.05]];
+const DBT=[["이름","부서","매출"],["김민준","영업",720],["이서연","영업",480],["박지훈","개발",650],["최유나","개발",390],["정태양","영업",810],["한지민","인사",540],["","",""],["부서","매출",""],["영업",">=600",""]];
+const SCORE=[["점수","등급"],[0,"C"],[450,"B"],[600,"A"]];
 const CALC=[
 {id:"c1",fn:"IF",t:SALES,q:"김민준의 매출(C2)이 600 이상이면 \"우수\", 아니면 \"보통\"을 표시하시오.",exp:"우수",sol:'=IF(C2>=600,"우수","보통")',ex:"IF(조건, 참일 때, 거짓일 때) 형식입니다."},
 {id:"c2",fn:"VLOOKUP",t:SALES,q:"VLOOKUP으로 박지훈의 매출을 찾으시오. (범위 A2:C7)",exp:650,sol:'=VLOOKUP("박지훈",A2:C7,3,FALSE)',ex:"세 번째 인수는 범위 안에서 몇 번째 열인지, 네 번째 FALSE는 정확히 일치입니다."},
@@ -272,7 +326,57 @@ const CALC=[
 {id:"c27",fn:"MONTH",t:SALES,q:"최유나 입사일(D5)의 월을 구하시오.",exp:11,sol:"=MONTH(D5)",ex:"MONTH(날짜)는 1~12를 반환합니다."},
 {id:"c28",fn:"VLOOKUP",t:GRADE,q:"VLOOKUP으로 B등급의 보너스율을 찾으시오. (범위 A2:B4)",exp:0.1,sol:'=VLOOKUP("B",A2:B4,2,FALSE)',ex:"두 번째 열이 보너스율입니다."},
 {id:"c29",fn:"COUNTIF 와일드카드",t:SALES,q:"성이 김으로 시작하는 인원수를 구하시오.",exp:1,sol:'=COUNTIF(A2:A7,"김*")',ex:"*는 임의의 문자열을 뜻하는 와일드카드입니다."},
-{id:"c30",fn:"AVERAGEIFS",t:SALES,q:"영업 부서이면서 매출 500 이상인 매출 평균을 구하시오.",exp:765,sol:'=AVERAGEIFS(C2:C7,B2:B7,"영업",C2:C7,">=500")',ex:"(720+810)/2=765입니다."}
+{id:"c30",fn:"AVERAGEIFS",t:SALES,q:"영업 부서이면서 매출 500 이상인 매출 평균을 구하시오.",exp:765,sol:'=AVERAGEIFS(C2:C7,B2:B7,"영업",C2:C7,">=500")',ex:"(720+810)/2=765입니다."},
+{id:"c31",fn:"SUM",lv:"하",t:SALES,q:"매출 전체(C2:C7)의 합계를 구하시오.",exp:3590,sol:"=SUM(C2:C7)",ex:"SUM(범위)은 범위의 숫자를 모두 더합니다."},
+{id:"c32",fn:"ROUND/AVERAGE",lv:"중",t:SALES,q:"매출 평균을 정수로 반올림하시오.",exp:598,sol:"=ROUND(AVERAGE(C2:C7),0)",ex:"자릿수 0은 정수까지 반올림합니다."},
+{id:"c33",fn:"MAX",lv:"하",t:SALES,q:"매출 중 최댓값을 구하시오.",exp:810,sol:"=MAX(C2:C7)",ex:"MAX(범위)는 가장 큰 값입니다."},
+{id:"c34",fn:"MIN",lv:"하",t:SALES,q:"매출 중 최솟값을 구하시오.",exp:390,sol:"=MIN(C2:C7)",ex:"MIN(범위)는 가장 작은 값입니다."},
+{id:"c35",fn:"COUNT",lv:"하",t:SALES,q:"매출이 입력된 셀의 개수를 구하시오. (C2:C7)",exp:6,sol:"=COUNT(C2:C7)",ex:"COUNT는 숫자 셀만 셉니다."},
+{id:"c36",fn:"COUNTA",lv:"하",t:SALES,q:"이름이 입력된 셀의 개수를 구하시오. (A2:A7)",exp:6,sol:"=COUNTA(A2:A7)",ex:"COUNTA는 비어 있지 않은 셀을 셉니다."},
+{id:"c37",fn:"IF/AND",lv:"중",t:SALES,q:"김민준이 영업 부서이면서 매출이 600 이상이면 \"우수\", 아니면 \"보통\"을 표시하시오.",exp:"우수",sol:'=IF(AND(B2="영업",C2>=600),"우수","보통")',ex:"AND는 조건이 모두 참일 때만 참입니다."},
+{id:"c38",fn:"IF/OR",lv:"중",t:SALES,q:"최유나가 개발 부서이거나 매출이 600 이상이면 \"대상\", 아니면 \"비대상\"을 표시하시오.",exp:"대상",sol:'=IF(OR(B5="개발",C5>=600),"대상","비대상")',ex:"OR는 조건 중 하나만 참이어도 참입니다."},
+{id:"c39",fn:"IF/NOT",lv:"중",t:SALES,q:"김민준 부서가 개발이 아니면 \"영업/인사\", 개발이면 \"개발\"을 표시하시오.",exp:"영업/인사",sol:'=IF(NOT(B2="개발"),"영업/인사","개발")',ex:"NOT은 참과 거짓을 뒤집습니다."},
+{id:"c40",fn:"ABS",lv:"하",t:SALES,q:"김민준 매출(C2)과 정태양 매출(C6)의 차이의 절댓값을 구하시오.",exp:90,sol:"=ABS(C2-C6)",ex:"ABS는 절댓값을 반환합니다."},
+{id:"c41",fn:"INT/AVERAGE",lv:"중",t:SALES,q:"매출 평균의 정수 부분만 구하시오.",exp:598,sol:"=INT(AVERAGE(C2:C7))",ex:"INT는 소수 부분을 버리고 정수만 남깁니다."},
+{id:"c42",fn:"MOD",lv:"하",t:SALES,q:"김민준 매출(C2)을 100으로 나눈 나머지를 구하시오.",exp:20,sol:"=MOD(C2,100)",ex:"MOD(숫자, 나누는 수)는 나머지입니다."},
+{id:"c43",fn:"ROUNDUP/AVERAGE",lv:"중",t:SALES,q:"매출 평균을 소수 첫째 자리까지 올림하시오.",exp:598.4,sol:"=ROUNDUP(AVERAGE(C2:C7),1)",ex:"ROUNDUP은 지정 자릿수에서 무조건 올립니다."},
+{id:"c44",fn:"ROUNDDOWN/AVERAGE",lv:"중",t:SALES,q:"매출 평균을 소수 첫째 자리까지 내림하시오.",exp:598.3,sol:"=ROUNDDOWN(AVERAGE(C2:C7),1)",ex:"ROUNDDOWN은 지정 자릿수 아래를 버립니다."},
+{id:"c45",fn:"HLOOKUP",lv:"중",t:RATE,q:"HLOOKUP으로 B등급의 보너스율을 찾으시오. (범위 A1:D2)",exp:0.1,sol:'=HLOOKUP("B",A1:D2,2,FALSE)',ex:"HLOOKUP은 첫 행에서 값을 찾아 아래 행 값을 가져옵니다."},
+{id:"c46",fn:"INDEX",lv:"중",t:SALES,q:"INDEX로 매출 범위(C2:C7)의 세 번째 값을 구하시오.",exp:650,sol:"=INDEX(C2:C7,3)",ex:"INDEX(범위, 위치)는 해당 위치의 값입니다."},
+{id:"c47",fn:"SUMIF",lv:"중",t:SALES,q:"개발 부서의 매출 합계를 구하시오.",exp:1040,sol:'=SUMIF(B2:B7,"개발",C2:C7)',ex:"650+390=1040입니다."},
+{id:"c48",fn:"COUNTIF",lv:"하",t:SALES,q:"영업 부서 인원수를 구하시오.",exp:3,sol:'=COUNTIF(B2:B7,"영업")',ex:"조건과 같은 셀의 개수를 셉니다."},
+{id:"c49",fn:"AVERAGEIF",lv:"중",t:SALES,q:"영업 부서의 매출 평균을 구하시오.",exp:670,sol:'=AVERAGEIF(B2:B7,"영업",C2:C7)',ex:"2010/3=670입니다."},
+{id:"c50",fn:"SUMIFS",lv:"상",t:SALES,q:"개발 부서이면서 매출이 500 미만인 매출 합계를 구하시오.",exp:390,sol:'=SUMIFS(C2:C7,B2:B7,"개발",C2:C7,"<500")',ex:"조건 두 개를 모두 만족하는 값만 더합니다."},
+{id:"c51",fn:"COUNTIFS",lv:"상",t:SALES,q:"개발 부서이면서 매출이 400 이상인 인원수를 구하시오.",exp:1,sol:'=COUNTIFS(B2:B7,"개발",C2:C7,">=400")',ex:"박지훈 한 명만 해당합니다."},
+{id:"c52",fn:"RIGHT",lv:"하",t:SALES,q:"김민준 이름(A2)의 오른쪽 두 글자를 구하시오.",exp:"민준",sol:"=RIGHT(A2,2)",ex:"RIGHT(문자열, 개수)는 오른쪽부터 가져옵니다."},
+{id:"c53",fn:"연결 연산자 &",lv:"하",t:SALES,q:"김민준 이름과 부서를 하이픈으로 이어 표시하시오.",exp:"김민준-영업",sol:'=A2&"-"&B2',ex:"& 연산자로 문자열을 연결합니다."},
+{id:"c54",fn:"TEXT/VLOOKUP",lv:"상",t:GRADE,q:"B등급 보너스율을 백분율 문자열로 표시하시오.",exp:"10%",sol:'=TEXT(VLOOKUP("B",A2:B4,2,FALSE),"0%")',ex:"TEXT의 0% 형식은 0.1을 10%로 표시합니다."},
+{id:"c55",fn:"DAY",lv:"하",t:SALES,q:"정태양 입사일(D6)의 일을 구하시오.",exp:13,sol:"=DAY(D6)",ex:"DAY(날짜)는 1~31을 반환합니다."},
+{id:"c56",fn:"DATEDIF",lv:"상",t:SALES,q:"김민준 입사일(D2)부터 2026-12-25까지 만 근속 개월 수를 구하시오.",exp:69,sol:'=DATEDIF(D2,DATE(2026,12,25),"M")',ex:"DATEDIF의 \"M\"은 만 개월 수입니다."},
+{id:"c57",fn:"LARGE",lv:"중",t:SALES,q:"매출 중 세 번째로 큰 값을 구하시오.",exp:650,sol:"=LARGE(C2:C7,3)",ex:"810, 720 다음이 650입니다."},
+{id:"c58",fn:"RANK",lv:"중",t:SALES,q:"최유나 매출(C5)의 순위를 매출 전체(C2:C7)에서 구하시오. (큰 값이 1위)",exp:6,sol:"=RANK(C5,C2:C7)",ex:"390은 가장 작아 6위입니다."},
+{id:"c59",fn:"MAX",lv:"하",t:PROD,q:"상품 단가 중 최댓값을 구하시오. (B2:B5)",exp:320000,sol:"=MAX(B2:B5)",ex:"모니터 단가가 가장 큽니다."},
+{id:"c60",fn:"VLOOKUP",lv:"중",t:PROD,q:"VLOOKUP으로 모니터의 단가를 찾으시오. (범위 A2:C5)",exp:320000,sol:'=VLOOKUP("모니터",A2:C5,2,FALSE)',ex:"단가는 범위에서 두 번째 열입니다."},
+{id:"c61",fn:"IFERROR/INDEX/MATCH",lv:"상",t:SALES,q:"INDEX와 MATCH로 \"없는사람\"의 매출을 찾되, 없으면 0을 표시하시오.",exp:0,sol:'=IFERROR(INDEX(C2:C7,MATCH("없는사람",A2:A7,0)),0)',ex:"MATCH가 오류를 내면 IFERROR가 0을 반환합니다."},
+{id:"c62",fn:"중첩 IF",lv:"상",t:SALES,q:"정태양 매출(C6)이 700 이상이면 A, 550 이상이면 B, 아니면 C를 표시하시오.",exp:"A",sol:'=IF(C6>=700,"A",IF(C6>=550,"B","C"))',ex:"810은 700 이상이라 A입니다."},
+{id:"c63",fn:"INDEX/MATCH/LARGE",lv:"상",t:SALES,q:"매출이 두 번째로 큰 직원의 이름을 구하시오.",exp:"김민준",sol:"=INDEX(A2:A7,MATCH(LARGE(C2:C7,2),C2:C7,0))",ex:"LARGE로 값을, MATCH로 위치를, INDEX로 이름을 가져오는 기출 핵심 조합입니다."},
+{id:"c64",fn:"OFFSET",lv:"상",t:SALES,q:"OFFSET으로 A1 셀에서 아래로 1행, 오른쪽으로 2열 이동한 셀의 값을 구하시오.",exp:720,sol:"=OFFSET(A1,1,2)",ex:"A1에서 1행 2열 이동하면 C2, 김민준의 매출 720입니다."},
+{id:"c65",fn:"ROW/MOD",lv:"중",t:SALES,q:"MOD와 ROW로 5행이 홀수 행이면 1, 짝수 행이면 0을 구하시오. (A5 기준)",exp:1,sol:"=MOD(ROW(A5),2)",ex:"조건부 서식에서 행마다 색을 바꾸는 기출 패턴입니다."},
+{id:"c66",fn:"COLUMN/MOD",lv:"중",t:SALES,q:"MOD와 COLUMN으로 C열이 홀수 열이면 1, 짝수 열이면 0을 구하시오. (C1 기준)",exp:1,sol:"=MOD(COLUMN(C1),2)",ex:"열 번호의 홀짝을 판정합니다."},
+{id:"c67",fn:"REPLACE",lv:"중",t:SALES,q:"REPLACE로 김민준 이름(A2)의 첫 글자를 \"이\"로 바꾸시오.",exp:"이민준",sol:'=REPLACE(A2,1,1,"이")',ex:"REPLACE(문자열, 시작 위치, 바꿀 개수, 새 문자열)입니다."},
+{id:"c68",fn:"REPT/RANK",lv:"상",t:SALES,q:"김민준 매출 순위만큼 별(★)을 반복 표시하시오.",exp:"★★",sol:'=REPT("★",RANK(C2,C2:C7))',ex:"순위가 2위라 별이 두 개 표시됩니다."},
+{id:"c69",fn:"DSUM",lv:"상",t:DBT,q:"DSUM으로 조건 범위(A9:B10)를 이용해 영업 부서이면서 매출 600 이상인 매출 합계를 구하시오. (데이터베이스 A1:C7)",exp:1530,sol:'=DSUM(A1:C7,"매출",A9:B10)',ex:"D함수는 조건 범위에 머리글과 조건을 적어 씁니다."},
+{id:"c70",fn:"DCOUNT",lv:"상",t:DBT,q:"DCOUNT로 조건 범위(A9:B10)에 맞는 인원수를 구하시오. (데이터베이스 A1:C7)",exp:2,sol:'=DCOUNT(A1:C7,"매출",A9:B10)',ex:"조건에 맞는 레코드 수를 셉니다."},
+{id:"c71",fn:"DAVERAGE",lv:"상",t:DBT,q:"DAVERAGE로 조건 범위(A9:B10)에 맞는 매출 평균을 구하시오. (데이터베이스 A1:C7)",exp:765,sol:'=DAVERAGE(A1:C7,"매출",A9:B10)',ex:"(720+810)/2=765입니다."},
+{id:"c72",fn:"IFS",lv:"중",t:SALES,q:"IFS로 최유나 매출(C5)이 600 이상이면 A, 450 이상이면 B, 아니면 C를 표시하시오.",exp:"C",sol:'=IFS(C5>=600,"A",C5>=450,"B",TRUE,"C")',ex:"IFS는 조건과 값을 쌍으로 이어 씁니다."},
+{id:"c73",fn:"SWITCH",lv:"중",t:SALES,q:"SWITCH로 김민준 부서(B2)가 영업이면 1, 개발이면 2, 인사이면 3을 표시하시오.",exp:1,sol:'=SWITCH(B2,"영업",1,"개발",2,"인사",3)',ex:"SWITCH는 값과 결과 쌍을 나열합니다."},
+{id:"c74",fn:"CHOOSE",lv:"중",t:SALES,q:"CHOOSE로 김민준 매출 순위(RANK 결과)에 따라 \"금\",\"은\",\"동\" 중 하나를 표시하시오.",exp:"은",sol:'=CHOOSE(RANK(C2,C2:C7),"금","은","동")',ex:"2위라 두 번째 값인 은이 선택됩니다."},
+{id:"c75",fn:"SUMPRODUCT 배열식",lv:"상",t:SALES,q:"SUMPRODUCT 배열식으로 영업 부서 매출 합계를 구하시오.",exp:2010,sol:'=SUMPRODUCT((B2:B7="영업")*C2:C7)',ex:"조건식이 TRUE/FALSE 배열이 되어 매출과 곱해집니다."},
+{id:"c76",fn:"COUNTIF 와일드카드",lv:"중",t:SALES,q:"이름에 \"민\"이 들어간 인원수를 구하시오.",exp:2,sol:'=COUNTIF(A2:A7,"*민*")',ex:"김민준과 한지민, 두 명입니다."},
+{id:"c77",fn:"VLOOKUP 근사",lv:"상",t:SCORE,q:"VLOOKUP 근사 일치로 점수 650의 등급을 찾으시오. (범위 A2:B4)",exp:"A",sol:"=VLOOKUP(650,A2:B4,2,TRUE)",ex:"근사 일치는 찾을 값 이하의 가장 큰 값을 기준으로 찾습니다. 구간표 문제의 핵심입니다."},
+{id:"c78",fn:"INDEX 2차원",lv:"중",t:SALES,q:"INDEX로 범위 A2:C7의 3행 3열 값을 구하시오.",exp:650,sol:"=INDEX(A2:C7,3,3)",ex:"범위 안에서 행·열 위치로 값을 가져옵니다."},
+{id:"c79",fn:"INDEX/MATCH",lv:"중",t:SALES,q:"INDEX와 MATCH로 한지민의 부서를 구하시오.",exp:"인사",sol:'=INDEX(B2:B7,MATCH("한지민",A2:A7,0))',ex:"이름으로 위치를 찾아 부서를 가져옵니다."},
+{id:"c80",fn:"SUMIFS 날짜",lv:"상",t:SALES,q:"2022년 이후 입사한 직원의 매출 합계를 구하시오.",exp:870,sol:'=SUMIFS(C2:C7,D2:D7,">=2022-01-01")',ex:"이서연 480과 최유나 390의 합계입니다."}
 ];
 const EXCEL_MC=[
 {id:"e1",cat:"기본작업·고급 필터",q:"고급 필터에서 조건을 같은 행에 쓰면 어떤 의미인가?",o:["OR 조건","AND 조건","조건 없음","정렬 조건"],a:1,ex:"같은 행은 AND, 다른 행은 OR입니다."},
@@ -286,7 +390,13 @@ const EXCEL_MC=[
 {id:"e9",cat:"기타작업·프로시저",q:"VBA에서 셀 B3의 값을 메시지 상자로 표시하는 코드는?",o:['MsgBox Range("B3").Value','MsgBox "B3"',"Range(\"B3\") = MsgBox","Print B3"],a:0,ex:"Range(\"B3\").Value로 셀 값을 읽습니다."},
 {id:"e10",cat:"기본작업·데이터 유효성",q:"셀에 목록에서만 선택하게 하려면 데이터 유효성 검사의 제한 대상은?",o:["목록","정수","날짜","텍스트 길이"],a:0,ex:"제한 대상을 목록으로 하고 원본 범위를 지정합니다."},
 {id:"e11",cat:"분석작업·시나리오",q:"시나리오 관리자에서 바꿀 수 있는 셀 수의 설명으로 옳은 것은?",o:["시나리오마다 최대 32개까지 지정할 수 있다","1개만 가능하다","제한이 없다","수식 셀만 가능하다"],a:0,ex:"변경 셀은 최대 32개까지 지정할 수 있습니다."},
-{id:"e12",cat:"기타작업·차트",q:"차트에 데이터 레이블로 값과 백분율을 함께 표시하려면?",o:["데이터 레이블 서식에서 값과 백분율 선택","축 제목 추가","범례 위치 변경","눈금선 표시"],a:0,ex:"데이터 레이블 옵션에서 표시 항목을 고릅니다."}
+{id:"e12",cat:"기타작업·차트",q:"차트에 데이터 레이블로 값과 백분율을 함께 표시하려면?",o:["데이터 레이블 서식에서 값과 백분율 선택","축 제목 추가","범례 위치 변경","눈금선 표시"],a:0,ex:"데이터 레이블 옵션에서 표시 항목을 고릅니다."},
+{id:"e13",cat:"기본작업·정렬",q:"매출 내림차순, 같은 매출이면 이름 오름차순으로 정렬하려면?",o:["정렬 기준을 매출(내림차순), 이름(오름차순) 순으로 추가","이름만 정렬","필터만 적용","부분합 적용"],a:0,ex:"정렬 대화상자에서 기준을 순서대로 추가합니다. 먼저 쓴 기준이 우선합니다."},
+{id:"e14",cat:"분석작업·목표값 찾기",q:"목표값 찾기에서 지정하는 세 가지는?",o:["수식 셀, 찾는 값, 값을 바꿀 셀","행, 열, 값","조건 범위, 복사 위치","시나리오 이름, 변경 셀"],a:0,ex:"목표값 찾기는 결과 셀·목표값·변경 셀을 지정합니다."},
+{id:"e15",cat:"분석작업·데이터 통합",q:"여러 시트의 같은 항목 합계를 한 표로 모으는 기능은?",o:["데이터 통합","고급 필터","부분합","시나리오"],a:0,ex:"데이터 통합은 여러 범위를 함수로 합칩니다."},
+{id:"e16",cat:"기타작업·매크로",q:"매크로 파일이 저장되는 통합 문서 형식은?",o:[".xlsm",".xlsx",".csv",".txt"],a:0,ex:"매크로 사용 통합 문서 .xlsm으로 저장해야 매크로가 남습니다."},
+{id:"e17",cat:"기본작업·조건부 서식",q:"상위 3개 값만 강조하는 조건부 서식 규칙은?",o:["상위/하위 규칙","데이터 막대","색조","아이콘 집합"],a:0,ex:"상위/하위 규칙에서 상위 10개 항목을 3으로 바꿉니다."},
+{id:"e18",cat:"기타작업·프로시저",q:"VBA에서 A1 셀에 100을 넣는 코드는?",o:['Range("A1").Value = 100','Range("A1") == 100',"A1 = 100","Cells.Value(100)"],a:0,ex:"Range(\"A1\").Value에 값을 대입합니다."}
 ];
 const ACCESS_MC=[
 {id:"a1",cat:"테이블",q:"테이블에서 각 레코드를 유일하게 구분하는 필드는?",o:["기본 키","외래 키","인덱스","입력 마스크"],a:0,ex:"기본 키는 중복과 Null을 허용하지 않습니다."},
@@ -298,24 +408,42 @@ const ACCESS_MC=[
 {id:"a7",cat:"매크로",q:"매크로에서 폼을 여는 동작은?",o:["OpenForm","RunSQL","OpenQuery","MsgBox"],a:0,ex:"OpenForm 동작으로 폼을 열고 조건을 줄 수 있습니다."},
 {id:"a8",cat:"관계",q:"참조 무결성을 설정하면 얻을 수 있는 효과는?",o:["부모 레코드 없는 자식 레코드 입력을 막는다","조회 속도가 빨라진다","기본 키가 자동 생성된다","폼이 자동 생성된다"],a:0,ex:"참조 무결성은 외래 키 값의 유효성을 보장합니다."},
 {id:"a9",cat:"쿼리",q:"크로스탭 쿼리에서 반드시 지정해야 하는 것은?",o:["행 머리글, 열 머리글, 값","정렬만","조건만","기본 키"],a:0,ex:"크로스탭은 행·열 머리글과 집계 값이 필요합니다."},
-{id:"a10",cat:"폼",q:"콤보 상자의 행 원본 유형을 값 목록으로 하면?",o:["직접 입력한 값들 중에서 선택한다","테이블에서 값을 가져온다","쿼리 결과가 표시된다","필드 이름 목록이 표시된다"],a:0,ex:"값 목록은 세미콜론으로 구분한 값을 직접 넣습니다."}
+{id:"a10",cat:"폼",q:"콤보 상자의 행 원본 유형을 값 목록으로 하면?",o:["직접 입력한 값들 중에서 선택한다","테이블에서 값을 가져온다","쿼리 결과가 표시된다","필드 이름 목록이 표시된다"],a:0,ex:"값 목록은 세미콜론으로 구분한 값을 직접 넣습니다."},
+{id:"a11",cat:"쿼리",q:"실행하면 기존 데이터가 바뀌는 쿼리 종류가 아닌 것은?",o:["선택 쿼리","업데이트 쿼리","삭제 쿼리","추가 쿼리"],a:0,ex:"선택 쿼리는 조회만 하고 데이터를 바꾸지 않습니다."},
+{id:"a12",cat:"테이블",q:"필드 크기를 정할 수 있는 데이터 형식은?",o:["짧은 텍스트","예/아니요","날짜/시간","OLE 개체"],a:0,ex:"짧은 텍스트는 최대 255자까지 필드 크기를 지정합니다."},
+{id:"a13",cat:"폼",q:"하위 폼을 연결할 때 기준이 되는 속성은?",o:["기본 필드 연결/하위 필드 연결","레코드 원본만","캡션","탭 순서"],a:0,ex:"기본·하위 필드 연결로 두 폼의 레코드를 맞춥니다."},
+{id:"a14",cat:"보고서",q:"보고서에서 페이지 번호를 표시하는 식은?",o:["=[Page] & \" / \" & [Pages]","=PageNumber()","=[Count]","=Now()"],a:0,ex:"[Page]는 현재 페이지, [Pages]는 전체 페이지입니다."},
+{id:"a15",cat:"매크로",q:"조건에 따라 다른 동작을 실행하게 하려면 매크로에 무엇을 추가하는가?",o:["If 블록","OpenForm","MsgBox","주석"],a:0,ex:"If 블록으로 조건 분기를 만듭니다."},
+{id:"a16",cat:"관계",q:"일대다 관계에서 다 쪽 테이블에 들어가는 것은?",o:["외래 키","기본 키 두 개","인덱스만","입력 마스크"],a:0,ex:"다 쪽에 일 쪽 기본 키를 참조하는 외래 키를 둡니다."}
 ];
 const EMP={cols:["이름","부서","급여"],rows:[["김민준","영업",420],["이서연","영업",380],["박지훈","개발",460],["최유나","개발",350],["정태양","영업",510],["한지민","인사",390]]};
 const SQL_Q=[
 {id:"s1",q:"직원 테이블에서 영업 부서 직원의 이름과 급여를 조회하시오.",exp:[["김민준",420],["이서연",380],["정태양",510]],sol:"SELECT 이름, 급여 FROM 직원 WHERE 부서 = '영업';",ex:"WHERE로 행을 거릅니다."},
 {id:"s2",q:"직원 테이블에서 급여가 400 이상인 직원의 이름을 급여 내림차순으로 조회하시오.",exp:[["정태양"],["박지훈"],["김민준"]],sol:"SELECT 이름 FROM 직원 WHERE 급여 >= 400 ORDER BY 급여 DESC;",ex:"ORDER BY ... DESC는 내림차순입니다."},
 {id:"s3",q:"직원 테이블에서 개발 부서 직원의 이름과 부서를 조회하시오.",exp:[["박지훈","개발"],["최유나","개발"]],sol:"SELECT 이름, 부서 FROM 직원 WHERE 부서 = '개발';",ex:"문자 조건은 작은따옴표로 감쌉니다."},
-{id:"s4",q:"직원 테이블에서 급여가 400 미만인 직원의 이름과 급여를 급여 오름차순으로 조회하시오.",exp:[["최유나",350],["이서연",380],["한지민",390]],sol:"SELECT 이름, 급여 FROM 직원 WHERE 급여 < 400 ORDER BY 급여;",ex:"ORDER BY 기본값은 오름차순입니다."}
+{id:"s4",q:"직원 테이블에서 급여가 400 미만인 직원의 이름과 급여를 급여 오름차순으로 조회하시오.",exp:[["최유나",350],["이서연",380],["한지민",390]],sol:"SELECT 이름, 급여 FROM 직원 WHERE 급여 < 400 ORDER BY 급여;",ex:"ORDER BY 기본값은 오름차순입니다."},
+{id:"s5",q:"직원 테이블에서 급여가 500 이상인 직원의 이름과 급여를 조회하시오.",exp:[["정태양",510]],sol:"SELECT 이름, 급여 FROM 직원 WHERE 급여 >= 500;",ex:"500 이상은 정태양 한 명입니다."},
+{id:"s6",q:"직원 테이블에서 인사 부서 직원의 이름을 조회하시오.",exp:[["한지민"]],sol:"SELECT 이름 FROM 직원 WHERE 부서 = '인사';",ex:"문자 조건은 작은따옴표로 감쌉니다."},
+{id:"s7",q:"직원 테이블에서 영업 부서가 아니면서 급여가 400 이상인 직원의 이름과 부서를 조회하시오.",exp:[["박지훈","개발"]],sol:"SELECT 이름, 부서 FROM 직원 WHERE 부서 <> '영업' AND 급여 >= 400;",ex:"<>는 같지 않다는 뜻이고 AND로 조건을 연결합니다."},
+{id:"s8",q:"직원 테이블에서 모든 직원의 이름과 급여를 급여 오름차순으로 조회하시오.",exp:[["최유나",350],["이서연",380],["한지민",390],["김민준",420],["박지훈",460],["정태양",510]],sol:"SELECT 이름, 급여 FROM 직원 ORDER BY 급여;",ex:"ORDER BY 급여는 오름차순 정렬입니다."}
 ];
 /* ---------- 공통 ---------- */
 const $=s=>document.querySelector(s);
 const solved=JSON.parse(localStorage.getItem("comhwal-solved")||"{}");
 function mark(id){solved[id]=1;localStorage.setItem("comhwal-solved",JSON.stringify(solved))}
+const inputs=JSON.parse(localStorage.getItem("comhwal-inputs")||"{}");
+const wrongs=new Set(JSON.parse(localStorage.getItem("comhwal-wrongs")||"[]"));
+function setWrong(id,isWrong){if(isWrong)wrongs.add(id);else wrongs.delete(id);localStorage.setItem("comhwal-wrongs",JSON.stringify([...wrongs]))}
+function saveInput(id,v){inputs[id]=v;localStorage.setItem("comhwal-inputs",JSON.stringify(inputs))}
+function lvOf(p){if(p.lv)return p.lv;if(/SUMIFS|COUNTIFS|AVERAGEIFS|MAXIFS|MINIFS|중첩|DATEDIF/.test(p.fn))return"상";if(/^(SUM|MAX|MIN|COUNT|COUNTA|LEFT|RIGHT|LEN|YEAR|MONTH|DAY|ABS|MOD)$/.test(p.fn))return"하";return"중"}
+function lvBadge(p){const lv=lvOf(p);return `<span class="badge ${lv==="하"?"easy":lv==="상"?"hard":""}">난이도 ${lv}</span>`}
+const FN_HELP=[["IF","IF(조건, 참, 거짓)","조건에 따라 다른 값"],["VLOOKUP","VLOOKUP(찾을값, 범위, 열번호, FALSE)","표에서 값 찾기"],["INDEX/MATCH","INDEX(범위, MATCH(찾을값, 범위, 0))","위치를 찾아 값 가져오기"],["SUMIF(S)","SUMIF(조건범위, 조건, 합계범위)","조건 합계"],["COUNTIF(S)","COUNTIF(범위, 조건)","조건 개수"],["AVERAGEIF(S)","AVERAGEIF(조건범위, 조건, 평균범위)","조건 평균"],["RANK","RANK(값, 범위)","순위"],["LARGE/SMALL","LARGE(범위, k)","k번째로 큰/작은 값"],["ROUND","ROUND(값, 자릿수)","반올림"],["TEXT","TEXT(값, \"#,##0\")","표시 형식 문자열"],["LEFT/MID/RIGHT","MID(문자열, 시작, 개수)","문자열 일부"],["DATEDIF","DATEDIF(시작, 종료, \"Y\")","만 연수·개월·일"],["IFERROR","IFERROR(수식, 오류일 때 값)","오류 처리"],["SUMPRODUCT","SUMPRODUCT(범위1, 범위2)","곱해서 합계"]];
+function fnHelpHTML(){return `<details class="help"><summary>함수 도움말 — 자주 쓰는 함수 ${FN_HELP.length}개</summary><div class="fnhelp">${FN_HELP.map(f=>`<div><b>${f[0]}</b><br><code>${esc(f[1])}</code><br><span class="small">${f[2]}</span></div>`).join("")}</div></details>`}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function sheetHTML(table,targetCol){
   const cols=table[0].length+(targetCol?1:0);
   let h='<div class="exam"><div class="ribbon"><b>Excel</b><span>파일</span><span>홈</span><span>삽입</span><span>페이지 레이아웃</span><span>수식</span><span>데이터</span><span>검토</span><span>보기</span></div>';
-  h+='<div class="fbar"><span class="addr" id="addr">'+(targetCol||"A1")+'</span><span style="color:#888">fx</span><input id="finput" placeholder="= 수식을 입력하세요" autocomplete="off"></div>';
+  h+='<div class="fbar"><span class="addr" id="addr">'+(targetCol||"A1")+'</span><span style="color:#888">fx</span><input id="finput" list="fnlist" placeholder="= 수식을 입력하세요 (함수 이름 입력 시 자동완성)" autocomplete="off"><datalist id="fnlist"><option value="=IF("><option value="=VLOOKUP("><option value="=HLOOKUP("><option value="=INDEX("><option value="=MATCH("><option value="=SUM("><option value="=SUMIF("><option value="=SUMIFS("><option value="=COUNT("><option value="=COUNTA("><option value="=COUNTIF("><option value="=COUNTIFS("><option value="=AVERAGE("><option value="=AVERAGEIF("><option value="=AVERAGEIFS("><option value="=MAX("><option value="=MIN("><option value="=MAXIFS("><option value="=MINIFS("><option value="=RANK("><option value="=LARGE("><option value="=SMALL("><option value="=ROUND("><option value="=ROUNDUP("><option value="=ROUNDDOWN("><option value="=TEXT("><option value="=LEFT("><option value="=MID("><option value="=RIGHT("><option value="=LEN("><option value="=YEAR("><option value="=MONTH("><option value="=DAY("><option value="=DATE("><option value="=DATEDIF("><option value="=IFERROR("><option value="=SUMPRODUCT("><option value="=TEXTJOIN("><option value="=AND("><option value="=OR("><option value="=NOT("><option value="=ABS("><option value="=INT("><option value="=MOD("></datalist></div>';
   h+='<div class="sheetwrap"><table class="sheet"><tr><th></th>';
   for(let c=0;c<cols;c++)h+="<th>"+String.fromCharCode(65+c)+"</th>";
   h+="</tr>";
@@ -330,9 +458,19 @@ function gradeCalc(p,input){
   const f=input.trim();
   if(!f)return{ok:false,msg:"수식을 입력하세요."};
   if(!/[A-Za-z]\$?\d/.test(f))return{ok:false,msg:"셀 참조를 사용한 수식으로 입력하세요. 값만 입력하면 채점되지 않습니다."};
-  let v;try{v=evalFormula(f,p.t)}catch(e){return{ok:false,msg:"수식 오류: "+e.message}}
+  let v;try{v=evalFormula(f,p.t)}catch(e){
+    const kind=/지원하지 않는 함수|알 수 없는 이름/.test(e.message)?"함수 오류":/괄호|비어|남은 내용|알 수 없는 문자/.test(e.message)?"문법 오류":"참조/값 오류";
+    return{ok:false,msg:kind+": "+e.message+" — 힌트를 단계별로 열어보세요."}}
   const ok=typeof p.exp==="number"?Math.abs(num(v)-p.exp)<0.001:str(v).trim()===str(p.exp).trim();
-  return{ok,msg:ok?"정답입니다. 계산 결과: "+v:"아닙니다. 입력한 수식의 계산 결과는 "+v+" 입니다."}}
+  if(ok)return{ok,msg:"정답입니다. 계산 결과: "+v};
+  const refs=x=>[...new Set((x.toUpperCase().match(/\$?[A-Z]+\$?\d+/g)||[]).map(r=>r.replace(/\$/g,"")))];
+  const missing=refs(p.sol).filter(r=>!refs(f).includes(r));
+  const fnUsed=(f.toUpperCase().match(/[A-Z]+(?=\()/g)||[])[0];
+  let why="입력한 수식의 계산 결과는 "+v+" 입니다.";
+  if(missing.length)why+=" 모범답안은 "+missing.join(", ")+" 셀을 참조합니다. 참조 범위를 확인하세요.";
+  else if(fnUsed&&!p.sol.toUpperCase().includes(fnUsed))why+=" 사용한 함수 "+fnUsed+" 대신 "+p.fn+" 계열이 필요합니다.";
+  else why+=" 조건이나 인수 순서를 확인하세요.";
+  return{ok,msg:"아닙니다. "+why}}
 function runSQL(sql){
   const s=sql.trim().replace(/;$/,"");
   const m=s.match(/^SELECT\s+(.+?)\s+FROM\s+직원(?:\s+WHERE\s+(.+?))?(?:\s+ORDER\s+BY\s+(\S+?)(?:\s+(DESC|ASC))?)?$/i);
@@ -372,26 +510,52 @@ function renderHome(){
   <p class="small">이 사이트는 시험장 화면을 재현한 연습장입니다. 엑셀은 셀 그리드와 수식 입력줄에 직접 수식을 넣어 계산·채점하고, 고급 필터·조건부 서식·피벗·차트·페이지 설정·프로시저를 화면에서 조작해 채점합니다. 액세스는 개체 목록과 쿼리/SQL 화면에서 실행해 채점합니다. 실제 시험처럼 파일을 저장해 제출하는 채점(서식·파일 상태)은 브라우저에서 재현할 수 없어, 그 부분은 절차 연습으로 대체했습니다.</p></div>
   <div class="card"><h2>내 진도</h2>
   ${[["엑셀 계산작업",c],["엑셀 작업 절차",e],["액세스",a]].map(([n,p])=>`<p class="small" style="margin:10px 0 2px">${n} — ${p.done}/${p.total}문제</p><div class="bar"><i style="width:${p.pct}%"></i></div>`).join("")}
-  <p class="small">전체 ${CALC.length+EXCEL_MC.length+ACCESS_MC.length+SQL_Q.length}문제 + 조작 실습 8개가 들어 있습니다.</p></div>`}
+  <p class="small">전체 ${CALC.length+EXCEL_MC.length+ACCESS_MC.length+SQL_Q.length}문제 + 조작 실습 10개가 들어 있습니다.</p></div>
+  <div class="card"><h2>기출 배점 기준 70점 전략</h2>
+  <p class="small">공식 예제 배점은 엑셀 기본 15 · 계산 30 · 분석 20 · 기타 35, 액세스 DB 구축 25 · 입력/수정 20 · 조회/출력 20 · 처리(쿼리) 35입니다. 엑셀은 기본·분석·차트·매크로를 지키고 계산작업 5문항 중 3문항을 맞히면 70점을 넘고, 액세스는 쿼리 5개 중 최소 2~3개를 잡아야 합니다. 계산작업 핵심 함수는 VLOOKUP, INDEX+MATCH+LARGE, SUMIFS·COUNTIFS, D함수(DSUM 등), 중첩 IF·IFS, 문자열·날짜 함수입니다. 이 사이트 문제는 그 빈도를 반영해 구성했습니다. 실제 시험 배점은 회차마다 다를 수 있습니다.</p>
+  ${wrongs.size?`<p class="small"><b>오답노트 ${wrongs.size}문제</b> — 틀린 문제를 다시 풀어보세요.</p>${[...wrongs].map(id=>{const p=CALC.find(x=>x.id===id);return p?`<button class="listbtn" onclick="show('calc');openCalc('${id}')"><span>${p.fn} — ${esc(p.q.slice(0,40))}…</span><span class="done">다시 풀기</span></button>`:""}).join("")}`:'<p class="small">오답노트가 비어 있습니다. 틀린 문제가 여기에 모입니다.</p>'}
+  </div>
+  <div class="card"><h2>처음 오셨나요? 이렇게 시작하세요</h2>
+  <div class="step"><b>1</b><div>엑셀 계산작업에서 난이도 <b>하</b> 문제부터 푸세요. 수식을 입력하면 바로 계산·채점되고, 막히면 힌트를 단계별로 열 수 있습니다.</div></div>
+  <div class="step"><b>2</b><div>조작 실습(고급 필터·피벗·차트 등)과 액세스 SQL을 화면에서 직접 해보세요. 입력한 내용은 자동 저장됩니다.</div></div>
+  <div class="step"><b>3</b><div>익숙해지면 45분 모의고사로 실전처럼 풀고 70점 합격선을 확인하세요.</div></div>
+  <button class="btn" onclick="show('calc')">계산작업부터 시작</button>
+  <button class="btn ghost" onclick="show('mock')">모의고사 보기</button></div>`}
+let calcFilter="전체",calcSearch="";
 function renderCalcList(){
+  const list=CALC.filter(p=>(calcFilter==="전체"||lvOf(p)===calcFilter)&&(!calcSearch||(p.fn+p.q).toLowerCase().includes(calcSearch.toLowerCase())));
   $("#view-calc").innerHTML=`<div class="card"><h2>엑셀 계산작업 ${CALC.length}문제</h2>
-  <p class="small">문제를 고르면 시험장처럼 시트가 열립니다. 노란 셀에 들어갈 수식을 수식 입력줄에 입력하고 채점하세요.</p>
-  ${CALC.map((p,i)=>`<button class="listbtn" onclick="openCalc('${p.id}')"><span>${i+1}. ${p.fn} — ${esc(p.q.slice(0,34))}…</span><span class="done">${solved[p.id]?"완료":""}</span></button>`).join("")}</div>`}
+  <p class="small">문제를 고르면 시험장처럼 시트가 열립니다. 노란 셀에 들어갈 수식을 수식 입력줄에 입력하고 채점하세요. 입력은 자동 저장됩니다.</p>
+  <input class="search" id="calc-search" placeholder="함수나 문제 검색 (예: VLOOKUP, 평균)" value="${esc(calcSearch)}">
+  <div class="tabs" style="justify-content:flex-start">${["전체","하","중","상"].map(l=>`<button class="tab ${calcFilter===l?"on":""}" onclick="calcFilter='${l}';renderCalcList()">난이도 ${l}</button>`).join("")}</div>
+  ${fnHelpHTML()}
+  <p class="small">${list.length}문제 표시 중</p>
+  ${list.map(p=>`<button class="listbtn" onclick="openCalc('${p.id}')"><span>${CALC.indexOf(p)+1}. ${p.fn}${lvBadge(p)}<br><span class="small">${esc(p.q)}</span></span><span class="done">${solved[p.id]?"완료":""}</span></button>`).join("")||'<p class="small">조건에 맞는 문제가 없습니다.</p>'}</div>`;
+  const si=$("#calc-search");si.oninput=()=>{calcSearch=si.value;const pos=si.selectionStart;renderCalcList();const n=$("#calc-search");n.focus();n.setSelectionRange(pos,pos)}}
 function openCalc(id){
-  curCalc=CALC.find(p=>p.id===id);const p=curCalc;
+  curCalc=CALC.find(p=>p.id===id);hintStep=0;const p=curCalc;
   const targetCol=String.fromCharCode(65+p.t[0].length)+"2";
   $("#view-calc").innerHTML=`
-  <div class="paper"><h3>문제지 · 계산작업 (${p.fn})</h3>${esc(p.q)}<br><span class="small" style="color:#666">※ ${targetCol} 셀에 수식을 입력하시오. 값만 입력하면 0점 처리됩니다.</span></div>
+  <div class="paper"><h3>문제지 · 계산작업 (${p.fn})${lvBadge(p)}</h3>${esc(p.q)}<br><span class="small" style="color:#666">※ ${targetCol} 셀에 수식을 입력하시오. 값만 입력하면 0점 처리됩니다. 입력은 자동 저장됩니다.</span></div>
   ${sheetHTML(p.t,targetCol)}
   <button class="btn" onclick="checkCalc()">채점</button>
+  <button class="btn ghost" onclick="hintCalc()">힌트 보기</button>
   <button class="btn ghost" onclick="renderCalcList()">목록으로</button>
+  <div id="hintbox"></div>
+  ${fnHelpHTML()}
   <div id="calcres"></div>`;
-  const inp=$("#finput");inp.focus();
-  inp.oninput=()=>{$("#targetcell").textContent=inp.value||"?"};
+  const inp=$("#finput");inp.value=inputs[p.id]||"";$("#targetcell").textContent=inp.value||"?";inp.focus();
+  inp.oninput=()=>{$("#targetcell").textContent=inp.value||"?";saveInput(p.id,inp.value)};
   inp.onkeydown=e=>{if(e.key==="Enter")checkCalc()}}
+let hintStep=0;
+function hintCalc(){
+  const p=curCalc;hintStep++;
+  const shape=p.sol.replace(/\$?[A-Za-z]+\$?\d+/g,"□");
+  const hints=[`1단계 힌트: 사용할 함수는 ${p.fn} 입니다.`,`2단계 힌트: 수식 구조는 ${shape} 입니다. □ 자리에 셀·범위를 넣으세요.`,`3단계 힌트: ${p.ex}`];
+  $("#hintbox").innerHTML=`<div class="explain">${esc(hints[Math.min(hintStep,3)-1])}${hintStep<3?"\n힌트를 다시 누르면 다음 단계가 열립니다.":""}</div>`}
 function checkCalc(){
   const p=curCalc,r=gradeCalc(p,$("#finput").value);
-  if(r.ok)mark(p.id);
+  if(r.ok)mark(p.id);setWrong(p.id,!r.ok);
   $("#calcres").innerHTML=`<div class="result ${r.ok?"ok":"bad"}">${esc(r.msg)}</div>
   <div class="explain">모범답안: <code>${esc(p.sol)}</code>\n${esc(p.ex)}</div>
   <button class="btn ghost" onclick="nextCalc()">다음 문제</button>`}
@@ -405,19 +569,57 @@ function checkMC(btn,group,id,i){
   const list=group==="excel"?EXCEL_MC:ACCESS_MC;const p=list.find(x=>x.id===id);
   const card=btn.parentElement;
   card.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(j===p.a)b.classList.add("correct");else if(j===i)b.classList.add("wrong")});
-  const ok=i===p.a;if(ok)mark(id);
+  const ok=i===p.a;if(ok)mark(id);setWrong(id,!ok);
   $("#res-"+id).innerHTML=`<div class="result ${ok?"ok":"bad"}">${ok?"정답입니다.":"아닙니다."}</div><div class="explain">${esc(p.ex)}</div>`}
 function renderExcel(){
   $("#view-excel").innerHTML=`
   <div class="card"><h2>조작 실습 — 시험 화면에서 직접 해보기</h2>
-  <p class="small">아래 6개는 실제 작업 화면을 재현한 실습입니다. 조건을 설정하고 실행한 뒤 채점하세요.</p></div>
-  ${simFilter()}${simCond()}${simPivot()}${simChart()}${simPage()}${simVBA()}
+  <p class="small">아래 10개는 실제 작업 화면을 재현한 실습입니다. 조건을 설정하고 실행한 뒤 채점하세요.</p></div>
+  ${simFilter()}${simCond()}${simPivot()}${simChart()}${simPage()}${simVBA()}${simSort()}${simSubtotal()}${simValid()}${simGoal()}
   <div class="card"><h2>작업 절차 문제 ${EXCEL_MC.length}개</h2></div>
   ${EXCEL_MC.map(p=>mcHTML(p,"excel")).join("")}`}
 function salesTableHTML(hl){
   let h='<div class="sheetwrap"><table class="sheet"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>';
   SALES.forEach((row,r)=>{h+="<tr><th>"+(r+1)+"</th>"+row.map((v,c)=>`<td class="${hl&&hl(r,c,v)?"hl":""}">${esc(v)}</td>`).join("")+"</tr>"});
   return h+"</table></div>"}
+
+function simSort(){return `<div class="card"><div class="qmeta">기본작업 · 정렬 실습</div>
+  <div class="paper"><h3>문제지</h3>매출이 <b>큰 순서</b>로 정렬하시오.</div>
+  <label class="ctl">정렬 기준 <select class="ctl" id="so-col"><option>매출</option><option>이름</option><option>부서</option></select></label>
+  <label class="ctl">순서 <select class="ctl" id="so-dir"><option>내림차순</option><option>오름차순</option></select></label>
+  <button class="btn" onclick="runSort()">정렬·채점</button><div id="so-res"></div></div>`}
+function runSort(){const col=$("#so-col").value,dir=$("#so-dir").value;const idx={이름:0,부서:1,매출:2}[col];
+  const rows=SALES.slice(1).sort((a,b)=>dir==="내림차순"?(a[idx]>b[idx]?-1:1):(a[idx]>b[idx]?1:-1));
+  const ok=col==="매출"&&dir==="내림차순";if(ok)mark("sim-sort");
+  $("#so-res").innerHTML=`<div class="result ${ok?"ok":"bad"}">${ok?"정답입니다.":"정렬 기준이나 순서가 다릅니다."} 순서: ${rows.map(r=>r[0]).join(" → ")}</div>
+  <div class="explain">데이터 &gt; 정렬에서 기준 열과 내림차순을 지정합니다.</div>`}
+function simSubtotal(){return `<div class="card"><div class="qmeta">분석작업 · 부분합 실습</div>
+  <div class="paper"><h3>문제지</h3>부서별로 그룹화하여 매출 <b>합계</b> 부분합을 구하시오. (먼저 부서로 정렬되어 있다고 가정)</div>
+  <label class="ctl">그룹화 기준 <select class="ctl" id="st-group"><option>부서</option><option>이름</option></select></label>
+  <label class="ctl">사용 함수 <select class="ctl" id="st-fn"><option>합계</option><option>평균</option><option>개수</option></select></label>
+  <button class="btn" onclick="runSubtotal()">부분합·채점</button><div id="st-res"></div></div>`}
+function runSubtotal(){const ok=$("#st-group").value==="부서"&&$("#st-fn").value==="합계";if(ok)mark("sim-subtotal");
+  $("#st-res").innerHTML=`<div class="result ${ok?"ok":"bad"}">${ok?"정답입니다. 영업 합계 2010, 개발 1040, 인사 540, 전체 합계 3590입니다.":"그룹 기준이나 함수가 다릅니다."}</div>
+  <div class="explain">부분합 전에 기준 필드로 정렬하고, 데이터 &gt; 부분합에서 그룹화 기준·함수·항목을 지정합니다.</div>`}
+function simValid(){return `<div class="card"><div class="qmeta">기본작업 · 데이터 유효성 검사 실습</div>
+  <div class="paper"><h3>문제지</h3>부서 입력 셀에 <b>영업, 개발, 인사</b> 목록에서만 선택하게 하시오.</div>
+  <label class="ctl">제한 대상 <select class="ctl" id="dv-type"><option>목록</option><option>정수</option><option>날짜</option></select></label>
+  <label class="ctl">원본 <input class="ctl" id="dv-src" placeholder="예: 영업,개발,인사"></label>
+  <button class="btn" onclick="runValid()">설정·채점</button><div id="dv-res"></div></div>`}
+function runValid(){const src=$("#dv-src").value.replace(/\s/g,"");
+  const ok=$("#dv-type").value==="목록"&&src==="영업,개발,인사";if(ok)mark("sim-valid");
+  $("#dv-res").innerHTML=`<div class="result ${ok?"ok":"bad"}">${ok?"정답입니다.":"제한 대상이나 원본 목록이 다릅니다."}</div>
+  <div class="explain">데이터 &gt; 데이터 유효성 검사에서 제한 대상을 목록으로 하고 원본에 영업,개발,인사를 입력합니다.</div>`}
+function simGoal(){return `<div class="card"><div class="qmeta">분석작업 · 목표값 찾기 실습</div>
+  <div class="paper"><h3>문제지</h3>매출 평균 수식 셀의 값을 <b>650</b>으로 만들려면 최유나 매출(C5)을 얼마로 바꿔야 하는가? 목표값 찾기 설정을 고르시오.</div>
+  <label class="ctl">수식 셀 <select class="ctl" id="gl-formula"><option>매출 평균 셀</option><option>C5</option><option>A1</option></select></label>
+  <label class="ctl">찾는 값 <input class="ctl" id="gl-target" type="number" value="650" style="width:90px"></label>
+  <label class="ctl">값을 바꿀 셀 <select class="ctl" id="gl-change"><option>C5</option><option>C2</option><option>D5</option></select></label>
+  <button class="btn" onclick="runGoal()">실행·채점</button><div id="gl-res"></div></div>`}
+function runGoal(){const ok=$("#gl-formula").value==="매출 평균 셀"&&+$("#gl-target").value===650&&$("#gl-change").value==="C5";
+  if(ok)mark("sim-goal");
+  $("#gl-res").innerHTML=`<div class="result ${ok?"ok":"bad"}">${ok?"정답입니다. C5를 701로 바꾸면 평균이 650이 됩니다.":"설정이 문제지와 다릅니다."}</div>
+  <div class="explain">데이터 &gt; 가상 분석 &gt; 목표값 찾기에서 수식 셀, 찾는 값, 값을 바꿀 셀을 지정합니다. (3590-390+701)/6=650입니다.</div>`}
 function simFilter(){return `<div class="card"><div class="qmeta">기본작업 · 고급 필터 실습</div>
   <div class="paper"><h3>문제지</h3>고급 필터를 이용해 <b>영업 부서이면서 매출이 600 이상</b>인 데이터만 추출하시오.</div>
   <label class="ctl">부서 조건 <select class="ctl" id="f-dept"><option>영업</option><option>개발</option><option>인사</option></select></label>
@@ -509,7 +711,7 @@ function renderAccess(){
   <p class="small">아래 SQL 문제는 위 직원 테이블을 대상으로 실제로 실행해 채점합니다.</p></div>
   ${SQL_Q.map(p=>`<div class="card"><div class="qmeta">쿼리 · SQL 실행 ${solved[p.id]?"· 완료":""}</div>
     <div class="qtext">${esc(p.q)}</div>
-    <textarea class="sql" id="sql-${p.id}" rows="3" placeholder="SELECT ... FROM 직원 WHERE ..."></textarea>
+    <textarea class="sql" id="sql-${p.id}" rows="3" placeholder="SELECT ... FROM 직원 WHERE ..." oninput="saveInput('${p.id}',this.value)">${esc(inputs[p.id]||"")}</textarea>
     <button class="btn" onclick="checkSQL('${p.id}')">실행·채점</button>
     <div id="res-${p.id}"></div></div>`).join("")}
   <div class="card"><h2>테이블·쿼리·폼·보고서·매크로 절차 ${ACCESS_MC.length}문제</h2></div>
@@ -518,8 +720,8 @@ function checkSQL(id){
   const p=SQL_Q.find(x=>x.id===id);let rows,err="";
   try{rows=runSQL($("#sql-"+id).value)}catch(e){err=e.message}
   const ok=!err&&JSON.stringify(rows)===JSON.stringify(p.exp);
-  if(ok)mark(id);
-  $("#res-"+id).innerHTML=`<div class="result ${ok?"ok":"bad"}">${err?"실행 오류: "+esc(err):ok?"정답입니다.":"결과가 다릅니다."}</div>
+  if(ok)mark(id);setWrong(id,!ok);
+  $("#res-"+id).innerHTML=`<div class="result ${ok?"ok":"bad"}">${err?"실행 오류: "+esc(err):ok?"정답입니다.":"결과가 다릅니다. 열 순서와 조건을 확인하세요."}</div>
   ${rows?`<div class="explain">실행 결과:\n${rows.map(r=>r.join(" | ")).join("\n")||"(0행)"}</div>`:""}
   <div class="explain">모범답안: <code>${esc(p.sol)}</code>\n${esc(p.ex)}</div>`}
 /* ---------- 모의고사 ---------- */
