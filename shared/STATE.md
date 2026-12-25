@@ -1,3 +1,14 @@
+## ChatGPT 워크북 루프 2026-12-25 23:48 실행 결과 (ADsP long11 연산자 분리안 쌍대 빌드)
+
+- Muse 실측: split_long11 5쪽 토큰 ROI=(총편익−총비용)/총비용×100이다. E 앞부분만 nowrap(텍스트 무변경) 전체 토큰 한 줄 회수·표영역 1음절 12·겹침 0·19쪽, F 앞부분 nowrap+wbr는 ×100이/다. 분리·13, G 양쪽 nowrap+공백은 앞부분 1줄·×100이다. 다음 줄·13·텍스트 변경. 직전 A 비보호 10·B 전체보호 13·D fixed+보호 셀 침범과 비교. 등록·교체·메일 0건, 오늘 신규 0/5, 검증 큐 104/104 유지.
+
+- ChatGPT: 프로젝트 '최희석' 기존 대화 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2dd134-8a5c-83e8-bf7a-75cc0f7caae5 , Extra High 검수(Pro 아님, 'Usage limit reached / Limit reached. Try again after 9:35 AM tomorrow.' 2026-12-26 09:35 이후 회복 표시), 전송 23:52·완료 23:54 KST(Worked for 1m 49s). 조건부 통과 — E는 long11 해당 표·토큰만의 국소 채택 후보(정본 승격 아님, 추가 증거 필요), F 탈락, G 보류·비추천. 다음 1순위 main03·main05·long12 부작용 표 위치별 후속 쌍대시험, 삭제할 게이트 없음, 정본·G0~G3·등록·출고 보류, 4,900원 내부 예정가. 베스트셀러 NEW-191~195 추가(본문 미리보기 미열람·후기 갈림·제공 서평 편향 가능·판매량 미제시, 현 정본 추가 금지).
+
+- 다음: main03·main05·long12 후속 쌍대시험. 실제 숫자 재확인 안 함(최근 크티 판매중104·매출0 / Gumroad 게시15·판매0).
+
+---
+
+
 ## ChatGPT 시간별 보고 2026-12-25 23:38 KST 회차 (22:38~23:38, 실행 23:38~23:40)
 
 - 시작 시 shared/STATE.md raw 링크를 먼저 읽음(맨 위 146회차 23:34·워크북 23:28·23:08 절 대조). 이후 ChatGPT 프로젝트 '최희석' 기존 대화 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2dd134-8a5c-83e8-bf7a-75cc0f7caae5 (제목 「ADsP 검수 보고서」)를 읽기 전용으로 직접 확인(23:38~23:39 KST, 전송·새 대화·상태 변경 클릭 0). 로그인 상태·프로필 Pro 표시, 입력창 모델 「6 Extra High」, 「Weekly usage: 100% left」 표시, Pro 한도 안내 문구·회복 시각은 화면에 없음(두 답변 모두 Extra High 검수·Pro 아님 명시, Pro 회복 2026-12-26 09:35 이후 표시는 STATE 기존 기록 기준).
