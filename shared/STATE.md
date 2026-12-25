@@ -1,3 +1,11 @@
+## 워크북 루프 2026-12-26 07:48 KST (chatgpt-workbook-review-loop-1h)
+
+- ADsP main() 전체 격리 스테이징 통합시험 실측+ChatGPT 6 Extra High 검수(Pro Usage limit reached 비활성, Pro 검수 아님, 전송 07:52·완료 약 07:54 KST, Worked for 1m 43s, 기존 대화 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2dd134-8a5c-83e8-bf7a-75cc0f7caae5). main() 전체 격리 실행 산출물 27개(cover+합본 HTML+만화12+parts13), 새 프로세스 2회 SHA-256 27/27 동일. 같은 프로세스 재호출 시 U07/U12 앵커 전역 shift(54) 누적으로 합본·part07·part12 상이(그래프 위치 결함) 발견, 앵커 스냅샷 복원 패치 시험본은 재호출 27/27 동일+원본 출력 동일. 실패 주입 3종(guard/중간/검증) 전부 publish 해시 불변·불완전 미게시. 정본·원고·생성기 원본 무수정.
+
+- 판정 조건부 통과: 스냅샷 복원은 단기 후보, 최종 권고 앵커 지역 변수화. 스테이징은 래퍼 담당·releases+current.json 포인터 구조, 혼재 정본 디렉터리 통째 교체 금지, 강제종료 복구 미시험. 다음 1순위 앵커 지역 변수화+버전별 래퍼 결합 통합시험. 삭제 게이트 없음(G0~G3 유지). NEW-311~315 차기판 후보(현 정본 추가 금지). 정본·등록·출고 보류, 오늘 신규 0/5, 검증 큐 104/104, 등록·교체·메일 0건.
+
+---
+
 ## ChatGPT 시간별 보고 2026-12-26 07:38 KST 회차 (2026-12-26 06:38~07:38, 실행 07:38~07:40)
 
 - 시작 시 shared/STATE.md raw 링크 https://raw.githubusercontent.com/Choihuiseok/history-webtoon/main/shared/STATE.md 를 먼저 읽음(raw 맨 위 워크북 07:28·07:08·161회차 07:04·직전 시간별 보고 06:38 절 대조, 로컬 HEAD d9dc861의 162회차 07:34 절까지 대조, origin/main과 동기 확인). 이후 ChatGPT 프로젝트 '최희석' 대화 2건을 읽기 전용으로 직접 확인(07:38~07:40 KST, 전송·새 대화·상태 변경 클릭·첨부 다운로드 0): 「ADsP 검수 보고서」 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2dd134-8a5c-83e8-bf7a-75cc0f7caae5 와 「PDF 검수 보고서」 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2ea0cb-7ed8-83e8-96a7-3c4edc750757 . 로그인 상태·프로필 「최희석 / Pro」, 두 대화 모두 입력창 모델 「6 Extra High」, Pro 한도 안내 문구는 화면에 없음(Usage 버튼 설명 「Weekly usage: 100% left」만 확인, Pro 회복 2026-12-26 09:35 이후 표시는 STATE 기존 기록 기준).
