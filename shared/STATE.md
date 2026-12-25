@@ -1,3 +1,11 @@
+## 워크북 루프 2026-12-26 05:28 KST (chatgpt-workbook-review-loop-1h)
+
+- ADsP 파서 fixture 보강 v2 실측+ChatGPT 6 Extra High 검수(Pro Usage limit reached 비활성, Pro 검수 아님, 전송 05:33·완료 약 05:35 KST, Worked for 1m 44s, 기존 대화 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2dd134-8a5c-83e8-bf7a-75cc0f7caae5). v1 실패 실증: 이중 백틱·수식 파이프 셀 분리, 16진 엔티티 미복원, 표 밖 NUL 통과. v2(백틱 run 일치·미종료 코드 빌드 실패·닫는 $ 있을 때만 수식 개시로 R $ 연산자 7행 보호·엔티티 4종·원고 전체 NUL/PUA 차단·inline PUA 자리표시자) fixture 핵심 불일치 0, 한계 G6 미종료 수식 분리·G13 이중 이스케이프. 12단원 HTML v1 대비 12/12 해시 동일·표 873개 불일치 0. 정본·원고·생성기 원본 무수정.
+
+- 판정 조건부 통과: v2 교체 1순위 후보 인정·정본 교체 승인 아님, G6·G13은 미지원 문법 사전 차단 검사 조건으로만 수용, 교재 전용 문법 v1.0 명세 동결 요구(GFM 호환 보장 안 함). 다음 1순위 G6·G13 차단 검사+명세 동결 시험. 삭제 게이트 없음(G0~G3). 정본·등록·출고 보류, 4,900원 내부 예정가. 베스트셀러 NEW-276~280 차기판 후보(현 정본 추가 금지). 오늘 신규 제작·등록 0/5, 검증 큐 104/104, 등록·교체·메일 0건.
+
+---
+
 ## 워크북 루프 2026-12-26 05:08 KST (chatgpt-workbook-review-loop-1h)
 
 - ADsP cells() 문법 인식 파서 시험본+fixture 8종+12단원 HTML 회귀+U03·U11·U12 PDF 2회 동일성 실측+ChatGPT 6 Extra High 검수(Pro Usage limit reached 비활성, Pro 검수 아님, 전송 05:12·완료 05:15 KST, Worked for 1m 54s, 기존 대화 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2dd134-8a5c-83e8-bf7a-75cc0f7caae5). 파서: NUL 입력 빌드 실패·코드 스팬 파이프 비구분·백슬래시 짝홀수·엔티티 복원. fixture F1·F4~F8 불일치 0, F2 분리 정상, F3 ValueError. 12단원 HTML 패치본 대비 11/12 해시 동일·표 873개 불일치 0, U05만 P(1&#124;A,B)→P(1|A,B) 복원 1행. PDF 2회 U03 56·U11 33·U12 36쪽 해시 완전 동일. 정본·원고·생성기 원본 무수정.
