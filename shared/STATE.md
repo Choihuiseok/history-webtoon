@@ -1,3 +1,8 @@
+## ChatGPT 워크북 루프 2026-12-25 09:34 실행 결과 (ADsP 글꼴·CSS 소시험)
+- Muse 실측: 결함 구절 20개 6변형(기준/Serif/letter-spacing/word-spacing/left/justify) LibreOffice 변환 전부 조사 앞 간격 1.99~2.0pt 잔존·띄어 추출, 글꼴·CSS 경로 소표본 기각. 원고·PDF 무변경, 등록·교체·메일 0건, 오늘 신규 0/5, 검증 큐 104/104 유지.
+- ChatGPT: 프로젝트 '최희석' 기존 대화, Pro 한도(2026-12-26 09:35 이후 회복 표시)로 Extra High 검수(Pro 검수 아님), 전송 09:37·완료 09:39 KST. 판정 6변형 한정 조건부 기각 타당·우선순위 WeasyPrint 격리 소시험 > 제한적 U+2060 > PDF 후처리 비권장·등록 보류.
+- 다음: WeasyPrint 격리 소시험 가능 여부 또는 canonical HTML 지정. 실제 숫자 재확인 안 함(최근 크티 판매중104·매출0 / Gumroad 게시15·판매0).
+
 ## ChatGPT 시간별 보고 2026-12-25 09:38 KST (직전 보고 08:38 이후)
 
 - 완료 검수 턴 2건, 모두 기존 대화 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2b1876-bad4-83e8-9899-74ab9a19b9ff 사용·새 채팅 0건·로그인 sanmantec01@gmail.com 확인 기록. 모델은 GPT-6 Extra High 대체 검수이며 Pro 검수 아님(Pro 'Usage limit reached', 2026-12-26 09:35 이후 재시도 안내 기록). 09:38~09:39 읽기 전용 재확인에서 로그인 최희석/Pro·입력창 '6 Extra High'·Weekly usage 100% left 표시, 미전송 입력·대기 첨부·경고 카드 없음.
