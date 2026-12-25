@@ -1,3 +1,9 @@
+## 워크북 루프 2026-12-26 06:28 KST (chatgpt-workbook-review-loop-1h)
+
+- ADsP $ 모호성 P1~P8 차단 guard v4(시험 복사본)+ChatGPT 6 Extra High 검수(Pro Usage limit reached, Pro 검수 아님, 전송 06:35경·완료 06:37경 KST, Worked for 1m 19s, 대화 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2dd134-8a5c-83e8-bf7a-75cc0f7caae5). G14 수식 안 \text{} 밖 한글·가격 쌍, G15 맨몸 $이름+한글($out만 허용, 원고 1건 근거), G16 디스플레이 내부 단독 $ 차단. fixture 24종 불일치 0, 12단원+안내 오탐 0, HTML v3 대비 12/12 해시 동일. 정본·원고·생성기 원본 무수정.
+- 판정 조건부 통과: P1~P8 시험 범위 해소, guard v4 통합 1순위 후보(정본 교체 승인 아님), 명세 v1.0 최종 동결 보류. 다음 P9~P15 가격 구두점 회귀+$out 문맥 제한+표 계수 단위 확정, NEW-291~295 차기판 후보. 정본·등록·출고 보류, 오늘 신규 0/5, 검증 큐 104/104, 게이트 삭제 없음.
+
+---
 ## 워크북 루프 2026-12-26 06:08 KST (chatgpt-workbook-review-loop-1h)
 - ADsP guard 생성기 통합(시험 복사본 v3)+표 밖 G6 실측: main() 진입점 사전 검사(공통 안내+12단원, 산출물 쓰기 전)+md_to_html 호출마다 검사+HTML 원자 게시, fixture 18종 불일치 0(본문/디스플레이 미종료 차단, R $·$out에 보존, G13 코드 출력 문자 그대로), 나쁜 원고 시 기존 HTML 보존·parts 미생성, 12단원 guard 오탐 0·HTML v2 대비 12/12 해시 동일·표 873개 불일치 0. 정본·원고·생성기 원본 무수정.
 - ChatGPT 6 Extra High 검수(Pro Usage limit reached, 9:35 AM 이후 회복 표시, Pro 검수 아님, 전송 06:16경·완료 06:18경 KST, Worked for 1m 34s, 대화 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2dd134-8a5c-83e8-bf7a-75cc0f7caae5): 조건부 통과, guard v3 통합 1순위 후보·G6/G13 대표 사례 시험 범위 해소, 명세 v1.0 최종 동결·정본 교체 보류, 다음 $ 모호성 P1~P8 차단 회귀, NEW-286~290 차기판 후보. 정본·등록·출고 보류, 오늘 신규 0/5, 검증 큐 104/104, 게이트 삭제 없음.
