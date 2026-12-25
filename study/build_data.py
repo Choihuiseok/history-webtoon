@@ -47,6 +47,9 @@ def main():
     subjects = []
     for si, (name, units) in enumerate(SUBJECTS, 1):
         qs = json.loads((SRC / f"subject{si}.json").read_text(encoding="utf-8")) + extra[si - 1]
+        extra2 = SRC / f"extra2_subject{si}.json"
+        if extra2.exists():
+            qs += json.loads(extra2.read_text(encoding="utf-8"))
         for q in qs:
             if q["unit"] not in units:
                 problems.append(f"정처기 {si}과목 {q['id']} 단원 오류: {q['unit']}")
@@ -55,6 +58,9 @@ def main():
         print(f"정보처리기사 {si}과목 {name}: {len(qs)}/1000문항 정답분포 {dict(sorted(Counter(q['answer'] for q in qs).items()))}")
 
     practical_qs = json.loads((SRC / "practical.json").read_text(encoding="utf-8"))
+    pextra = SRC / "practical_extra.json"
+    if pextra.exists():
+        practical_qs += json.loads(pextra.read_text(encoding="utf-8"))
     for q in practical_qs:
         if q["id"] in seen_id:
             problems.append(f"실기 {q['id']} id 중복")

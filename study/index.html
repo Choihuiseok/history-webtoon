@@ -60,7 +60,13 @@ line-height:1.75;font-size:15.5px;white-space:pre-wrap;margin-top:10px}
 .nav a{color:var(--mut);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 14px;
 font-size:13.5px;font-weight:600;text-decoration:none}
 a{color:var(--gold2)}
-@media(max-width:560px){header h1{font-size:28px}.qtext{font-size:18px}.card{padding:17px 15px}}
+.guide{background:linear-gradient(135deg,rgba(201,162,39,.16),rgba(255,255,255,.04));border:1px solid var(--gold)}
+.guide ol{margin:8px 0;padding-left:22px;line-height:1.9}
+.lv{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12.5px;color:var(--gold2);font-weight:700}
+.acc{color:var(--gold2);font-weight:700}
+#nextBtn{position:sticky;bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.btn:disabled{opacity:.45;cursor:default}
+@media(max-width:560px){header h1{font-size:28px}.qtext{font-size:18px}.card{padding:17px 15px}.btn{width:100%;margin:8px 0 0}.opt{padding:18px 15px}main{padding:14px 12px 60px}}
 </style>
 </head>
 <body>
@@ -72,6 +78,16 @@ a{color:var(--gold2)}
 <nav class="nav"><a href="../job/">공기업 취업 한눈에</a><a href="../job/#input">내 조건 입력</a><a href="../job/#allorgs">전 공공기관 354곳</a><a href="../job/#schedule">채용·자격증 일정</a><a href="bigdata-practical/">빅분기 실기 연습</a><a href="comhwal-practical/">컴활 실기 연습</a></nav>
 </header>
 <main>
+<section class="card guide hidden" id="guide">
+<h2>처음 오셨나요?</h2>
+<ol>
+<li>자격증과 필기·실기를 고르세요.</li>
+<li>단원을 눌러 풀면 선택 즉시 채점과 해설이 나옵니다.</li>
+<li>틀린 문제는 오답노트에 자동 저장되고, 진도는 이 기기에 저장돼 이어서 풀 수 있습니다.</li>
+</ol>
+<button class="btn gold" id="guideClose">알겠어요, 시작하기</button>
+</section>
+
 <section class="card">
 <h2>자격증 선택</h2>
 <div class="certs" id="certs"></div>
@@ -86,10 +102,21 @@ a{color:var(--gold2)}
 <h2 id="homeTitle"></h2>
 <p class="small" id="progressText"></p>
 <div class="bar"><i id="progressBar" style="width:0%"></i></div>
+<h2 style="margin-top:20px">난이도</h2>
+<div class="modes" id="levels"></div>
+<p class="small">난이도를 고르면 단원 풀기와 랜덤 풀기에 그 난이도 문항만 나옵니다.</p>
 <div id="units"></div>
+<button class="btn gold hidden" id="resumeBtn">이어서 풀기</button>
 <button class="btn gold" id="randomBtn">전체 랜덤 20문제</button>
 <button class="btn ghost" id="wrongBtn">오답노트 풀기</button>
 <button class="btn ghost" id="resetBtn">진도 초기화</button>
+</section>
+
+<section class="card" id="trendCard">
+<h2>최근 기출 경향과 합격 수준</h2>
+<p class="small">공개 기출 분석 기준 빈출 주제는 소프트웨어 개발 방법론·비용 산정, 관계 데이터 모델·무결성, 객체지향 설계 원칙, SQL DML, C 언어 분석, 자료구조, 트랜잭션, UML 순입니다. 추가 문항은 이 빈출 주제 비중을 높여 만들었습니다.</p>
+<p class="small">실기는 20문항 중 코드 출력(C·Java·Python)이 약 7~9문항, SQL이 최근 회차 3~4문항, 나머지가 이론 단답입니다. 서술형은 거의 사라져 정확한 용어와 출력값이 중요합니다.</p>
+<p class="small">합격 수준 판단법: 단원별 정답률이 전 단원 70% 이상이고 오답노트를 다시 풀어 90% 이상 맞히면 실전 합격권에 가깝습니다. 다만 합격을 보장하지는 않습니다.</p>
 </section>
 
 <section class="card hidden" id="quiz">
@@ -127,7 +154,8 @@ const KEY = "study-progress-v2";
 let prog;
 try { prog = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem("study-progress-v1") || '{"done":{},"wrong":{}}'); }
 catch(e){ prog = {done:{},wrong:{}}; }
-let cert = D.certs[0], mode = "written";
+let cert = D.certs[0], mode = "written", levelFilter = "전체";
+prog.stats = prog.stats || {};
 let queue = [], pos = 0, score = 0, sessionWrong = [];
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -176,27 +204,55 @@ function renderHome(){
       const uq = s.questions.filter(q => q.unit === u);
       if (!uq.length) return "";
       const d = uq.filter(q => prog.done[q.id]).length;
-      return `<button class="unit" data-si="${si}" data-unit="${esc(u)}"><span><b>${esc(u)}</b></span><span class="meta">${uq.length}문항 · ${d} 완료</span></button>`;
+      const tries = uq.reduce((a,q)=>a+((prog.stats[q.id]||{}).tries||0),0);
+      const corr = uq.reduce((a,q)=>a+((prog.stats[q.id]||{}).correct||0),0);
+      const acc = tries ? ` · 정답률 <span class="acc">${Math.round(corr/tries*100)}%</span>` : "";
+      const lvN = levelFilter==="전체" ? uq.length : uq.filter(q=>(q.level||"중")===levelFilter).length;
+      return `<button class="unit" data-si="${si}" data-unit="${esc(u)}"><span><b>${esc(u)}</b></span><span class="meta">${lvN}문항${levelFilter!=="전체"?" ("+levelFilter+")":""} · ${d} 완료${acc}</span></button>`;
     }).join("");
     const t = s.target ? ` <span class="small">현재 ${s.questions.length} / 목표 ${s.target.toLocaleString()}문항</span>` : ` <span class="small">${s.questions.length}문항</span>`;
     return `<h2 style="margin-top:22px">${esc(s.name)}${t}</h2>${rows}`;
   }).join("");
+  const wb = $("wrongBtn");
+  wb.textContent = wrongCount ? `오답노트 ${wrongCount}문항 다시 풀기` : "오답노트 비어 있음";
+  wb.disabled = !wrongCount;
+  let sess = null;
+  try { sess = JSON.parse(localStorage.getItem("study-session") || "null"); } catch(e){}
+  const rb = $("resumeBtn");
+  if (sess && sess.cert === cert.id && sess.mode === mode && sess.pos < sess.ids.length){
+    rb.textContent = `이어서 풀기 (${sess.pos+1}/${sess.ids.length}번째부터)`;
+    rb.classList.remove("hidden");
+    rb.onclick = () => {
+      const byId = Object.fromEntries(allQ().map(q=>[q.id,q]));
+      const list = sess.ids.map(id=>byId[id]).filter(Boolean);
+      if (!list.length){ localStorage.removeItem("study-session"); renderHome(); return; }
+      queue = list; pos = Math.min(sess.pos, list.length-1); score = sess.score||0; sessionWrong = [];
+      $("home").classList.add("hidden"); $("done").classList.add("hidden"); $("quiz").classList.remove("hidden");
+      show(); window.scrollTo(0,0);
+    };
+  } else rb.classList.add("hidden");
   document.querySelectorAll(".unit").forEach(b => b.onclick = () => {
     const s = subjects()[+b.dataset.si];
-    start(s.questions.filter(q => q.unit === b.dataset.unit)
+    start(s.questions.filter(q => q.unit === b.dataset.unit && (levelFilter==="전체" || (q.level||"중")===levelFilter))
       .map(q => ({...q, subject:s.name, context:(s.contexts||{})[q.unit]||""})));
   });
 }
 function shuffle(a){ a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function saveSession(){
+  if (pos < queue.length)
+    localStorage.setItem("study-session", JSON.stringify({cert:cert.id, mode, ids:queue.map(q=>q.id), pos, score}));
+  else localStorage.removeItem("study-session");
+}
 function start(list){
-  if (!list.length){ alert("풀 문제가 없어요."); return; }
-  queue = list; pos = 0; score = 0; sessionWrong = [];
+  if (!list.length){ alert("풀 문제가 없어요. 난이도 필터를 확인해 보세요."); return; }
+  queue = list; pos = 0; score = 0; sessionWrong = []; saveSession();
   $("home").classList.add("hidden"); $("done").classList.add("hidden"); $("quiz").classList.remove("hidden");
   show(); window.scrollTo(0,0);
 }
 function show(){
+  saveSession();
   const q = queue[pos];
-  $("qmeta").innerHTML = `${esc(cert.name)} ${mode==="written"?"필기":"실기"} · ${esc(q.subject)} · ${esc(q.unit)} · 난이도 ${esc(q.level||"중")} · ${pos+1} / ${queue.length} · <a href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">[오류 제보: ${esc(q.id)}]</a>`;
+  $("qmeta").innerHTML = `${esc(cert.name)} ${mode==="written"?"필기":"실기"} · ${esc(q.subject)} · ${esc(q.unit)} · <span class="lv">난이도 ${esc(q.level||"중")}</span> · ${pos+1} / ${queue.length} · <a href="https://cafe.naver.com/red9fpwu" target="_blank" rel="noopener">[오류 제보: ${esc(q.id)}]</a>`;
   $("quizBar").style.width = (pos/queue.length*100) + "%";
   if (q.context){ $("qctx").textContent = "공통 예시 데이터\n" + q.context; $("qctx").classList.remove("hidden"); }
   else $("qctx").classList.add("hidden");
@@ -218,6 +274,8 @@ function show(){
 function finishGrade(ok, resultText, explainHtml){
   const q = queue[pos];
   prog.done[q.id] = true;
+  const st = prog.stats[q.id] = prog.stats[q.id] || {tries:0, correct:0};
+  st.tries++; if (ok) st.correct++;
   if (ok){ score++; delete prog.wrong[q.id]; } else { prog.wrong[q.id] = true; sessionWrong.push(q); }
   save();
   const r = $("result");
@@ -253,6 +311,7 @@ $("nextBtn").onclick = () => {
   pos++;
   if (pos < queue.length){ show(); window.scrollTo(0,0); }
   else {
+    localStorage.removeItem("study-session");
     $("quiz").classList.add("hidden"); $("done").classList.remove("hidden");
     $("doneText").textContent = `${queue.length}문항 중 ${score}문항 정답 (${Math.round(score/queue.length*100)}점). 틀린 ${sessionWrong.length}문항은 오답노트에 저장됐어요.`;
     window.scrollTo(0,0);
@@ -261,11 +320,25 @@ $("nextBtn").onclick = () => {
 $("quitBtn").onclick = renderHome;
 $("doneHomeBtn").onclick = renderHome;
 $("doneWrongBtn").onclick = () => start(sessionWrong);
-$("randomBtn").onclick = () => start(shuffle(allQ()).slice(0,20));
+$("randomBtn").onclick = () => start(shuffle(allQ().filter(q=>levelFilter==="전체"||(q.level||"중")===levelFilter)).slice(0,20));
 $("wrongBtn").onclick = () => start(allQ().filter(q => prog.wrong[q.id]));
 $("resetBtn").onclick = () => { if (confirm("이 자격증·모드의 진도와 오답노트를 초기화할까요?")){
   allQ().forEach(q => { delete prog.done[q.id]; delete prog.wrong[q.id]; }); save(); renderHome(); } };
-function renderAll(){ renderCerts(); renderModes(); renderHome(); }
+function renderLevels(){
+  $("levels").innerHTML = ["전체","하","중","상"].map(l =>
+    `<button class="mode ${levelFilter===l?'on':''}" data-l="${l}">${l==="전체"?"전체 난이도":"난이도 "+l}</button>`).join("");
+  document.querySelectorAll("#levels .mode").forEach(b => b.onclick = () => { levelFilter = b.dataset.l; renderLevels(); renderHome(); });
+}
+function renderAll(){ renderCerts(); renderModes(); renderLevels(); renderHome(); }
+if (!localStorage.getItem("study-guide-seen")) $("guide").classList.remove("hidden");
+$("guideClose").onclick = () => { localStorage.setItem("study-guide-seen","1"); $("guide").classList.add("hidden"); };
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  if (mode === "written" && ["1","2","3","4"].includes(e.key)){
+    const b = document.querySelectorAll(".opt")[+e.key-1];
+    if (b && !b.disabled) b.click();
+  } else if (e.key === "Enter" && !$("nextBtn").classList.contains("hidden")) $("nextBtn").click();
+});
 renderAll();
 </script>
 </body>
