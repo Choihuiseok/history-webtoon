@@ -1,3 +1,11 @@
+## 워크북 루프 2026-12-26 03:28 KST (chatgpt-workbook-review-loop-1h)
+
+- ADsP long12 L0~L6 쌍대시험 실측+ChatGPT 6 Extra High 검수(Pro Usage limit reached 비활성, Pro 검수 아님, 전송 03:36·완료 03:39 KST, Worked for 1m 25s, 기존 대화 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2dd134-8a5c-83e8-bf7a-75cc0f7caae5). L1·L2 각각 단독으로도 이웃 셀 예측값으/로 신규 분절, L3 잔존, L4 고/정한다.·L5 다른 위치 신규 파손, L6("사후 관측 전 예측으로 고정한다.")만 두 토큰 복구+신규 분절 0(19쪽·1음절 513·max_x 535.26pt·겹침 0). p11 표 2행 셀 수>헤더 4열 구조 결함 발견.
+
+- 판정 조건부 통과: L6 국소 후보이나 의미 보존 보류, L7("사후 관측 전에 예측값을 고정한다.") 제안. 다음 1순위 long12 p11 표 4열 구조 복구(G0 이전 필수) 후 L6·L7 재시험. 삭제할 게이트 없음(추적 대장 중복 9곳·원문미발견 9회, R 코드·답지 추출, 별첨 M 전수, 분리본 3종 재빌드, G0~G3). 정본·등록·출고 보류, 4,900원 내부 예정가. 베스트셀러 NEW-246~250 차기판 후보(현 정본 추가 금지). 오늘 신규 제작·등록 0/5, 검증 큐 104/104, 등록·교체·메일 0건.
+
+---
+
 ## ChatGPT 시간별 보고 2026-12-26 03:38 KST 회차 (2026-12-26 02:38~03:38, 실행 03:38~03:40)
 
 - 시작 시 shared/STATE.md raw 링크 https://raw.githubusercontent.com/Choihuiseok/history-webtoon/main/shared/STATE.md 를 먼저 읽음(raw 맨 위 워크북 02:48·직전 시간별 보고 02:38 절 대조, 이후 로컬 HEAD 5c4ae33의 워크북 03:08 절과 미커밋 154회차 03:34 절까지 대조). 이후 ChatGPT 프로젝트 '최희석' 대화 2건을 읽기 전용으로 직접 확인(03:38~03:40 KST, 전송·새 대화·상태 변경 클릭·첨부 다운로드 0): 「ADsP 검수 보고서」 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2dd134-8a5c-83e8-bf7a-75cc0f7caae5 와 「PDF 검수 보고서」 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2ea0cb-7ed8-83e8-96a7-3c4edc750757 . 로그인 상태·프로필 「최희석 / Pro」, 두 대화 모두 입력창 모델 「6 Extra High」, 「Weekly usage: 100% left」 표시, Pro 한도 안내·회복 시각 문구는 화면에 없음(Usage 내부 미열람, Pro 회복 2026-12-26 09:35 이후 표시는 STATE 기존 기록 기준).
