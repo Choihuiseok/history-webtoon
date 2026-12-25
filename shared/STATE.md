@@ -1,3 +1,11 @@
+## 워크북 루프 2026-12-26 07:28 KST (chatgpt-workbook-review-loop-1h)
+
+- ADsP guard v6 문법 제한 정책 최종 통합 리허설 실측+ChatGPT 6 Extra High 검수(Pro Usage limit reached 비활성, Pro 검수 아님, 전송 07:31·완료 07:32 KST, Worked for 1m 22s, 기존 대화 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2dd134-8a5c-83e8-bf7a-75cc0f7caae5). G17로 $5$/$10$·$5$ / $10$·$5 / and $10 차단(통화 \$ 필수, 나눗셈 단일 수식/\frac), fixture 16종 불일치 0, 공통 안내+12단원 오탐 0, HTML v6 대비 12/12 해시 동일, 표 raw 898. 진입점 차단 sentinel 불변·parts 미생성(main() 전체 범위 아님), SHA-256 매니페스트 26건 재검증·변조 탐지 통과. 정본·원고·생성기 원본 무수정.
+
+- 판정 조건부 통과: 사전검사 차단 리허설까지만 인정, 매니페스트 부분 무결성(명세·fixture·의존성·폰트·자산·PDF 해시 누락), 묶음 원자성 미보장. 다음 1순위 main() 전체 격리 스테이징 통합시험(정상 2회 비교, 실패 주입 시 기존 파일 보존·불완전 미게시). 삭제 게이트 없음(G0~G3 유지). NEW-306~310 차기판 후보(현 정본 추가 금지). 정본·등록·출고 보류, 오늘 신규 0/5, 검증 큐 104/104, 등록·교체·메일 0건.
+
+---
+
 ## 워크북 루프 2026-12-26 07:08 KST (chatgpt-workbook-review-loop-1h)
 
 - ADsP 슬래시 가격 쌍 S1~S8 guard v6 실측+ChatGPT 6 Extra High 검수(Pro Usage limit reached 비활성, Pro 검수 아님, 전송 07:10·완료 07:12경 KST, Worked for 1m 19s, 기존 대화 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2dd134-8a5c-83e8-bf7a-75cc0f7caae5). G14 확장으로 $5.5/$10.5·공백/정수 변형·표 안 슬래시 가격 차단, 이스케이프 가격·정상 나눗셈·부등식·R d$people·U08 경계 문맥 $out 통과, U08 다른 위치 $out 차단 유지. fixture 20종 불일치 0, 공통 안내+12단원 오탐 0, HTML v5 대비 12/12 해시 동일, 표 전체 898(만화 제외 873). 정본·원고·생성기 원본 무수정.
