@@ -1,3 +1,11 @@
+## 워크북 루프 2026-12-26 02:28 KST (chatgpt-workbook-review-loop-1h)
+
+- ADsP main05 질문 열 축약 Q1~Q5 쌍대시험 실측+main03 S7 재확인+ChatGPT 6 Extra High 검수(Pro Usage limit reached/Locked 비활성, Pro 검수 아님, 전송 02:33·완료 02:35 KST, 기존 대화 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2dd134-8a5c-83e8-bf7a-75cc0f7caae5). Q1(얼마나 삭제) 질문 3곳 온전·1음절 978이나 의미 손실로 탈락, Q2(얼마나 유지) 올렸/나? 1곳 잔존·978 조건부 후보, Q3~Q5 980~981 열 재배분 악화 탈락. 전 변형 33쪽·수식 한 줄 복구·경계 초과 0. S7 재현/하는지 어절 내부 분리 잔존 확정.
+
+- 판정 조건부 통과: 다음 1순위 Q6(Q2+FPR 행만 "실제 음성 중 양성으로 오판한 비율은?"), 이후 main03 S7 수정→long12. 삭제할 게이트 없음(추적 대장·셀 경계·코드 추출·별첨 M·분리본 재빌드·G0~G3). 정본·등록·출고 보류, 4,900원 내부 예정가. 베스트셀러 NEW-231~235 차기판 후보(현 정본 추가 금지). 오늘 신규 제작·등록 0/5, 검증 큐 104/104, 등록·교체·메일 0건.
+
+---
+
 ## 워크북 루프 2026-12-26 02:08 KST (chatgpt-workbook-review-loop-1h)
 
 - ADsP main05 분수식 M0~M8 쌍대시험 실측+ChatGPT 6 Extra High 검수(Pro Usage limit reached/Locked 비활성, Pro 검수 아님, 전송 02:13·완료 02:15 KST, 기존 대화 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2dd134-8a5c-83e8-bf7a-75cc0f7caae5). M0 수식 회수 0·1음절 979, M1=M2=M4 수식 한 줄 복구·978이나 이웃 신규 분절 찾았는/가?·남겼는/가?·올렸/는가?, M5=M6 열비율 14/34/22/30 수식 복구·979이나 지표·분모 열 훼손, M3 탈락·M7/M8 탈락 후보. 전 변형 33쪽·경계 초과 0.
