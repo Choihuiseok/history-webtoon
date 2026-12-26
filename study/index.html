@@ -173,6 +173,9 @@ let queue = [], pos = 0, score = 0, sessionWrong = [], gradedPos = new Set();
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function save(){ localStorage.setItem(KEY, JSON.stringify(prog)); }
+function scrollToCard(id){ const el=$(id); if(!el) return;
+  const y = el.getBoundingClientRect().top + window.scrollY - 10;
+  window.scrollTo(0, Math.max(0,y)); }
 function subjects(){ return mode === "written" ? cert.subjects : (cert.practical || []); }
 function allQ(){ return subjects().flatMap(s => s.questions.map(q => ({...q, subject:s.name, context:(s.contexts||{})[q.unit]||""}))); }
 function certCount(c, m){ return (m==="written" ? c.subjects : (c.practical||[])).reduce((a,s)=>a+s.questions.length,0); }
@@ -255,17 +258,22 @@ function renderHome(){
   let sess = null;
   try { sess = JSON.parse(localStorage.getItem("study-session") || "null"); } catch(e){}
   const rb = $("resumeBtn");
-  if (sess && sess.cert === cert.id && sess.mode === mode && sess.pos < sess.ids.length){
+  if (sess && sess.cert === cert.id && sess.mode === mode && sess.ids.some((id,i)=>i>=sess.pos && !(sess.graded||[]).includes(i))){
     const gradedSet = new Set(sess.graded||[]); let nextPos = sess.pos; while (nextPos < sess.ids.length && gradedSet.has(nextPos)) nextPos++;
     rb.textContent = `이어서 풀기 (${Math.min(nextPos+1,sess.ids.length)}/${sess.ids.length}번째부터)`;
     rb.classList.remove("hidden");
     rb.onclick = () => {
       const byId = Object.fromEntries(allQ().map(q=>[q.id,q]));
-      const list = sess.ids.map(id=>byId[id]).filter(Boolean);
-      if (!list.length){ localStorage.removeItem("study-session"); renderHome(); return; }
-      queue = list; pos = Math.min(sess.pos, list.length-1); score = sess.score||0; gradedPos = new Set(sess.graded||[]); sessionWrong = (sess.wrongIds||[]).map(id=>byId[id]).filter(Boolean); while (pos < list.length && gradedPos.has(pos)) pos++; if (pos >= list.length){ localStorage.removeItem('study-session'); renderHome(); return; }
+      const gradedSet = new Set(sess.graded||[]);
+      const surv = sess.ids.map((id,i)=>({id,i})).filter(x=>byId[x.id]);
+      if (!surv.length){ localStorage.removeItem("study-session"); renderHome(); return; }
+      queue = surv.map(x=>byId[x.id]);
+      gradedPos = new Set(surv.map((x,ni)=>gradedSet.has(x.i)?ni:-1).filter(ni=>ni>=0));
+      pos = surv.findIndex(x=>x.i>=sess.pos && !gradedSet.has(x.i));
+      if (pos < 0){ localStorage.removeItem("study-session"); renderHome(); return; }
+      score = sess.score||0; sessionWrong = (sess.wrongIds||[]).map(id=>byId[id]).filter(Boolean);
       $("home").classList.add("hidden"); $("done").classList.add("hidden"); $("quiz").classList.remove("hidden");
-      show(); window.scrollTo(0,0);
+      show(); scrollToCard("quiz");
     };
   } else rb.classList.add("hidden");
   document.querySelectorAll(".unit").forEach(b => b.onclick = () => {
@@ -284,7 +292,7 @@ function start(list){
   if (!list.length){ alert("풀 문제가 없어요. 난이도 필터를 확인해 보세요."); return; }
   queue = shuffle(list); pos = 0; score = 0; sessionWrong = []; gradedPos = new Set(); saveSession();
   $("home").classList.add("hidden"); $("done").classList.add("hidden"); $("quiz").classList.remove("hidden");
-  show(); window.scrollTo(0,0);
+  show(); scrollToCard("quiz");
 }
 function show(){
   saveSession();
@@ -323,6 +331,8 @@ function finishGrade(ok, resultText, explainHtml){
   $("explain").classList.remove("hidden");
   $("nextBtn").textContent = pos+1 < queue.length ? "다음 문제" : "결과 보기";
   $("nextBtn").classList.remove("hidden");
+  const rr = r.getBoundingClientRect();
+  if (rr.top > window.innerHeight - 80) r.scrollIntoView({block:"center", behavior:"smooth"});
 }
 function grade(i){
   const q = queue[pos], ok = i === q.answer;
@@ -347,16 +357,16 @@ $("selfOkBtn").onclick = () => { $("selfGrade").classList.add("hidden"); finishG
 $("selfBadBtn").onclick = () => { $("selfGrade").classList.add("hidden"); finishGrade(false, "틀림으로 기록해 오답노트에 저장했습니다.", $("explain").innerHTML); };
 $("nextBtn").onclick = () => {
   pos++;
-  if (pos < queue.length){ show(); window.scrollTo(0,0); }
+  if (pos < queue.length){ show(); scrollToCard("quiz"); }
   else {
     localStorage.removeItem("study-session");
     $("quiz").classList.add("hidden"); $("done").classList.remove("hidden");
     $("doneText").textContent = `${queue.length}문항 중 ${score}문항 정답 (${Math.round(score/queue.length*100)}점). 틀린 ${sessionWrong.length}문항은 오답노트에 저장됐어요.`;
-    window.scrollTo(0,0);
+    scrollToCard("done");
   }
 };
-$("quitBtn").onclick = renderHome;
-$("doneHomeBtn").onclick = renderHome;
+$("quitBtn").onclick = () => { saveSession(); renderHome(); scrollToCard("home"); };
+$("doneHomeBtn").onclick = () => { renderHome(); scrollToCard("home"); };
 $("doneWrongBtn").onclick = () => start(sessionWrong);
 $("randomBtn").onclick = () => start(shuffle(allQ().filter(q=>levelFilter==="전체"||(q.level||"중")===levelFilter)).slice(0,20));
 $("wrongBtn").onclick = () => start(allQ().filter(q => prog.wrong[q.id]));
