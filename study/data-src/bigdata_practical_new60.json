@@ -1,0 +1,1727 @@
+[
+ {
+  "id": "t1-101",
+  "type": 1,
+  "points": 10,
+  "difficulty": "하",
+  "title": "특정 연-월의 주문 건수",
+  "desc": "orders.csv(order_date: 주문일, amount: 금액)에서 주문일이 2025년 3월인 행의 개수를 구해 answer 변수에 저장하시오.",
+  "files": {
+   "orders.csv": "order_date,amount\n2025-01-05,68\n2025-01-14,189\n2025-01-23,142\n2025-02-01,78\n2025-02-10,35\n2025-02-19,159\n2025-02-28,85\n2025-03-09,122\n2025-03-18,127\n2025-03-27,65\n2025-04-05,79\n2025-04-14,185\n2025-04-23,157\n2025-05-02,175\n2025-05-11,35\n2025-05-20,79\n2025-05-29,24\n2025-06-07,194\n2025-06-16,136\n2025-06-25,52\n2025-07-04,164\n2025-07-13,163\n2025-07-22,70\n2025-07-31,139\n2025-08-09,29\n2025-08-18,99\n2025-08-27,115\n2025-09-05,15\n2025-09-14,154\n2025-09-23,180\n2025-10-02,144\n2025-10-11,118\n2025-10-20,196\n2025-10-29,84\n2025-11-07,88\n2025-11-16,77\n2025-11-25,96\n2025-12-04,133\n2025-12-13,103\n2025-12-22,75\n"
+  },
+  "starter": "import pandas as pd\ndf = pd.read_csv('orders.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\ndf = pd.read_csv('orders.csv', parse_dates=['order_date'])\nsel = df[(df['order_date'].dt.year == 2025) & (df['order_date'].dt.month == 3)]\nanswer = int(len(sel))\nprint(answer)",
+  "explain": "날짜 열은 parse_dates로 읽어야 .dt 접근자로 연·월을 뽑을 수 있다. 연도와 월 조건을 모두 만족하는 행 수를 세면 특정 연-월의 주문 건수가 되며, 이는 해당 달의 거래 빈도를 뜻한다.",
+  "tol": 0.01,
+  "hints": [
+   "parse_dates로 날짜를 읽어라.",
+   ".dt.year와 .dt.month를 함께 비교하라.",
+   "조건을 만족하는 행 수를 세라."
+  ],
+  "expected": 3
+ },
+ {
+  "id": "t1-102",
+  "type": 1,
+  "points": 10,
+  "difficulty": "하",
+  "title": "지역 표기를 통일한 뒤 서울 건수",
+  "desc": "stores.csv(city: 지역, sales: 매출)의 city에는 앞뒤 공백이 있거나 영문으로 적힌 값이 섞여 있다. 앞뒤 공백을 제거하고, 'SEOUL'과 'seoul'은 모두 '서울'로 바꾼 뒤, city가 '서울'인 행의 개수를 answer에 저장하시오.",
+  "files": {
+   "stores.csv": "city,sales\n서울,201\n 서울 ,176\nSEOUL,64\nseoul,142\n부산,137\n부산 ,63\n대구,58\n서울,112\n인천,111\n광주,260\n 서울,273\n부산,254\n대전,168\nseoul ,216\n울산,217\n서울,167\n부산,154\n대구,292\n서울 ,163\n인천,260\n"
+  },
+  "starter": "import pandas as pd\ndf = pd.read_csv('stores.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\ndf = pd.read_csv('stores.csv')\ncity = df['city'].str.strip().replace({'SEOUL': '서울', 'seoul': '서울'})\nanswer = int((city == '서울').sum())\nprint(answer)",
+  "explain": "같은 지역이 공백·영문 표기로 흩어져 있으면 그대로 세면 과소 집계된다. strip으로 공백을 없애고 replace로 표기를 통일한 뒤 세어야 실제 서울 건수가 된다.",
+  "tol": 0.01,
+  "hints": [
+   "str.strip()으로 앞뒤 공백을 제거하라.",
+   "replace로 영문 표기를 한글로 바꿔라.",
+   "통일한 뒤 '서울'인 행을 세라."
+  ],
+  "expected": 9
+ },
+ {
+  "id": "t1-103",
+  "type": 1,
+  "points": 10,
+  "difficulty": "하",
+  "title": "단가표와 병합한 총 주문금액",
+  "desc": "orders.csv(product: 상품, qty: 수량)와 prices.csv(product: 상품, price: 단가)를 product 기준으로 병합한 뒤, 모든 주문의 금액(qty × price) 합계를 answer에 저장하시오.",
+  "files": {
+   "orders.csv": "product,qty\nE,3\nC,1\nK,5\nG,1\nG,3\nL,2\nB,1\nJ,7\nC,1\nE,2\nK,4\nF,6\nC,9\nG,6\nJ,3\nK,9\nB,7\nI,5\nJ,4\nE,7\nC,1\nF,1\nC,1\nB,6\nD,4\nF,9\nH,6\nC,1\n",
+   "prices.csv": "product,price\nA,1200\nB,2500\nC,800\nD,3000\nE,1500\nF,2000\nG,950\nH,1750\nI,2200\nJ,1350\nK,2800\nL,1100\n"
+  },
+  "starter": "import pandas as pd\norders = pd.read_csv('orders.csv')\nprices = pd.read_csv('prices.csv')\nprint(orders.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\norders = pd.read_csv('orders.csv')\nprices = pd.read_csv('prices.csv')\nmerged = orders.merge(prices, on='product', how='left')\nanswer = float((merged['qty'] * merged['price']).sum())\nprint(answer)",
+  "explain": "주문표에는 단가가 없으므로 상품 코드로 단가표와 merge해야 금액을 계산할 수 있다. 병합 후 수량×단가의 합이 전체 주문금액이며, 병합 전후 행 수가 같은지 확인하는 습관이 중요하다.",
+  "tol": 0.01,
+  "hints": [
+   "product를 키로 merge하라.",
+   "금액은 qty × price다.",
+   "금액 열의 합계를 구하라."
+  ],
+  "expected": 210700.0
+ },
+ {
+  "id": "t1-104",
+  "type": 1,
+  "points": 10,
+  "difficulty": "하",
+  "title": "점수 열의 결측 비율",
+  "desc": "exam.csv의 score 열에서 결측값이 차지하는 비율을 백분율(%) 단위로 구해 answer에 저장하시오. 예를 들어 40개 중 8개가 결측이면 20.0이다.",
+  "files": {
+   "exam.csv": "score\n73.2\n65.9\n\"\"\n74.6\n83.1\n70.8\n72.8\n\"\"\n67.5\n66.8\n67.1\n64.0\n\"\"\n83.0\n60.5\n84.0\n66.0\n\"\"\n48.4\n45.8\n77.4\n59.1\n\"\"\n70.5\n72.5\n83.3\n69.3\n\"\"\n52.6\n79.7\n90.0\n69.0\n\"\"\n56.1\n75.5\n52.0\n57.5\n\"\"\n71.0\n67.4\n"
+  },
+  "starter": "import pandas as pd\ndf = pd.read_csv('exam.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\ndf = pd.read_csv('exam.csv')\nanswer = float(df['score'].isna().mean() * 100)\nprint(answer)",
+  "explain": "isna()는 결측이면 True를 반환하고, 불리언 평균은 곧 결측 비율이다. 여기에 100을 곱하면 백분율이 되며, 결측 비율이 높을수록 대체·삭제 전략이 결과에 미치는 영향이 커진다.",
+  "tol": 0.01,
+  "hints": [
+   "isna()로 결측 여부를 표시하라.",
+   "불리언의 평균이 비율이다.",
+   "백분율로 바꾸려면 100을 곱하라."
+  ],
+  "expected": 20.0
+ },
+ {
+  "id": "t1-105",
+  "type": 1,
+  "points": 10,
+  "difficulty": "하",
+  "title": "가장 자주 나온 등급의 개수",
+  "desc": "grades.csv의 grade 열에서 가장 자주 등장하는 등급이 몇 번 나왔는지 구해 answer에 저장하시오.",
+  "files": {
+   "grades.csv": "grade\nD\nB\nB\nC\nA\nA\nB\nB\nB\nA\nB\nA\nD\nA\nC\nB\nB\nA\nA\nB\nA\nA\nD\nA\nA\nB\nA\nA\nA\nB\nA\nA\nD\nB\nB\nA\n"
+  },
+  "starter": "import pandas as pd\ndf = pd.read_csv('grades.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\ndf = pd.read_csv('grades.csv')\nanswer = int(df['grade'].value_counts().iloc[0])\nprint(answer)",
+  "explain": "value_counts()는 빈도 내림차순으로 정렬되므로 첫 번째 값이 최빈 등급의 등장 횟수다. 최빈값 자체가 아니라 그 개수를 묻는 문제임에 주의한다.",
+  "tol": 0.01,
+  "hints": [
+   "value_counts()로 빈도를 세라.",
+   "내림차순 정렬의 첫 값이 최댓값이다.",
+   "등급 이름이 아니라 개수를 저장하라."
+  ],
+  "expected": 17
+ },
+ {
+  "id": "t1-106",
+  "type": 1,
+  "points": 10,
+  "difficulty": "하",
+  "title": "대기시간의 사분위범위",
+  "desc": "wait.csv의 wait_min(대기시간, 분)에 대해 제3사분위수(Q3)에서 제1사분위수(Q1)를 뺀 사분위범위(IQR)를 구해 answer에 저장하시오. 분위수는 pandas quantile의 기본 방법(선형 보간)을 사용하시오.",
+  "files": {
+   "wait.csv": "wait_min\n42\n3\n43\n54\n6\n55\n7\n58\n29\n29\n7\n36\n14\n18\n7\n50\n8\n35\n35\n19\n7\n19\n17\n22\n30\n40\n54\n46\n50\n8\n46\n55\n"
+  },
+  "starter": "import pandas as pd\ndf = pd.read_csv('wait.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\ndf = pd.read_csv('wait.csv')\nq1 = df['wait_min'].quantile(0.25)\nq3 = df['wait_min'].quantile(0.75)\nanswer = float(q3 - q1)\nprint(answer)",
+  "explain": "IQR은 가운데 50% 데이터가 퍼진 폭으로, 극단값에 영향을 받지 않는 산포 지표다. IQR이 클수록 전형적인 대기시간의 변동이 크다고 해석한다.",
+  "tol": 0.01,
+  "hints": [
+   "quantile(0.25)와 quantile(0.75)를 구하라.",
+   "Q3에서 Q1을 빼라.",
+   "결과가 IQR이다."
+  ],
+  "expected": 33.5
+ },
+ {
+  "id": "t1-107",
+  "type": 1,
+  "points": 10,
+  "difficulty": "하",
+  "title": "일매출의 변동계수",
+  "desc": "sales.csv의 daily_sales에 대해 변동계수(표준편차 ÷ 평균)를 구해 answer에 저장하시오. 표준편차는 표본표준편차(ddof=1)를 사용하시오.",
+  "files": {
+   "sales.csv": "daily_sales\n498.5\n458.4\n486.7\n519.9\n371.5\n429.4\n395.5\n328.4\n579.3\n616.4\n596.5\n355.6\n532.2\n555.0\n453.3\n566.2\n408.8\n412.2\n431.9\n441.0\n417.6\n577.8\n412.6\n461.8\n447.8\n678.4\n426.6\n537.9\n647.2\n403.5\n"
+  },
+  "starter": "import pandas as pd\ndf = pd.read_csv('sales.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\ndf = pd.read_csv('sales.csv')\nanswer = float(df['daily_sales'].std(ddof=1) / df['daily_sales'].mean())\nprint(answer)",
+  "explain": "변동계수는 평균 대비 상대적 변동 크기로, 단위나 규모가 다른 자료끼리 산포를 비교할 때 쓴다. 예를 들어 0.16이면 표준편차가 평균의 약 16% 수준이라는 뜻이다.",
+  "tol": 0.005,
+  "hints": [
+   "표준편차를 평균으로 나눠라.",
+   "ddof=1인 표본표준편차다.",
+   "비율 값 그대로 저장하라."
+  ],
+  "expected": 0.1861513319973046
+ },
+ {
+  "id": "t1-108",
+  "type": 1,
+  "points": 10,
+  "difficulty": "하",
+  "title": "가장 큰 유입 채널의 구성비",
+  "desc": "visits.csv의 channel(유입 채널)에서 가장 비중이 큰 채널이 전체에서 차지하는 비율을 백분율(%)로 구해 answer에 저장하시오.",
+  "files": {
+   "visits.csv": "channel\n검색\n광고\n검색\n광고\n광고\n검색\n검색\n검색\n검색\nSNS\nSNS\nSNS\n검색\n직접\n검색\nSNS\nSNS\n직접\n직접\nSNS\nSNS\n검색\n검색\nSNS\n직접\nSNS\n직접\n검색\n검색\n직접\n직접\nSNS\nSNS\n검색\n검색\n검색\n직접\nSNS\n광고\n검색\n광고\nSNS\n직접\n검색\nSNS\n검색\n광고\n검색\n광고\n광고\n"
+  },
+  "starter": "import pandas as pd\ndf = pd.read_csv('visits.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\ndf = pd.read_csv('visits.csv')\nanswer = float(df['channel'].value_counts(normalize=True).iloc[0] * 100)\nprint(answer)",
+  "explain": "value_counts(normalize=True)는 개수가 아닌 비율을 반환한다. 가장 큰 비율에 100을 곱하면 최대 채널의 구성비가 되며, 특정 채널 의존도를 가늠하는 지표다.",
+  "tol": 0.01,
+  "hints": [
+   "normalize=True 옵션을 써라.",
+   "첫 번째 값이 최대 비율이다.",
+   "100을 곱해 백분율로 바꿔라."
+  ],
+  "expected": 38.0
+ },
+ {
+  "id": "t1-109",
+  "type": 1,
+  "points": 10,
+  "difficulty": "중",
+  "title": "피벗표에서 매장별 총매출의 최댓값",
+  "desc": "sales.csv(store: 매장, category: 카테고리, sales: 매출)로 행=store, 열=category, 값=sales 합계인 피벗표를 만든 뒤, 매장별 총매출(행 합계) 중 최댓값을 answer에 저장하시오.",
+  "files": {
+   "sales.csv": "store,category,sales\n강남,식품,326\n강남,식품,298\n강남,식품,314\n강남,의류,386\n강남,의류,105\n강남,의류,376\n강남,전자,717\n강남,전자,801\n강남,전자,710\n홍대,식품,224\n홍대,식품,448\n홍대,식품,831\n홍대,의류,781\n홍대,의류,174\n홍대,의류,206\n홍대,전자,129\n홍대,전자,863\n홍대,전자,749\n부산,식품,687\n부산,식품,152\n부산,식품,134\n부산,의류,554\n부산,의류,239\n부산,의류,514\n부산,전자,178\n부산,전자,808\n부산,전자,633\n대구,식품,639\n대구,식품,725\n대구,식품,885\n대구,의류,736\n대구,의류,645\n대구,의류,276\n대구,전자,367\n대구,전자,414\n대구,전자,849\n"
+  },
+  "starter": "import pandas as pd\ndf = pd.read_csv('sales.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\ndf = pd.read_csv('sales.csv')\npivot = df.pivot_table(index='store', columns='category', values='sales', aggfunc='sum')\nanswer = float(pivot.sum(axis=1).max())\nprint(pivot)\nprint(answer)",
+  "explain": "pivot_table로 매장×카테고리 합계표를 만들면 행 합계가 매장별 총매출이다. 그중 최댓값이 가장 매출이 큰 매장의 총액이며, 피벗표 자체를 눈으로 확인하면 어느 카테고리가 기여했는지도 읽을 수 있다.",
+  "tol": 0.01,
+  "hints": [
+   "pivot_table의 aggfunc은 'sum'이다.",
+   "행 합계는 sum(axis=1)이다.",
+   "행 합계 중 최댓값을 취하라."
+  ],
+  "expected": 5536.0
+ },
+ {
+  "id": "t1-110",
+  "type": 1,
+  "points": 10,
+  "difficulty": "중",
+  "title": "누적 매출이 기준을 처음 넘는 시점의 누적값",
+  "desc": "daily.csv(day: 날짜 순번, revenue: 일매출)를 day 순으로 정렬한 뒤 revenue의 누적합을 구하시오. 누적합이 2000을 처음으로 초과하는 행의 누적합 값을 answer에 저장하시오.",
+  "files": {
+   "daily.csv": "day,revenue\n1,175\n2,91\n3,171\n4,175\n5,209\n6,95\n7,91\n8,105\n9,173\n10,134\n11,160\n12,149\n13,189\n14,87\n15,203\n16,136\n17,181\n18,155\n19,215\n20,119\n21,191\n22,136\n23,214\n24,189\n25,156\n26,106\n27,100\n28,123\n29,208\n30,118\n"
+  },
+  "starter": "import pandas as pd\ndf = pd.read_csv('daily.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\ndf = pd.read_csv('daily.csv').sort_values('day')\ncum = df['revenue'].cumsum()\nanswer = float(cum[cum > 2000].iloc[0])\nprint(answer)",
+  "explain": "cumsum()으로 누적합을 만들고 2000 초과 조건으로 거른 뒤 첫 값을 취하면 목표 달성 시점의 누적 매출이 된다. 정렬을 먼저 해야 시간 순서가 보장된다.",
+  "tol": 0.01,
+  "hints": [
+   "day 순으로 정렬하라.",
+   "cumsum()으로 누적합을 구하라.",
+   "2000 초과인 첫 값을 취하라."
+  ],
+  "expected": 2004.0
+ },
+ {
+  "id": "t1-111",
+  "type": 1,
+  "points": 10,
+  "difficulty": "중",
+  "title": "전월 대비 증가율이 가장 큰 달의 증가율",
+  "desc": "monthly.csv(month: 연-월, users: 이용자 수)를 month 순으로 정렬한 뒤, 전월 대비 증가율((당월-전월)/전월×100, %)을 계산하고 그 최댓값을 answer에 저장하시오. 첫 달은 전월이 없으므로 제외하시오.",
+  "files": {
+   "monthly.csv": "month,users\n2025-01,1134\n2025-02,1123\n2025-03,1089\n2025-04,1036\n2025-05,1047\n2025-06,1178\n2025-07,1255\n2025-08,1296\n2025-09,1257\n2025-10,1262\n2025-11,1221\n2025-12,1337\n2026-01,1323\n2026-02,1267\n2026-03,1272\n2026-04,1233\n2026-05,1331\n2026-06,1274\n"
+  },
+  "starter": "import pandas as pd\ndf = pd.read_csv('monthly.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\ndf = pd.read_csv('monthly.csv').sort_values('month')\nrate = df['users'].pct_change() * 100\nanswer = float(rate.max())\nprint(answer)",
+  "explain": "pct_change()는 (당월-전월)/전월을 계산하며 첫 행은 NaN이 되어 최댓값 계산에서 자동 제외된다. 증가율 최댓값은 가장 빠르게 성장한 달의 속도를 뜻한다.",
+  "tol": 0.01,
+  "hints": [
+   "month 순으로 정렬하라.",
+   "pct_change()에 100을 곱하라.",
+   "증가율의 최댓값을 취하라."
+  ],
+  "expected": 12.511938872970397
+ },
+ {
+  "id": "t1-112",
+  "type": 1,
+  "points": 10,
+  "difficulty": "중",
+  "title": "z점수 절댓값이 2를 넘는 관측 수",
+  "desc": "values.csv의 value 열을 평균과 표본표준편차(ddof=1)로 표준화한 z점수를 구하고, |z| > 2인 관측값의 개수를 answer에 저장하시오.",
+  "files": {
+   "values.csv": "value\n31.9\n57.5\n47.7\n45.6\n41.4\n57.9\n51.2\n61.5\n47.6\n47.7\n53.0\n54.7\n8.0\n44.9\n51.2\n95.0\n54.1\n48.0\n48.1\n48.6\n67.4\n50.6\n58.7\n58.5\n49.2\n50.7\n35.5\n42.6\n48.5\n50.2\n47.3\n42.4\n49.0\n56.1\n50.2\n56.7\n12.0\n35.8\n52.8\n88.0\n"
+  },
+  "starter": "import pandas as pd\ndf = pd.read_csv('values.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\ndf = pd.read_csv('values.csv')\nz = (df['value'] - df['value'].mean()) / df['value'].std(ddof=1)\nanswer = int((z.abs() > 2).sum())\nprint(answer)",
+  "explain": "z점수는 평균에서 표준편차 몇 개만큼 떨어졌는지를 나타낸다. |z|>2인 관측은 정규분포라면 약 5%만 나타나므로, 그 수가 많으면 극단값이 섞였을 가능성을 의심한다.",
+  "tol": 0.01,
+  "hints": [
+   "(값-평균)/표준편차가 z점수다.",
+   "abs()로 절댓값을 취하라.",
+   "2를 넘는 개수를 세라."
+  ],
+  "expected": 4
+ },
+ {
+  "id": "t1-113",
+  "type": 1,
+  "points": 10,
+  "difficulty": "중",
+  "title": "동점 처리 후 2위 점수를 받은 사람 수",
+  "desc": "scores.csv의 score에 대해 내림차순 dense 순위(동점은 같은 순위, 다음 순위는 바로 다음 정수)를 매기고, 순위가 2인 사람의 수를 answer에 저장하시오.",
+  "files": {
+   "scores.csv": "score\n98\n95\n95\n92\n90\n90\n90\n88\n85\n85\n82\n80\n78\n78\n75\n72\n70\n68\n65\n60\n95\n88\n82\n75\n"
+  },
+  "starter": "import pandas as pd\ndf = pd.read_csv('scores.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\ndf = pd.read_csv('scores.csv')\nrank = df['score'].rank(method='dense', ascending=False)\nanswer = int((rank == 2).sum())\nprint(answer)",
+  "explain": "dense 순위는 동점자 다음 순위를 건너뛰지 않는다(1, 2, 2, 3). 따라서 2위 인원수는 최고점 다음 점수를 받은 사람 수와 같으며, 동점 처리 방식에 따라 결과가 달라짐을 보여 준다.",
+  "tol": 0.01,
+  "hints": [
+   "rank의 method='dense'를 써라.",
+   "내림차순이므로 ascending=False다.",
+   "순위가 2인 행을 세라."
+  ],
+  "expected": 3
+ },
+ {
+  "id": "t1-114",
+  "type": 1,
+  "points": 10,
+  "difficulty": "중",
+  "title": "평일 평균 매출",
+  "desc": "daily.csv(date: 날짜, sales: 매출)에서 월요일부터 금요일까지의 평일만 골라 sales의 평균을 구해 answer에 저장하시오.",
+  "files": {
+   "daily.csv": "date,sales\n2025-06-01,860\n2025-06-02,454\n2025-06-03,611\n2025-06-04,501\n2025-06-05,768\n2025-06-06,366\n2025-06-07,603\n2025-06-08,457\n2025-06-09,426\n2025-06-10,475\n2025-06-11,898\n2025-06-12,625\n2025-06-13,680\n2025-06-14,791\n2025-06-15,570\n2025-06-16,660\n2025-06-17,864\n2025-06-18,435\n2025-06-19,633\n2025-06-20,603\n2025-06-21,543\n2025-06-22,392\n2025-06-23,419\n2025-06-24,688\n2025-06-25,500\n2025-06-26,688\n2025-06-27,786\n2025-06-28,459\n2025-06-29,396\n2025-06-30,835\n2025-07-01,577\n2025-07-02,644\n2025-07-03,685\n2025-07-04,695\n2025-07-05,566\n"
+  },
+  "starter": "import pandas as pd\ndf = pd.read_csv('daily.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\ndf = pd.read_csv('daily.csv', parse_dates=['date'])\nweekday = df[df['date'].dt.dayofweek < 5]\nanswer = float(weekday['sales'].mean())\nprint(answer)",
+  "explain": "dayofweek는 월요일=0부터 일요일=6까지의 값을 주므로 5 미만이 평일이다. 평일 평균은 주말 효과를 제외한 일상적인 매출 수준을 나타낸다.",
+  "tol": 0.01,
+  "hints": [
+   "parse_dates로 날짜를 읽어라.",
+   "dayofweek는 월=0, 일=6이다.",
+   "5 미만인 행만 평균 내라."
+  ],
+  "expected": 620.64
+ },
+ {
+  "id": "t1-115",
+  "type": 1,
+  "points": 10,
+  "difficulty": "중",
+  "title": "팀별 점수 표준편차 중 최댓값",
+  "desc": "teams.csv(team: 팀, score: 점수)에서 팀별 score의 표본표준편차(ddof=1)를 구하고, 그중 최댓값을 answer에 저장하시오.",
+  "files": {
+   "teams.csv": "team,score\nA,68.2\nA,72.3\nA,75.9\nA,61.8\nA,76.7\nA,74.7\nA,66.5\nA,68.0\nA,72.5\nA,68.6\nA,70.7\nA,64.7\nB,47.7\nB,111.4\nB,77.6\nB,78.4\nB,82.6\nB,95.0\nB,88.9\nB,59.6\nB,73.3\nB,76.0\nB,86.4\nB,66.0\nC,68.1\nC,66.8\nC,76.0\nC,44.1\nC,65.6\nC,67.7\nC,70.4\nC,64.9\nC,58.4\nC,70.4\nC,67.9\nC,58.3\nD,66.4\nD,85.6\nD,71.3\nD,86.5\nD,95.2\nD,82.1\nD,82.3\nD,81.3\nD,93.9\nD,94.0\nD,80.8\nD,87.4\n"
+  },
+  "starter": "import pandas as pd\ndf = pd.read_csv('teams.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\ndf = pd.read_csv('teams.csv')\nanswer = float(df.groupby('team')['score'].std(ddof=1).max())\nprint(answer)",
+  "explain": "groupby 후 std를 적용하면 팀마다 산포를 얻을 수 있다. 표준편차가 가장 큰 팀은 구성원 간 점수 편차가 가장 크다는 뜻으로, 평균만으로는 보이지 않는 정보다.",
+  "tol": 0.01,
+  "hints": [
+   "groupby('team')으로 묶어라.",
+   "std(ddof=1)을 적용하라.",
+   "팀별 값 중 최댓값을 취하라."
+  ],
+  "expected": 16.619218064966507
+ },
+ {
+  "id": "t1-116",
+  "type": 1,
+  "points": 10,
+  "difficulty": "중",
+  "title": "행별 단가의 평균",
+  "desc": "orders.csv(qty: 수량, total_price: 총액)에서 qty나 total_price에 결측이 있는 행을 제거한 뒤, 행마다 단가(total_price ÷ qty)를 계산하고 그 평균을 answer에 저장하시오.",
+  "files": {
+   "orders.csv": "qty,total_price\n4.0,4104.0\n5.0,7490.0\n9.0,9144.0\n,25884.0\n18.0,26874.0\n16.0,20672.0\n3.0,3060.0\n1.0,1414.0\n19.0,25232.0\n11.0,9966.0\n16.0,\n4.0,4268.0\n5.0,6870.0\n5.0,6310.0\n18.0,18072.0\n11.0,16093.0\n7.0,8883.0\n4.0,5252.0\n8.0,11592.0\n14.0,15834.0\n12.0,18660.0\n1.0,1075.0\n12.0,16620.0\n1.0,1501.0\n4.0,5192.0\n6.0,7734.0\n18.0,26568.0\n2.0,2994.0\n"
+  },
+  "starter": "import pandas as pd\ndf = pd.read_csv('orders.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\ndf = pd.read_csv('orders.csv').dropna(subset=['qty', 'total_price'])\nunit = df['total_price'] / df['qty']\nanswer = float(unit.mean())\nprint(answer)",
+  "explain": "총액 합계를 수량 합계로 나눈 값과 행별 단가의 평균은 서로 다르다. 이 문제는 각 주문을 동등하게 취급하는 행별 단가 평균을 묻는 것으로, 결측 행을 먼저 제거해야 나눗셈이 오염되지 않는다.",
+  "tol": 0.01,
+  "hints": [
+   "dropna로 결측 행을 제거하라.",
+   "행마다 total_price/qty를 계산하라.",
+   "단가들의 평균을 구하라."
+  ],
+  "expected": 1284.6538461538462
+ },
+ {
+  "id": "t1-117",
+  "type": 1,
+  "points": 10,
+  "difficulty": "상",
+  "title": "고객별 최신 잔액만 남긴 합계",
+  "desc": "balances.csv(customer_id: 고객, updated_at: 갱신일, balance: 잔액)에는 같은 고객의 기록이 여러 날짜로 섞여 있다. 고객마다 updated_at이 가장 최근인 행 하나만 남긴 뒤, balance의 합계를 answer에 저장하시오.",
+  "files": {
+   "balances.csv": "customer_id,updated_at,balance\n2,2025-01-15,272\n5,2025-01-15,260\n1,2025-03-15,141\n3,2025-03-15,127\n8,2025-03-15,125\n8,2025-01-15,388\n6,2025-02-15,471\n11,2025-01-15,339\n9,2025-01-15,216\n6,2025-01-15,125\n6,2025-03-15,395\n12,2025-02-15,488\n1,2025-01-15,241\n12,2025-03-15,211\n3,2025-02-15,493\n10,2025-01-15,233\n11,2025-03-15,106\n5,2025-03-15,178\n9,2025-02-15,174\n4,2025-03-15,416\n7,2025-01-15,255\n4,2025-01-15,240\n9,2025-03-15,376\n2,2025-03-15,421\n10,2025-03-15,393\n12,2025-01-15,366\n3,2025-01-15,337\n7,2025-03-15,266\n"
+  },
+  "starter": "import pandas as pd\ndf = pd.read_csv('balances.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\ndf = pd.read_csv('balances.csv', parse_dates=['updated_at'])\nlatest = df.sort_values('updated_at').drop_duplicates('customer_id', keep='last')\nanswer = float(latest['balance'].sum())\nprint(answer)",
+  "explain": "날짜 순으로 정렬한 뒤 drop_duplicates(keep='last')를 쓰면 고객별 최신 기록만 남는다. 정렬 없이 중복을 제거하면 오래된 잔액이 남을 수 있어, '최신 1건' 처리의 핵심은 정렬 순서다.",
+  "tol": 0.01,
+  "hints": [
+   "updated_at 순으로 정렬하라.",
+   "drop_duplicates의 keep='last'를 써라.",
+   "남은 잔액의 합계를 구하라."
+  ],
+  "expected": 3155.0
+ },
+ {
+  "id": "t1-118",
+  "type": 1,
+  "points": 10,
+  "difficulty": "상",
+  "title": "연령 구간별 평균 지출의 최댓값",
+  "desc": "customers.csv(age: 나이, spend: 지출)에서 age를 [0,20), [20,40), [40,60), [60,100) 구간으로 나누고(왼쪽 경계 포함, 오른쪽 경계 제외), 구간별 spend 평균 중 최댓값을 answer에 저장하시오.",
+  "files": {
+   "customers.csv": "age,spend\n46,259.0\n49,254.0\n68,563.0\n53,674.0\n53,566.0\n72,1050.0\n24,252.0\n34,462.0\n33,352.0\n34,263.0\n34,402.0\n57,465.0\n23,149.0\n53,432.0\n68,616.0\n34,362.0\n72,876.0\n71,821.0\n69,1054.0\n73,374.0\n40,383.0\n74,1223.0\n47,435.0\n56,385.0\n66,538.0\n64,487.0\n19,167.0\n69,993.0\n44,288.0\n50,415.0\n43,585.0\n69,745.0\n65,707.0\n48,437.0\n40,497.0\n34,255.0\n37,461.0\n46,477.0\n39,374.0\n24,209.0\n59,734.0\n73,796.0\n50,454.0\n24,249.0\n25,186.0\n34,451.0\n30,406.0\n22,284.0\n"
+  },
+  "starter": "import pandas as pd\ndf = pd.read_csv('customers.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\ndf = pd.read_csv('customers.csv')\nbins = [0, 20, 40, 60, 100]\ndf['age_group'] = pd.cut(df['age'], bins=bins, right=False)\nanswer = float(df.groupby('age_group', observed=True)['spend'].mean().max())\nprint(answer)",
+  "explain": "pd.cut의 right=False는 [왼쪽, 오른쪽) 구간을 만들어 경계값의 소속을 명확히 한다. 구간별 평균의 최댓값은 지출이 가장 높은 연령대의 수준을 나타낸다.",
+  "tol": 0.01,
+  "hints": [
+   "pd.cut으로 구간을 나눠라.",
+   "right=False가 왼쪽 경계 포함이다.",
+   "구간별 평균 중 최댓값을 취하라."
+  ],
+  "expected": 774.5
+ },
+ {
+  "id": "t1-119",
+  "type": 1,
+  "points": 10,
+  "difficulty": "상",
+  "title": "수량 가중 평균 단가",
+  "desc": "trades.csv(price: 단가, qty: 수량)에서 수량을 가중치로 한 단가의 가중평균, 즉 Σ(price×qty) ÷ Σ(qty)를 구해 answer에 저장하시오.",
+  "files": {
+   "trades.csv": "price,qty\n20277,27\n8711,11\n24791,39\n29864,8\n12176,24\n10000,53\n24643,65\n27512,91\n26339,21\n5482,98\n29048,20\n17758,75\n28345,86\n6537,7\n21171,65\n12355,18\n8400,91\n25140,63\n12849,83\n20239,59\n26616,44\n27264,91\n5769,49\n17211,48\n"
+  },
+  "starter": "import pandas as pd\ndf = pd.read_csv('trades.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\ndf = pd.read_csv('trades.csv')\nanswer = float((df['price'] * df['qty']).sum() / df['qty'].sum())\nprint(answer)",
+  "explain": "단순 평균은 거래 건수를 동등하게 보지만, 가중평균은 많이 거래된 단가에 더 큰 비중을 둔다. 실제 평균 매입 단가를 구할 때 쓰는 방식이 바로 이 수량 가중평균이다.",
+  "tol": 0.01,
+  "hints": [
+   "price×qty의 합을 구하라.",
+   "qty 합계로 나눠라.",
+   "단순 평균과 다르다."
+  ],
+  "expected": 18795.70873786408
+ },
+ {
+  "id": "t1-120",
+  "type": 1,
+  "points": 10,
+  "difficulty": "상",
+  "title": "상하위 10%를 제외한 절사평균",
+  "desc": "scores.csv의 score를 오름차순 정렬한 뒤, 하위 10%와 상위 10%에 해당하는 개수를 각각 버리고 남은 값들의 평균(절사평균)을 구해 answer에 저장하시오. 버리는 개수는 전체 개수의 10%를 내림한 값으로 하시오.",
+  "files": {
+   "scores.csv": "score\n67.3\n53.8\n59.8\n60.9\n62.9\n63.4\n65.9\n66.5\n42.0\n57.3\n47.7\n49.4\n63.7\n71.7\n70.9\n72.9\n74.2\n57.4\n5.0\n50.6\n54.4\n66.4\n63.6\n52.1\n57.2\n150.0\n56.4\n67.2\n70.4\n57.6\n63.8\n38.3\n57.7\n53.4\n59.7\n60.2\n63.5\n48.3\n42.5\n55.1\n69.1\n51.3\n"
+  },
+  "starter": "import pandas as pd\nimport numpy as np\ndf = pd.read_csv('scores.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\nimport numpy as np\ndf = pd.read_csv('scores.csv')\ns = np.sort(df['score'].to_numpy())\nk = int(len(s) * 0.1)\nanswer = float(s[k:len(s) - k].mean())\nprint(answer)",
+  "explain": "절사평균은 양쪽 극단값을 일정 비율 버리고 평균을 내어 이상치 영향을 줄인다. 버리는 개수를 내림으로 정해야 재현 가능한 값이 되며, 중앙값과 평균 사이의 절충 지표로 해석한다.",
+  "tol": 0.01,
+  "hints": [
+   "오름차순 정렬하라.",
+   "버릴 개수는 전체의 10% 내림이다.",
+   "양쪽을 잘라낸 뒤 평균 내라."
+  ],
+  "expected": 59.55588235294118
+ },
+ {
+  "id": "t1-121",
+  "type": 1,
+  "points": 10,
+  "difficulty": "상",
+  "title": "지역별 구매 비율 중 최댓값",
+  "desc": "survey.csv(region: 지역, result: 구매/미구매)에서 지역마다 구매 비율(구매 수 ÷ 해당 지역 전체 수 × 100, %)을 구하고, 그중 최댓값을 answer에 저장하시오.",
+  "files": {
+   "survey.csv": "region,result\n수도권,미구매\n수도권,미구매\n수도권,미구매\n수도권,구매\n수도권,구매\n수도권,미구매\n수도권,구매\n수도권,미구매\n수도권,미구매\n수도권,구매\n수도권,구매\n수도권,미구매\n수도권,미구매\n수도권,구매\n수도권,미구매\n영남,미구매\n영남,미구매\n영남,구매\n영남,미구매\n영남,미구매\n영남,구매\n영남,미구매\n영남,구매\n영남,미구매\n영남,미구매\n영남,구매\n영남,미구매\n영남,미구매\n영남,구매\n영남,구매\n호남,미구매\n호남,미구매\n호남,미구매\n호남,미구매\n호남,미구매\n호남,미구매\n호남,미구매\n호남,미구매\n호남,미구매\n호남,미구매\n호남,미구매\n호남,미구매\n호남,구매\n호남,구매\n호남,미구매\n충청,미구매\n충청,구매\n충청,미구매\n충청,미구매\n충청,구매\n충청,미구매\n충청,미구매\n충청,미구매\n충청,미구매\n충청,미구매\n충청,구매\n충청,구매\n충청,미구매\n충청,구매\n충청,미구매\n"
+  },
+  "starter": "import pandas as pd\ndf = pd.read_csv('survey.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\ndf = pd.read_csv('survey.csv')\nct = pd.crosstab(df['region'], df['result'], normalize='index') * 100\nanswer = float(ct['구매'].max())\nprint(ct)\nprint(answer)",
+  "explain": "crosstab의 normalize='index'는 행 합계를 1로 만들어 지역 내 구성비를 준다. 구매 비율이 가장 높은 지역이 전환이 가장 잘 일어나는 지역으로 해석된다.",
+  "tol": 0.01,
+  "hints": [
+   "crosstab에 normalize='index'를 써라.",
+   "100을 곱해 백분율로 바꿔라.",
+   "'구매' 열의 최댓값을 취하라."
+  ],
+  "expected": 40.0
+ },
+ {
+  "id": "t1-122",
+  "type": 1,
+  "points": 10,
+  "difficulty": "상",
+  "title": "매장별 최고 일매출의 평균",
+  "desc": "daily.csv(store: 매장, sales: 일매출)에서 매장마다 가장 큰 일매출을 하나씩 뽑고, 그 값들의 평균을 answer에 저장하시오.",
+  "files": {
+   "daily.csv": "store,sales\nA,902\nA,339\nA,874\nA,468\nA,546\nA,268\nA,645\nA,712\nB,666\nB,885\nB,336\nB,900\nB,374\nB,598\nB,380\nB,785\nC,678\nC,977\nC,867\nC,339\nC,770\nC,519\nC,654\nC,749\nD,179\nD,324\nD,436\nD,479\nD,505\nD,972\nD,719\nD,567\nE,837\nE,145\nE,524\nE,843\nE,827\nE,679\nE,512\nE,898\nF,322\nF,741\nF,188\nF,302\nF,368\nF,704\nF,515\nF,215\n"
+  },
+  "starter": "import pandas as pd\ndf = pd.read_csv('daily.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\ndf = pd.read_csv('daily.csv')\nanswer = float(df.groupby('store')['sales'].max().mean())\nprint(answer)",
+  "explain": "groupby 후 max를 적용하면 매장별 최고 기록이 되고, 그 평균은 '잘된 날의 전형적인 수준'을 나타낸다. 전체 평균과는 다른 질문에 답하는 집계다.",
+  "tol": 0.01,
+  "hints": [
+   "groupby 후 max를 적용하라.",
+   "매장별 최댓값이 모인다.",
+   "그 값들의 평균을 구하라."
+  ],
+  "expected": 898.3333333333334
+ },
+ {
+  "id": "t1-123",
+  "type": 1,
+  "points": 10,
+  "difficulty": "상",
+  "title": "부서 평균으로 결측을 채운 뒤의 합계",
+  "desc": "bonus.csv(dept: 부서, bonus: 성과급)의 bonus 결측값을 해당 부서의 평균(결측 제외)으로 대체한 뒤, 전체 bonus의 합계를 answer에 저장하시오.",
+  "files": {
+   "bonus.csv": "dept,bonus\n영업,386.8\n영업,\n영업,317.4\n영업,268.0\n영업,319.4\n영업,\n영업,273.3\n영업,239.4\n영업,307.8\n영업,\n영업,334.5\n영업,344.6\n영업,230.5\n영업,\n개발,410.1\n개발,\n개발,441.8\n개발,493.9\n개발,504.5\n개발,\n개발,433.1\n개발,399.1\n개발,473.5\n개발,\n개발,429.8\n개발,467.7\n개발,494.0\n개발,\n지원,275.7\n지원,\n지원,207.7\n지원,198.3\n지원,187.0\n지원,\n지원,281.2\n지원,297.5\n지원,206.3\n지원,\n지원,227.1\n지원,209.9\n지원,243.2\n지원,\n"
+  },
+  "starter": "import pandas as pd\ndf = pd.read_csv('bonus.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\ndf = pd.read_csv('bonus.csv')\ndf['bonus'] = df.groupby('dept')['bonus'].transform(lambda s: s.fillna(s.mean()))\nanswer = float(df['bonus'].sum())\nprint(answer)",
+  "explain": "전체 평균이 아닌 부서 평균으로 채우면 부서 간 수준 차이가 보존된다. transform은 그룹별 계산 결과를 원래 행 위치에 맞춰 돌려주므로 결측 대체에 적합하다.",
+  "tol": 0.01,
+  "hints": [
+   "groupby 후 transform을 써라.",
+   "그룹 안에서 fillna(그룹 평균)을 하라.",
+   "대체 후 전체 합계를 구하라."
+  ],
+  "expected": 13864.34
+ },
+ {
+  "id": "t1-124",
+  "type": 1,
+  "points": 10,
+  "difficulty": "상",
+  "title": "로그 변환한 소득의 표준편차",
+  "desc": "income.csv의 income에 자연로그를 취한 값들의 표본표준편차(ddof=1)를 구해 answer에 저장하시오.",
+  "files": {
+   "income.csv": "income\n1717.0\n1713.0\n6458.0\n5222.0\n2978.0\n5977.0\n2000.0\n3900.0\n1608.0\n1807.0\n5338.0\n1352.0\n2215.0\n1374.0\n1302.0\n2869.0\n2954.0\n1093.0\n10984.0\n7340.0\n1585.0\n3623.0\n3080.0\n1873.0\n1236.0\n2805.0\n2484.0\n5909.0\n3075.0\n1474.0\n1808.0\n2746.0\n5118.0\n1337.0\n3277.0\n6337.0\n1127.0\n6818.0\n1985.0\n2715.0\n"
+  },
+  "starter": "import pandas as pd\nimport numpy as np\ndf = pd.read_csv('income.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\nimport numpy as np\ndf = pd.read_csv('income.csv')\nanswer = float(np.log(df['income']).std(ddof=1))\nprint(answer)",
+  "explain": "소득처럼 오른쪽으로 긴 꼬리를 가진 자료는 로그 변환하면 분포가 대칭에 가까워진다. 로그 척도의 표준편차는 대략적인 상대 변동 크기로 해석할 수 있다.",
+  "tol": 0.005,
+  "hints": [
+   "np.log로 자연로그를 취하라.",
+   "변환 후 표준편차를 구하라.",
+   "ddof=1이다."
+  ],
+  "expected": 0.6066998977445458
+ },
+ {
+  "id": "t3-101",
+  "type": 3,
+  "points": 15,
+  "difficulty": "하",
+  "title": "표본평균의 표준오차",
+  "desc": "sample.csv의 height(키, cm) 표본에 대해 표본평균의 표준오차, 즉 표본표준편차(ddof=1)를 표본 크기의 제곱근으로 나눈 값을 구해 answer에 저장하시오.",
+  "files": {
+   "sample.csv": "height\n165.4\n167.3\n164.8\n171.4\n165.9\n179.7\n163.7\n163.9\n162.1\n172.4\n163.0\n176.4\n165.3\n174.5\n181.5\n165.3\n151.3\n173.8\n173.8\n169.7\n170.0\n177.1\n160.2\n169.8\n181.0\n166.6\n169.6\n169.4\n176.3\n160.4\n167.7\n175.2\n177.7\n163.1\n172.7\n168.9\n"
+  },
+  "starter": "import pandas as pd\ndf = pd.read_csv('sample.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\nimport numpy as np\ndf = pd.read_csv('sample.csv')\ns = df['height'].std(ddof=1)\nanswer = float(s / np.sqrt(len(df)))\nprint(answer)",
+  "explain": "표준오차는 표본평균이 모평균에서 전형적으로 얼마나 벗어나는지를 나타낸다. 표본이 클수록 표준오차는 작아져 평균 추정이 정밀해지며, 신뢰구간의 너비를 결정하는 핵심 양이다.",
+  "tol": 0.005,
+  "hints": [
+   "표본표준편차를 구하라.",
+   "표본 크기의 제곱근으로 나눠라.",
+   "그 값이 표준오차다."
+  ],
+  "expected": 1.0994397924137804
+ },
+ {
+  "id": "t3-102",
+  "type": 3,
+  "points": 15,
+  "difficulty": "하",
+  "title": "단순회귀 절편의 해석",
+  "desc": "reg.csv(ad: 광고비, sales: 매출)에 단순선형회귀(sales ~ ad)를 적합하고, 절편 추정값을 answer에 저장하시오. 절편은 광고비가 0일 때의 예측 매출로 해석하시오.",
+  "files": {
+   "reg.csv": "ad,sales\n5.68,38.29\n9.48,49.1\n8.27,44.79\n5.71,39.08\n0.24,20.12\n7.48,40.35\n3.35,30.69\n7.7,39.71\n4.7,32.09\n0.26,20.42\n0.28,23.16\n1.3,21.02\n0.64,20.96\n0.18,19.66\n4.4,29.2\n4.72,34.91\n3.29,28.64\n2.16,25.86\n0.61,22.18\n8.21,42.12\n5.5,34.05\n8.88,49.34\n7.78,43.2\n3.96,34.0\n0.7,24.93\n3.12,30.07\n9.48,46.5\n8.38,48.8\n4.6,33.29\n2.5,26.35\n"
+  },
+  "starter": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('reg.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('reg.csv')\nX = sm.add_constant(df[['ad']])\nres = sm.OLS(df['sales'], X).fit()\nanswer = float(res.params['const'])\nprint(res.summary())\nprint(answer)",
+  "explain": "절편은 설명변수가 0일 때의 예측값이다. 광고비가 0이어도 발생하는 기본 매출 수준으로 읽을 수 있으나, 관측 범위를 벗어난 0에서의 해석은 외삽이 될 수 있음을 함께 밝혀야 한다.",
+  "tol": 0.01,
+  "hints": [
+   "add_constant로 절편을 넣어라.",
+   "params의 'const'가 절편이다.",
+   "광고비 0일 때 예측값으로 해석하라."
+  ],
+  "expected": 19.815453614715178
+ },
+ {
+  "id": "t3-103",
+  "type": 3,
+  "points": 15,
+  "difficulty": "하",
+  "title": "다중회귀의 조정 결정계수",
+  "desc": "reg.csv(x1, x2, x3, y)에 다중선형회귀(y ~ x1 + x2 + x3)를 적합하고, 조정 결정계수(adjusted R²)를 answer에 저장하시오.",
+  "files": {
+   "reg.csv": "x1,x2,x3,y\n0.395,0.313,0.209,4.598\n0.881,2.041,0.189,6.979\n0.534,-1.227,-0.146,9.62\n-0.387,0.859,0.886,2.524\n0.924,-0.809,0.346,5.503\n-0.738,0.04,-0.658,2.83\n0.4,1.324,0.66,4.499\n-0.245,-0.711,0.191,3.985\n-0.927,0.41,0.364,5.094\n0.7,-1.031,0.617,6.528\n0.493,-0.077,-0.186,5.519\n-0.519,0.62,0.98,2.749\n-0.565,0.554,-0.502,3.64\n0.13,-0.308,2.465,5.353\n0.992,-0.13,1.08,11.195\n1.438,0.244,1.161,5.108\n-0.454,-0.296,-0.797,5.422\n0.696,-0.604,0.393,8.056\n1.075,2.217,-0.939,1.696\n-1.049,0.281,-0.778,1.685\n-0.054,-0.86,0.699,4.522\n-1.426,3.184,1.702,-4.348\n-0.07,0.81,0.463,3.708\n0.72,-0.405,0.709,8.887\n0.35,0.258,-0.812,4.025\n0.942,-0.344,-2.15,7.932\n0.127,1.33,1.964,2.737\n-1.107,1.344,-1.28,-1.792\n-0.009,-1.623,-0.675,6.591\n1.509,-1.09,-0.02,9.25\n-1.176,0.153,-1.99,5.786\n2.226,-0.872,-1.636,10.862\n-0.043,-0.125,0.025,4.536\n-0.074,-0.048,-1.081,5.462\n-0.868,1.383,-0.299,2.601\n1.509,1.482,0.734,5.746\n-3.121,1.046,0.097,-2.012\n0.553,-0.963,-0.078,3.628\n1.517,-0.208,0.337,6.886\n0.173,-0.553,-1.82,4.552\n"
+  },
+  "starter": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('reg.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('reg.csv')\nX = sm.add_constant(df[['x1', 'x2', 'x3']])\nres = sm.OLS(df['y'], X).fit()\nanswer = float(res.rsquared_adj)\nprint(res.summary())\nprint(answer)",
+  "explain": "조정 결정계수는 변수 개수가 늘면 벌점을 주어, 쓸모없는 변수를 추가해도 값이 무조건 오르지 않는다. 모형 간 설명력을 비교할 때는 일반 R²보다 조정 R²가 공정하다.",
+  "tol": 0.005,
+  "hints": [
+   "OLS로 적합하라.",
+   "rsquared_adj 속성을 써라.",
+   "변수 수 벌점이 반영된 값이다."
+  ],
+  "expected": 0.6944114375741505
+ },
+ {
+  "id": "t3-104",
+  "type": 3,
+  "points": 15,
+  "difficulty": "하",
+  "title": "독립성 검정 p값으로 본 연관성",
+  "desc": "survey.csv(group: 집단 A·B·C, opinion: 찬성/반대)에서 집단과 의견의 독립성에 대한 카이제곱 검정을 실시하고, p값을 answer에 저장하시오. 유의수준 0.05에서 집단과 의견이 연관되어 있는지 해석하시오.",
+  "files": {
+   "survey.csv": "group,opinion\nA,찬성\nA,찬성\nA,찬성\nA,찬성\nA,찬성\nA,찬성\nA,찬성\nA,찬성\nA,찬성\nA,반대\nA,반대\nA,반대\nA,반대\nA,반대\nA,반대\nB,찬성\nB,찬성\nB,찬성\nB,찬성\nB,찬성\nB,반대\nB,반대\nB,반대\nB,반대\nB,반대\nB,반대\nB,반대\nB,반대\nB,반대\nB,반대\nC,찬성\nC,찬성\nC,찬성\nC,찬성\nC,찬성\nC,찬성\nC,찬성\nC,반대\nC,반대\nC,반대\nC,반대\nC,반대\nC,반대\nC,반대\nC,반대\n"
+  },
+  "starter": "import pandas as pd\nfrom scipy import stats\ndf = pd.read_csv('survey.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\nfrom scipy import stats\ndf = pd.read_csv('survey.csv')\nct = pd.crosstab(df['group'], df['opinion'])\nchi2, p, dof, exp = stats.chi2_contingency(ct)\nanswer = float(p)\nprint(ct)\nprint(answer)",
+  "explain": "p값이 0.05보다 작으면 집단과 의견이 독립이라는 귀무가설을 기각해 연관성이 있다고 본다. 반대로 크면 이 자료만으로는 연관성을 단정할 수 없다는 뜻이지, 연관성이 전혀 없다는 증명은 아니다.",
+  "tol": 0.005,
+  "hints": [
+   "crosstab으로 분할표를 만들어라.",
+   "chi2_contingency를 써라.",
+   "반환값 중 p값을 저장하라."
+  ],
+  "expected": 0.3425188550930456
+ },
+ {
+  "id": "t3-105",
+  "type": 3,
+  "points": 15,
+  "difficulty": "하",
+  "title": "두 집단 전환율의 차이",
+  "desc": "ab.csv(group: 신규/기존, converted: 전환 여부 0/1)에서 신규 집단의 전환율에서 기존 집단의 전환율을 뺀 값을 백분율포인트(%p) 단위로 구해 answer에 저장하시오.",
+  "files": {
+   "ab.csv": "group,converted\n신규,1\n신규,1\n신규,1\n신규,1\n신규,1\n신규,1\n신규,1\n신규,1\n신규,1\n신규,1\n신규,1\n신규,1\n신규,1\n신규,1\n신규,1\n신규,1\n신규,1\n신규,0\n신규,0\n신규,0\n신규,0\n신규,0\n신규,0\n신규,0\n신규,0\n신규,0\n신규,0\n신규,0\n신규,0\n신규,0\n기존,1\n기존,1\n기존,1\n기존,1\n기존,1\n기존,1\n기존,1\n기존,1\n기존,1\n기존,1\n기존,1\n기존,0\n기존,0\n기존,0\n기존,0\n기존,0\n기존,0\n기존,0\n기존,0\n기존,0\n기존,0\n기존,0\n기존,0\n기존,0\n기존,0\n기존,0\n기존,0\n기존,0\n기존,0\n기존,0\n"
+  },
+  "starter": "import pandas as pd\ndf = pd.read_csv('ab.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\ndf = pd.read_csv('ab.csv')\nrates = df.groupby('group')['converted'].mean()\nanswer = float((rates['신규'] - rates['기존']) * 100)\nprint(rates)\nprint(answer)",
+  "explain": "0/1 변수의 평균은 곧 비율이다. 두 비율의 차이는 %p(백분율포인트)로 표현해야 하며, 상대적 증가율(%)과 혼동하면 효과를 과장하게 된다.",
+  "tol": 0.01,
+  "hints": [
+   "0/1 평균이 전환율이다.",
+   "신규에서 기존을 빼라.",
+   "100을 곱해 %p로 바꿔라."
+  ],
+  "expected": 20.0
+ },
+ {
+  "id": "t3-106",
+  "type": 3,
+  "points": 15,
+  "difficulty": "하",
+  "title": "로지스틱 회귀 계수의 방향 해석",
+  "desc": "logit.csv(x, z, y: 0/1)에 로지스틱 회귀(y ~ x + z)를 적합하고, z의 계수 추정값을 answer에 저장하시오. 계수의 부호가 발생 확률에 미치는 방향을 해석하시오.",
+  "files": {
+   "logit.csv": "x,z,y\n-0.251,1.119,1\n-0.115,-0.006,0\n0.243,0.651,0\n-0.205,0.131,1\n-0.039,-0.719,0\n-0.515,-1.929,0\n0.478,0.428,0\n-0.37,-0.425,0\n-1.66,-0.128,0\n0.763,0.348,0\n-0.497,-0.402,1\n0.878,0.463,1\n-0.226,0.463,0\n-0.437,0.865,0\n-0.582,0.156,0\n-1.818,-1.483,1\n0.522,-0.654,0\n2.044,1.003,1\n-0.682,0.272,0\n0.088,1.023,0\n-0.416,1.988,0\n-1.332,0.92,1\n-1.262,-0.011,0\n0.743,0.718,1\n0.605,-0.854,1\n-0.82,1.632,0\n0.747,0.199,1\n-0.693,-1.208,0\n-0.848,0.903,1\n-0.737,-0.004,1\n1.225,1.17,0\n0.393,-0.148,1\n-0.619,-0.099,0\n0.955,0.591,1\n0.597,1.693,1\n-0.468,-1.172,1\n-2.002,-0.419,0\n-1.203,-0.092,0\n-1.138,0.262,0\n0.188,-1.521,1\n0.065,-0.281,1\n0.591,0.336,1\n-0.981,-0.335,1\n-0.825,0.437,0\n2.397,-0.807,1\n0.687,0.794,1\n1.856,0.418,1\n0.21,-0.321,1\n-0.035,0.093,0\n-0.307,0.573,0\n0.551,-1.554,1\n2.482,0.235,1\n-0.119,-1.574,1\n-0.173,1.158,0\n0.185,0.962,0\n-1.366,-1.049,1\n-0.46,0.755,1\n-0.395,0.304,1\n0.298,-0.077,0\n0.694,0.198,0\n"
+  },
+  "starter": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('logit.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('logit.csv')\nX = sm.add_constant(df[['x', 'z']])\nres = sm.Logit(df['y'], X).fit(disp=0)\nanswer = float(res.params['z'])\nprint(res.summary())\nprint(answer)",
+  "explain": "로지스틱 계수가 음수이면 그 변수가 커질수록 발생 오즈와 확률이 낮아진다. 계수 자체는 로그 오즈의 변화량이라, 확률 변화로 읽으려면 오즈비나 예측확률로 변환해야 한다.",
+  "tol": 0.01,
+  "hints": [
+   "Logit으로 적합하라.",
+   "params에서 'z'를 꺼내라.",
+   "음수면 확률이 낮아지는 방향이다."
+  ],
+  "expected": -0.5487225283351641
+ },
+ {
+  "id": "t3-107",
+  "type": 3,
+  "points": 15,
+  "difficulty": "하",
+  "title": "일원분산분석의 효과크기 에타제곱",
+  "desc": "anova.csv(group: A·B·C, score: 점수)에서 집단 간 제곱합을 전체 제곱합으로 나눈 에타제곱(η²)을 구해 answer에 저장하시오.",
+  "files": {
+   "anova.csv": "group,score\nA,64.4\nA,67.7\nA,60.8\nA,52.7\nA,60.2\nA,61.8\nA,55.0\nA,63.2\nA,65.5\nA,58.9\nA,66.0\nA,69.4\nA,65.7\nA,54.9\nB,73.4\nB,68.3\nB,69.4\nB,63.4\nB,62.7\nB,64.4\nB,67.4\nB,68.8\nB,71.2\nB,64.6\nB,74.4\nB,61.0\nB,70.2\nB,68.7\nC,74.3\nC,77.2\nC,81.9\nC,73.9\nC,74.4\nC,71.1\nC,81.2\nC,78.1\nC,78.4\nC,74.3\nC,83.4\nC,75.0\nC,71.1\nC,63.1\n"
+  },
+  "starter": "import pandas as pd\ndf = pd.read_csv('anova.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\ndf = pd.read_csv('anova.csv')\ngrand = df['score'].mean()\nss_total = float(((df['score'] - grand) ** 2).sum())\nss_between = float(sum(len(g) * (g['score'].mean() - grand) ** 2\n                       for _, g in df.groupby('group')))\nanswer = float(ss_between / ss_total)\nprint(answer)",
+  "explain": "에타제곱은 전체 변동 중 집단 구분으로 설명되는 비율이다. 예를 들어 0.30이면 점수 변동의 약 30%가 집단 차이에 기인한다는 해석이며, p값과 달리 효과의 크기를 직접 보여 준다.",
+  "tol": 0.005,
+  "hints": [
+   "전체 제곱합을 구하라.",
+   "집단 평균과 전체 평균의 차이로 집단 간 제곱합을 구하라.",
+   "두 제곱합의 비율이 η²이다."
+  ],
+  "expected": 0.5936506854668049
+ },
+ {
+  "id": "t3-108",
+  "type": 3,
+  "points": 15,
+  "difficulty": "하",
+  "title": "두 집단 차이의 효과크기 Cohen's d",
+  "desc": "groups.csv(a, b: 두 집단 점수)에서 Cohen's d, 즉 (평균 a − 평균 b)를 합동표준편차로 나눈 값을 구해 answer에 저장하시오. 합동표준편차는 두 집단 표본분산(ddof=1)을 자유도로 가중평균한 값의 제곱근으로 하시오.",
+  "files": {
+   "groups.csv": "a,b\n83.1,71.2\n79.2,71.4\n78.7,84.5\n75.5,92.1\n80.0,72.4\n74.0,68.8\n92.2,63.5\n81.5,50.9\n61.0,85.8\n80.2,66.6\n78.6,87.8\n57.4,84.9\n77.5,84.9\n70.0,76.5\n76.5,73.4\n76.2,68.1\n78.7,72.7\n83.9,72.9\n70.3,71.8\n61.4,72.2\n55.0,77.2\n86.1,51.9\n82.6,69.1\n91.1,57.2\n79.9,72.9\n"
+  },
+  "starter": "import pandas as pd\ndf = pd.read_csv('groups.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\nimport numpy as np\ndf = pd.read_csv('groups.csv')\nna, nb = len(df['a']), len(df['b'])\nsp = np.sqrt(((na - 1) * df['a'].var(ddof=1) + (nb - 1) * df['b'].var(ddof=1)) / (na + nb - 2))\nanswer = float((df['a'].mean() - df['b'].mean()) / sp)\nprint(answer)",
+  "explain": "Cohen's d는 평균 차이를 표준편차 단위로 나타낸 효과크기로, 0.2는 작은 효과, 0.5는 중간, 0.8 이상은 큰 효과로 흔히 해석한다. 표본 크기에 좌우되는 p값과 달리 차이의 실질적 크기를 보여 준다.",
+  "tol": 0.01,
+  "hints": [
+   "합동분산을 자유도로 가중평균하라.",
+   "제곱근이 합동표준편차다.",
+   "평균 차이를 그 값으로 나눠라."
+  ],
+  "expected": 0.36234397315988776
+ },
+ {
+  "id": "t3-109",
+  "type": 3,
+  "points": 15,
+  "difficulty": "중",
+  "title": "다른 변수를 고정했을 때 방 수의 계수",
+  "desc": "house.csv(area: 면적, rooms: 방 수, age: 연식, price: 가격)에 다중선형회귀(price ~ area + rooms + age)를 적합하고, rooms의 계수 추정값을 answer에 저장하시오. 면적과 연식을 고정했을 때 방 1개 증가의 효과로 해석하시오.",
+  "files": {
+   "house.csv": "area,rooms,age,price\n36.2,3.0,23.0,224.0\n28.5,2.0,17.0,126.9\n31.5,3.0,14.0,203.7\n60.4,5.0,16.0,351.8\n19.1,2.0,7.0,164.2\n13.9,1.0,15.0,94.8\n27.5,2.0,8.0,168.8\n55.5,5.0,25.0,338.3\n14.4,2.0,13.0,94.9\n24.0,2.0,25.0,110.6\n22.5,2.0,25.0,114.9\n25.7,2.0,28.0,119.5\n52.9,4.0,22.0,285.4\n31.6,3.0,5.0,230.9\n55.8,4.0,6.0,350.5\n31.9,2.0,10.0,193.3\n10.3,1.0,22.0,61.4\n28.5,3.0,14.0,159.6\n11.6,1.0,22.0,73.5\n45.8,4.0,0.0,317.4\n53.0,4.0,24.0,289.8\n25.4,2.0,24.0,121.9\n41.6,3.0,16.0,182.8\n11.4,1.0,27.0,107.6\n37.4,3.0,28.0,190.8\n31.6,3.0,23.0,187.3\n15.6,2.0,13.0,56.5\n20.4,1.0,10.0,155.9\n37.1,3.0,7.0,220.7\n4.0,1.0,16.0,40.1\n56.6,5.0,18.0,300.4\n26.7,2.0,24.0,149.9\n21.9,2.0,4.0,146.6\n62.7,5.0,29.0,351.0\n60.9,5.0,19.0,354.8\n65.8,5.0,13.0,399.3\n25.1,2.0,11.0,110.9\n57.4,4.0,6.0,352.5\n21.3,2.0,2.0,142.4\n66.6,5.0,13.0,313.0\n48.3,4.0,4.0,322.7\n47.8,4.0,5.0,312.8\n25.5,2.0,22.0,129.7\n28.4,3.0,14.0,179.0\n40.9,3.0,25.0,181.1\n"
+  },
+  "starter": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('house.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('house.csv')\nX = sm.add_constant(df[['area', 'rooms', 'age']])\nres = sm.OLS(df['price'], X).fit()\nanswer = float(res.params['rooms'])\nprint(res.summary())\nprint(answer)",
+  "explain": "다중회귀 계수는 다른 설명변수를 고정했을 때의 순수한 변화량이다. 면적이 같은데 방이 하나 더 많으면 가격이 계수만큼 달라진다고 해석하며, 단순회귀 계수와 값이 다를 수 있는 이유가 바로 이 통제 효과다.",
+  "tol": 0.01,
+  "hints": [
+   "세 변수를 모두 넣어 OLS로 적합하라.",
+   "params에서 'rooms'를 꺼내라.",
+   "다른 변수 고정 조건으로 해석하라."
+  ],
+  "expected": 14.467094458592284
+ },
+ {
+  "id": "t3-110",
+  "type": 3,
+  "points": 15,
+  "difficulty": "중",
+  "title": "표준화 계수 절댓값의 최댓값",
+  "desc": "reg.csv(x1, x2, x3, y)의 모든 변수(종속변수 포함)를 평균 0, 표본표준편차(ddof=1) 1로 표준화한 뒤 절편 없는 다중회귀를 적합하고, 표준화 계수 절댓값 중 최댓값을 answer에 저장하시오.",
+  "files": {
+   "reg.csv": "x1,x2,x3,y\n111.97,5.31,1007.9,142.1\n111.41,5.12,1103.5,143.19\n108.25,5.61,1083.1,138.19\n101.08,6.26,1292.6,157.42\n98.85,6.83,827.2,136.7\n116.5,5.45,1098.1,147.85\n82.56,5.67,1189.7,121.85\n90.51,3.87,849.0,111.26\n92.53,2.47,1223.7,107.14\n100.24,5.39,849.4,131.77\n101.89,3.95,938.9,112.14\n73.32,4.63,872.4,112.61\n102.44,5.42,1109.2,150.49\n96.98,5.94,1284.9,149.47\n91.67,3.35,876.3,117.86\n98.71,6.68,1344.4,150.62\n98.46,5.03,837.1,140.3\n86.5,4.6,954.1,132.18\n80.6,6.05,1166.3,126.65\n123.52,5.93,1039.1,156.79\n114.71,5.06,1189.3,130.04\n117.95,5.5,602.4,143.05\n77.21,4.12,1037.2,105.01\n113.93,4.92,770.0,145.23\n87.09,4.99,1181.6,107.62\n107.49,5.88,763.5,153.33\n106.49,4.58,1089.4,126.88\n105.68,4.61,857.5,145.45\n110.24,2.6,1253.3,129.59\n106.44,6.42,762.8,136.27\n77.71,3.87,823.3,106.24\n108.23,4.59,930.8,136.39\n108.69,5.51,1030.8,133.66\n95.9,4.92,824.3,131.95\n86.03,6.77,761.4,118.47\n101.79,6.45,1039.3,143.39\n82.0,2.44,1000.8,98.3\n99.25,5.0,827.2,139.24\n107.36,4.82,1018.2,131.52\n110.28,3.58,1128.2,130.04\n116.65,4.2,791.0,136.07\n94.22,4.47,735.6,122.33\n109.34,5.38,1078.1,140.85\n89.51,5.96,1050.8,122.66\n121.78,5.39,1102.1,147.77\n109.45,5.6,953.2,140.76\n85.65,6.85,1002.8,127.34\n84.55,4.06,1132.7,124.6\n81.01,4.67,850.0,102.14\n91.19,4.99,1113.3,136.4\n"
+  },
+  "starter": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('reg.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('reg.csv')\nz = (df - df.mean()) / df.std(ddof=1)\nres = sm.OLS(z['y'], z[['x1', 'x2', 'x3']]).fit()\nanswer = float(res.params.abs().max())\nprint(res.params)\nprint(answer)",
+  "explain": "표준화 계수는 단위를 제거해 변수 간 영향력 크기를 직접 비교하게 한다. 원래 계수가 작아 보여도 표준화 계수가 크면 실제로는 영향이 큰 변수일 수 있으며, 절댓값이 가장 큰 변수가 상대적으로 가장 중요하다고 해석한다.",
+  "tol": 0.01,
+  "hints": [
+   "모든 변수를 표준화하라.",
+   "표준화 후에는 절편이 0이라 넣지 않는다.",
+   "계수 절댓값의 최댓값을 취하라."
+  ],
+  "expected": 0.6443575165054922
+ },
+ {
+  "id": "t3-111",
+  "type": 3,
+  "points": 15,
+  "difficulty": "중",
+  "title": "처치 오즈비의 백분율 변화 해석",
+  "desc": "trial.csv(treat: 처치 여부 0/1, age: 나이, y: 회복 여부 0/1)에 로지스틱 회귀(y ~ treat + age)를 적합하시오. 나이를 고정했을 때 처치군의 회복 오즈가 비처치군보다 몇 % 높은지, 즉 (exp(treat 계수) − 1) × 100을 구해 answer에 저장하시오.",
+  "files": {
+   "trial.csv": "treat,age,y\n0,44.1,0\n0,59.3,0\n0,49.2,0\n0,68.2,0\n0,61.4,0\n0,33.1,1\n0,44.2,0\n0,62.1,0\n0,52.5,1\n0,48.8,1\n0,51.0,0\n0,51.6,0\n0,52.4,1\n0,53.4,0\n0,47.0,1\n0,48.8,0\n0,56.3,0\n0,34.5,0\n0,33.3,0\n0,38.4,1\n0,47.6,0\n0,47.3,0\n0,57.2,0\n0,40.8,1\n0,63.1,1\n0,62.4,0\n0,68.6,0\n0,50.4,0\n0,55.2,1\n0,35.4,1\n1,59.6,1\n1,53.8,1\n1,52.8,1\n1,44.9,1\n1,48.9,0\n1,45.2,1\n1,58.3,1\n1,48.0,0\n1,59.6,1\n1,59.8,0\n1,57.5,0\n1,53.0,1\n1,37.5,1\n1,40.7,0\n1,58.6,1\n1,40.2,1\n1,45.5,1\n1,58.7,0\n1,34.4,1\n1,56.2,0\n1,47.6,0\n1,51.7,1\n1,48.4,0\n1,46.9,0\n1,49.9,0\n1,58.5,0\n1,26.2,1\n1,37.0,0\n1,53.4,1\n1,50.5,0\n"
+  },
+  "starter": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('trial.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\nimport numpy as np\nimport statsmodels.api as sm\ndf = pd.read_csv('trial.csv')\nX = sm.add_constant(df[['treat', 'age']])\nres = sm.Logit(df['y'], X).fit(disp=0)\nanswer = float((np.exp(res.params['treat']) - 1) * 100)\nprint(res.summary())\nprint(answer)",
+  "explain": "오즈비에서 1을 빼고 100을 곱하면 오즈의 백분율 변화가 된다. 예를 들어 120%이면 처치군의 회복 오즈가 비처치군의 2.2배라는 뜻이며, 확률이 120% 높아졌다는 말과는 다르므로 구분해야 한다.",
+  "tol": 0.01,
+  "hints": [
+   "treat 계수에 exp를 취해 오즈비를 구하라.",
+   "1을 빼고 100을 곱하라.",
+   "오즈의 % 변화로 해석하라."
+  ],
+  "expected": 126.44172089590135
+ },
+ {
+  "id": "t3-112",
+  "type": 3,
+  "points": 15,
+  "difficulty": "중",
+  "title": "로지스틱 회귀에서 유의한 변수 개수",
+  "desc": "logit.csv(x1~x4, y: 0/1)에 로지스틱 회귀(y ~ x1 + x2 + x3 + x4)를 적합하고, 유의수준 0.05에서 유의한 독립변수(절편 제외)의 개수를 answer에 저장하시오.",
+  "files": {
+   "logit.csv": "x1,x2,x3,x4,y\n-0.332,-0.958,-0.851,0.716,0\n0.111,-1.79,-1.228,-0.758,0\n-0.42,-1.296,-0.118,0.876,0\n-0.717,0.579,-0.116,-0.792,0\n-0.234,-0.462,0.073,0.52,1\n1.042,-0.142,0.234,-2.013,1\n-0.197,-2.382,0.602,-1.072,0\n0.229,-0.501,-0.724,-0.071,1\n0.782,1.541,0.211,0.024,1\n0.282,0.382,-0.652,0.438,1\n-0.798,0.559,-0.664,-1.027,0\n-1.475,-0.822,0.018,-1.142,0\n-0.105,1.159,0.079,0.893,0\n-0.268,1.335,1.365,0.1,0\n-2.398,-1.935,-1.052,-0.151,0\n-0.423,-0.315,0.801,0.277,1\n0.692,1.407,0.675,0.23,0\n-0.002,1.018,-0.659,-0.012,1\n-0.534,-1.554,-1.719,-0.793,1\n0.082,-1.118,0.305,-0.251,0\n0.504,-0.541,1.319,0.639,1\n0.785,0.557,-0.86,0.695,1\n-0.132,0.69,-1.167,-0.797,1\n-2.085,-2.092,-0.05,-0.971,0\n1.605,-0.574,-0.192,-1.2,1\n-0.33,0.551,0.094,-1.324,1\n-0.4,-0.571,-0.283,0.651,0\n0.196,1.583,-1.153,1.261,1\n0.378,-0.825,-1.533,0.17,1\n0.197,-1.364,0.089,0.685,1\n-0.028,-0.255,0.378,-0.566,1\n1.951,1.051,0.513,-0.093,1\n0.417,-2.055,0.397,-0.179,1\n-1.457,-0.991,0.559,1.82,0\n-1.354,-1.145,0.472,0.378,0\n-1.879,-0.017,-1.796,0.007,0\n0.444,1.179,-2.195,0.176,1\n0.511,-0.498,0.055,-1.482,0\n-1.651,0.351,-1.029,0.162,0\n0.519,-0.646,1.371,-0.782,1\n-0.402,1.044,0.066,1.638,0\n0.563,0.468,-0.689,-0.744,1\n0.469,0.384,1.281,-0.296,0\n0.093,0.595,0.56,0.256,1\n0.672,-0.976,-1.14,1.621,1\n1.257,-0.656,1.023,0.654,1\n-0.362,-0.524,0.133,-1.01,0\n0.752,-2.648,0.432,1.555,0\n0.143,-0.345,0.967,1.212,0\n-0.007,1.33,0.082,-1.125,1\n-1.503,-0.434,-0.226,-0.881,0\n-0.918,-0.284,-0.736,-0.223,1\n-0.476,0.549,0.433,-0.132,0\n-1.272,0.891,-0.257,-1.892,0\n-1.307,1.242,-1.799,-0.012,0\n-2.374,0.962,-0.186,1.181,0\n-0.408,0.351,-0.876,-1.777,1\n-1.024,1.565,0.991,-0.563,0\n-0.434,0.436,1.235,1.243,0\n0.826,0.353,-0.051,0.349,0\n"
+  },
+  "starter": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('logit.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('logit.csv')\nX = sm.add_constant(df[['x1', 'x2', 'x3', 'x4']])\nres = sm.Logit(df['y'], X).fit(disp=0)\npvals = res.pvalues.drop('const')\nanswer = int((pvals < 0.05).sum())\nprint(res.summary())\nprint(answer)",
+  "explain": "각 계수의 p값이 0.05보다 작으면 다른 변수를 통제한 상태에서도 그 변수의 연관성이 통계적으로 유의하다고 본다. 유의하지 않다는 것은 효과가 없다는 증명이 아니라, 이 자료로는 확인되지 않았다는 뜻이다.",
+  "tol": 0.01,
+  "hints": [
+   "Logit으로 적합하라.",
+   "절편 const를 제외하라.",
+   "p값이 0.05 미만인 개수를 세라."
+  ],
+  "expected": 2
+ },
+ {
+  "id": "t3-113",
+  "type": 3,
+  "points": 15,
+  "difficulty": "중",
+  "title": "회귀모형 전체 유의성의 F 통계량",
+  "desc": "reg.csv(x1, x2, y)에 다중선형회귀(y ~ x1 + x2)를 적합하고, 모형 전체의 유의성을 검정하는 F 통계량을 answer에 저장하시오.",
+  "files": {
+   "reg.csv": "x1,x2,y\n0.94,-0.982,3.591\n0.321,-0.428,1.05\n-0.355,0.183,0.412\n-0.313,0.192,1.685\n0.219,1.355,6.431\n0.621,0.114,2.323\n0.721,-0.056,2.649\n-0.174,-0.214,0.034\n-0.689,-0.964,-2.4\n1.245,-0.073,5.126\n-0.917,0.86,3.476\n1.296,-1.544,3.521\n0.638,-0.053,2.89\n2.409,0.81,5.437\n-0.538,1.798,2.219\n-1.002,1.499,5.846\n-0.43,0.09,6.129\n-1.332,-0.606,-2.314\n0.413,-0.325,6.932\n0.673,-0.466,5.343\n-0.932,0.31,1.485\n0.141,-0.064,6.2\n-0.732,-1.611,-0.044\n-0.989,-0.457,0.226\n-1.093,-0.666,-2.266\n1.421,0.259,4.892\n0.599,-0.67,4.693\n-0.748,0.096,-0.832\n0.695,-0.351,4.648\n0.146,-0.496,4.35\n-1.233,0.614,-0.118\n0.606,-0.18,3.239\n1.512,-0.923,4.251\n-0.42,-1.089,-0.645\n0.99,-0.624,2.648\n-1.026,-0.893,2.462\n-0.513,0.417,2.7\n1.619,0.241,7.199\n1.058,-0.481,8.216\n0.315,0.475,2.777\n-0.847,0.887,3.011\n1.298,0.99,8.129\n0.693,1.505,6.49\n0.176,-0.929,1.887\n0.854,1.097,8.637\n-0.161,-0.294,0.028\n0.257,1.301,6.347\n0.051,0.641,4.604\n"
+  },
+  "starter": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('reg.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('reg.csv')\nX = sm.add_constant(df[['x1', 'x2']])\nres = sm.OLS(df['y'], X).fit()\nanswer = float(res.fvalue)\nprint(res.summary())\nprint(answer)",
+  "explain": "F 통계량은 모든 기울기가 0이라는 귀무가설에 대한 검정으로, 값이 크고 그 p값이 작으면 변수들이 함께 종속변수를 유의하게 설명한다고 본다. 개별 계수의 t검정과는 묻는 질문이 다르다.",
+  "tol": 0.01,
+  "hints": [
+   "OLS 결과의 fvalue 속성을 써라.",
+   "모형 전체 검정이다.",
+   "개별 t값과 구분하라."
+  ],
+  "expected": 30.48874172688798
+ },
+ {
+  "id": "t3-114",
+  "type": 3,
+  "points": 15,
+  "difficulty": "중",
+  "title": "회귀 잔차의 표준오차",
+  "desc": "reg.csv(x, y)에 단순선형회귀(y ~ x)를 적합하고, 잔차 표준오차, 즉 잔차제곱합을 자유도(n−2)로 나눈 값의 제곱근을 구해 answer에 저장하시오.",
+  "files": {
+   "reg.csv": "x,y\n18.46,41.74\n13.83,43.61\n8.41,29.45\n1.06,9.5\n18.25,49.32\n16.29,42.36\n5.92,26.75\n19.6,55.72\n12.35,36.67\n10.18,34.67\n16.94,54.89\n10.4,30.61\n18.44,51.67\n4.46,24.9\n5.19,20.4\n10.76,31.42\n2.66,10.8\n1.98,15.17\n19.11,52.89\n1.52,12.58\n17.76,54.21\n2.77,17.09\n16.0,45.83\n11.58,35.3\n16.05,44.25\n19.39,54.27\n14.09,37.17\n12.54,36.49\n8.13,26.12\n9.33,35.45\n14.56,41.43\n13.01,34.6\n14.91,38.35\n12.27,29.42\n5.02,20.21\n6.31,24.63\n"
+  },
+  "starter": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('reg.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\nimport numpy as np\nimport statsmodels.api as sm\ndf = pd.read_csv('reg.csv')\nX = sm.add_constant(df[['x']])\nres = sm.OLS(df['y'], X).fit()\nanswer = float(np.sqrt(res.mse_resid))\nprint(res.summary())\nprint(answer)",
+  "explain": "잔차 표준오차는 회귀선이 실제 값을 전형적으로 얼마나 빗나가는지를 종속변수 단위로 나타낸다. 값이 작을수록 선형 관계로 설명이 잘 되며, 예측구간의 너비도 이 값에 비례한다.",
+  "tol": 0.01,
+  "hints": [
+   "mse_resid가 잔차 평균제곱이다.",
+   "제곱근을 취하라.",
+   "자유도는 n−2다."
+  ],
+  "expected": 3.543102279935197
+ },
+ {
+  "id": "t3-115",
+  "type": 3,
+  "points": 15,
+  "difficulty": "중",
+  "title": "맨-휘트니 U 통계량과 분포 비교",
+  "desc": "groups.csv(group: A·B, score: 점수)에서 A 집단과 B 집단의 맨-휘트니 U 검정 통계량(A 집단 기준)을 구해 answer에 저장하시오. 정규성을 가정하지 않는 비교임을 해석하시오.",
+  "files": {
+   "groups.csv": "group,score\nA,68.3\nA,70.4\nA,69.4\nA,77.7\nA,80.8\nA,67.5\nA,80.5\nA,72.7\nA,64.6\nA,66.4\nA,68.5\nA,74.0\nA,65.2\nA,67.8\nA,61.8\nA,76.9\nA,84.7\nA,75.8\nB,58.2\nB,66.6\nB,56.8\nB,53.1\nB,74.6\nB,50.6\nB,72.9\nB,81.2\nB,65.9\nB,71.8\nB,53.6\nB,58.7\nB,66.5\nB,59.9\nB,68.3\nB,74.9\nB,69.5\nB,55.1\nB,47.0\nB,59.4\n"
+  },
+  "starter": "import pandas as pd\nfrom scipy import stats\ndf = pd.read_csv('groups.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\nfrom scipy import stats\ndf = pd.read_csv('groups.csv')\na = df.loc[df['group'] == 'A', 'score']\nb = df.loc[df['group'] == 'B', 'score']\nres = stats.mannwhitneyu(a, b, alternative='two-sided')\nanswer = float(res.statistic)\nprint(answer)",
+  "explain": "맨-휘트니 U 검정은 값을 순위로 바꿔 두 분포의 위치 차이를 검정하므로 정규성 가정이 필요 없다. U가 클수록 A의 값들이 B보다 전반적으로 큰 쪽에 몰려 있다는 뜻이다.",
+  "tol": 0.01,
+  "hints": [
+   "집단별로 값을 나눠라.",
+   "mannwhitneyu를 써라.",
+   "statistic이 U 값이다."
+  ],
+  "expected": 271.5
+ },
+ {
+  "id": "t3-116",
+  "type": 3,
+  "points": 15,
+  "difficulty": "중",
+  "title": "크루스칼-왈리스 H 통계량",
+  "desc": "groups.csv(group: A·B·C, score: 점수)에서 세 집단의 크루스칼-왈리스 검정 통계량 H를 구해 answer에 저장하시오.",
+  "files": {
+   "groups.csv": "group,score\nA,48.1\nA,51.4\nA,54.8\nA,46.9\nA,51.7\nA,62.1\nA,45.8\nA,60.4\nA,42.4\nA,35.0\nA,52.9\nA,43.7\nA,53.7\nA,60.4\nA,49.5\nB,60.3\nB,52.6\nB,50.5\nB,57.9\nB,65.6\nB,50.4\nB,63.1\nB,71.9\nB,66.5\nB,51.9\nB,51.0\nB,45.0\nB,69.8\nB,44.9\nB,57.3\nC,85.4\nC,69.7\nC,61.4\nC,63.6\nC,70.8\nC,61.0\nC,64.0\nC,65.5\nC,58.4\nC,71.6\nC,64.3\nC,68.2\nC,69.4\nC,66.2\nC,64.6\n"
+  },
+  "starter": "import pandas as pd\nfrom scipy import stats\ndf = pd.read_csv('groups.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\nfrom scipy import stats\ndf = pd.read_csv('groups.csv')\nsamples = [g['score'] for _, g in df.groupby('group')]\nres = stats.kruskal(*samples)\nanswer = float(res.statistic)\nprint(answer)",
+  "explain": "크루스칼-왈리스 검정은 일원분산분석의 비모수 버전으로, 순위 평균이 집단마다 다른지를 검정한다. 유의하면 적어도 한 집단의 분포 위치가 다르다고 보며, 어느 집단끼리 다른지는 사후 비교가 필요하다.",
+  "tol": 0.01,
+  "hints": [
+   "집단별 배열을 리스트로 만들어라.",
+   "kruskal에 펼쳐서 전달하라.",
+   "statistic이 H 값이다."
+  ],
+  "expected": 20.56715198629686
+ },
+ {
+  "id": "t3-117",
+  "type": 3,
+  "points": 15,
+  "difficulty": "상",
+  "title": "교호작용 항 계수의 해석",
+  "desc": "inter.csv(x: 연속변수, g: 집단 0/1, y: 결과)에 교호작용을 포함한 회귀(y ~ x + g + x×g)를 적합하고, 교호작용 항(x×g)의 계수를 answer에 저장하시오. 두 집단에서 x의 기울기 차이로 해석하시오.",
+  "files": {
+   "inter.csv": "x,g,y\n1.128,0,13.522\n-2.144,1,1.229\n-2.238,0,4.181\n2.001,1,22.31\n-0.094,0,9.443\n-0.674,1,11.06\n-0.499,0,9.935\n0.132,1,13.706\n-2.011,0,7.38\n1.874,1,22.001\n-1.522,0,5.982\n1.309,1,14.106\n0.324,0,9.573\n-0.699,1,11.816\n-0.993,0,8.616\n0.557,1,15.726\n-0.772,0,6.436\n0.009,1,12.806\n0.683,0,12.342\n-1.967,1,2.31\n0.295,0,10.097\n-0.15,1,10.977\n-1.193,0,5.99\n0.586,1,15.644\n0.238,0,10.737\n0.339,1,16.873\n-1.208,0,9.399\n0.184,1,16.533\n-0.063,0,6.187\n0.158,1,12.917\n0.04,0,9.139\n1.706,1,14.924\n0.882,0,12.377\n0.319,1,15.587\n-0.435,0,10.018\n2.32,1,18.414\n0.843,0,12.998\n-1.436,1,7.614\n-0.693,0,13.414\n1.125,1,14.581\n-0.306,0,8.218\n-0.022,1,11.934\n-0.392,0,11.023\n0.575,1,16.962\n1.117,0,13.671\n-0.782,1,14.331\n-0.799,0,9.97\n-1.402,1,4.438\n-0.731,0,6.044\n0.749,1,10.741\n1.766,0,14.092\n1.257,1,14.104\n0.284,0,10.477\n0.305,1,12.525\n0.252,0,10.661\n-1.1,1,8.807\n"
+  },
+  "starter": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('inter.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('inter.csv')\ndf['xg'] = df['x'] * df['g']\nX = sm.add_constant(df[['x', 'g', 'xg']])\nres = sm.OLS(df['y'], X).fit()\nanswer = float(res.params['xg'])\nprint(res.summary())\nprint(answer)",
+  "explain": "교호작용 계수는 g=1 집단의 기울기에서 g=0 집단의 기울기를 뺀 값이다. 양수이면 x의 효과가 g=1 집단에서 더 가파르다는 뜻이며, 이 경우 x의 주효과 계수는 g=0 집단만의 기울기로 읽어야 한다.",
+  "tol": 0.01,
+  "hints": [
+   "x와 g의 곱 열을 만들어라.",
+   "세 항을 모두 넣어 적합하라.",
+   "곱 항 계수가 기울기 차이다."
+  ],
+  "expected": 1.4424963978709333
+ },
+ {
+  "id": "t3-118",
+  "type": 3,
+  "points": 15,
+  "difficulty": "상",
+  "title": "더미변수 계수로 본 조정된 집단 차이",
+  "desc": "wage.csv(edu: 교육연수, female: 여성 여부 0/1, wage: 임금)에 다중회귀(wage ~ edu + female)를 적합하고, female의 계수를 answer에 저장하시오. 교육연수를 고정했을 때의 평균 임금 차이로 해석하시오.",
+  "files": {
+   "wage.csv": "edu,female,wage\n13.0,0,252.3\n11.0,1,156.0\n10.0,0,162.2\n14.0,1,232.5\n12.0,0,296.5\n9.0,1,213.5\n12.0,0,247.9\n12.0,1,228.7\n11.0,0,214.3\n11.0,1,215.6\n11.0,0,236.0\n17.0,1,291.7\n12.0,0,233.0\n13.0,1,230.1\n11.0,0,242.8\n14.0,1,237.8\n13.0,0,275.5\n11.0,1,204.8\n11.0,0,286.5\n12.0,1,196.5\n12.0,0,205.8\n9.0,1,117.5\n16.0,0,287.4\n12.0,1,256.1\n11.0,0,195.3\n15.0,1,263.0\n11.0,0,213.0\n16.0,1,243.5\n14.0,0,310.2\n9.0,1,209.7\n11.0,0,227.5\n15.0,1,276.6\n10.0,0,167.2\n16.0,1,274.6\n12.0,0,214.0\n9.0,1,220.9\n16.0,0,251.9\n9.0,1,184.5\n12.0,0,293.7\n16.0,1,308.1\n18.0,0,347.9\n18.0,1,277.4\n9.0,0,254.9\n16.0,1,249.1\n18.0,0,318.9\n17.0,1,324.1\n13.0,0,264.3\n14.0,1,251.5\n"
+  },
+  "starter": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('wage.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('wage.csv')\nX = sm.add_constant(df[['edu', 'female']])\nres = sm.OLS(df['wage'], X).fit()\nanswer = float(res.params['female'])\nprint(res.summary())\nprint(answer)",
+  "explain": "더미변수 계수는 기준 집단(female=0)과 비교한, 다른 변수를 통제한 평균 차이이다. 단순 평균 차이와 달리 교육연수 차이를 제거한 값이므로, 해석할 때 '교육연수가 같을 때'라는 조건을 반드시 붙여야 한다.",
+  "tol": 0.01,
+  "hints": [
+   "더미를 그대로 설명변수에 넣어라.",
+   "params에서 'female'을 꺼내라.",
+   "기준 집단과의 조정 차이로 해석하라."
+  ],
+  "expected": -22.757299856284902
+ },
+ {
+  "id": "t3-119",
+  "type": 3,
+  "points": 15,
+  "difficulty": "상",
+  "title": "특정 조건에서의 합격 예측확률",
+  "desc": "pass.csv(study: 공부시간, attend: 출석률, y: 합격 여부 0/1)에 로지스틱 회귀(y ~ study + attend)를 적합하시오. 공부시간 6, 출석률 0.8인 학생의 합격 예측확률을 구해 answer에 저장하시오.",
+  "files": {
+   "pass.csv": "study,attend,y\n4.38,0.96,0\n8.66,0.53,1\n8.35,0.83,1\n7.57,0.43,1\n3.37,0.96,1\n9.99,0.9,1\n3.54,0.72,1\n1.92,0.52,0\n1.7,0.82,0\n8.19,0.77,1\n3.43,0.8,0\n4.2,0.4,0\n6.66,0.62,1\n1.02,0.84,0\n9.36,0.48,1\n3.46,0.48,0\n7.14,0.85,1\n5.14,0.94,1\n8.47,0.46,1\n4.9,0.45,0\n8.45,0.78,1\n1.32,0.58,0\n9.97,0.72,1\n4.22,0.59,0\n1.92,0.54,0\n6.78,0.89,1\n5.56,0.67,1\n3.15,0.59,0\n5.51,0.46,0\n5.17,0.67,1\n0.11,0.76,1\n3.88,0.43,1\n8.83,0.83,1\n4.35,0.44,1\n4.93,0.73,1\n2.5,0.81,1\n4.16,0.77,0\n0.46,0.51,0\n7.45,0.91,1\n6.45,0.85,1\n9.7,0.79,1\n4.09,0.8,0\n1.47,0.96,0\n2.19,0.69,1\n2.68,0.55,0\n6.12,0.56,1\n4.86,0.46,0\n1.97,0.67,0\n9.54,0.86,1\n2.58,0.49,1\n0.08,0.41,0\n5.3,0.44,0\n1.46,0.86,0\n3.61,0.4,0\n3.48,0.78,1\n3.54,0.91,1\n"
+  },
+  "starter": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('pass.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('pass.csv')\nX = sm.add_constant(df[['study', 'attend']])\nres = sm.Logit(df['y'], X).fit(disp=0)\nnew = pd.DataFrame({'const': [1.0], 'study': [6.0], 'attend': [0.8]})\nanswer = float(res.predict(new).iloc[0])\nprint(res.summary())\nprint(answer)",
+  "explain": "로지스틱 모형은 로그 오즈를 선형으로 예측한 뒤 시그모이드 변환으로 0~1 사이 확률을 만든다. 예측확률이 0.5를 넘으면 합격 쪽으로 분류하는 것이 일반적이지만, 임계값은 비용 구조에 따라 조정할 수 있다.",
+  "tol": 0.005,
+  "hints": [
+   "새 케이스 행을 만들어라.",
+   "const 열에 1을 넣어라.",
+   "predict 결과가 확률이다."
+  ],
+  "expected": 0.876382908448541
+ },
+ {
+  "id": "t3-120",
+  "type": 3,
+  "points": 15,
+  "difficulty": "상",
+  "title": "오즈비 95% 신뢰구간의 상한",
+  "desc": "logit.csv(x, z, y: 0/1)에 로지스틱 회귀(y ~ x + z)를 적합하시오. x의 오즈비에 대한 95% 신뢰구간 상한, 즉 exp(x 계수 + 1.96 × x 계수의 표준오차)를 구해 answer에 저장하시오.",
+  "files": {
+   "logit.csv": "x,z,y\n0.24,-0.097,1\n0.17,1.854,1\n1.274,-0.151,1\n-0.717,-0.787,0\n0.155,-1.425,1\n-0.59,1.903,0\n-0.193,1.342,1\n-0.256,-2.605,0\n1.385,0.322,1\n0.594,1.118,1\n-0.793,0.266,0\n0.49,0.715,0\n-2.689,1.528,0\n0.458,-0.915,0\n0.627,1.573,1\n-0.629,-0.964,0\n-0.351,0.872,1\n0.627,1.111,1\n1.75,-0.177,0\n1.383,-0.942,0\n0.409,0.823,0\n-0.352,-0.055,0\n-0.443,0.648,0\n-0.044,0.404,1\n0.64,0.107,1\n1.529,-1.11,1\n0.03,0.622,1\n0.186,0.064,1\n-0.452,1.233,1\n0.331,-0.173,0\n1.392,-0.005,1\n-0.828,2.064,1\n-0.809,-1.229,0\n-0.256,-0.653,1\n1.687,0.181,1\n1.338,1.743,1\n-0.069,-1.102,0\n-0.39,0.292,1\n-2.335,1.892,0\n0.288,-0.67,0\n0.61,0.012,0\n-0.988,-1.633,0\n0.19,1.633,1\n-0.127,-0.21,0\n-1.886,-0.658,0\n-2.169,0.092,0\n0.035,0.701,0\n0.849,2.183,1\n-0.435,-0.685,0\n0.486,2.058,1\n-0.214,-1.006,0\n0.837,0.071,1\n0.908,0.875,1\n0.262,0.116,1\n-0.456,-1.12,0\n-0.489,-0.4,1\n-0.145,-1.095,1\n-0.076,2.083,0\n0.064,0.947,1\n-0.311,-2.492,0\n"
+  },
+  "starter": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('logit.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\nimport numpy as np\nimport statsmodels.api as sm\ndf = pd.read_csv('logit.csv')\nX = sm.add_constant(df[['x', 'z']])\nres = sm.Logit(df['y'], X).fit(disp=0)\nanswer = float(np.exp(res.params['x'] + 1.96 * res.bse['x']))\nprint(res.summary())\nprint(answer)",
+  "explain": "신뢰구간은 로그 오즈 척도에서 계수 ± 1.96×표준오차로 만든 뒤 양끝에 exp를 취해 오즈비 구간으로 바꾼다. 구간이 1을 포함하면 유의수준 0.05에서 오즈비가 1과 다르다고 단정할 수 없다.",
+  "tol": 0.01,
+  "hints": [
+   "계수와 표준오차(bse)를 꺼내라.",
+   "계수+1.96×표준오차를 구하라.",
+   "exp를 취한 값이 상한이다."
+  ],
+  "expected": 7.4404938871352755
+ },
+ {
+  "id": "t3-121",
+  "type": 3,
+  "points": 15,
+  "difficulty": "상",
+  "title": "제3변수를 통제한 부분상관계수",
+  "desc": "partial.csv(x, y, z)에서 z의 영향을 제거한 x와 y의 부분상관계수를 구해 answer에 저장하시오. x를 z로 회귀한 잔차와 y를 z로 회귀한 잔차 사이의 피어슨 상관계수로 계산하시오.",
+  "files": {
+   "partial.csv": "x,y,z\n1.586,1.554,2.017\n0.873,0.732,0.952\n0.278,0.325,0.578\n1.24,0.786,1.492\n0.176,-0.026,0.088\n-0.634,1.378,0.445\n-0.079,-0.897,-1.258\n-2.645,-0.841,-1.378\n-0.129,0.926,0.491\n0.711,0.511,-0.081\n-0.317,1.217,-0.218\n-1.779,-1.282,-1.146\n-1.023,-0.833,-0.252\n2.048,0.776,2.008\n1.17,0.663,1.648\n-0.156,-0.402,-0.206\n0.584,1.448,1.082\n0.768,1.753,1.208\n0.246,1.269,0.216\n-0.705,-0.484,-0.377\n-0.667,0.047,-1.123\n-0.042,-0.16,-0.561\n-0.246,-0.271,-0.452\n-0.794,-1.374,-1.308\n0.477,0.431,-0.042\n0.724,-0.59,0.636\n-0.454,0.823,-0.692\n-1.023,-0.786,-0.811\n-0.894,-0.761,0.659\n0.212,-0.97,-0.12\n0.221,0.586,0.623\n0.433,0.211,0.04\n1.148,0.996,0.56\n-0.293,-1.488,-0.286\n-0.305,-0.053,-1.248\n-0.229,-0.289,0.473\n-0.009,-0.882,-0.094\n-1.017,-1.193,0.093\n-0.593,0.473,0.78\n0.162,-0.453,-0.16\n0.473,0.101,0.077\n0.422,1.053,0.192\n-1.311,-0.97,-0.716\n0.358,-0.074,-0.427\n-1.198,-1.353,-1.097\n0.584,0.279,0.41\n0.802,0.686,-0.111\n-2.135,-1.596,-1.459\n"
+  },
+  "starter": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('partial.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\nimport statsmodels.api as sm\nfrom scipy import stats\ndf = pd.read_csv('partial.csv')\nZ = sm.add_constant(df[['z']])\nresid_x = sm.OLS(df['x'], Z).fit().resid\nresid_y = sm.OLS(df['y'], Z).fit().resid\nanswer = float(stats.pearsonr(resid_x, resid_y)[0])\nprint(answer)",
+  "explain": "부분상관계수는 공통 원인 z가 만들어 낸 겉보기 상관을 제거한 뒤 남는 x와 y의 관계다. 단순 상관계수보다 작아지면 관계의 일부가 z로 설명된다는 뜻이며, 인과를 단정하는 근거는 아니다.",
+  "tol": 0.005,
+  "hints": [
+   "x와 y를 각각 z로 회귀하라.",
+   "두 잔차를 구하라.",
+   "잔차끼리 피어슨 상관을 구하라."
+  ],
+  "expected": 0.3138194690629805
+ },
+ {
+  "id": "t3-122",
+  "type": 3,
+  "points": 15,
+  "difficulty": "상",
+  "title": "회귀 계수 95% 신뢰구간의 하한",
+  "desc": "reg.csv(x1, x2, y)에 다중선형회귀(y ~ x1 + x2)를 적합하고, x1 계수의 95% 신뢰구간 하한을 구해 answer에 저장하시오. 구간이 0을 포함하는지로 유의성을 해석하시오.",
+  "files": {
+   "reg.csv": "x1,x2,y\n-0.38,1.258,2.618\n1.396,0.006,9.394\n-1.528,1.06,1.9\n-0.379,0.253,1.747\n-0.257,0.176,1.064\n0.742,1.623,1.093\n-0.019,-0.054,2.418\n-0.02,-1.142,3.529\n-1.37,0.837,4.045\n0.114,-0.097,4.637\n-0.421,0.984,6.6\n0.312,0.454,6.252\n-0.187,0.766,5.877\n-0.721,0.316,1.645\n1.832,-0.557,7.541\n-0.214,1.233,-0.794\n0.758,-0.49,7.249\n-1.117,-0.801,-0.678\n-2.015,0.153,1.168\n-0.132,-1.961,4.989\n-0.322,-1.135,5.213\n1.45,0.677,5.236\n0.081,-0.434,3.923\n-0.043,1.017,8.439\n-1.258,1.975,3.915\n1.037,1.117,9.224\n-0.35,-0.284,3.441\n0.63,-1.416,10.37\n-2.217,-0.796,0.781\n-0.889,1.316,3.354\n1.572,-0.663,5.652\n0.11,-1.76,2.679\n0.359,1.442,5.331\n1.416,0.275,7.29\n-0.534,-0.171,-0.072\n0.091,-0.751,9.993\n0.949,-0.008,3.866\n1.199,-1.199,6.747\n0.168,-0.694,3.085\n0.824,-0.087,2.062\n-0.516,0.632,3.052\n0.648,-0.373,4.272\n-0.025,-0.742,5.11\n1.835,1.077,9.197\n0.07,-1.605,5.24\n-0.233,0.089,4.158\n0.159,1.158,9.649\n0.914,0.811,7.604\n-0.211,0.959,4.404\n0.326,0.54,5.33\n1.738,0.696,5.752\n1.316,-0.596,8.177\n"
+  },
+  "starter": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('reg.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('reg.csv')\nX = sm.add_constant(df[['x1', 'x2']])\nres = sm.OLS(df['y'], X).fit()\nci = res.conf_int(alpha=0.05)\nanswer = float(ci.loc['x1', 0])\nprint(res.summary())\nprint(answer)",
+  "explain": "계수의 95% 신뢰구간이 0을 포함하지 않으면 유의수준 0.05에서 유의하다고 판단한다. 구간 너비는 추정의 불확실성을 보여 주므로, 점추정만 보고하는 것보다 구간을 함께 제시하는 편이 정직한 해석이다.",
+  "tol": 0.01,
+  "hints": [
+   "conf_int(alpha=0.05)를 써라.",
+   "x1 행의 첫 열이 하한이다.",
+   "0 포함 여부로 유의성을 읽어라."
+  ],
+  "expected": 1.1023109163657636
+ },
+ {
+  "id": "t3-123",
+  "type": 3,
+  "points": 15,
+  "difficulty": "상",
+  "title": "윌콕슨 부호순위 통계량",
+  "desc": "paired.csv(before: 처치 전, after: 처치 후)에서 대응표본에 대한 윌콕슨 부호순위 검정 통계량을 구해 answer에 저장하시오. 차이(after − before)를 기준으로 계산하시오.",
+  "files": {
+   "paired.csv": "before,after\n107.7,96.3\n134.0,132.6\n129.2,128.4\n125.5,124.2\n101.2,81.4\n126.0,111.0\n142.7,129.4\n141.4,132.6\n134.6,122.9\n97.3,93.5\n129.4,125.3\n116.2,118.1\n117.4,112.4\n127.0,114.7\n118.3,107.6\n119.4,113.3\n119.3,124.5\n110.7,98.6\n131.1,122.2\n142.4,148.4\n123.4,121.3\n128.5,110.5\n125.7,128.5\n97.7,89.8\n"
+  },
+  "starter": "import pandas as pd\nfrom scipy import stats\ndf = pd.read_csv('paired.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\nfrom scipy import stats\ndf = pd.read_csv('paired.csv')\nres = stats.wilcoxon(df['after'] - df['before'])\nanswer = float(res.statistic)\nprint(answer)",
+  "explain": "윌콕슨 부호순위 검정은 대응표본 차이의 부호와 크기의 순위를 함께 이용해 중앙값 차이를 검정하는 비모수 방법이다. 차이 분포의 정규성을 가정하기 어려울 때 대응 t검정 대신 쓴다.",
+  "tol": 0.01,
+  "hints": [
+   "after에서 before를 뺀 차이를 구하라.",
+   "wilcoxon에 차이를 넣어라.",
+   "statistic이 검정 통계량이다."
+  ],
+  "expected": 31.0
+ },
+ {
+  "id": "t3-124",
+  "type": 3,
+  "points": 15,
+  "difficulty": "상",
+  "title": "로지스틱 회귀의 맥패든 의사 결정계수",
+  "desc": "logit.csv(x1, x2, y: 0/1)에 로지스틱 회귀(y ~ x1 + x2)를 적합하고, 맥패든 의사 결정계수(1 − 모형 로그우도 ÷ 절편만 있는 모형 로그우도)를 구해 answer에 저장하시오.",
+  "files": {
+   "logit.csv": "x1,x2,y\n0.935,-1.27,1\n0.457,-2.048,1\n-0.129,0.371,0\n0.448,-0.392,1\n1.163,-2.062,1\n-1.369,-1.35,0\n-1.633,-0.472,1\n1.661,0.133,1\n0.189,0.743,0\n2.358,0.57,1\n-0.835,-1.0,1\n0.741,-1.075,1\n-1.082,-0.204,0\n-0.269,1.826,0\n-0.282,0.036,1\n-0.99,-0.189,0\n1.14,-0.476,1\n-0.279,-2.566,1\n0.018,-1.24,1\n2.492,-0.981,1\n0.527,1.028,0\n-0.749,-0.75,0\n-2.265,-1.996,1\n1.465,0.509,1\n1.094,-1.079,1\n-1.382,1.397,0\n-0.136,-0.099,1\n-1.198,-0.006,0\n-0.231,0.283,0\n-1.093,0.35,0\n-1.689,0.937,0\n-0.271,-1.187,1\n0.273,0.096,1\n-1.327,-0.278,0\n1.72,0.955,1\n0.922,-0.497,0\n-0.899,0.587,0\n-1.572,0.358,0\n0.34,-1.255,1\n-0.383,-0.743,0\n0.557,-0.212,1\n-1.887,-1.066,0\n0.594,0.13,1\n1.059,-0.869,1\n0.693,0.49,0\n-1.674,0.22,0\n-1.066,0.263,1\n0.093,0.433,0\n0.924,0.046,0\n0.679,0.419,0\n-0.038,-1.184,1\n-2.322,-1.283,0\n1.022,0.81,0\n-1.623,-1.592,0\n0.975,0.082,1\n1.06,0.246,1\n1.961,-0.452,1\n0.293,-0.77,1\n-1.011,-0.381,0\n-1.715,0.094,0\n"
+  },
+  "starter": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('logit.csv')\nprint(df.head())\nanswer = None\nprint(answer)",
+  "solution": "import pandas as pd\nimport statsmodels.api as sm\ndf = pd.read_csv('logit.csv')\nX = sm.add_constant(df[['x1', 'x2']])\nres = sm.Logit(df['y'], X).fit(disp=0)\nanswer = float(res.prsquared)\nprint(res.summary())\nprint(answer)",
+  "explain": "맥패든 의사 결정계수는 선형회귀의 R²와 달리 로그우도 개선 비율로, 0.2~0.4면 상당히 좋은 적합으로 흔히 해석한다. R²처럼 '설명된 분산 비율'로 읽으면 안 된다는 점이 중요하다.",
+  "tol": 0.005,
+  "hints": [
+   "Logit 결과의 prsquared 속성을 써라.",
+   "로그우도 기반 지표다.",
+   "R²와 같은 해석은 피하라."
+  ],
+  "expected": 0.4235553714517154
+ },
+ {
+  "id": "t2-101",
+  "type": 2,
+  "points": 40,
+  "difficulty": "하",
+  "title": "공부시간과 수면으로 시험점수 예측 (RMSE)",
+  "desc": "train.csv(study: 공부시간, sleep: 수면시간, y: 시험점수)로 모델을 학습하고 test.csv에 대한 예측값을 result.csv의 pred 열로 제출하시오. 행 순서는 test.csv와 같아야 하며 채점은 RMSE로 한다.",
+  "files": {
+   "train.csv": "study,sleep,y\n4.12,4.98,65.6\n4.99,5.28,68.22\n8.34,6.83,86.9\n7.19,8.19,74.63\n3.7,4.87,69.39\n4.96,6.44,71.03\n6.07,5.1,70.03\n8.53,7.9,94.76\n2.91,5.98,55.62\n9.23,4.77,87.51\n3.84,7.36,71.04\n8.0,6.7,87.56\n5.72,7.32,76.43\n4.14,5.09,63.52\n6.02,5.32,68.75\n5.37,5.61,71.8\n2.37,8.22,57.05\n5.03,5.45,72.84\n9.35,7.44,95.49\n6.92,7.14,80.59\n2.08,7.35,51.49\n7.31,6.21,83.02\n7.29,7.78,86.04\n5.45,6.41,68.14\n1.26,5.3,49.74\n5.99,6.5,75.65\n3.54,7.43,68.73\n5.88,4.6,69.31\n4.42,7.65,67.01\n4.62,6.55,66.95\n9.44,8.52,90.72\n9.5,6.62,98.14\n2.55,8.41,70.72\n3.22,4.89,51.2\n9.86,4.67,87.22\n6.0,6.47,81.26\n7.19,4.02,81.06\n6.29,6.48,84.19\n2.1,4.53,58.59\n5.97,8.16,80.13\n1.39,7.81,58.15\n1.01,6.26,57.7\n1.18,4.64,51.44\n5.53,8.06,69.51\n1.8,8.99,61.75\n1.32,6.57,47.02\n1.87,5.68,58.13\n5.72,6.05,74.24\n6.69,7.96,80.54\n2.94,5.0,59.38\n9.24,4.85,79.44\n2.64,5.04,54.95\n4.9,8.26,71.24\n6.76,7.68,81.2\n6.62,8.75,81.48\n2.85,8.63,65.81\n",
+   "test.csv": "study,sleep\n2.43,6.39\n1.94,5.67\n3.06,7.8\n5.07,6.44\n4.63,5.45\n2.29,8.59\n6.09,8.62\n6.06,6.53\n2.05,6.09\n2.73,5.0\n8.28,7.21\n2.9,6.77\n6.98,4.17\n8.12,8.78\n2.89,4.45\n1.57,5.46\n8.81,6.61\n8.56,4.34\n2.42,8.68\n9.77,7.64\n8.37,7.29\n7.59,7.41\n3.75,8.66\n4.01,8.5\n3.9,4.39\n3.05,4.95\n6.08,4.65\n8.22,5.45\n"
+  },
+  "starter": "import pandas as pd\ntrain = pd.read_csv('train.csv')\ntest = pd.read_csv('test.csv')\nprint(train.head())\n# 모델을 학습해 예측값을 result.csv의 pred 열로 저장하시오",
+  "solution": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\ntrain = pd.read_csv('train.csv')\ntest = pd.read_csv('test.csv')\nmodel = LinearRegression().fit(train[['study', 'sleep']], train['y'])\npred = model.predict(test[['study', 'sleep']])\npd.DataFrame({'pred': pred}).to_csv('result.csv', index=False)\nprint(pred[:5])",
+  "explain": "두 설명변수와 점수가 대략 선형 관계이므로 선형회귀가 기준 모형으로 적합하다. RMSE는 예측 오차의 전형적인 크기를 점수 단위로 보여 주므로, 값이 작을수록 예측이 정확하다.",
+  "metric": "rmse",
+  "y_test": [
+   61.08,
+   50.53,
+   67.08,
+   63.16,
+   64.25,
+   66.21,
+   78.53,
+   77.07,
+   66.44,
+   56.48,
+   85.99,
+   53.28,
+   76.14,
+   94.85,
+   57.75,
+   53.39,
+   99.76,
+   82.91,
+   63.97,
+   94.75,
+   83.23,
+   87.07,
+   74.44,
+   74.49,
+   64.77,
+   55.72,
+   69.83,
+   94.26
+  ],
+  "hints": [
+   "두 변수 모두 수치형이다.",
+   "LinearRegression으로 학습하라.",
+   "pred 열, index=False로 저장하라."
+  ],
+  "solutionMetric": 4.9187,
+  "threshold": 6.6403,
+  "partialThreshold": 10.8212
+ },
+ {
+  "id": "t2-102",
+  "type": 2,
+  "points": 40,
+  "difficulty": "하",
+  "title": "링크 수와 단어 수로 스팸 메일 분류 (F1)",
+  "desc": "train.csv(links: 링크 수, words: 단어 수, exclam: 느낌표 수, y: 스팸 여부 0/1)로 분류 모델을 학습하고 test.csv에 대한 예측 라벨(0 또는 1)을 result.csv의 pred 열로 제출하시오. 채점은 F1 점수로 한다.",
+  "files": {
+   "train.csv": "links,words,exclam,y\n1,79,3,1\n7,89,5,1\n2,49,3,1\n0,150,2,0\n1,83,1,0\n2,134,2,0\n1,115,1,0\n4,18,2,1\n0,118,1,0\n1,147,1,0\n4,49,1,1\n3,55,3,1\n0,49,0,0\n7,78,3,1\n1,66,1,1\n0,93,0,0\n1,92,1,1\n0,84,0,0\n0,127,1,0\n4,117,2,1\n5,100,5,1\n0,87,1,0\n0,90,0,0\n0,221,0,0\n1,154,1,0\n5,39,4,1\n1,132,0,0\n2,67,5,1\n1,40,0,0\n2,201,1,0\n0,83,1,0\n0,141,0,0\n0,85,3,0\n0,115,0,0\n2,102,2,1\n2,43,0,0\n2,110,1,0\n0,153,0,0\n3,94,2,1\n1,210,1,0\n0,141,0,0\n7,86,2,1\n6,68,2,1\n0,166,0,0\n1,101,1,0\n1,130,3,0\n2,59,0,1\n1,153,0,0\n0,104,0,0\n6,49,4,1\n2,60,4,1\n3,63,3,1\n3,94,6,1\n1,110,1,0\n8,62,2,1\n0,135,1,0\n0,60,1,0\n1,84,1,0\n0,150,0,0\n1,122,0,0\n",
+   "test.csv": "links,words,exclam\n0,129,0\n3,96,4\n1,113,2\n1,104,0\n0,84,2\n0,187,0\n1,149,0\n3,96,0\n1,116,0\n3,39,3\n4,45,2\n4,33,3\n5,31,4\n0,157,2\n0,130,0\n0,143,1\n1,199,2\n0,138,0\n0,89,0\n2,53,1\n1,91,2\n5,60,4\n1,190,1\n1,151,0\n0,64,1\n0,104,0\n4,52,1\n6,16,1\n2,83,3\n1,122,0\n"
+  },
+  "starter": "import pandas as pd\ntrain = pd.read_csv('train.csv')\ntest = pd.read_csv('test.csv')\nprint(train.head())\n# 모델을 학습해 예측값을 result.csv의 pred 열로 저장하시오",
+  "solution": "import pandas as pd\nfrom sklearn.linear_model import LogisticRegression\ntrain = pd.read_csv('train.csv')\ntest = pd.read_csv('test.csv')\ncols = ['links', 'words', 'exclam']\nmodel = LogisticRegression(max_iter=1000).fit(train[cols], train['y'])\npred = model.predict(test[cols])\npd.DataFrame({'pred': pred}).to_csv('result.csv', index=False)\nprint(pred[:10])",
+  "explain": "스팸은 링크와 느낌표가 많고 본문이 짧은 경향이 있어 로지스틱 회귀로도 잘 갈린다. F1은 정밀도와 재현율의 조화평균이라, 스팸을 놓치는 오류와 정상 메일을 버리는 오류를 함께 반영한다.",
+  "metric": "f1",
+  "y_test": [
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0
+  ],
+  "hints": [
+   "라벨 0/1을 예측하라.",
+   "LogisticRegression을 써라.",
+   "확률이 아닌 라벨을 저장하라."
+  ],
+  "solutionMetric": 0.9524,
+  "threshold": 0.8024,
+  "partialThreshold": 0.6024
+ },
+ {
+  "id": "t2-103",
+  "type": 2,
+  "points": 40,
+  "difficulty": "하",
+  "title": "기온으로 아이스크림 판매량 예측 (MAE)",
+  "desc": "train.csv(temp: 기온, y: 판매량)로 모델을 학습하고 test.csv에 대한 예측값을 result.csv의 pred 열로 제출하시오. 채점은 MAE(평균절대오차)로 한다.",
+  "files": {
+   "train.csv": "temp,y\n31.9,219.6\n21.5,127.6\n21.8,145.1\n27.7,181.6\n23.5,169.5\n24.9,157.8\n27.3,179.4\n27.5,193.0\n16.3,127.1\n25.0,136.9\n21.8,158.1\n18.7,124.1\n22.9,150.4\n32.7,208.9\n22.6,131.3\n16.1,116.6\n15.8,130.6\n28.4,179.1\n34.4,200.0\n28.0,209.8\n30.4,200.7\n20.0,138.7\n33.8,215.5\n29.1,204.2\n31.7,204.6\n22.5,151.9\n21.5,151.9\n21.7,214.6\n22.8,143.3\n18.9,113.7\n24.5,175.4\n26.0,171.9\n28.3,188.7\n15.1,113.3\n31.3,205.1\n23.9,188.9\n33.8,192.8\n16.4,111.0\n26.3,155.1\n24.9,168.4\n19.4,137.5\n22.9,152.1\n20.5,142.6\n32.0,182.4\n28.8,189.4\n30.3,204.8\n28.0,190.4\n18.3,155.9\n22.0,190.1\n17.1,133.6\n30.1,194.2\n15.3,112.7\n",
+   "test.csv": "temp\n25.0\n31.6\n18.6\n34.4\n16.9\n21.0\n33.4\n19.1\n21.3\n31.4\n16.0\n20.5\n29.3\n19.2\n32.3\n31.5\n32.1\n19.9\n26.3\n17.2\n24.1\n33.3\n16.5\n24.6\n24.6\n24.2\n"
+  },
+  "starter": "import pandas as pd\ntrain = pd.read_csv('train.csv')\ntest = pd.read_csv('test.csv')\nprint(train.head())\n# 모델을 학습해 예측값을 result.csv의 pred 열로 저장하시오",
+  "solution": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\ntrain = pd.read_csv('train.csv')\ntest = pd.read_csv('test.csv')\nmodel = LinearRegression().fit(train[['temp']], train['y'])\npred = model.predict(test[['temp']])\npd.DataFrame({'pred': pred}).to_csv('result.csv', index=False)\nprint(pred[:5])",
+  "explain": "MAE는 오차 절댓값의 평균이라 큰 오차 하나에 RMSE만큼 휘둘리지 않는다. 판매량 단위 그대로 해석할 수 있어 '평균 몇 개 틀리는가'로 읽힌다.",
+  "metric": "mae",
+  "y_test": [
+   174.2,
+   205.7,
+   114.5,
+   246.7,
+   131.8,
+   149.8,
+   216.6,
+   134.7,
+   121.3,
+   181.8,
+   116.9,
+   143.6,
+   218.7,
+   146.4,
+   214.1,
+   228.3,
+   234.3,
+   148.9,
+   159.4,
+   135.2,
+   166.6,
+   221.6,
+   95.4,
+   163.1,
+   191.7,
+   165.1
+  ],
+  "hints": [
+   "기온과 판매량의 직선 관계를 보라.",
+   "LinearRegression으로 학습하라.",
+   "pred 열로 저장하라."
+  ],
+  "solutionMetric": 12.7811,
+  "threshold": 17.2544,
+  "partialThreshold": 28.1183
+ },
+ {
+  "id": "t2-104",
+  "type": 2,
+  "points": 40,
+  "difficulty": "하",
+  "title": "재구매 확률 예측 (ROC-AUC)",
+  "desc": "train.csv(visits: 방문 횟수, spend: 지출액, y: 재구매 여부 0/1)로 모델을 학습하고 test.csv에 대해 재구매 확률(0~1)을 result.csv의 pred 열로 제출하시오. 라벨이 아니라 확률을 제출해야 하며 채점은 ROC-AUC로 한다.",
+  "files": {
+   "train.csv": "visits,spend,y\n4,66.4,1\n8,84.0,1\n6,71.7,0\n5,45.3,0\n4,92.5,0\n8,68.3,1\n7,116.6,1\n4,32.5,0\n7,102.3,1\n7,109.4,1\n5,55.8,1\n1,88.6,0\n5,49.4,0\n6,42.4,1\n8,93.2,1\n10,131.8,1\n12,104.3,1\n4,69.3,0\n5,81.2,0\n5,91.8,1\n7,93.4,1\n8,94.8,1\n7,113.5,1\n7,85.0,1\n8,65.7,1\n3,108.1,0\n2,94.6,0\n3,42.4,0\n4,121.7,1\n8,96.7,1\n4,86.9,1\n6,67.2,1\n8,60.2,1\n3,94.9,0\n4,69.0,1\n5,49.5,0\n6,133.7,1\n4,91.1,0\n3,36.0,0\n5,103.1,1\n9,66.3,1\n6,97.4,1\n3,63.6,1\n2,89.3,1\n6,101.2,1\n4,125.1,1\n5,85.6,1\n3,53.3,0\n6,94.6,1\n4,95.3,0\n6,78.1,1\n5,66.8,0\n5,55.6,1\n5,43.3,1\n5,44.5,1\n4,136.5,0\n6,89.3,1\n8,96.4,1\n4,24.3,1\n5,84.7,1\n",
+   "test.csv": "visits,spend\n7,46.4\n4,88.3\n4,112.5\n2,59.0\n5,87.0\n7,116.7\n4,145.8\n7,74.3\n5,73.8\n2,75.6\n7,112.0\n7,79.8\n0,97.6\n2,72.4\n6,100.7\n6,120.3\n8,37.5\n6,44.0\n9,75.6\n8,66.6\n4,54.9\n7,61.7\n8,77.2\n4,57.2\n4,106.2\n2,118.4\n9,75.9\n2,40.5\n8,112.4\n2,97.3\n4,50.6\n3,49.8\n9,63.9\n3,96.9\n6,24.7\n8,61.5\n"
+  },
+  "starter": "import pandas as pd\ntrain = pd.read_csv('train.csv')\ntest = pd.read_csv('test.csv')\nprint(train.head())\n# 모델을 학습해 예측값을 result.csv의 pred 열로 저장하시오",
+  "solution": "import pandas as pd\nfrom sklearn.linear_model import LogisticRegression\ntrain = pd.read_csv('train.csv')\ntest = pd.read_csv('test.csv')\ncols = ['visits', 'spend']\nmodel = LogisticRegression(max_iter=1000).fit(train[cols], train['y'])\npred = model.predict_proba(test[cols])[:, 1]\npd.DataFrame({'pred': pred}).to_csv('result.csv', index=False)\nprint(pred[:5])",
+  "explain": "ROC-AUC는 확률의 순위 매김 능력을 재므로 predict가 아닌 predict_proba의 양성 확률을 제출해야 한다. AUC 0.5는 무작위 수준, 1에 가까울수록 재구매 고객을 위쪽에 잘 정렬한다는 뜻이다.",
+  "metric": "auc",
+  "y_test": [
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1
+  ],
+  "hints": [
+   "확률을 제출하는 문제다.",
+   "predict_proba의 두 번째 열을 써라.",
+   "라벨을 넣으면 점수가 무너진다."
+  ],
+  "solutionMetric": 0.8038,
+  "threshold": 0.6538,
+  "partialThreshold": 0.4538
+ },
+ {
+  "id": "t2-105",
+  "type": 2,
+  "points": 40,
+  "difficulty": "중",
+  "title": "계절 범주를 포함한 전기사용량 예측 (RMSE)",
+  "desc": "train.csv(season: 계절, temp: 기온, y: 전기사용량)로 모델을 학습하고 test.csv에 대한 예측값을 result.csv의 pred 열로 제출하시오. season은 범주형 변수이며 채점은 RMSE로 한다.",
+  "files": {
+   "train.csv": "season,temp,y\n겨울,19.2,226.3\n여름,16.9,232.0\n여름,-2.1,255.6\n가을,24.2,177.5\n겨울,14.8,223.0\n봄,23.0,185.6\n겨울,0.7,266.3\n봄,28.8,197.6\n겨울,23.3,230.8\n겨울,1.3,244.9\n가을,31.9,194.3\n겨울,18.7,220.0\n봄,10.0,203.6\n봄,30.9,200.8\n여름,22.8,220.9\n가을,14.0,184.6\n여름,31.1,239.8\n여름,18.8,224.8\n겨울,6.7,244.1\n가을,10.9,204.8\n여름,1.8,260.1\n겨울,11.8,230.8\n가을,22.6,213.3\n봄,12.0,203.0\n가을,26.6,203.9\n봄,27.9,198.5\n가을,-3.1,233.2\n가을,6.5,236.0\n가을,18.4,174.2\n여름,8.0,260.1\n가을,15.6,186.9\n여름,17.3,250.2\n여름,0.8,268.7\n여름,32.8,248.5\n겨울,4.2,233.1\n여름,20.0,237.9\n가을,11.4,203.1\n가을,4.4,215.2\n가을,15.7,189.1\n봄,14.8,198.7\n가을,4.6,219.0\n여름,13.5,253.0\n봄,20.1,189.8\n가을,6.2,202.3\n봄,10.6,186.6\n가을,23.8,213.4\n가을,24.7,206.4\n여름,-4.7,277.0\n여름,18.8,216.9\n겨울,22.6,209.8\n봄,10.6,194.8\n겨울,24.3,228.1\n겨울,-1.0,252.5\n가을,3.8,223.6\n겨울,14.3,209.3\n봄,5.1,203.0\n겨울,2.4,258.0\n봄,29.3,208.3\n가을,22.8,206.9\n여름,5.1,261.9\n",
+   "test.csv": "season,temp\n봄,8.6\n여름,3.8\n여름,27.9\n봄,18.4\n여름,1.5\n겨울,-2.1\n가을,25.4\n겨울,24.3\n봄,25.7\n가을,11.4\n가을,1.2\n여름,9.4\n여름,-2.8\n여름,0.7\n가을,11.6\n가을,-0.9\n여름,23.7\n봄,1.7\n봄,-1.4\n가을,16.9\n가을,2.1\n가을,12.5\n가을,32.2\n겨울,14.9\n가을,23.1\n겨울,-4.8\n겨울,12.9\n여름,3.4\n여름,6.8\n봄,30.3\n봄,19.9\n봄,6.9\n"
+  },
+  "starter": "import pandas as pd\ntrain = pd.read_csv('train.csv')\ntest = pd.read_csv('test.csv')\nprint(train.head())\n# 모델을 학습해 예측값을 result.csv의 pred 열로 저장하시오",
+  "solution": "import pandas as pd\nfrom sklearn.ensemble import RandomForestRegressor\ntrain = pd.read_csv('train.csv')\ntest = pd.read_csv('test.csv')\nX_train = pd.get_dummies(train[['season', 'temp']], columns=['season'])\nX_test = pd.get_dummies(test[['season', 'temp']], columns=['season'])\nX_test = X_test.reindex(columns=X_train.columns, fill_value=0)\nmodel = RandomForestRegressor(n_estimators=300, random_state=42)\nmodel.fit(X_train, train['y'])\npred = model.predict(X_test)\npd.DataFrame({'pred': pred}).to_csv('result.csv', index=False)\nprint(pred[:5])",
+  "explain": "계절은 원-핫 인코딩으로 바꿔야 모델이 쓸 수 있고, train과 test의 더미 열을 reindex로 맞추는 것이 핵심이다. 기온 효과가 V자 모양이라 비선형 모형이 유리하다.",
+  "metric": "rmse",
+  "y_test": [
+   195.4,
+   247.8,
+   250.7,
+   182.6,
+   273.1,
+   254.2,
+   217.5,
+   234.8,
+   194.4,
+   217.8,
+   232.6,
+   243.8,
+   245.4,
+   258.7,
+   195.5,
+   206.3,
+   219.4,
+   230.3,
+   219.4,
+   178.6,
+   246.4,
+   196.3,
+   220.5,
+   243.0,
+   202.7,
+   282.1,
+   213.8,
+   265.6,
+   245.9,
+   196.5,
+   180.1,
+   207.5
+  ],
+  "hints": [
+   "범주형은 get_dummies로 바꿔라.",
+   "test 열을 train 열에 맞춰라.",
+   "비선형 관계를 잡는 모형을 써라."
+  ],
+  "solutionMetric": 13.045,
+  "threshold": 17.6107,
+  "partialThreshold": 28.6989
+ },
+ {
+  "id": "t2-106",
+  "type": 2,
+  "points": 40,
+  "difficulty": "중",
+  "title": "결측과 범주가 섞인 질병 분류 (F1)",
+  "desc": "train.csv(age: 나이, bmi: 체질량지수(결측 포함), smoke: 흡연 여부, y: 질병 여부 0/1)로 분류 모델을 학습하고 test.csv에 대한 예측 라벨(0 또는 1)을 result.csv의 pred 열로 제출하시오. 채점은 F1 점수로 한다.",
+  "files": {
+   "train.csv": "age,bmi,smoke,y\n48,25.6,비흡연,0\n41,34.1,비흡연,1\n55,26.1,비흡연,0\n55,34.8,비흡연,1\n59,30.1,흡연,1\n50,25.8,흡연,0\n55,25.7,비흡연,1\n61,26.6,흡연,0\n36,29.5,비흡연,0\n60,22.1,비흡연,0\n52,30.4,비흡연,1\n71,,흡연,1\n36,25.0,비흡연,0\n39,23.7,비흡연,0\n52,23.3,비흡연,0\n34,31.1,비흡연,0\n47,20.6,비흡연,1\n35,29.6,비흡연,0\n68,24.9,비흡연,0\n66,30.0,흡연,1\n59,,비흡연,0\n54,29.5,흡연,1\n46,24.7,흡연,0\n52,27.5,비흡연,0\n70,21.4,비흡연,0\n20,23.2,비흡연,0\n58,27.5,비흡연,1\n51,22.2,흡연,0\n78,24.7,흡연,1\n44,28.9,비흡연,0\n34,22.0,비흡연,0\n53,22.1,흡연,0\n43,30.0,흡연,1\n65,25.5,흡연,1\n62,23.9,비흡연,1\n59,20.1,비흡연,0\n85,30.5,비흡연,1\n49,23.1,비흡연,0\n54,,비흡연,1\n53,21.8,비흡연,0\n42,18.9,흡연,0\n61,27.0,비흡연,1\n81,28.8,비흡연,0\n34,,흡연,0\n48,22.5,비흡연,0\n77,19.5,비흡연,1\n48,21.1,비흡연,0\n47,,비흡연,0\n85,26.1,비흡연,1\n30,,비흡연,0\n59,26.3,흡연,1\n75,25.5,비흡연,1\n30,24.6,흡연,0\n52,18.1,비흡연,0\n83,24.7,비흡연,1\n69,,비흡연,0\n39,30.0,흡연,1\n56,,흡연,1\n62,29.6,흡연,1\n51,26.5,흡연,1\n",
+   "test.csv": "age,bmi,smoke\n63,28.1,흡연\n65,29.7,비흡연\n58,21.9,비흡연\n53,21.8,비흡연\n49,22.6,비흡연\n49,23.5,흡연\n53,22.6,흡연\n62,42.1,비흡연\n55,35.0,비흡연\n46,27.8,흡연\n52,,흡연\n56,25.4,비흡연\n45,25.7,비흡연\n44,18.1,비흡연\n85,,비흡연\n23,31.0,비흡연\n52,27.5,흡연\n64,26.4,비흡연\n60,,비흡연\n48,23.4,비흡연\n69,20.5,비흡연\n64,28.7,비흡연\n63,23.6,흡연\n45,27.5,비흡연\n50,17.6,비흡연\n72,24.6,비흡연\n67,19.9,비흡연\n35,31.6,비흡연\n57,28.1,흡연\n30,21.6,흡연\n66,26.4,흡연\n20,23.2,비흡연\n20,30.0,비흡연\n47,25.7,흡연\n42,21.9,비흡연\n48,25.1,흡연\n"
+  },
+  "starter": "import pandas as pd\ntrain = pd.read_csv('train.csv')\ntest = pd.read_csv('test.csv')\nprint(train.head())\n# 모델을 학습해 예측값을 result.csv의 pred 열로 저장하시오",
+  "solution": "import pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\ntrain = pd.read_csv('train.csv')\ntest = pd.read_csv('test.csv')\nmedian_bmi = train['bmi'].median()\nfor df in (train, test):\n    df['bmi'] = df['bmi'].fillna(median_bmi)\nX_train = pd.get_dummies(train[['age', 'bmi', 'smoke']], columns=['smoke'])\nX_test = pd.get_dummies(test[['age', 'bmi', 'smoke']], columns=['smoke'])\nX_test = X_test.reindex(columns=X_train.columns, fill_value=0)\nmodel = RandomForestClassifier(n_estimators=300, random_state=42)\nmodel.fit(X_train, train['y'])\npred = model.predict(X_test)\npd.DataFrame({'pred': pred}).to_csv('result.csv', index=False)\nprint(pred[:10])",
+  "explain": "결측은 train의 중앙값으로 채워야 정보 누수가 없고, 흡연 여부는 원-핫 인코딩이 필요하다. 전처리 기준을 train에서만 구하는 습관이 실전 채점에서 중요하다.",
+  "metric": "f1",
+  "y_test": [
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "hints": [
+   "결측을 train 중앙값으로 채워라.",
+   "범주형은 원-핫 인코딩하라.",
+   "train/test 열을 맞춰라."
+  ],
+  "solutionMetric": 0.6471,
+  "threshold": 0.4971,
+  "partialThreshold": 0.2971
+ },
+ {
+  "id": "t2-107",
+  "type": 2,
+  "points": 40,
+  "difficulty": "중",
+  "title": "무게와 당도로 과일 등급 3분류 (macro F1)",
+  "desc": "train.csv(weight: 무게, sugar: 당도, y: 등급 0·1·2)로 분류 모델을 학습하고 test.csv에 대한 예측 라벨(0, 1, 2 중 하나)을 result.csv의 pred 열로 제출하시오. 채점은 macro F1(등급별 F1의 평균)로 한다.",
+  "files": {
+   "train.csv": "weight,sugar,y\n303.8,13.02,2\n151.8,9.15,0\n293.3,14.01,2\n193.9,12.01,1\n124.1,7.24,0\n254.9,11.56,1\n166.3,7.79,0\n193.0,10.5,0\n162.6,11.45,0\n248.7,11.52,1\n151.8,8.34,0\n231.3,13.55,1\n231.2,12.04,1\n308.3,16.18,2\n241.5,14.0,2\n216.0,13.82,1\n223.2,11.57,1\n215.1,10.68,1\n271.8,12.9,2\n131.4,8.67,0\n377.5,18.98,2\n183.8,11.06,1\n129.7,11.42,1\n151.2,9.74,0\n136.6,10.34,0\n340.1,16.76,2\n163.1,8.38,0\n212.0,11.61,1\n209.3,10.63,1\n278.1,14.65,2\n203.3,11.68,1\n337.0,16.18,2\n270.2,8.6,1\n314.6,14.67,2\n314.1,16.68,2\n294.6,9.65,1\n119.6,8.9,0\n351.1,16.03,2\n272.8,16.26,2\n294.7,12.2,2\n234.3,13.01,2\n129.3,7.23,0\n194.1,12.16,1\n271.0,18.58,2\n176.1,10.67,0\n207.1,15.07,2\n205.4,10.72,1\n211.9,15.52,1\n219.4,14.49,1\n309.5,14.0,2\n170.0,13.17,1\n202.1,12.3,1\n221.2,12.16,1\n247.9,11.88,1\n188.9,9.43,1\n371.0,16.66,2\n361.1,14.57,2\n299.6,17.0,2\n218.2,13.3,1\n157.7,9.06,0\n",
+   "test.csv": "weight,sugar\n167.6,8.09\n185.2,11.71\n177.4,7.43\n194.8,10.28\n212.5,13.49\n109.3,6.87\n107.0,9.82\n220.7,12.41\n160.0,8.25\n254.5,10.22\n171.0,8.85\n177.5,10.15\n151.6,9.65\n150.5,10.58\n209.9,15.89\n305.7,14.44\n260.9,13.1\n261.4,10.88\n184.8,13.15\n249.5,17.79\n106.8,9.14\n261.7,14.68\n277.7,12.53\n200.3,8.6\n159.1,8.73\n198.2,11.16\n164.5,14.34\n341.3,12.94\n375.9,12.25\n159.3,9.06\n230.5,12.48\n175.0,13.6\n249.5,13.28\n171.8,10.08\n154.5,11.28\n167.9,11.75\n"
+  },
+  "starter": "import pandas as pd\ntrain = pd.read_csv('train.csv')\ntest = pd.read_csv('test.csv')\nprint(train.head())\n# 모델을 학습해 예측값을 result.csv의 pred 열로 저장하시오",
+  "solution": "import pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\ntrain = pd.read_csv('train.csv')\ntest = pd.read_csv('test.csv')\ncols = ['weight', 'sugar']\nmodel = RandomForestClassifier(n_estimators=300, random_state=42)\nmodel.fit(train[cols], train['y'])\npred = model.predict(test[cols])\npd.DataFrame({'pred': pred}).to_csv('result.csv', index=False)\nprint(pred[:10])",
+  "explain": "등급이 커질수록 무게와 당도가 함께 커지는 구조라 트리 모형이 경계를 잘 잡는다. macro F1은 등급마다 F1을 구해 평균 내므로, 소수 등급을 놓치면 점수가 크게 떨어진다.",
+  "metric": "macroF1",
+  "y_test": [
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   2,
+   2,
+   1,
+   1,
+   2,
+   0,
+   2,
+   2,
+   0,
+   0,
+   1,
+   1,
+   2,
+   2,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "hints": [
+   "3개 등급 라벨을 예측하라.",
+   "RandomForestClassifier가 다중분류를 처리한다.",
+   "pred에 0, 1, 2가 들어가야 한다."
+  ],
+  "solutionMetric": 0.8957,
+  "threshold": 0.7457,
+  "partialThreshold": 0.5457
+ },
+ {
+  "id": "t2-108",
+  "type": 2,
+  "points": 40,
+  "difficulty": "중",
+  "title": "속도의 제곱에 비례하는 제동거리 예측 (RMSE)",
+  "desc": "train.csv(speed: 속도, y: 제동거리)로 모델을 학습하고 test.csv에 대한 예측값을 result.csv의 pred 열로 제출하시오. 제동거리는 속도가 커질수록 점점 가파르게 늘어나며 채점은 RMSE로 한다.",
+  "files": {
+   "train.csv": "speed,y\n12.3,3.63\n43.3,34.75\n46.4,39.0\n44.3,42.58\n89.7,118.01\n69.3,76.87\n76.2,89.45\n87.7,118.59\n71.3,82.39\n10.3,6.17\n41.7,34.98\n52.8,55.41\n35.6,28.6\n69.3,79.84\n80.6,99.31\n24.5,13.39\n46.5,40.53\n10.0,2.97\n14.1,8.01\n11.7,9.1\n26.2,17.71\n43.8,33.07\n12.6,11.19\n34.3,21.68\n13.5,9.17\n53.5,50.52\n41.0,26.56\n55.9,58.43\n13.6,5.39\n32.9,23.18\n87.6,115.5\n61.4,55.65\n60.8,60.76\n78.2,95.09\n38.4,21.36\n15.8,10.76\n31.2,19.51\n83.1,103.31\n83.0,102.93\n79.2,102.79\n44.4,38.84\n26.7,17.41\n19.5,12.43\n54.1,52.42\n19.4,11.63\n80.2,101.89\n86.7,116.77\n17.7,6.56\n29.3,16.2\n16.8,8.19\n40.1,32.1\n54.8,54.94\n71.4,83.87\n29.8,22.48\n12.2,4.96\n39.1,32.15\n",
+   "test.csv": "speed\n13.0\n32.4\n47.1\n44.2\n68.1\n61.8\n39.2\n37.8\n83.4\n69.9\n82.2\n24.9\n34.8\n28.2\n71.1\n13.9\n77.2\n22.4\n14.2\n50.1\n63.6\n87.1\n16.0\n51.1\n45.1\n22.9\n16.8\n13.5\n"
+  },
+  "starter": "import pandas as pd\ntrain = pd.read_csv('train.csv')\ntest = pd.read_csv('test.csv')\nprint(train.head())\n# 모델을 학습해 예측값을 result.csv의 pred 열로 저장하시오",
+  "solution": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\ntrain = pd.read_csv('train.csv')\ntest = pd.read_csv('test.csv')\nfor df in (train, test):\n    df['speed2'] = df['speed'] ** 2\nmodel = LinearRegression().fit(train[['speed', 'speed2']], train['y'])\npred = model.predict(test[['speed', 'speed2']])\npd.DataFrame({'pred': pred}).to_csv('result.csv', index=False)\nprint(pred[:5])",
+  "explain": "제동거리는 속도의 제곱에 비례하므로 speed² 항을 추가한 다항회귀가 직선 모형보다 훨씬 잘 맞는다. 산점도에서 곡률을 확인하고 특성 공학으로 반영하는 것이 핵심이다.",
+  "metric": "rmse",
+  "y_test": [
+   3.52,
+   25.44,
+   37.97,
+   37.78,
+   77.45,
+   68.08,
+   25.01,
+   22.21,
+   102.6,
+   77.85,
+   108.42,
+   21.38,
+   30.63,
+   15.54,
+   79.74,
+   8.79,
+   90.52,
+   17.33,
+   17.77,
+   48.21,
+   69.69,
+   115.03,
+   12.06,
+   46.43,
+   40.49,
+   14.08,
+   7.99,
+   14.97
+  ],
+  "hints": [
+   "곡선 관계를 의심하라.",
+   "speed의 제곱 열을 추가하라.",
+   "선형회귀로 다항 관계를 적합하라."
+  ],
+  "solutionMetric": 4.0742,
+  "threshold": 5.5002,
+  "partialThreshold": 8.9633
+ },
+ {
+  "id": "t2-109",
+  "type": 2,
+  "points": 40,
+  "difficulty": "상",
+  "title": "심한 불균형 데이터의 이상 탐지와 임계값 조정 (F1)",
+  "desc": "train.csv(x1, x2, x3, y: 이상 여부 0/1, 이상은 소수)로 분류 모델을 학습하고 test.csv에 대한 예측 라벨(0 또는 1)을 result.csv의 pred 열로 제출하시오. 채점은 F1 점수로 하며, 기본 임계값 0.5가 최적이 아닐 수 있다.",
+  "files": {
+   "train.csv": "x1,x2,x3,y\n0.831,0.383,0.644,0\n1.154,1.85,-0.668,1\n-1.266,1.052,0.116,0\n0.936,0.919,0.62,0\n2.239,2.553,0.764,1\n-0.059,0.92,0.003,0\n0.604,-0.267,0.091,0\n1.461,2.325,-1.101,1\n-0.45,0.507,-0.585,0\n-1.503,-0.936,0.946,0\n1.115,-0.458,-0.204,0\n0.327,0.79,0.684,0\n-1.724,0.052,-0.322,0\n0.807,0.518,0.312,0\n0.04,0.758,0.599,0\n-1.323,0.328,0.02,0\n0.391,0.17,1.093,0\n1.002,2.418,-0.038,1\n1.768,0.302,-0.155,1\n1.763,0.432,0.137,0\n-0.757,-0.047,-0.502,0\n-0.072,1.082,-0.941,0\n-1.338,0.16,-0.806,0\n1.502,1.05,0.842,1\n-0.867,-0.453,0.416,0\n-1.147,1.729,0.514,0\n-0.187,-0.562,-0.94,0\n0.73,2.321,-0.76,1\n-0.395,1.61,0.502,0\n1.578,-1.378,1.379,0\n-0.227,0.734,0.476,0\n-0.733,-0.456,1.779,0\n-0.656,-1.453,-0.627,0\n-0.642,-2.122,-0.093,0\n-0.359,0.349,-1.596,0\n2.631,1.535,0.664,1\n0.394,-0.819,1.73,0\n0.48,-0.507,0.45,0\n2.214,1.417,-1.099,1\n-0.108,1.215,-0.162,0\n0.806,0.631,0.286,0\n0.049,0.406,0.231,0\n1.024,-1.404,-0.248,0\n2.081,1.68,1.193,1\n2.585,0.175,0.875,0\n0.21,0.305,-1.21,0\n1.234,0.445,0.268,0\n1.674,-0.636,0.199,1\n1.954,0.861,1.408,0\n0.359,0.87,0.148,0\n0.256,-0.92,0.249,0\n1.22,-1.005,-1.125,0\n0.385,0.616,-0.611,0\n-0.579,-0.373,0.5,0\n-0.287,0.303,-1.993,0\n0.085,0.479,0.591,0\n-1.864,1.258,0.359,0\n-2.68,-0.218,-1.094,0\n0.797,4.129,0.767,1\n1.641,1.272,-0.732,0\n",
+   "test.csv": "x1,x2,x3\n-0.374,-0.648,-1.119\n0.291,-0.345,-0.737\n0.091,1.187,-0.978\n-2.271,-1.814,0.202\n0.054,1.236,-0.224\n1.697,-1.736,-1.752\n-1.502,-0.753,-0.227\n-0.569,0.667,-0.319\n-0.974,-1.005,-0.231\n1.675,3.331,0.452\n-0.518,-0.177,0.131\n0.098,0.469,-0.811\n-0.64,0.782,-1.474\n0.784,0.33,-0.562\n0.991,0.967,0.722\n0.061,2.134,0.407\n0.435,-0.453,-0.282\n0.828,0.283,-0.445\n1.007,-2.657,1.209\n1.406,0.35,0.983\n-0.449,-0.266,2.122\n-1.207,-0.437,-0.265\n1.086,-0.437,0.791\n0.088,2.185,-0.942\n1.599,0.997,-0.68\n2.401,0.207,0.799\n1.261,-1.071,-0.612\n0.484,-1.209,-0.573\n-0.682,-1.936,-0.739\n-0.208,-0.812,-0.04\n0.252,-0.439,0.898\n-0.04,0.864,-0.06\n0.516,-0.648,0.974\n-0.01,0.702,-0.309\n1.494,1.152,0.87\n-0.608,0.143,0.571\n0.399,-0.079,0.321\n-1.108,1.46,1.37\n1.954,0.658,0.699\n1.556,-0.213,0.716\n"
+  },
+  "starter": "import pandas as pd\ntrain = pd.read_csv('train.csv')\ntest = pd.read_csv('test.csv')\nprint(train.head())\n# 모델을 학습해 예측값을 result.csv의 pred 열로 저장하시오",
+  "solution": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import f1_score\ntrain = pd.read_csv('train.csv')\ntest = pd.read_csv('test.csv')\ncols = ['x1', 'x2', 'x3']\nX_tr, X_val, y_tr, y_val = train_test_split(\n    train[cols], train['y'], test_size=0.3, random_state=42, stratify=train['y'])\nbase = LogisticRegression(max_iter=1000, class_weight='balanced').fit(X_tr, y_tr)\nval_prob = base.predict_proba(X_val)[:, 1]\nthresholds = np.arange(0.1, 0.91, 0.05)\nscores = [f1_score(y_val, (val_prob >= t).astype(int), zero_division=0) for t in thresholds]\nbest_t = thresholds[int(np.argmax(scores))]\nmodel = LogisticRegression(max_iter=1000, class_weight='balanced').fit(train[cols], train['y'])\nprob = model.predict_proba(test[cols])[:, 1]\npred = (prob >= best_t).astype(int)\npd.DataFrame({'pred': pred}).to_csv('result.csv', index=False)\nprint('best threshold:', best_t)\nprint(pred[:10])",
+  "explain": "양성이 소수인 불균형 자료에서는 class_weight로 소수 클래스에 가중치를 주고, 검증셋에서 F1이 가장 큰 임계값을 고르는 것이 정석이다. 임계값을 낮추면 재현율이 오르고 정밀도가 내리므로, F1 기준 최적점을 데이터로 정해야 한다.",
+  "metric": "f1",
+  "y_test": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0
+  ],
+  "hints": [
+   "class_weight='balanced'를 써라.",
+   "검증셋에서 임계값을 탐색하라.",
+   "확률이 아닌 라벨을 저장하라."
+  ],
+  "solutionMetric": 0.6667,
+  "threshold": 0.5167,
+  "partialThreshold": 0.3167
+ },
+ {
+  "id": "t2-110",
+  "type": 2,
+  "points": 40,
+  "difficulty": "상",
+  "title": "범주를 포함한 동영상 조회수 예측 (RMSLE)",
+  "desc": "train.csv(category: 카테고리, subs: 구독자 수(만 명), y: 조회수)로 모델을 학습하고 test.csv에 대한 예측값을 result.csv의 pred 열로 제출하시오. 조회수는 값의 범위가 매우 넓으며 채점은 RMSLE로 한다.",
+  "files": {
+   "train.csv": "category,subs,y\n요리,74.8,2150.0\n요리,24.3,526.0\n게임,75.8,3639.0\n음악,48.9,4639.0\n요리,13.0,342.0\n음악,16.2,838.0\n요리,1.5,418.0\n뉴스,85.0,1322.0\n음악,14.0,1447.0\n뉴스,42.6,961.0\n요리,10.4,642.0\n음악,42.0,1821.0\n음악,90.0,6977.0\n음악,94.4,4723.0\n뉴스,29.3,543.0\n음악,21.9,1399.0\n게임,56.7,1639.0\n요리,67.9,2168.0\n음악,73.6,3246.0\n음악,48.6,2815.0\n음악,82.1,4086.0\n요리,78.2,1999.0\n음악,48.3,2720.0\n뉴스,14.6,904.0\n뉴스,77.9,1110.0\n요리,59.1,1302.0\n뉴스,80.9,1755.0\n게임,53.3,1238.0\n뉴스,54.5,1207.0\n음악,16.6,1222.0\n뉴스,63.8,1259.0\n뉴스,19.3,463.0\n뉴스,63.0,1082.0\n뉴스,41.2,974.0\n음악,42.4,2614.0\n요리,83.9,3200.0\n요리,33.1,593.0\n게임,63.1,1894.0\n요리,85.2,2125.0\n뉴스,60.4,985.0\n게임,70.0,2130.0\n음악,2.1,1338.0\n게임,11.2,839.0\n게임,3.7,807.0\n뉴스,17.5,712.0\n게임,43.5,1191.0\n음악,47.7,1404.0\n뉴스,58.1,1033.0\n음악,33.3,3238.0\n요리,46.4,1306.0\n게임,85.1,3642.0\n뉴스,79.5,2534.0\n뉴스,21.7,494.0\n게임,20.3,1163.0\n음악,38.5,2497.0\n게임,57.7,2018.0\n뉴스,52.5,1003.0\n게임,14.8,1045.0\n게임,24.9,1764.0\n뉴스,22.0,552.0\n",
+   "test.csv": "category,subs\n요리,26.2\n게임,84.8\n게임,6.9\n음악,36.1\n뉴스,21.1\n게임,44.7\n게임,38.7\n요리,12.1\n음악,25.0\n음악,43.4\n뉴스,50.8\n요리,16.9\n뉴스,95.4\n게임,82.3\n음악,13.7\n요리,40.3\n음악,7.9\n요리,38.8\n뉴스,37.1\n요리,74.8\n요리,25.4\n요리,51.1\n뉴스,71.4\n음악,80.9\n요리,80.0\n음악,59.7\n요리,13.3\n뉴스,74.9\n요리,55.2\n게임,45.3\n요리,86.3\n음악,4.1\n음악,85.6\n게임,65.4\n요리,16.2\n뉴스,4.3\n"
+  },
+  "starter": "import pandas as pd\ntrain = pd.read_csv('train.csv')\ntest = pd.read_csv('test.csv')\nprint(train.head())\n# 모델을 학습해 예측값을 result.csv의 pred 열로 저장하시오",
+  "solution": "import pandas as pd\nimport numpy as np\nfrom sklearn.ensemble import RandomForestRegressor\ntrain = pd.read_csv('train.csv')\ntest = pd.read_csv('test.csv')\nX_train = pd.get_dummies(train[['category', 'subs']], columns=['category'])\nX_test = pd.get_dummies(test[['category', 'subs']], columns=['category'])\nX_test = X_test.reindex(columns=X_train.columns, fill_value=0)\nmodel = RandomForestRegressor(n_estimators=300, random_state=42)\nmodel.fit(X_train, np.log1p(train['y']))\npred = np.expm1(model.predict(X_test))\npd.DataFrame({'pred': pred}).to_csv('result.csv', index=False)\nprint(pred[:5])",
+  "explain": "RMSLE는 상대 오차를 재므로 log1p(y)로 학습하고 expm1으로 되돌리는 것이 정석이다. 범주형 카테고리는 원-핫 인코딩하고 train/test 열을 맞추는 전처리가 함께 필요하다.",
+  "metric": "rmsle",
+  "y_test": [
+   500.0,
+   4068.0,
+   480.0,
+   1128.0,
+   501.0,
+   1425.0,
+   1950.0,
+   551.0,
+   1035.0,
+   2621.0,
+   963.0,
+   539.0,
+   1379.0,
+   4268.0,
+   1007.0,
+   655.0,
+   821.0,
+   1117.0,
+   783.0,
+   1519.0,
+   810.0,
+   814.0,
+   1858.0,
+   2160.0,
+   2762.0,
+   2889.0,
+   707.0,
+   1517.0,
+   1554.0,
+   1075.0,
+   2603.0,
+   1275.0,
+   4029.0,
+   2102.0,
+   970.0,
+   501.0
+  ],
+  "hints": [
+   "목표 변수를 log1p로 변환해 학습하라.",
+   "범주형은 원-핫 인코딩하라.",
+   "예측은 expm1으로 되돌려라."
+  ],
+  "solutionMetric": 0.3299,
+  "threshold": 0.4453,
+  "partialThreshold": 0.7257
+ },
+ {
+  "id": "t2-111",
+  "type": 2,
+  "points": 40,
+  "difficulty": "상",
+  "title": "스케일 차이와 노이즈 변수가 있는 연체 확률 예측 (ROC-AUC)",
+  "desc": "train.csv(income: 소득, ratio: 부채비율, noise1·noise2: 관련 없는 변수, y: 연체 여부 0/1)로 모델을 학습하고 test.csv에 대해 연체 확률(0~1)을 result.csv의 pred 열로 제출하시오. 채점은 ROC-AUC로 한다.",
+  "files": {
+   "train.csv": "income,ratio,noise1,noise2,y\n4716,0.031,-1.537,-9.7,1\n6279,0.701,0.13,111.7,1\n7093,0.079,-1.338,83.7,0\n5595,0.184,-0.761,95.2,0\n3652,0.137,-2.005,87.9,1\n2810,0.825,0.558,114.5,1\n6272,0.872,0.325,90.1,1\n1808,0.091,-1.406,101.3,0\n6063,0.731,0.613,41.4,1\n6262,0.11,1.018,168.5,1\n6616,0.586,0.236,106.9,1\n6576,0.373,0.352,64.7,0\n5694,0.54,-0.228,62.5,0\n4672,0.716,-0.075,84.8,0\n2891,0.335,-0.293,93.7,1\n4644,0.264,1.087,167.2,0\n2833,0.632,0.0,97.9,1\n3286,0.061,-1.988,91.2,0\n2044,0.462,0.778,39.2,1\n7698,0.89,0.437,85.3,0\n3032,0.293,1.333,-20.3,1\n2601,0.629,-1.069,85.0,1\n3740,0.011,0.569,63.1,0\n2652,0.797,0.441,3.0,1\n6494,0.873,1.292,176.6,1\n5544,0.756,-2.306,120.6,1\n7958,0.981,-0.787,63.0,0\n4239,0.428,0.365,179.7,0\n5800,0.634,0.397,40.5,0\n2058,0.746,0.511,74.3,1\n6805,0.514,-0.086,146.9,1\n4583,0.843,2.898,130.8,1\n4448,0.0,-0.069,169.5,0\n2937,0.134,0.927,114.2,1\n5906,0.488,-0.447,177.0,1\n3197,0.369,-0.133,130.7,1\n5572,0.734,-0.354,125.5,1\n4961,0.722,-0.455,141.5,1\n4044,0.549,0.238,226.5,1\n7487,0.119,0.451,92.8,0\n3337,0.624,2.06,37.3,1\n3281,0.057,-0.593,121.7,0\n3853,0.542,0.011,157.8,1\n6093,0.097,1.433,80.5,0\n3864,0.029,0.128,72.0,1\n2411,0.184,-0.444,8.2,1\n3897,0.363,-1.026,76.1,1\n6526,0.017,-0.082,73.1,0\n4894,0.162,-0.86,112.5,0\n6960,0.909,-0.669,110.7,1\n5621,0.299,0.042,103.0,1\n5524,0.678,-1.322,38.6,1\n6167,0.679,1.786,89.3,0\n5398,0.422,0.014,197.8,0\n7103,0.207,-0.954,98.9,0\n6422,0.755,-0.733,75.2,0\n8093,0.643,0.286,23.2,1\n4314,0.643,-0.339,3.5,1\n1820,0.309,-1.202,129.5,1\n4573,0.931,-0.078,77.9,1\n",
+   "test.csv": "income,ratio,noise1,noise2\n2988,0.9,-0.997,150.8\n5101,0.023,0.704,79.0\n6877,0.68,-2.364,83.2\n4702,0.345,-2.109,54.7\n5139,0.765,0.605,9.5\n5716,0.334,-1.304,51.9\n6460,0.304,1.098,93.5\n3803,0.541,-0.917,157.5\n5740,0.594,0.099,117.4\n3449,0.797,0.773,191.9\n5928,0.542,-1.348,11.1\n5632,0.203,-1.702,139.2\n5845,0.504,-0.476,144.3\n4167,0.748,-0.616,8.4\n7397,0.983,0.116,-35.3\n2991,0.198,0.874,15.5\n4724,0.945,0.302,147.9\n5466,0.3,-0.854,84.6\n4471,0.53,0.702,73.6\n3605,0.743,1.24,74.7\n8252,0.718,0.92,62.3\n4372,0.044,0.561,95.4\n2393,0.958,0.777,125.9\n5591,0.651,-0.519,129.7\n4898,0.021,-1.12,69.5\n4083,0.592,-0.311,118.4\n4559,0.77,0.731,153.3\n5874,0.771,-0.964,114.0\n4167,0.137,0.835,99.6\n5343,0.663,-0.575,61.3\n3919,0.699,-1.899,66.2\n7462,0.912,-1.821,150.0\n4290,0.364,-0.193,183.2\n3418,0.579,1.176,60.5\n4990,0.491,0.368,24.7\n6621,0.027,-0.458,151.0\n6308,0.481,-0.032,121.2\n6344,0.372,-1.115,153.0\n5690,0.267,-0.805,119.6\n8204,0.084,-0.141,78.0\n"
+  },
+  "starter": "import pandas as pd\ntrain = pd.read_csv('train.csv')\ntest = pd.read_csv('test.csv')\nprint(train.head())\n# 모델을 학습해 예측값을 result.csv의 pred 열로 저장하시오",
+  "solution": "import pandas as pd\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\ntrain = pd.read_csv('train.csv')\ntest = pd.read_csv('test.csv')\ncols = ['income', 'ratio', 'noise1', 'noise2']\nmodel = make_pipeline(StandardScaler(),\n                      LogisticRegression(max_iter=1000, C=0.5))\nmodel.fit(train[cols], train['y'])\npred = model.predict_proba(test[cols])[:, 1]\npd.DataFrame({'pred': pred}).to_csv('result.csv', index=False)\nprint(pred[:5])",
+  "explain": "변수 스케일이 크게 다르면 표준화 없이는 규제가 큰 스케일 변수에만 약하게 걸려 학습이 불안정해진다. 파이프라인으로 표준화와 로지스틱 회귀를 묶고 규제를 걸면 노이즈 변수의 영향도 줄일 수 있다.",
+  "metric": "auc",
+  "y_test": [
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  "hints": [
+   "StandardScaler로 표준화하라.",
+   "규제 강도 C를 조정하라.",
+   "확률을 제출하라."
+  ],
+  "solutionMetric": 0.7702,
+  "threshold": 0.6202,
+  "partialThreshold": 0.4202
+ },
+ {
+  "id": "t2-112",
+  "type": 2,
+  "points": 40,
+  "difficulty": "상",
+  "title": "이상치가 섞인 중고차 가격 예측 (RMSE)",
+  "desc": "train.csv(brand: 제조사, year: 연식, km: 주행거리(만 km), y: 가격(만 원))로 모델을 학습하고 test.csv에 대한 예측값을 result.csv의 pred 열로 제출하시오. train에는 가격이 비정상적으로 큰 이상치가 섞여 있으며 채점은 RMSE로 한다.",
+  "files": {
+   "train.csv": "brand,year,km,y\nA사,2018,2.9,1213.0\nA사,2015,9.0,977.0\nC사,2012,15.4,309.0\nA사,2019,10.7,1159.0\nA사,2022,6.8,1545.0\nB사,2013,10.0,270.0\nB사,2019,17.1,573.0\nC사,2016,6.7,541.0\nC사,2024,17.2,804.0\nC사,2016,13.7,140.0\nA사,2020,16.2,1130.0\nC사,2018,8.2,612.0\nA사,2015,19.1,421.0\nA사,2016,3.9,1207.0\nC사,2016,5.7,589.0\nC사,2020,10.8,680.0\nA사,2016,1.6,1435.0\nC사,2017,15.3,127.0\nC사,2015,4.7,531.0\nB사,2017,12.4,2157.0\nC사,2016,10.2,280.0\nB사,2019,6.7,978.0\nC사,2023,7.0,1210.0\nB사,2015,8.4,561.0\nA사,2022,11.1,1513.0\nB사,2024,10.7,1096.0\nA사,2022,16.2,1166.0\nA사,2017,18.3,586.0\nC사,2014,14.7,80.0\nC사,2021,16.9,298.0\nB사,2021,7.9,1141.0\nB사,2024,8.9,1299.0\nA사,2018,5.4,1113.0\nA사,2016,15.5,2685.0\nC사,2014,19.9,80.0\nC사,2019,14.4,423.0\nA사,2016,3.3,1236.0\nC사,2021,4.1,1157.0\nC사,2015,19.2,80.0\nA사,2016,16.1,489.0\nB사,2021,3.0,1262.0\nB사,2021,1.9,1442.0\nC사,2020,12.7,469.0\nC사,2021,17.0,459.0\nB사,2024,14.1,1088.0\nA사,2015,1.9,1168.0\nB사,2018,6.4,784.0\nA사,2012,8.0,621.0\nA사,2022,14.0,1184.0\nB사,2022,19.3,2110.0\nA사,2016,19.5,478.0\nA사,2021,18.3,1014.0\nC사,2017,9.4,133.0\nB사,2017,7.8,760.0\nC사,2014,9.2,268.0\nC사,2020,17.4,220.0\nA사,2021,11.9,1158.0\nB사,2024,9.1,1500.0\nA사,2019,7.7,1145.0\nC사,2022,8.0,903.0\n",
+   "test.csv": "brand,year,km\nC사,2016,15.4\nB사,2020,7.6\nC사,2013,19.8\nC사,2020,8.3\nC사,2024,8.4\nC사,2018,17.8\nB사,2012,17.9\nC사,2018,10.1\nB사,2018,15.5\nC사,2012,16.7\nB사,2019,15.4\nB사,2018,8.3\nC사,2021,19.3\nA사,2018,1.7\nA사,2016,5.4\nA사,2024,2.0\nC사,2024,19.1\nB사,2012,17.3\nC사,2019,15.0\nC사,2012,19.6\nA사,2019,16.3\nC사,2015,8.9\nC사,2017,11.4\nC사,2017,14.7\nA사,2022,8.6\nB사,2019,6.8\nA사,2017,10.5\nB사,2020,6.1\nA사,2017,16.0\nB사,2023,3.5\nC사,2015,17.8\nA사,2022,14.6\nC사,2016,4.0\nB사,2019,15.6\nC사,2020,16.8\nC사,2016,4.2\n"
+  },
+  "starter": "import pandas as pd\ntrain = pd.read_csv('train.csv')\ntest = pd.read_csv('test.csv')\nprint(train.head())\n# 모델을 학습해 예측값을 result.csv의 pred 열로 저장하시오",
+  "solution": "import pandas as pd\nfrom sklearn.ensemble import RandomForestRegressor\ntrain = pd.read_csv('train.csv')\ntest = pd.read_csv('test.csv')\nq1, q3 = train['y'].quantile(0.25), train['y'].quantile(0.75)\niqr = q3 - q1\nclean = train[train['y'] <= q3 + 1.5 * iqr]\nX_train = pd.get_dummies(clean[['brand', 'year', 'km']], columns=['brand'])\nX_test = pd.get_dummies(test[['brand', 'year', 'km']], columns=['brand'])\nX_test = X_test.reindex(columns=X_train.columns, fill_value=0)\nmodel = RandomForestRegressor(n_estimators=300, random_state=42)\nmodel.fit(X_train, clean['y'])\npred = model.predict(X_test)\npd.DataFrame({'pred': pred}).to_csv('result.csv', index=False)\nprint(pred[:5])",
+  "explain": "가격 이상치는 IQR 규칙(Q3 + 1.5×IQR 초과)으로 제거한 뒤 학습해야 모형이 극단값에 끌려가지 않는다. 제조사 범주는 원-핫 인코딩하고, 이상치 기준은 train에서만 계산한다.",
+  "metric": "rmse",
+  "y_test": [
+   131.0,
+   968.0,
+   80.0,
+   892.0,
+   1137.0,
+   236.0,
+   80.0,
+   466.0,
+   471.0,
+   80.0,
+   635.0,
+   792.0,
+   348.0,
+   1415.0,
+   1094.0,
+   1929.0,
+   696.0,
+   80.0,
+   317.0,
+   80.0,
+   1047.0,
+   263.0,
+   435.0,
+   80.0,
+   1308.0,
+   930.0,
+   1078.0,
+   1126.0,
+   870.0,
+   1495.0,
+   80.0,
+   1317.0,
+   403.0,
+   617.0,
+   331.0,
+   435.0
+  ],
+  "hints": [
+   "IQR 규칙으로 가격 이상치를 제거하라.",
+   "범주형은 원-핫 인코딩하라.",
+   "정제 후 학습하라."
+  ],
+  "solutionMetric": 192.7457,
+  "threshold": 260.2067,
+  "partialThreshold": 424.0405
+ }
+]
