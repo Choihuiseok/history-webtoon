@@ -1,3 +1,11 @@
+## 워크북 루프 2026-12-26 09:28 KST (chatgpt-workbook-review-loop-1h)
+
+- ADsP 래퍼+실제 main() 결합 최종 리허설 실측+ChatGPT 6 Extra High 검수(Pro Usage limit reached/Locked 비활성, Pro 검수 아님, 전송 09:32·완료 09:33 KST, Worked for 1m 2s, 기존 대화 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2dd134-8a5c-83e8-bf7a-75cc0f7caae5). 매 게시 실제 main() 실행 staging 27파일→저널 v2 래퍼 게시, 새 프로세스 2회+같은 프로세스 2회 누락 0·SHA 27/27 전부 동일·앵커 누적 0·PREPARE/COMMIT 4쌍 일치·고아 승격 0·typeset parts PDF 52개 해시 변경 0, ALL_OK. 정본·원고·생성기 원본 무수정.
+
+- 판정 조건부 통과: 종료 기준 6개 시험 범위 충족, 래퍼+생성기 정본 교체 1순위 후보 인정. 단 HTML·이미지 27개 범위, 최종 PDF 무손실·정본 교체·등록·출고 보류. 다음 1순위 (d) 분리본 3종 WeasyPrint 격리 시험 재빌드(입력 기준선·각 2회 빌드 쪽수/해시·콘텐츠/조판 검사). NEW-336~340 차기판 후보·현 정본 추가 금지, 삭제 게이트 없음(G0~G3 유지), 오늘 신규 0/5, 검증 큐 104/104, 등록·교체·메일 0건.
+
+---
+
 ## 워크북 루프 2026-12-26 09:08 KST (chatgpt-workbook-review-loop-1h)
 
 - ADsP Published-only Recover v2 저널 보강 회귀 J1~J7 실측+ChatGPT 6 Extra High 검수(Pro Usage limit reached/Locked 비활성, 회복 9:35 AM 표시, Pro 검수 아님, 전송 09:12·완료 09:15 KST, Worked for 2m 13s, 기존 대화 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b2dd134-8a5c-83e8-bf7a-75cc0f7caae5). payload는 기존 release-001 실물 27파일 복사본(생성기 재실행 아님), append 저널 PREPARE fsync→current 교체→COMMIT fsync→이력 원자 기록(.bak 백업)·해시체인. J1 수동 current 고아 승격 거부, J2 교체 후 COMMIT 전 SIGKILL 유효 PREPARE만 보수·PREPARE만 있는 릴리스 승격 0, J3 이력 손상 시 저널 재구축 3건 보존(.bak 복원 아님), J4 저널 절단 시 마지막 완전 기록까지 인정, J5 실제 publish 중 실제 recover LOCK_BUSY·손상 0, J6 이력 없는 고아 fail-closed, J7 cleanup dry-run 삭제 0·참조 보존. ALL_OK, 기존 typeset parts PDF 52개 해시 변경 0. 정본·원고·생성기 원본 무수정.
