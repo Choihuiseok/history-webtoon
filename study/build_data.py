@@ -53,6 +53,9 @@ def main():
         extra3 = SRC / f"extra3_subject{si}.json"
         if extra3.exists():
             qs += json.loads(extra3.read_text(encoding="utf-8"))
+        extra4 = SRC / f"extra4_subject{si}.json"
+        if extra4.exists():
+            qs += json.loads(extra4.read_text(encoding="utf-8"))
         for q in qs:
             if q["unit"] not in units:
                 problems.append(f"정처기 {si}과목 {q['id']} 단원 오류: {q['unit']}")
@@ -108,14 +111,36 @@ def main():
     infosec_subjects = load_subjects("infosec.json", "정보보안기사")
     history_subjects = load_subjects("history.json", "한국사능력검정")
 
+    # 문항 보유 확장 자격증: data-src/<id>_new.json (subject 필드로 과목 구분, id는 순서대로 부여)
+    def load_flat(cid, name, subs):
+        raw = json.loads((SRC / f"{cid}_new.json").read_text(encoding="utf-8"))
+        subjects_out = []
+        for sname in subs:
+            qs = []
+            for i, q in enumerate(raw):
+                if q["subject"] != sname:
+                    continue
+                q2 = {k: v for k, v in q.items() if k != "subject"}
+                q2["src"] = "자체 창작 연습문제 (2026-12-26)"
+                q2["id"] = f"{cid}-{i + 1}"
+                qs.append(q2)
+            validate(qs, name, problems, seen_id, seen_q)
+            subjects_out.append({"name": sname, "units": [sname], "questions": qs})
+        print(f"{name} 필기: {len(raw)}문항")
+        return {"id": cid, "name": name, "subjects": subjects_out, "practical": []}
+
+    expanded = [
+        load_flat("comhwal1", "컴퓨터활용능력 1급", ["컴퓨터 일반", "스프레드시트 일반", "데이터베이스 일반"]),
+        load_flat("linux2", "리눅스마스터 2급", ["리눅스 일반", "리눅스 운영 및 관리", "리눅스 활용"]),
+        load_flat("network2", "네트워크관리사 2급", ["TCP/IP", "네트워크 일반", "NOS", "네트워크 운용기기"]),
+    ]
+
     # 확장 로드맵: 문항 0, 과목 구조만 표시 (없는 문항을 있는 것처럼 표기 금지)
+    # DAsP 실제 과목: 전사아키텍처 이해/데이터 요건 분석/데이터 표준화/데이터 모델링 (2026-12-27 정정)
+    # 정보처리기능사는 2026년부터 프로그래밍기능사로 종목명·범위 변경되어 하나로 통합 (2026-12-27)
     roadmap = [
-        ("comhwal1", "컴퓨터활용능력 1급", ["컴퓨터 일반", "스프레드시트 일반", "데이터베이스 일반"]),
-        ("linux2", "리눅스마스터 2급", ["리눅스 일반", "리눅스 운영 및 관리", "리눅스 활용"]),
-        ("network2", "네트워크관리사 2급", ["TCP/IP", "네트워크 일반", "NOS", "네트워크 운용기기"]),
-        ("dasp", "DAsP", ["데이터 이해", "데이터 처리 기술 이해", "데이터 분석 기획", "데이터 분석"]),
-        ("jeongcheo-gineung", "정보처리기능사", ["전자계산기 일반", "패키지 활용", "PC 운영체제", "정보통신 일반"]),
-        ("programming-gineung", "프로그래밍기능사", ["전자계산기 일반", "프로그래밍 일반", "데이터베이스 일반"]),
+        ("dasp", "DAsP", ["전사아키텍처 이해", "데이터 요건 분석", "데이터 표준화", "데이터 모델링"]),
+        ("programming-gineung", "프로그래밍기능사", ["프로그래밍 언어", "응용SW 기초기술", "SQL 활용", "정보시스템 기초기술"]),
         ("adp", "ADP", ["데이터 이해", "데이터 처리 기술 이해", "데이터 분석 기획", "데이터 분석", "데이터 시각화"]),
         ("sqlp", "SQLP", ["데이터 모델링의 이해", "SQL 기본 및 활용", "SQL 고급 활용 및 튜닝"]),
     ]
@@ -132,7 +157,7 @@ def main():
             {"id": "sqld", "name": "SQLD", "subjects": sqld_subjects, "practical": []},
             {"id": "korean-history", "name": "한국사능력검정", "subjects": history_subjects, "practical": [],
              "note": "심화 시대별 출제 비중 경향을 반영한 자체 제작 문항입니다. 실제 시험은 5지선다이며, 여기서는 4지선다로 연습합니다."},
-        ] + [
+        ] + expanded + [
             {"id": cid, "name": name, "status": "준비 중 · 문항 0개",
              "subjects": [{"name": s, "units": [s], "questions": []} for s in subs],
              "practical": [], "roadmap": True}
