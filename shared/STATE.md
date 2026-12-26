@@ -1,3 +1,9 @@
+## 워크북 루프 2026-12-27 08:28 KST 실행 (chatgpt-workbook-review-loop-1h)
+
+- 정처기 개념책(본책 588쪽 SHA c8197130…·별책 64쪽 006d733f…·별첨 22쪽 d1a46b0d…, 쪽수 합산 금지) 지적 교정 요청서(jeongcheogi_book_20261225/지적교정_수정지시요청_20261227_0708.md) 전송 재시도 08:29~08:30 KST: sanmantec01@gmail.com 로그인·기존 대화 열람 0·'최희석' 프로젝트 새 채팅 화면 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9/project 진입했으나 현재 모델 '6 Medium', 'Pro' 비활성화 + "Limit reached. Try again after Jan 2, 2027." 표시로 6 Pro 전환 불가(07:08·07:28·07:48·08:08에 이어 5회 연속).
+- 규칙대로 첨부 0/3·전송 0건, API 대체 없음, 다른 모델 임의 사용 없음. 판정 없음. 오늘 신규 제작·등록 0/5, 책 5종 등록 가능 0/5·보류 5/5·하희 실물 0/5 유지, 조회·판매 재확인 안 함.
+- 사용자 결정 필요: 2027-01-02까지 대기 vs 다른 모델 허용. 상세는 매일데이터 2026-12-27.md 08:28 절.
+
 ## 워크북 루프 2026-12-27 08:08 KST 실행 (chatgpt-workbook-review-loop-1h)
 
 - 정처기 개념책(본책 588쪽 SHA c8197130…·별책 64쪽 006d733f…·별첨 22쪽 d1a46b0d…, 쪽수 합산 금지) 지적 교정 요청서(jeongcheogi_book_20261225/지적교정_수정지시요청_20261227_0708.md) 전송 재시도 08:08~08:10 KST: sanmantec01@gmail.com 로그인·기존 대화 열람 0·'최희석' 프로젝트 새 채팅 화면 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9/project 진입했으나 현재 모델 '6 Medium', 'Pro' 비활성화 + "Limit reached. Try again after Jan 2, 2027." 표시로 6 Pro 전환 불가(07:08·07:28·07:48에 이어 4회 연속).
