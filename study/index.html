@@ -66,6 +66,8 @@ a{color:var(--gold2)}
 .acc{color:var(--gold2);font-weight:700}
 #nextBtn{position:sticky;bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .btn:disabled{opacity:.45;cursor:default}
+@media(min-width:900px){main,header{max-width:980px}.certs{gap:11px}}
+.nav a{min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:560px){header h1{font-size:28px}.qtext{font-size:18px}.card{padding:17px 15px}.btn{width:100%;margin:8px 0 0}.opt{padding:18px 15px}main{padding:14px 12px 60px}}
 </style>
 <meta name="google-site-verification" content="kHu-Pc_3JFGq7L74JTm15Y4w55R9gS_5ls3Ue9woiTE" />
@@ -75,7 +77,7 @@ a{color:var(--gold2)}
 <header>
 <div class="mark">KOALA STUDY</div>
 <h1>자격증 문제</h1>
-<p>자격증과 필기·실기를 골라 바로 풀고, 즉시 채점과 해설을 확인하세요.</p>
+<p>자격증을 골라 바로 풀고, 즉시 채점과 해설을 확인하세요. 지금은 IT·데이터·사무 공통·한국사 문항이 있고, 다른 분야는 순서대로 늘리고 있어요.</p>
 <div class="goldline"></div>
 <nav class="nav"><a href="../job/">공기업 취업 한눈에</a><a href="../job/#input">내 조건 입력</a><a href="../job/#allorgs">전 공공기관 354곳</a><a href="../job/#schedule">채용·자격증 일정</a><a href="bigdata-practical/">빅분기 실기 연습</a><a href="comhwal-practical/">컴활 실기 연습</a></nav>
 </header>
@@ -92,9 +94,9 @@ a{color:var(--gold2)}
 
 <section class="card">
 <h2>자격증 선택</h2>
-<input id="certSearch" type="search" placeholder="자격증 검색 (예: 빅분기, 보안, 한국사)" aria-label="자격증 검색"
+<input id="certSearch" type="search" placeholder="자격증 검색 (예: 컴활, 한국사, 빅분기, 보안)" aria-label="자격증 검색"
  style="width:100%;min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:rgba(0,0,0,.3);color:var(--ink);font-size:16px;padding:13px 16px;margin-bottom:12px">
-<div class="modes" id="certFilter" style="margin-bottom:12px"></div>
+<div class="modes" id="fieldFilter" style="margin-bottom:10px"></div><div class="modes" id="certFilter" style="margin-bottom:12px"></div>
 <div class="certs" id="certs"></div>
 <p class="small" id="certNote" style="margin-top:12px"></p>
 <div id="roadmap"></div>
@@ -120,7 +122,7 @@ a{color:var(--gold2)}
 </section>
 
 <section class="card" id="trendCard">
-<h2>최근 기출 경향과 합격 수준</h2>
+<h2>최근 기출 경향과 합격 수준 <span class="small">(정보처리기사 기준)</span></h2>
 <p class="small">공개 기출 분석 기준 빈출 주제는 소프트웨어 개발 방법론·비용 산정, 관계 데이터 모델·무결성, 객체지향 설계 원칙, SQL DML, C 언어 분석, 자료구조, 트랜잭션, UML 순입니다. 추가 문항은 이 빈출 주제 비중을 높여 만들었습니다.</p>
 <p class="small">실기는 20문항 중 코드 출력(C·Java·Python)이 약 7~9문항, SQL이 최근 회차 3~4문항, 나머지가 이론 단답입니다. 서술형은 거의 사라져 정확한 용어와 출력값이 중요합니다.</p>
 <p class="small">합격 수준 판단법: 단원별 정답률이 전 단원 70% 이상이고 오답노트를 다시 풀어 90% 이상 맞히면 실전 합격권에 가깝습니다. 다만 합격을 보장하지는 않습니다.</p>
@@ -154,6 +156,10 @@ a{color:var(--gold2)}
 <button class="btn gold" id="doneWrongBtn">틀린 문제 다시 풀기</button>
 </section>
 </main>
+<footer style="max-width:820px;margin:0 auto;padding:0 20px 50px;text-align:center">
+<nav class="nav"><a href="terms/">이용약관</a><a href="privacy/">개인정보 처리방침</a><a href="refund/">환불 정책</a><a href="pricing/">가격 안내 (현재 무료)</a></nav>
+<p class="small" style="margin-top:14px">운영자 최희석 (개인 운영자) · 문의 <a href="mailto:noanlove1@gmail.com">noanlove1@gmail.com</a></p>
+</footer>
 <script src="data.js"></script>
 <script>
 const D = window.STUDY_DATA;
@@ -171,9 +177,13 @@ function subjects(){ return mode === "written" ? cert.subjects : (cert.practical
 function allQ(){ return subjects().flatMap(s => s.questions.map(q => ({...q, subject:s.name, context:(s.contexts||{})[q.unit]||""}))); }
 function certCount(c, m){ return (m==="written" ? c.subjects : (c.practical||[])).reduce((a,s)=>a+s.questions.length,0); }
 
-let certQuery = "", certFilter = "전체";
+let certQuery = "", certFilter = "전체", fieldFilter = "전체";
+const CERT_FIELD = {"jeongcheogi":"IT·데이터","bigdata":"IT·데이터","infosec":"IT·데이터","adsp":"IT·데이터","sqld":"IT·데이터","linux2":"IT·데이터","network2":"IT·데이터","dasp":"IT·데이터","jeongcheo-gineung":"IT·데이터","programming-gineung":"IT·데이터","adp":"IT·데이터","sqlp":"IT·데이터","comhwal1":"사무·공통","korean-history":"한국사"};
 const CERT_ALIAS = {"빅분기":"빅데이터분석기사","정처기":"정보처리기사","보안":"정보보안기사","컴활":"컴퓨터활용능력","한능검":"한국사능력검정"};
 function renderCerts(){
+  $("fieldFilter").innerHTML = ["전체","IT·데이터","사무·공통","한국사"].map(f =>
+    `<button class="mode ${fieldFilter===f?'on':''}" data-field="${f}">${f}</button>`).join("");
+  document.querySelectorAll("#fieldFilter .mode").forEach(b => b.onclick = () => { fieldFilter = b.dataset.field; renderCerts(); });
   $("certFilter").innerHTML = ["전체","풀 수 있음","준비 중"].map(f =>
     `<button class="mode ${certFilter===f?'on':''}" data-f="${f}">${f}</button>`).join("");
   document.querySelectorAll("#certFilter .mode").forEach(b => b.onclick = () => { certFilter = b.dataset.f; renderCerts(); });
@@ -182,6 +192,7 @@ function renderCerts(){
     const w = certCount(c,"written");
     if (certFilter === "풀 수 있음" && !w) return false;
     if (certFilter === "준비 중" && w) return false;
+    if (fieldFilter !== "전체" && CERT_FIELD[c.id] !== fieldFilter) return false;
     return !q || c.name.toLowerCase().includes(q);
   });
   $("certs").innerHTML = list.length ? list.map(c => {
@@ -195,6 +206,7 @@ function renderCerts(){
     renderAll();
   });
   $("certNote").textContent = cert.note || "";
+  const _tc = $("trendCard"); if (_tc) _tc.classList.toggle("hidden", cert.id !== "jeongcheogi");
   const rm = D.certs.filter(c => c.roadmap);
   $("roadmap").innerHTML = `<h2 style="margin-top:20px">확장 로드맵 (준비 중 · 문항 0개)</h2>` +
     rm.map(c => `<p class="small" style="margin:6px 0"><b style="color:var(--ink)">${esc(c.name)}</b> — 과목: ${c.subjects.map(s=>esc(s.name)).join(" · ")}</p>`).join("");
@@ -207,7 +219,7 @@ function renderModes(){
   $("modes").innerHTML =
     `<button class="mode ${mode==='written'?'on':''}" data-m="written">필기 ${certCount(cert,"written").toLocaleString()}문항</button>` +
     `<button class="mode ${mode==='practical'?'on':''}" data-m="practical" ${p?'':'disabled style="opacity:.45"'}>실기 ${p ? p+"문항" : "준비 중"}</button>`;
-  document.querySelectorAll(".mode").forEach(b => b.onclick = () => { mode = b.dataset.m; renderAll(); });
+  document.querySelectorAll("#modes .mode").forEach(b => b.onclick = () => { mode = b.dataset.m; renderAll(); });
   $("modeNote").textContent = mode === "practical"
     ? "실기는 답을 입력한 뒤 모범답안·해설을 보고 스스로 채점합니다. 실기 문항 수는 필기와 별도로 셉니다."
     : "객관식 4지선다, 선택 즉시 채점과 해설이 나옵니다.";
