@@ -148,6 +148,7 @@ def main():
     data = {
         "certs": [
             {"id": "jeongcheogi", "name": "정보처리기사", "target": 5000,
+             "note": "2027년부터 필기 4과목 80문항·2시간 (2026년까지 5과목 100문항). 화면에서 2027 기준/2026 기준을 바꿔 볼 수 있습니다.",
              "subjects": subjects, "practical": practical},
             {"id": "bigdata", "name": "빅데이터분석기사", "subjects": bigdata_subjects, "practical": [],
              "note": "필기 4과목 각 20문항 실제 시험 비중을 반영해 자체 제작했습니다. 실기는 별도 연습 페이지에서 코드 실행으로 연습하세요."},
@@ -164,7 +165,7 @@ def main():
             for cid, name, subs in roadmap
         ],
         "notice": "전부 자체 제작 문항입니다. 실제 기출문항을 복사하지 않았습니다. 최근 기출의 출제 경향·단원 비중·함정 유형을 분석해 구성에 반영했습니다.",
-        "basis": "정보처리기사는 과목당 1,000문항(총 5,000)이 목표이며, 현재 보유 문항 수만 표기합니다. 실기 문항은 별도로 셉니다. 준비 중 자격증은 문항이 0개입니다.",
+        "basis": "정보처리기사는 2027 기준 4과목 구조로 재배치해 표시합니다 (기존 5과목 문항 삭제 없음, 삭제 단원은 참고 표시). 현재 보유 문항 수만 표기하며 실기 문항은 별도로 셉니다. 준비 중 자격증은 문항이 0개입니다.",
     }
     (ROOT / "data.js").write_text(
         "window.STUDY_DATA=" + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")

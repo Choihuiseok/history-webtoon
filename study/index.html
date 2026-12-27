@@ -105,6 +105,8 @@ a{color:var(--gold2)}
 <h2 style="margin-top:20px">필기 / 실기</h2>
 <div class="modes" id="modes"></div>
 <p class="small" id="modeNote"></p>
+<div class="modes" id="basisWrap" style="margin-top:10px"></div>
+<p class="small" id="basisNote"></p>
 </section>
 
 <section class="card" id="home">
@@ -116,6 +118,7 @@ a{color:var(--gold2)}
 <p class="small">난이도를 고르면 단원 풀기와 랜덤 풀기에 그 난이도 문항만 나옵니다.</p>
 <div id="units"></div>
 <button class="btn gold hidden" id="resumeBtn">이어서 풀기</button>
+<button class="btn gold hidden" id="mockBtn">2027 모의고사 80문항 (과목당 20)</button>
 <button class="btn gold" id="randomBtn">전체 랜덤 20문제</button>
 <button class="btn ghost" id="wrongBtn">오답노트 풀기</button>
 <button class="btn ghost" id="resetBtn">진도 초기화</button>
@@ -123,6 +126,7 @@ a{color:var(--gold2)}
 
 <section class="card" id="trendCard">
 <h2>최근 기출 경향과 합격 수준 <span class="small">(정보처리기사 기준)</span></h2>
+<p class="small"><b>2027년부터 필기는 4과목 80문항·2시간</b>입니다 (2026년까지 5과목 100문항·2시간 30분). 위에서 2027 기준/2026 기준을 바꿔 볼 수 있고, 기존 문항은 삭제 없이 2027 과목으로 재배치했습니다. 데이터 입출력 구현 단원은 2027 출제기준에서 빠져 참고용으로만 남겼습니다.</p>
 <p class="small">공개 기출 분석 기준 빈출 주제는 소프트웨어 개발 방법론·비용 산정, 관계 데이터 모델·무결성, 객체지향 설계 원칙, SQL DML, C 언어 분석, 자료구조, 트랜잭션, UML 순입니다. 추가 문항은 이 빈출 주제 비중을 높여 만들었습니다.</p>
 <p class="small">실기는 20문항 중 코드 출력(C·Java·Python)이 약 7~9문항, SQL이 최근 회차 3~4문항, 나머지가 이론 단답입니다. 서술형은 거의 사라져 정확한 용어와 출력값이 중요합니다.</p>
 <p class="small">합격 수준 판단법: 단원별 정답률이 전 단원 70% 이상이고 오답노트를 다시 풀어 90% 이상 맞히면 실전 합격권에 가깝습니다. 다만 합격을 보장하지는 않습니다.</p>
@@ -167,7 +171,21 @@ const KEY = "study-progress-v2";
 let prog;
 try { prog = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem("study-progress-v1") || '{"done":{},"wrong":{}}'); }
 catch(e){ prog = {done:{},wrong:{}}; }
-let cert = D.certs[0], mode = "written", levelFilter = "전체";
+let cert = D.certs[0], mode = "written", levelFilter = "전체", jcBasis = "2027", mockMode = false;
+// 2027 출제기준(2027.1.1~2029.12.31): 4과목 80문항. 기존 5과목 문항을 단원 단위로 재배치한다 (문항 삭제 없음).
+const JC2027 = [
+  {name:"1과목 소프트웨어 개발", units:["요구사항 확인","화면 설계","애플리케이션 설계","인터페이스 설계","소프트웨어 개발 방법론 활용","통합 구현","제품 소프트웨어 패키징","애플리케이션 테스트 관리","인터페이스 구현"], note:"구 소프트웨어 설계 4단원 + 구 정보시스템 구축관리의 방법론 + 구 소프트웨어 개발 4단원"},
+  {name:"2과목 데이터베이스 구축", units:["SQL 응용","SQL 활용","논리 데이터베이스 설계","물리 데이터베이스 설계"], note:"2027 주요항목의 데이터 전환 단원은 아직 문항이 없습니다"},
+  {name:"3과목 프로그래밍 언어 활용", units:["서버 프로그램 구현","프로그래밍 언어 활용","응용 SW 기초 기술 활용"], note:"구 4과목과 동일"},
+  {name:"4과목 정보시스템 구축관리", units:["IT 프로젝트 정보시스템 구축관리","소프트웨어 개발 보안 구축","시스템 보안 구축"], note:"방법론 활용은 1과목으로 이동"},
+  {name:"참고 · 2027 삭제 단원 (2026 기준)", units:["데이터 입출력 구현"], note:"2027 출제기준에서 삭제됨 · 2026 기준 응시자 참고용, 4과목 합계에 넣지 않음"}
+];
+function jcSubjects2027(){
+  const byUnit = {};
+  cert.subjects.forEach(su => su.questions.forEach(q => { (byUnit[q.unit] = byUnit[q.unit] || []).push(q); }));
+  return JC2027.map(m => ({name:m.name, units:m.units, note:m.note,
+    questions:m.units.flatMap(u => byUnit[u] || [])}));
+}
 prog.stats = prog.stats || {};
 let queue = [], pos = 0, score = 0, sessionWrong = [], gradedPos = new Set();
 const $ = id => document.getElementById(id);
@@ -176,7 +194,7 @@ function save(){ localStorage.setItem(KEY, JSON.stringify(prog)); }
 function scrollToCard(id){ const el=$(id); if(!el) return;
   const y = el.getBoundingClientRect().top + window.scrollY - 10;
   window.scrollTo(0, Math.max(0,y)); }
-function subjects(){ return mode === "written" ? cert.subjects : (cert.practical || []); }
+function subjects(){ if (mode !== "written") return cert.practical || []; return (cert.id === "jeongcheogi" && jcBasis === "2027") ? jcSubjects2027() : cert.subjects; }
 function allQ(){ return subjects().flatMap(s => s.questions.map(q => ({...q, subject:s.name, context:(s.contexts||{})[q.unit]||""}))); }
 function certCount(c, m){ return (m==="written" ? c.subjects : (c.practical||[])).reduce((a,s)=>a+s.questions.length,0); }
 
@@ -223,6 +241,17 @@ function renderModes(){
     `<button class="mode ${mode==='written'?'on':''}" data-m="written">필기 ${certCount(cert,"written").toLocaleString()}문항</button>` +
     `<button class="mode ${mode==='practical'?'on':''}" data-m="practical" ${p?'':'disabled style="opacity:.45"'}>실기 ${p ? p+"문항" : "준비 중"}</button>`;
   document.querySelectorAll("#modes .mode").forEach(b => b.onclick = () => { mode = b.dataset.m; renderAll(); });
+  const showBasis = cert.id === "jeongcheogi" && mode === "written";
+  $("basisWrap").innerHTML = showBasis
+    ? [["2027","2027 기준 · 4과목 80문항"],["2026","2026 기준 · 5과목 100문항"]].map(([v,l]) =>
+        `<button class="mode ${jcBasis===v?'on':''}" data-basis="${v}">${l}</button>`).join("")
+    : "";
+  document.querySelectorAll("#basisWrap .mode").forEach(b => b.onclick = () => { jcBasis = b.dataset.basis; renderAll(); });
+  $("basisNote").textContent = showBasis
+    ? (jcBasis === "2027"
+        ? "2027 출제기준(2027.1.1~2029.12.31) 4과목 구조입니다. 기존 1,200문항 중 1,142문항이 4과목에 재배치됐고, 삭제된 데이터 입출력 구현 58문항은 맨 아래 참고 단원으로 남겼습니다."
+        : "2026 출제기준 5과목 구조입니다. 2027년 시험을 본다면 2027 기준을 선택하세요.")
+    : "";
   $("modeNote").textContent = mode === "practical"
     ? "실기는 답을 입력한 뒤 모범답안·해설을 보고 스스로 채점합니다. 실기 문항 수는 필기와 별도로 셉니다."
     : "객관식 4지선다, 선택 즉시 채점과 해설이 나옵니다.";
@@ -232,7 +261,10 @@ function renderHome(){
   const qs = allQ();
   const doneCount = qs.filter(q => prog.done[q.id]).length;
   const wrongCount = qs.filter(q => prog.wrong[q.id]).length;
-  $("homeTitle").textContent = `${cert.name} ${mode==="written"?"필기":"실기"} 단원별 풀기`;
+  $("homeTitle").textContent = `${cert.name} ${mode==="written"?"필기":"실기"} 단원별 풀기` +
+    (cert.id === "jeongcheogi" && mode === "written" ? (jcBasis === "2027" ? " · 2027 기준 4과목" : " · 2026 기준 5과목") : "");
+  const mb = $("mockBtn");
+  mb.classList.toggle("hidden", !(cert.id === "jeongcheogi" && mode === "written" && jcBasis === "2027"));
   let targetText = "";
   if (cert.target && mode === "written")
     targetText = ` · 목표 ${cert.target.toLocaleString()}문항 중 ${qs.length.toLocaleString()}문항 보유 (부족 ${(cert.target-qs.length).toLocaleString()}문항)`;
@@ -250,7 +282,7 @@ function renderHome(){
       return `<button class="unit" data-si="${si}" data-unit="${esc(u)}"><span><b>${esc(u)}</b></span><span class="meta">${lvN}문항${levelFilter!=="전체"?" ("+levelFilter+")":""} · ${d} 완료${acc}</span></button>`;
     }).join("");
     const t = s.target ? ` <span class="small">현재 ${s.questions.length} / 목표 ${s.target.toLocaleString()}문항</span>` : ` <span class="small">${s.questions.length}문항</span>`;
-    return `<h2 style="margin-top:22px">${esc(s.name)}${t}</h2>${rows}`;
+    return `<h2 style="margin-top:22px">${esc(s.name)}${t}</h2>${s.note ? `<p class="small" style="margin:2px 0 8px">${esc(s.note)}</p>` : ""}${rows}`;
   }).join("");
   const wb = $("wrongBtn");
   wb.textContent = wrongCount ? `오답노트 ${wrongCount}문항 다시 풀기` : "오답노트 비어 있음";
@@ -288,9 +320,10 @@ function saveSession(){
     localStorage.setItem("study-session", JSON.stringify({cert:cert.id, mode, ids:queue.map(q=>q.id), pos, score, graded:[...gradedPos], wrongIds:sessionWrong.map(q=>q.id)}));
   else localStorage.removeItem("study-session");
 }
-function start(list){
+function start(list, keepOrder){
   if (!list.length){ alert("풀 문제가 없어요. 난이도 필터를 확인해 보세요."); return; }
-  queue = shuffle(list); pos = 0; score = 0; sessionWrong = []; gradedPos = new Set(); saveSession();
+  mockMode = !!keepOrder;
+  queue = keepOrder ? [...list] : shuffle(list); pos = 0; score = 0; sessionWrong = []; gradedPos = new Set(); saveSession();
   $("home").classList.add("hidden"); $("done").classList.add("hidden"); $("quiz").classList.remove("hidden");
   show(); scrollToCard("quiz");
 }
@@ -361,13 +394,27 @@ $("nextBtn").onclick = () => {
   else {
     localStorage.removeItem("study-session");
     $("quiz").classList.add("hidden"); $("done").classList.remove("hidden");
-    $("doneText").textContent = `${queue.length}문항 중 ${score}문항 정답 (${Math.round(score/queue.length*100)}점). 틀린 ${sessionWrong.length}문항은 오답노트에 저장됐어요.`;
+    let doneMsg = `${queue.length}문항 중 ${score}문항 정답 (${Math.round(score/queue.length*100)}점). 틀린 ${sessionWrong.length}문항은 오답노트에 저장됐어요.`;
+    if (mockMode){
+      const bySubj = {};
+      queue.forEach(q => { bySubj[q.subject] = bySubj[q.subject] || {n:0, ok:0}; bySubj[q.subject].n++; if (!sessionWrong.includes(q)) bySubj[q.subject].ok++; });
+      const parts = Object.entries(bySubj).map(([k,v]) => `${k} ${v.ok}/${v.n} (${Math.round(v.ok/v.n*100)}점)`);
+      const avg = Math.round(score/queue.length*100);
+      const pass = Object.values(bySubj).every(v => v.ok/v.n*100 >= 40) && avg >= 60;
+      doneMsg = `2027 모의고사 결과: ${parts.join(" · ")} · 평균 ${avg}점 — ${pass ? "합격 기준(과목 40점 이상·평균 60점 이상) 충족" : "합격 기준(과목 40점 이상·평균 60점 이상) 미달"}. 틀린 ${sessionWrong.length}문항은 오답노트에 저장됐어요.`;
+    }
+    $("doneText").textContent = doneMsg;
     scrollToCard("done");
   }
 };
 $("quitBtn").onclick = () => { saveSession(); renderHome(); scrollToCard("home"); };
 $("doneHomeBtn").onclick = () => { renderHome(); scrollToCard("home"); };
 $("doneWrongBtn").onclick = () => start(sessionWrong);
+$("mockBtn").onclick = () => {
+  const subs = jcSubjects2027().slice(0,4);
+  const list = subs.flatMap(su => shuffle(su.questions).slice(0,20).map(q => ({...q, subject:su.name})));
+  start(list, true);
+};
 $("randomBtn").onclick = () => start(shuffle(allQ().filter(q=>levelFilter==="전체"||(q.level||"중")===levelFilter)).slice(0,20));
 $("wrongBtn").onclick = () => start(allQ().filter(q => prog.wrong[q.id]));
 $("resetBtn").onclick = () => { if (confirm("이 자격증·모드의 진도와 오답노트를 초기화할까요?")){
