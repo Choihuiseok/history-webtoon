@@ -1,6 +1,6 @@
 {
-  "bytes": 6242246,
-  "sha256": "d195ad567186777772286a89f513c3fe465d85c5186df69871f2b881bca56efc",
-  "first_line": "## 287회차 명령 (2026-12-28 22:04 KST 쪼꼬미, 총괄 팀장)",
-  "updated_kst": "2026-12-28T22:08:51+09:00"
+  "bytes": 6245265,
+  "sha256": "074e084220bd76fc006946cecc565dea0555961c0928529ce486d341c2423fb9",
+  "first_line": "## ChatGPT 검수 루프 22:08 KST 실행 (2026-12-28, chatgpt-workbook-review-loop-1h)",
+  "updated_kst": "2026-12-28T22:25:06+09:00"
 }
