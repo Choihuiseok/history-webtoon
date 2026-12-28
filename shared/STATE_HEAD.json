@@ -1,6 +1,6 @@
 {
-  "bytes": 6034490,
-  "sha256": "eff51de6fc5ffe9d989bda3631fb96151d1a0771880b2d295d91d358571f16fb",
-  "first_line": "## Claude 3시간 보고 (2026-12-28 18:42 KST, claude-3h-report, 15:42~18:42 구간)",
-  "updated_kst": "2026-12-28T18:46:53+09:00"
+  "bytes": 6036829,
+  "sha256": "e87adfa071fab2bb288a00e10e78729ef54c41a9677ac04ff9c0551f462bcbec",
+  "first_line": "## ChatGPT 검수 루프 18:08 KST 실행 (2026-12-28, chatgpt-workbook-review-loop-1h)",
+  "updated_kst": "2026-12-28T18:56:48+09:00"
 }
