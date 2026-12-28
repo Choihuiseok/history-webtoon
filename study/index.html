@@ -249,7 +249,7 @@ function renderModes(){
   document.querySelectorAll("#basisWrap .mode").forEach(b => b.onclick = () => { jcBasis = b.dataset.basis; renderAll(); });
   $("basisNote").textContent = showBasis
     ? (jcBasis === "2027"
-        ? "2027 출제기준(2027.1.1~2029.12.31) 4과목 구조입니다. 기존 1,200문항 중 1,142문항이 4과목에 재배치됐고, 삭제된 데이터 입출력 구현 58문항은 맨 아래 참고 단원으로 남겼습니다."
+        ? (()=>{const tot=certCount(cert,"written");const io=cert.subjects.reduce((a,s)=>a+s.questions.filter(q=>q.unit==="데이터 입출력 구현").length,0);return `2027 출제기준(2027.1.1~2029.12.31) 4과목 구조입니다. 기존 ${tot.toLocaleString()}문항 중 ${(tot-io).toLocaleString()}문항이 4과목에 재배치됐고, 삭제된 데이터 입출력 구현 ${io}문항은 맨 아래 참고 단원으로 남겼습니다.`;})()
         : "2026 출제기준 5과목 구조입니다. 2027년 시험을 본다면 2027 기준을 선택하세요.")
     : "";
   $("modeNote").textContent = mode === "practical"
