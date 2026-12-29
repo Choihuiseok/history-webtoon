@@ -114,9 +114,11 @@ def main():
     print(f"SQLD 필기: 모델링 {sum(len(s['questions']) for s in sqld_modeling)} + SQL {len(sqld_qs)}문항")
 
     # 과목 배열 형식(data-src/<파일>.json = [{name,units,questions}]) 자격증
-    def load_subjects(fname, label, extra_fname=None):
+    def load_subjects(fname, label, extra_fnames=None):
         subs = json.loads((SRC / fname).read_text(encoding="utf-8"))
-        if extra_fname and (SRC / extra_fname).exists():
+        for extra_fname in (extra_fnames or []):
+            if not (SRC / extra_fname).exists():
+                continue
             unit_to_sub = {u: s for s in subs for u in s["units"]}
             for q in json.loads((SRC / extra_fname).read_text(encoding="utf-8")):
                 if q["unit"] in unit_to_sub:
@@ -131,14 +133,17 @@ def main():
         print(f"{label} 필기: {sum(len(s['questions']) for s in subs)}문항")
         return subs
 
-    bigdata_subjects = load_subjects("bigdata.json", "빅데이터분석기사", "extra7_bigdata.json")
-    infosec_subjects = load_subjects("infosec.json", "정보보안기사", "extra7_infosec.json")
-    history_subjects = load_subjects("history.json", "한국사능력검정", "extra7_history.json")
+    bigdata_subjects = load_subjects("bigdata.json", "빅데이터분석기사",
+                                     ["extra7_bigdata.json", "extra8_bigdata.json", "extra9_bigdata.json"])
+    infosec_subjects = load_subjects("infosec.json", "정보보안기사",
+                                     ["extra7_infosec.json", "extra8_infosec.json", "extra9_infosec.json"])
+    history_subjects = load_subjects("history.json", "한국사능력검정",
+                                     ["extra7_history.json", "extra8_history.json", "extra9_history.json"])
 
     # 문항 보유 확장 자격증: data-src/<id>_new.json (subject 필드로 과목 구분, id는 순서대로 부여)
     def load_flat(cid, name, subs, note=None):
         raw = json.loads((SRC / f"{cid}_new.json").read_text(encoding="utf-8"))
-        for batch in ("extra7", "extra8"):
+        for batch in ("extra7", "extra8", "extra9"):
             extra_flat = SRC / f"{batch}_{cid}.json"
             if extra_flat.exists():
                 raw += json.loads(extra_flat.read_text(encoding="utf-8"))
@@ -164,12 +169,13 @@ def main():
         load_flat("comhwal1", "컴퓨터활용능력 1급", ["컴퓨터 일반", "스프레드시트 일반", "데이터베이스 일반"]),
         load_flat("linux2", "리눅스마스터 2급", ["리눅스 일반", "리눅스 운영 및 관리", "리눅스 활용"]),
         load_flat("network2", "네트워크관리사 2급", ["TCP/IP", "네트워크 일반", "NOS", "네트워크 운용기기"]),
-        load_flat("dasp", "DAsP", ["전사아키텍처 이해", "데이터 요건 분석", "데이터 표준화", "데이터 모델링"]),
+        load_flat("dasp", "DAsP", ["전사아키텍처 이해", "데이터 요건 분석", "데이터 표준화", "데이터 모델링"],
+                  note="실제 시험은 데이터 모델링이 50문항 중 20문항(40%)입니다. 과목별 연습 수량은 실제 출제 비중과 다를 수 있습니다."),
         load_flat("programming-gineung", "프로그래밍기능사", ["프로그래밍 언어", "응용SW 기초기술", "SQL 활용", "정보시스템 기초기술"]),
         load_flat("adp", "ADP", ["데이터 이해", "데이터 처리 기술 이해", "데이터 분석 기획", "데이터 분석", "데이터 시각화"],
-                  note="필기 객관식 연습 문항입니다. 실기(분석 작업형) 대비 문항은 준비 중입니다."),
+                  note="필기 객관식 연습 문항입니다. 실제 시험은 데이터 분석이 객관식 80문항 중 40문항(50%)입니다. 실기(분석 작업형) 대비 문항은 준비 중입니다."),
         load_flat("sqlp", "SQLP", ["데이터 모델링의 이해", "SQL 기본 및 활용", "SQL 고급 활용 및 튜닝"],
-                  note="필기 객관식 연습 문항입니다. 실기(SQL 작성형) 대비 문항은 준비 중입니다."),
+                  note="필기 객관식 연습 문항입니다. 실제 시험은 SQL 고급 활용 및 튜닝이 70문항 중 40문항입니다. 실기(SQL 작성형) 대비 문항은 준비 중입니다."),
     ]
 
     # 확장 로드맵: 문항 0, 과목 구조만 표시 (없는 문항을 있는 것처럼 표기 금지)
@@ -185,7 +191,7 @@ def main():
             {"id": "bigdata", "name": "빅데이터분석기사", "subjects": bigdata_subjects, "practical": [],
              "note": "필기 4과목 각 20문항 실제 시험 비중을 반영해 자체 제작했습니다. 실기는 별도 연습 페이지에서 코드 실행으로 연습하세요."},
             {"id": "infosec", "name": "정보보안기사", "subjects": infosec_subjects, "practical": [],
-             "note": "필기 5과목 각 20문항 실제 시험 비중을 반영해 자체 제작했습니다. 실기(필답형)는 준비 중입니다."},
+             "note": "필기 5과목 각 20문항 실제 시험 비중을 반영해 자체 제작했습니다. 법령·표준 문항은 2026-12-30 확인 기준이며, 2027년 새 출제기준 항목을 일부 포함합니다. 실기(필답형)는 준비 중입니다."},
             {"id": "adsp", "name": "ADsP", "subjects": adsp_subjects, "practical": []},
             {"id": "sqld", "name": "SQLD", "subjects": sqld_subjects, "practical": []},
             {"id": "korean-history", "name": "한국사능력검정", "subjects": history_subjects, "practical": [],
