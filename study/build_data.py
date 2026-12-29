@@ -18,7 +18,7 @@ SRC = ROOT / "data-src"
 SUBJECTS = [
     ("소프트웨어 설계", ["요구사항 확인", "화면 설계", "애플리케이션 설계", "인터페이스 설계"]),
     ("소프트웨어 개발", ["데이터 입출력 구현", "통합 구현", "제품 소프트웨어 패키징", "애플리케이션 테스트 관리", "인터페이스 구현"]),
-    ("데이터베이스 구축", ["SQL 응용", "SQL 활용", "논리 데이터베이스 설계", "물리 데이터베이스 설계"]),
+    ("데이터베이스 구축", ["SQL 응용", "SQL 활용", "논리 데이터베이스 설계", "물리 데이터베이스 설계", "데이터 전환"]),
     ("프로그래밍 언어 활용", ["서버 프로그램 구현", "프로그래밍 언어 활용", "응용 SW 기초 기술 활용"]),
     ("정보시스템 구축관리", ["소프트웨어 개발 방법론 활용", "IT 프로젝트 정보시스템 구축관리", "소프트웨어 개발 보안 구축", "시스템 보안 구축"]),
 ]
@@ -62,6 +62,9 @@ def main():
         extra6 = SRC / f"extra6_subject{si}.json"
         if extra6.exists():
             qs += json.loads(extra6.read_text(encoding="utf-8"))
+        extra7 = SRC / f"extra7_subject{si}.json"
+        if extra7.exists():
+            qs += json.loads(extra7.read_text(encoding="utf-8"))
         for q in qs:
             if q["unit"] not in units:
                 problems.append(f"정처기 {si}과목 {q['id']} 단원 오류: {q['unit']}")
@@ -84,6 +87,14 @@ def main():
     print(f"정보처리기사 실기: {len(practical_qs)}문항 (별도 집계)")
 
     adsp_units = json.loads((SRC / "adsp.json").read_text(encoding="utf-8"))
+    adsp_extra = SRC / "extra7_adsp.json"
+    if adsp_extra.exists():
+        by_unit = {u["unit"]: u for u in adsp_units}
+        for q in json.loads(adsp_extra.read_text(encoding="utf-8")):
+            if q["unit"] in by_unit:
+                by_unit[q["unit"]]["questions"].append(q)
+            else:
+                problems.append(f"ADsP {q['id']} 단원 오류: {q['unit']}")
     adsp_subjects = []
     for gname, idxs in ADSP_GROUPS:
         qs = [q for i in idxs for q in adsp_units[i]["questions"]]
@@ -103,8 +114,15 @@ def main():
     print(f"SQLD 필기: 모델링 {sum(len(s['questions']) for s in sqld_modeling)} + SQL {len(sqld_qs)}문항")
 
     # 과목 배열 형식(data-src/<파일>.json = [{name,units,questions}]) 자격증
-    def load_subjects(fname, label):
+    def load_subjects(fname, label, extra_fname=None):
         subs = json.loads((SRC / fname).read_text(encoding="utf-8"))
+        if extra_fname and (SRC / extra_fname).exists():
+            unit_to_sub = {u: s for s in subs for u in s["units"]}
+            for q in json.loads((SRC / extra_fname).read_text(encoding="utf-8")):
+                if q["unit"] in unit_to_sub:
+                    unit_to_sub[q["unit"]]["questions"].append(q)
+                else:
+                    problems.append(f"{label} {q['id']} 단원 오류: {q['unit']}")
         for s in subs:
             for q in s["questions"]:
                 if q["unit"] not in s["units"]:
@@ -113,13 +131,16 @@ def main():
         print(f"{label} 필기: {sum(len(s['questions']) for s in subs)}문항")
         return subs
 
-    bigdata_subjects = load_subjects("bigdata.json", "빅데이터분석기사")
-    infosec_subjects = load_subjects("infosec.json", "정보보안기사")
-    history_subjects = load_subjects("history.json", "한국사능력검정")
+    bigdata_subjects = load_subjects("bigdata.json", "빅데이터분석기사", "extra7_bigdata.json")
+    infosec_subjects = load_subjects("infosec.json", "정보보안기사", "extra7_infosec.json")
+    history_subjects = load_subjects("history.json", "한국사능력검정", "extra7_history.json")
 
     # 문항 보유 확장 자격증: data-src/<id>_new.json (subject 필드로 과목 구분, id는 순서대로 부여)
     def load_flat(cid, name, subs):
         raw = json.loads((SRC / f"{cid}_new.json").read_text(encoding="utf-8"))
+        extra_flat = SRC / f"extra7_{cid}.json"
+        if extra_flat.exists():
+            raw += json.loads(extra_flat.read_text(encoding="utf-8"))
         subjects_out = []
         for sname in subs:
             qs = []
