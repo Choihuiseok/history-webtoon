@@ -136,7 +136,7 @@ def main():
     history_subjects = load_subjects("history.json", "한국사능력검정", "extra7_history.json")
 
     # 문항 보유 확장 자격증: data-src/<id>_new.json (subject 필드로 과목 구분, id는 순서대로 부여)
-    def load_flat(cid, name, subs):
+    def load_flat(cid, name, subs, note=None):
         raw = json.loads((SRC / f"{cid}_new.json").read_text(encoding="utf-8"))
         for batch in ("extra7", "extra8"):
             extra_flat = SRC / f"{batch}_{cid}.json"
@@ -155,7 +155,10 @@ def main():
             validate(qs, name, problems, seen_id, seen_q)
             subjects_out.append({"name": sname, "units": [sname], "questions": qs})
         print(f"{name} 필기: {len(raw)}문항")
-        return {"id": cid, "name": name, "subjects": subjects_out, "practical": []}
+        cert = {"id": cid, "name": name, "subjects": subjects_out, "practical": []}
+        if note:
+            cert["note"] = note
+        return cert
 
     expanded = [
         load_flat("comhwal1", "컴퓨터활용능력 1급", ["컴퓨터 일반", "스프레드시트 일반", "데이터베이스 일반"]),
@@ -163,15 +166,16 @@ def main():
         load_flat("network2", "네트워크관리사 2급", ["TCP/IP", "네트워크 일반", "NOS", "네트워크 운용기기"]),
         load_flat("dasp", "DAsP", ["전사아키텍처 이해", "데이터 요건 분석", "데이터 표준화", "데이터 모델링"]),
         load_flat("programming-gineung", "프로그래밍기능사", ["프로그래밍 언어", "응용SW 기초기술", "SQL 활용", "정보시스템 기초기술"]),
+        load_flat("adp", "ADP", ["데이터 이해", "데이터 처리 기술 이해", "데이터 분석 기획", "데이터 분석", "데이터 시각화"],
+                  note="필기 객관식 연습 문항입니다. 실기(분석 작업형) 대비 문항은 준비 중입니다."),
+        load_flat("sqlp", "SQLP", ["데이터 모델링의 이해", "SQL 기본 및 활용", "SQL 고급 활용 및 튜닝"],
+                  note="필기 객관식 연습 문항입니다. 실기(SQL 작성형) 대비 문항은 준비 중입니다."),
     ]
 
     # 확장 로드맵: 문항 0, 과목 구조만 표시 (없는 문항을 있는 것처럼 표기 금지)
     # DAsP 실제 과목: 전사아키텍처 이해/데이터 요건 분석/데이터 표준화/데이터 모델링 (2026-12-27 정정)
     # 정보처리기능사는 2026년부터 프로그래밍기능사로 종목명·범위 변경되어 하나로 통합 (2026-12-27)
-    roadmap = [
-        ("adp", "ADP", ["데이터 이해", "데이터 처리 기술 이해", "데이터 분석 기획", "데이터 분석", "데이터 시각화"]),
-        ("sqlp", "SQLP", ["데이터 모델링의 이해", "SQL 기본 및 활용", "SQL 고급 활용 및 튜닝"]),
-    ]
+    roadmap = []
 
     data = {
         "certs": [
