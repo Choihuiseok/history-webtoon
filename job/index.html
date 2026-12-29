@@ -369,7 +369,7 @@ select,input[type=search],input[type=number],input[type=date]{min-height:54px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<span class="foot-links"><a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (별도 페이지 · 88개 기관 수록)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br></span><span class="src">버전 <span id="footVer">2026-12-29-fix470</span> · 일정 데이터 2026-12-22 · 기관 분석(경쟁률·전형·가점) 2026-12-23 · 알리오 공고·총건수 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<span class="foot-links"><a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (별도 페이지 · 88개 기관 수록)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br></span><span class="src">버전 <span id="footVer">2026-12-29-fix471</span> · 일정 데이터 2026-12-22 · 기관 분석(경쟁률·전형·가점) 2026-12-23 · 알리오 공고·총건수 <span id="alioAsofFoot">2026-12-23</span></span></footer>
 <script src="data.js?v=20261224fix367"></script><script src="alio.js?v=20261224fix367"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF;const _ha0=document.getElementById('heroAsof');if(_ha0)_ha0.textContent=ALIO_ASOF}catch(e){}
@@ -2078,7 +2078,7 @@ markScrollableTables();
 
 </script>
 <script>
-const ASSET_V='20261229fix470';
+const ASSET_V='20261229fix471';
 // ===== 한눈에 (fix353): 내 조건 → 갈 만한 기업·자격증·적정선·빵꾸·컷·공고 한 번에 =====
 function goAo(preset){
  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};
@@ -2644,7 +2644,7 @@ function renderAllOrgs(){
  const easyOrgs=aoData().orgs.filter(o=>o[11][5]===0).length;
  document.getElementById('aoSummary').innerHTML=
   '<div class="ao-stats">'
-  +(()=>{const _open=aoOpenList();const _reg=_open.filter(x=>(x[7]||'').split(',').includes('정규직')).length;const _age=Math.round((kstToday()-new Date(aoData().asof+'T00:00:00'))/86400000);return '<div class="ao-stat"><b>'+(_age>=3?'추출 '+_age+'일 지남':_open.length+'건')+'</b><span>'+(_age>=3?'추출 기준일 '+aoData().asof.slice(5).replace('-','/')+'에서 '+_age+'일 지남 · 새 공고 반영 전 — 잡알리오에서 직접 확인하세요 · ('+aoData().asof.slice(5).replace('-','/')+' 기준 '+aoOpenAtAsof()+'건)':'접수 중 공고 · 추출본 '+(aoData().open?aoData().open.length:aoOpenAtAsof())+'건 중 같은 기관·같은 제목 중복 '+((aoData().open?aoData().open.length:aoOpenAtAsof())-_open.length)+'건 제외하고 오늘 기준 '+_open.length+'건 · 마지막 추출 성공 기준일 '+aoData().asof.slice(5).replace('-','/')+' · 추출 이후 신규 미반영 — <a href="https://job.alio.go.kr" target="_blank" rel="noopener">잡알리오에서 새 공고 직접 확인 ↗</a>')+'<br>정규직 '+_reg+'건 · 그 외 '+(_open.length-_reg)+'건 (알리오 공시)</span></div>'})()
+  +(()=>{const _open=aoOpenList();const _reg=_open.filter(x=>(x[7]||'').split(',').includes('정규직')).length;const _age=Math.round((kstToday()-new Date(aoData().asof+'T00:00:00'))/86400000);return '<div class="ao-stat"><b>'+(_age>=3?'추출 '+_age+'일 지남':_open.length+'건')+'</b><span>'+(_age>=3?'추출 기준일 '+aoData().asof.slice(5).replace('-','/')+'에서 '+_age+'일 지남 · 새 공고 반영 전 — 잡알리오에서 직접 확인하세요 · ('+aoData().asof.slice(5).replace('-','/')+' 기준 '+aoOpenAtAsof()+'건)':'접수 중 공고 · 추출본 '+(aoData().open?aoData().open.length:aoOpenAtAsof())+'건 중 같은 기관·같은 제목(띄어쓰기만 다른 제목 포함) 중복 '+((aoData().open?aoData().open.length:aoOpenAtAsof())-_open.length)+'건 제외하고 오늘 기준 '+_open.length+'건'+(()=>{const t=_open.filter(x=>aoDday(x[4])===0).length;return t?' (오늘 마감 '+t+'건 포함 · 마감 시각이 지나면 접수 중이 아니에요)':''})()+' · 마지막 추출 성공 기준일 '+aoData().asof.slice(5).replace('-','/')+' · 추출 이후 신규 미반영 — <a href="https://job.alio.go.kr" target="_blank" rel="noopener">잡알리오에서 새 공고 직접 확인 ↗</a>')+'<br>정규직 '+_reg+'건 · 그 외 '+(_open.length-_reg)+'건 (알리오 공시)</span></div>'})()
   +'<div class="ao-stat"><b>'+aoData().orgCount+'곳</b><span>기관 · 자격증 '+aoData().stats.certDict+'종</span></div>'
   +'<div class="ao-stat"><b>'+(aoMyCerts.length?(certOrgsTrack!=null?certOrgsTrack+'곳':'입력 전'):'입력 전')+'</b><span>내 자격증 가점 가능 기관'+(certOrgsTrack!=null?' ('+esc(aoTrackLabel(ncs))+' 공고 기준 · 전체 '+certOrgs+'곳)':'')+'</span></div>'
   +'<div class="ao-stat"><b>'+easyOrgs+'곳</b><span>공고 문구상 서류 부담 적음 (적부·서류 없음 별도 · 계산값 C)</span></div></div>'
@@ -2679,7 +2679,7 @@ function renderAllOrgs(){
  // 기업 추천 (필터 적용 범위에서 점수순 상위 10)
  const recoPool=orgs.map(o=>({o,...aoRecoScore(o,ncs,region)}))
   .sort((a,b)=>b.score-a.score||(b.trackN||0)-(a.trackN||0)||aoOpenCount(b.o[0])-aoOpenCount(a.o[0])).slice(0,10);
- document.getElementById('aoReco').innerHTML='<h3>⭐ 내 정보 기준 추천 기업 — 상위 '+recoPool.length+'곳</h3>'
+ document.getElementById('aoReco').innerHTML='<h3>⭐ 내 정보 기준 추천 기업 — 상위 '+recoPool.length+'곳</h3>'+(q?'<p class="small" style="background:#fff4d6;padding:8px 10px;border-radius:8px">검색어 \''+esc(q)+'\'로 좁힌 결과예요. 내 조건에 맞는 곳이 이만큼만 있다는 뜻이 아니에요. <button class="chip" onclick="document.getElementById(\'aoSearch\').value=\'\';renderAllOrgs()">전체 추천 보기</button></p>':'')
   +'<p class="small">금융 21곳은 요약 탭 \'노릴 곳\'(상세 데이터 기반)을 먼저 보세요 · 여기는 354곳 알리오 공고 기반 넓은 탐색이에요.</p>'
   +'<p class="small">추천 점수 산식은 아래 펼침에 있어요. 실측 통과 확률이 아니에요.'+
   (aoMyCerts.length?'':' 자격증을 입력하면 가점 가능 기업이 위로 올라와요.')+'</p>'
@@ -2693,7 +2693,7 @@ function renderAllOrgs(){
  else{
   const shown=open.slice(0,20);
   openEl.innerHTML='<h3>'+(view==='closing'?'⏰ 마감 임박 공고 (7일 이내)':'📢 접수 중 공고')+' — '+open.length.toLocaleString()+'건'+(view!=='closing'&&(ncs||condTxt.startsWith('내 조건'))?' <span class="src">정렬: 정규직 신입 → 정규직 → 채용형 → 체험형 → 그 외 · 내 직렬 먼저 · 마감순</span>':'')+(open.length>shown.length?' ('+(view==='closing'?'마감 빠른 순 ':'')+shown.length+'건 표시 · 전체 '+open.length.toLocaleString()+'건)':'')+'</h3>'
-   +(shown.length?shown.map(x=>aoPostingLine(x[0],x.slice(1),true)).join(''):'<p class="small">조건에 맞는 접수 중 공고가 없어요. 검색어·필터를 바꿔 보세요.</p>')}
+   +(shown.length?shown.map(x=>aoPostingLine(x[0],x.slice(1),true)).join(''):'<p class="small">조건에 맞는 접수 중 공고가 없어요. 검색어·필터를 바꿔 보세요.'+(orgs.length===1&&orgs[0][14]?' <b>'+esc(aoDispName(orgs[0][0]))+' 다음 공고 예상 '+orgs[0][14][1]+'월 (전년 패턴 · 근거 B)</b>':'')+'</p>')}
  if(view==='open'&&(ncs||condTxt.startsWith('내 조건'))){const _best={};open.forEach(x=>{const hire=(x[7]||'').split(',');const r=hire.includes('정규직')&&/신입/.test(x[8]||'')?0:hire.includes('정규직')?1:/채용형/.test(x[7]||'')?2:/체험형|청년인턴/.test(x[7]||'')?3:4;const cur=_best[x[0]];if(!cur||r<cur[0]||(r===cur[0]&&x[4]<cur[1]))_best[x[0]]=[r,x[4]]});orgs=[...orgs].sort((a,b)=>{const A=_best[a[0]],B=_best[b[0]];if(A&&B)return (A[0]-B[0])||(A[1]<B[1]?-1:A[1]>B[1]?1:0);return (A?0:1)-(B?0:1)})}
  if(exactOrgs.length)orgs=[...orgs.filter(o=>exactOrgs.includes(o)),...orgs.filter(o=>!exactOrgs.includes(o))];
  const shownOrgs=orgs.slice(0,aoLimit);const _cfn=document.getElementById('aoCertFilterNotice');if(_cfn)_cfn.innerHTML=window.__aoCertFilter?'<p class="small" style="background:#e8f0fe;padding:10px 12px;border-radius:10px"><b>'+esc(window.__aoCertFilter)+' 인정 기관 '+orgs.length.toLocaleString()+'곳</b> · 기관 목록 보기예요. <button class="chip" onclick="document.getElementById(\'aoView\').value=\'open\';renderAllOrgs()">접수 중 보기</button> <button class="chip" onclick="window.__aoCertFilter=\'\';renderAllOrgs()">자격증 필터 해제</button></p>':'';
@@ -2756,4 +2756,4 @@ function renderAllOrgs(){
  if(orgs.length>shownOrgs.length)more.textContent='기관 카드 더 보기 ('+shownOrgs.length+'/'+orgs.length+'곳)'}
 try{aoEnsureTodayData()}catch(e){}
 </script>
-<script>const PAGE_VERSION='2026-12-29-fix470';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+<script>const PAGE_VERSION='2026-12-29-fix471';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
