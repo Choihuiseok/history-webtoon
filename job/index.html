@@ -370,7 +370,7 @@ select,input[type=search],input[type=number],input[type=date]{min-height:54px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<span class="foot-links"><a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (별도 페이지 · 88개 기관 수록)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br></span><span class="src">버전 <span id="footVer">2026-12-29-fix476</span> · 일정 데이터 2026-12-22 · 기관 분석(경쟁률·전형·가점) 2026-12-23 · 알리오 공고·총건수 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<span class="foot-links"><a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (별도 페이지 · 88개 기관 수록)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br></span><span class="src">버전 <span id="footVer">2026-12-29-fix477</span> · 일정 데이터 2026-12-22 · 기관 분석(경쟁률·전형·가점) 2026-12-23 · 알리오 공고·총건수 <span id="alioAsofFoot">2026-12-23</span></span></footer>
 <script src="data.js?v=20261224fix367"></script><script src="alio.js?v=20261224fix367"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF;const _ha0=document.getElementById('heroAsof');if(_ha0)_ha0.textContent=ALIO_ASOF}catch(e){}
@@ -1145,7 +1145,7 @@ function bundleSub4(picks){try{let old=null,miss=[];for(const x of picks){const 
 function goBundle(id){const el=document.getElementById(id);if(!el)return;el.open=true;const t=el.querySelector('.toggle');if(t)t.textContent='접기 ▴';if(el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})}
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('bundle')){const t=d.querySelector('.toggle');if(t)t.textContent=d.open?'접기 ▴':'펼치기 ▾'}},true);
 function condSnapshot(){try{return JSON.stringify([selTrack,selRegion,[...selCerts].sort(),...['toeic','toeicDate','gpa','gpaScale','hankuk','opic','speakType'].map(id=>document.getElementById(id)?.value||'')])}catch(e){return ''}}
-function checkStaleResult(){try{const card=document.getElementById('summaryCard');if(!card||!window.__analyzedCond)return;const stale=condSnapshot()!==window.__analyzedCond;let b=document.getElementById('staleBanner');if(stale&&!b){b=document.createElement('p');b.id='staleBanner';b.className='small';b.style.cssText='background:#fff7e8;border:2px solid #c9a227;border-radius:8px;padding:10px 12px;font-weight:700';b.innerHTML='⚠️ 입력이 바뀌었어요 — 아래 결과는 이전 조건 기준이에요. <button class="chip" onclick="analyze()">다시 분석하기</button>';card.prepend(b)}else if(!stale&&b)b.remove()}catch(e){}}
+function checkStaleResult(){try{if(!window.__analyzedCond)return;const stale=condSnapshot()!==window.__analyzedCond;const mk=(id,txt)=>{const b=document.createElement('p');b.id=id;b.className='small';b.style.cssText='background:#fff7e8;border:2px solid #c9a227;border-radius:8px;padding:10px 12px;font-weight:700';b.innerHTML=txt+' <button class="chip" onclick="analyze()">다시 분석하기</button>';return b};const card=document.getElementById('summaryCard');let b=document.getElementById('staleBanner');if(stale&&card&&!b)card.prepend(mk('staleBanner','⚠️ 입력이 바뀌었어요 — 아래 결과는 이전 조건 기준이에요.'));else if(!stale&&b)b.remove();let c=document.getElementById('staleBannerCond');const anchor=document.getElementById('inputErr');if(stale&&anchor&&!c)anchor.parentNode.insertBefore(mk('staleBannerCond','⚠️ 입력이 바뀌었어요 — 분석 결과는 이전 조건 기준이에요. 자격증·직렬 변경도 다시 분석해야 반영돼요.'),anchor);else if(!stale&&c)c.remove()}catch(e){}}
 function analyze(goDoc=true){
  const toeicRaw=document.getElementById('toeic').value.trim(),gpaRaw=document.getElementById('gpa').value.trim();
  const gpaScale=+document.getElementById('gpaScale')?.value||4.5;
@@ -2079,7 +2079,7 @@ markScrollableTables();
 
 </script>
 <script>
-const ASSET_V='20261229fix476';
+const ASSET_V='20261229fix477';
 // ===== 한눈에 (fix353): 내 조건 → 갈 만한 기업·자격증·적정선·빵꾸·컷·공고 한 번에 =====
 function goAo(preset){
  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};
@@ -2761,4 +2761,4 @@ function renderAllOrgs(){
  if(orgs.length>shownOrgs.length)more.textContent='기관 카드 더 보기 ('+shownOrgs.length+'/'+orgs.length+'곳)'}
 try{aoEnsureTodayData()}catch(e){}
 </script>
-<script>const PAGE_VERSION='2026-12-29-fix476';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+<script>const PAGE_VERSION='2026-12-29-fix477';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
