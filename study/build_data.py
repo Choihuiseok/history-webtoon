@@ -138,9 +138,10 @@ def main():
     # 문항 보유 확장 자격증: data-src/<id>_new.json (subject 필드로 과목 구분, id는 순서대로 부여)
     def load_flat(cid, name, subs):
         raw = json.loads((SRC / f"{cid}_new.json").read_text(encoding="utf-8"))
-        extra_flat = SRC / f"extra7_{cid}.json"
-        if extra_flat.exists():
-            raw += json.loads(extra_flat.read_text(encoding="utf-8"))
+        for batch in ("extra7", "extra8"):
+            extra_flat = SRC / f"{batch}_{cid}.json"
+            if extra_flat.exists():
+                raw += json.loads(extra_flat.read_text(encoding="utf-8"))
         subjects_out = []
         for sname in subs:
             qs = []
