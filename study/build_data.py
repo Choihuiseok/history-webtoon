@@ -134,9 +134,9 @@ def main():
         return subs
 
     bigdata_subjects = load_subjects("bigdata.json", "빅데이터분석기사",
-                                     ["extra7_bigdata.json", "extra8_bigdata.json", "extra9_bigdata.json"])
+                                     ["extra7_bigdata.json", "extra8_bigdata.json", "extra9_bigdata.json", "extra19_bigdata.json"])
     infosec_subjects = load_subjects("infosec.json", "정보보안기사",
-                                     ["extra7_infosec.json", "extra8_infosec.json", "extra9_infosec.json"])
+                                     ["extra7_infosec.json", "extra8_infosec.json", "extra9_infosec.json", "extra19_infosec.json"])
     history_subjects = load_subjects("history.json", "한국사능력검정",
                                      ["extra7_history.json", "extra8_history.json", "extra9_history.json"])
 
