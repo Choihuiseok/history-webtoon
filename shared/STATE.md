@@ -1,3 +1,11 @@
+## study 1시간 루프 (2026-12-30 11:38 KST 쪼꼬미)
+- 실측(build_data.py): 정처기 필기 1680·실기 240/1500, SQLD 440, ADsP 320, 빅분기·정보보안·한국사·네트워크 각 280, 컴활·리눅스 각 320, DAsP·프로그래밍기능사·ADP·SQLP 각 260. 직전 클로드 권고대로 정처기 실기 60 + ADP 60을 이번 배치로 선택.
+- 지피티: ChatGPT sanmantec01@gmail.com·프로필 최희석 확인, '최희석' 프로젝트 새 채팅 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b346f7e-e120-83e8-bc74-8712530a096a , 6 Pro 한도(Locked/Usage limit reached)로 Extra High 대체(전송 후 표시는 Medium), 실기 60+ADP 60 수령(11:39~11:53 KST).
+- 클로드: 기존 사이트 대화 https://claude.ai/chat/6e564cd8-1c0b-3aec-82be-9c798d5deb8f 에서 한 번 모아 짧게 고칠 점만 수령(11:40~11:41 KST, 새 채팅 0). 요지: 우선순위 맞음, 단 ADP 데이터 분석 20/60=33%로 실제 50% 미달이라 다음 ADP 배치 비중 상향, 실기 코드 빈칸 동등 표현·기준 언어와 서술 동의어 인정 기준 명시, ADP 검산 시 표본/모분산·양측/단측·자유도·p값 반올림·R/Python 기본값 기록, 다음 배치는 정처기 실기 계속·DAsP 과목 수 원문 확인 후 보정·프로그래밍기능사 보류.
+- 쪼꼬미 검증: 기존 5,480문항과 정확 중복 0·ID 중복 0·내부 중복 0, ADP 정답분포 각 15·과목 배분 10/10/10/20/10·난이도 하15·중30·상15, 실기 유형 각 20·난이도 하15·중30·상15. 계산 재계산(순방문자 200·빨간 공 5/14·포아송 e^-2=0.1353·z=2.00 양측 기각·NPV 0.90·leverage 0.10·Kaplan-Meier 0.50·R² 0.75·sMAPE 18.18%·사후평균 5/8·순열 p 0.0200·FIFO 부재 5회·/26 서브넷 .128~.191 등)과 Python 5문항·C 5문항 실제 실행, SQL 5문항 sqlite 실행 대조 완료. Java 5문항은 실행 환경이 없어 수기 검산만 했다. 치명적 오류 수정 0건, 오류 0 단정 아님.
+- 반영: study/data-src/practical_extra.json에 실기 60 추가, study/data-src/extra15_adp.json 신규, build_data.py extra15 배치 추가, study/data.js 커밋 9e92b71 푸시 완료. 정처기 실기 240→300(목표 1500까지 1200), ADP 260→320(목표 2000까지 1680). 라이브 https://choihuiseok.github.io/history-webtoon/study/ 페이지는 열렸으나 data.js 신규 문항 전파는 텍스트 확인 시점 미확인.
+
+
 ## ChatGPT 검수 루프 11:28 KST 실행 (2026-12-30, chatgpt-workbook-review-loop-1h)
 
 - 역할: 지피티(ChatGPT)=Extra High 1차 제작(6 Pro "Locked/Usage limit reached" 비활성, 2026-12-27 승인 대체 체계로 6 Pro 최종 재검수는 2027-01-02 이후 병행·등록 미루지 않음), 쪼꼬미=총괄·검토·기록, 하희=실물 검수 대기(0/5), 버드=스마트스토어(사용자 "냅둬" 결정 유지, 신규 책도 버드 발송 없음).
