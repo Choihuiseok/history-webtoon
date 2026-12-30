@@ -104,9 +104,20 @@ def main():
     print(f"ADsP 필기: {sum(len(s['questions']) for s in adsp_subjects)}문항")
 
     sqld_units = json.loads((SRC / "sqld.json").read_text(encoding="utf-8"))
+    sqld_modeling = json.loads((SRC / "sqld_modeling.json").read_text(encoding="utf-8"))
+    sqld_extra = SRC / "extra29_sqld.json"
+    if sqld_extra.exists():
+        modeling_units = {u for s in sqld_modeling for u in s["units"]}
+        sql_unit_map = {u["unit"]: u for u in sqld_units}
+        for q in json.loads(sqld_extra.read_text(encoding="utf-8")):
+            if q["unit"] in modeling_units:
+                sqld_modeling[0]["questions"].append(q)
+            elif q["unit"] in sql_unit_map:
+                sql_unit_map[q["unit"]]["questions"].append(q)
+            else:
+                problems.append(f"SQLD {q['id']} 단원 오류: {q['unit']}")
     sqld_qs = [q for u in sqld_units for q in u["questions"]]
     validate(sqld_qs, "SQLD", problems, seen_id, seen_q)
-    sqld_modeling = json.loads((SRC / "sqld_modeling.json").read_text(encoding="utf-8"))
     for s in sqld_modeling:
         validate(s["questions"], "SQLD모델링", problems, seen_id, seen_q)
     sqld_subjects = sqld_modeling + [{"name": "SQL 기본 및 활용", "units": [u["unit"] for u in sqld_units],
@@ -135,7 +146,7 @@ def main():
         return subs
 
     bigdata_subjects = load_subjects("bigdata.json", "빅데이터분석기사",
-                                     ["extra7_bigdata.json", "extra8_bigdata.json", "extra9_bigdata.json", "extra19_bigdata.json", "extra20_bigdata.json", "extra25_bigdata.json"])
+                                     ["extra7_bigdata.json", "extra8_bigdata.json", "extra9_bigdata.json", "extra19_bigdata.json", "extra20_bigdata.json", "extra25_bigdata.json", "extra29_bigdata.json"])
     infosec_subjects = load_subjects("infosec.json", "정보보안기사",
                                      ["extra7_infosec.json", "extra8_infosec.json", "extra9_infosec.json", "extra19_infosec.json", "extra20_infosec.json", "extra26_infosec.json", "extra27_infosec.json"])
     history_subjects = load_subjects("history.json", "한국사능력검정",

@@ -1,0 +1,902 @@
+[
+ {
+  "id": "sqld-x29-001",
+  "unit": "데이터 모델의 이해",
+  "level": "하",
+  "q": "논리 데이터 모델에서 주로 다루는 표현으로 가장 적절한 것은?",
+  "options": [
+   "특정 디스크 블록의 물리 주소",
+   "서버 랙의 전력 배선도",
+   "엔터티·속성·관계와 업무 규칙",
+   "운영체제 프로세스 스케줄링 방식"
+  ],
+  "answer": 2,
+  "explain": "논리 모델은 구현 기술보다 업무 정보 구조와 제약을 표현한다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-002",
+  "unit": "데이터 모델의 이해",
+  "level": "중",
+  "q": "고객의 생년월일만 저장해 매 조회 시 나이를 계산한다. 이 설계가 가장 직접적으로 줄이는 문제는?",
+  "options": [
+   "트랜잭션 격리 수준 선택",
+   "네트워크 패킷 암호화",
+   "시간에 따라 변하는 나이 값의 중복 저장·갱신 불일치",
+   "고객 번호의 유일성 검증"
+  ],
+  "answer": 2,
+  "explain": "나이는 기준일에 따라 달라지는 파생값이다. 생년월일로 계산하면 저장된 나이를 별도로 갱신할 필요가 없다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-003",
+  "unit": "데이터 모델의 이해",
+  "level": "중",
+  "q": "같은 주문에 배송 주소와 결제 정보가 반복 저장되어 갱신 이상이 발생한다. 정규화의 주요 목적에 가장 가까운 것은?",
+  "options": [
+   "각 엔터티에 중복키를 무조건 강제",
+   "모든 속성을 한 열로 합치기",
+   "테이블의 모든 조인을 원천 금지",
+   "불필요한 데이터 중복과 갱신 이상 감소"
+  ],
+  "answer": 3,
+  "explain": "정규화는 함수 종속성 등을 검토해 데이터 중복과 삽입·수정·삭제 이상을 줄인다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-004",
+  "unit": "엔터티",
+  "level": "하",
+  "q": "개별 배송 차량마다 고유 번호가 있고 운행 기록이 누적된다. 데이터 모델에서 배송 차량은 무엇으로 보는 것이 가장 자연스러운가?",
+  "options": [
+   "SQL 예약어",
+   "독립적으로 식별 가능한 엔터티",
+   "컬럼의 표시 순서",
+   "숫자 데이터 유형만"
+  ],
+  "answer": 1,
+  "explain": "차량은 식별자와 속성을 갖고 여러 운행과 관계를 맺는 업무 대상이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-005",
+  "unit": "엔터티",
+  "level": "하",
+  "q": "도서관이 책의 저자명 문자열만 관리하고 저자에 관한 독립 정보나 관계는 저장하지 않는다. 주어진 요구사항만으로 가장 단순한 모델은?",
+  "options": [
+   "저자를 무조건 독립 엔터티로 만들고 10개 관계를 강제한다.",
+   "저자명을 기본키로 하는 주문 엔터티를 추가한다.",
+   "도서 엔터티를 삭제한다.",
+   "저자명을 도서의 속성으로 둔다."
+  ],
+  "answer": 3,
+  "explain": "요구사항에 저자 개별 속성·관계가 없다면 도서의 문자열 속성으로 충분하다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-006",
+  "unit": "엔터티",
+  "level": "중",
+  "q": "주문 한 건에 주문항목이 여러 개 있고 주문항목은 반드시 하나의 주문에 속한다. 주문항목의 특성으로 적절한 것은?",
+  "options": [
+   "상위 주문과의 연결 없이는 업무상 존재 의미가 약하다.",
+   "주문과 연결이 없어도 모든 주문항목이 독립적으로 유효하다.",
+   "모든 주문항목에는 주문이 정확히 두 개 필요하다.",
+   "주문항목은 속성을 가질 수 없다."
+  ],
+  "answer": 0,
+  "explain": "주문항목은 주문을 부모로 하는 종속적인 상세 업무 개체다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-007",
+  "unit": "속성",
+  "level": "하",
+  "q": "가격과 수량을 각각 저장하고 '주문금액=가격×수량'으로 계산한다. 주문금액의 속성 유형은?",
+  "options": [
+   "외래키 관계 그 자체",
+   "파생 속성",
+   "다중값 키",
+   "엔터티 식별자만"
+  ],
+  "answer": 1,
+  "explain": "주문금액은 다른 저장 속성에서 계산 가능한 파생 속성이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-008",
+  "unit": "속성",
+  "level": "중",
+  "q": "회원번호를 알면 해당 회원의 가입일이 하나로 정해지는 테이블에서 성립하는 함수 종속은?",
+  "options": [
+   "회원번호 → 가입일",
+   "회원번호와 가입일은 서로 독립",
+   "가입일이 NULL이면 모든 제약이 사라짐",
+   "가입일 → 회원번호가 반드시 성립"
+  ],
+  "answer": 0,
+  "explain": "회원번호가 행을 고유하게 식별한다는 조건 아래 가입일은 회원번호에 함수적으로 종속한다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-009",
+  "unit": "관계",
+  "level": "하",
+  "q": "한 고객이 주문을 여러 개 할 수 있지만 주문마다 소유 고객은 정확히 한 명이다. 고객:주문 관계의 카디널리티는?",
+  "options": [
+   "1:1",
+   "1:N",
+   "N:N",
+   "0:0"
+  ],
+  "answer": 1,
+  "explain": "한 고객에 여러 주문이 대응하고 각 주문은 한 고객을 참조하므로 1:N이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-010",
+  "unit": "관계",
+  "level": "중",
+  "q": "주문항목의 기본키가 (주문번호, 항목번호)이고 주문번호는 주문의 기본키를 참조한다. 이 관계에 대한 설명으로 옳은 것은?",
+  "options": [
+   "주문항목은 주문을 참조할 수 없다.",
+   "부모 키가 자식 기본키의 일부인 식별 관계다.",
+   "부모 주문에 기본키가 존재하지 않는다.",
+   "주문번호가 자식에 없는 비식별 관계다."
+  ],
+  "answer": 1,
+  "explain": "자식 기본키에 부모 키가 포함되면 식별 관계로 표현할 수 있다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-011",
+  "unit": "식별자",
+  "level": "하",
+  "q": "학생 테이블에서 학생번호가 고유하고 NOT NULL이며 학생을 안정적으로 식별한다. 학생번호의 역할은?",
+  "options": [
+   "집계함수 결과만",
+   "중복을 허용하는 표시 문자열만",
+   "뷰의 정렬 조건만",
+   "기본키 후보"
+  ],
+  "answer": 3,
+  "explain": "유일성과 최소 식별성을 충족하면 후보키가 될 수 있으며 기본키로 선정할 수 있다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-012",
+  "unit": "식별자",
+  "level": "중",
+  "q": "어떤 테이블의 자연키가 여러 열로 구성되고 업무 변경 가능성이 크다. 대리키 사용 시 반드시 함께 고려할 것은?",
+  "options": [
+   "대리키 외에도 원래 업무상 유일성 제약을 별도로 유지할 필요가 있다.",
+   "대리키를 사용하면 외래키를 만들 수 없다.",
+   "대리키를 쓰면 업무상 중복을 모두 자동 금지한다.",
+   "대리키는 반드시 여러 열로 구성된다."
+  ],
+  "answer": 0,
+  "explain": "대리키는 기술적 식별을 돕지만 원래의 자연키 중복 방지는 별도 UNIQUE 등의 제약으로 관리해야 한다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-013",
+  "unit": "SQLD SELECT 기초와 SQL 실행순서",
+  "level": "하",
+  "q": "Oracle에서 다음 쿼리의 DISTINCT 결과 행 수는? T(x)=[(2),(2),(NULL),(NULL),(5)]; SELECT DISTINCT x FROM T",
+  "options": [
+   "2행",
+   "4행",
+   "3행",
+   "5행"
+  ],
+  "answer": 2,
+  "explain": "DISTINCT는 중복 2와 중복 NULL을 각각 하나로 보므로 값 2, NULL, 5의 3행이 나온다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-014",
+  "unit": "SQLD SELECT 기초와 SQL 실행순서",
+  "level": "중",
+  "q": "Oracle에서 T(id,score)=[(1,40),(2,70),(3,55)]다. SELECT id FROM T ORDER BY score DESC, id ASC의 결과 id 순서는?",
+  "options": [
+   "1, 3, 2",
+   "2, 1, 3",
+   "3, 2, 1",
+   "2, 3, 1"
+  ],
+  "answer": 3,
+  "explain": "score 내림차순으로 70(id2),55(id3),40(id1)이므로 2,3,1이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-015",
+  "unit": "SQLD SELECT 기초와 SQL 실행순서",
+  "level": "중",
+  "q": "Oracle에서 T(a,b)=[(2,8),(3,7)]다. SELECT a+b AS total FROM T WHERE total > 9 를 실행하면?",
+  "options": [
+   "10 한 행을 반환한다.",
+   "10과 10 두 행을 반환한다.",
+   "0행을 반환한다.",
+   "ORA-00904 등 별칭을 WHERE에서 참조한 오류가 발생한다."
+  ],
+  "answer": 3,
+  "explain": "같은 SELECT 목록에서 정의한 별칭 total은 WHERE절의 이름 해석 단계에서 사용할 수 없다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-016",
+  "unit": "SQLD SELECT 기초와 SQL 실행순서",
+  "level": "중",
+  "q": "Oracle에서 T(x)=[(1),(5),(NULL),(3)]다. SELECT x FROM T ORDER BY x ASC NULLS FIRST의 x 순서는?",
+  "options": [
+   "5, 3, 1, NULL",
+   "1, 3, 5, NULL",
+   "NULL, 1, 3, 5",
+   "NULL, 5, 3, 1"
+  ],
+  "answer": 2,
+  "explain": "NULLS FIRST로 NULL을 먼저 두고 나머지는 오름차순이므로 NULL,1,3,5다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-017",
+  "unit": "SQLD SELECT 기초와 SQL 실행순서",
+  "level": "상",
+  "q": "Oracle에서 T(id,score)=[(1,14),(2,25),(3,20)]다. SELECT id FROM (SELECT id,score FROM T ORDER BY score DESC, id ASC) WHERE ROWNUM <= 2 의 결과 id는?",
+  "options": [
+   "2와 3",
+   "3만",
+   "1과 3",
+   "1과 2"
+  ],
+  "answer": 0,
+  "explain": "인라인 뷰에서 score 내림차순으로 (2,25),(3,20),(1,14)로 정렬한 뒤 바깥쪽 ROWNUM으로 상위 2행을 선택한다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-018",
+  "unit": "SQLD WHERE 조건과 연산자",
+  "level": "하",
+  "q": "Oracle에서 T(v)=[(4),(NULL),(7)]다. SELECT COUNT(*) FROM T WHERE v IS NULL 결과는?",
+  "options": [
+   "3",
+   "0",
+   "1",
+   "2"
+  ],
+  "answer": 2,
+  "explain": "IS NULL은 NULL인 행 한 개만 선택하므로 COUNT(*)=1이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-019",
+  "unit": "SQLD WHERE 조건과 연산자",
+  "level": "상",
+  "q": "Oracle에서 T(x)=[(1),(2),(3)]이고 S(y)=[(2),(NULL)]이다. SELECT COUNT(*) FROM T WHERE x NOT IN (SELECT y FROM S)의 결과는?",
+  "options": [
+   "2",
+   "1",
+   "0",
+   "3"
+  ],
+  "answer": 2,
+  "explain": "NOT IN의 비교 집합에 NULL이 있으므로 각 x에 대해 TRUE가 나오지 않는다. x=2는 FALSE, 나머지는 UNKNOWN이라 0행이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-020",
+  "unit": "SQLD WHERE 조건과 연산자",
+  "level": "중",
+  "q": "Oracle에서 T(n)=[(9),(10),(14),(15),(16)]이다. SELECT COUNT(*) FROM T WHERE n BETWEEN 10 AND 15 결과는?",
+  "options": [
+   "3",
+   "2",
+   "5",
+   "4"
+  ],
+  "answer": 0,
+  "explain": "BETWEEN은 양 끝을 포함하므로 10,14,15 세 행이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-021",
+  "unit": "SQLD WHERE 조건과 연산자",
+  "level": "중",
+  "q": "Oracle에서 T(status)=[('Y'),('N'),(NULL)]이다. SELECT COUNT(*) FROM T WHERE NOT (status = 'Y') 결과는?",
+  "options": [
+   "0",
+   "3",
+   "1",
+   "2"
+  ],
+  "answer": 2,
+  "explain": "Y는 FALSE, N은 TRUE, NULL 비교는 UNKNOWN이라 WHERE에서 제외된다. 따라서 N 한 행이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-022",
+  "unit": "SQLD WHERE 조건과 연산자",
+  "level": "중",
+  "q": "Oracle에서 T(code)=[('A_1'),('AB1'),('A%1')]이다. SELECT COUNT(*) FROM T WHERE code LIKE 'A\\_%' ESCAPE '\\' 의 결과는? (역슬래시를 이스케이프 문자로 사용)",
+  "options": [
+   "3",
+   "2",
+   "0",
+   "1"
+  ],
+  "answer": 3,
+  "explain": "패턴 A\\_%는 문자 A, 실제 밑줄(_), 이후 임의 문자열(%)을 뜻한다. A_1만 일치해 1행이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-023",
+  "unit": "SQLD 단일행 함수 문자 숫자 날짜 변환",
+  "level": "하",
+  "q": "Oracle에서 SELECT SUBSTR('GARDEN', 2, 3) FROM DUAL 결과는?",
+  "options": [
+   "RDE",
+   "GAR",
+   "DEN",
+   "ARD"
+  ],
+  "answer": 3,
+  "explain": "Oracle SUBSTR의 위치는 1부터 시작한다. 두 번째 문자 A부터 3글자 ARD를 반환한다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-024",
+  "unit": "SQLD 단일행 함수 문자 숫자 날짜 변환",
+  "level": "중",
+  "q": "Oracle에서 SELECT TRUNC(18.976, 1) FROM DUAL의 값은?",
+  "options": [
+   "19.0",
+   "18.9",
+   "18.98",
+   "18.0"
+  ],
+  "answer": 1,
+  "explain": "TRUNC는 지정 소수점 아래를 버린다. 소수 첫째 자리까지 남기면 18.9다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-025",
+  "unit": "SQLD 단일행 함수 문자 숫자 날짜 변환",
+  "level": "중",
+  "q": "Oracle에서 SELECT ROUND(-24.56, 1) FROM DUAL의 값은?",
+  "options": [
+   "-25.0",
+   "-24.5",
+   "-24.6",
+   "24.6"
+  ],
+  "answer": 2,
+  "explain": "소수 첫째 자리에서 반올림하며 두 번째 자리가 6이므로 결과는 −24.6이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-026",
+  "unit": "SQLD 단일행 함수 문자 숫자 날짜 변환",
+  "level": "중",
+  "q": "Oracle에서 SELECT TO_CHAR(DATE '2026-12-05', 'YYYY/MM/DD') FROM DUAL 결과는?",
+  "options": [
+   "2026/05/12",
+   "05/12/2026",
+   "2026-12-05",
+   "2026/12/05"
+  ],
+  "answer": 3,
+  "explain": "명시한 날짜 형식은 4자리 연도/2자리 월/2자리 일이므로 2026/12/05다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-027",
+  "unit": "SQLD 단일행 함수 문자 숫자 날짜 변환",
+  "level": "상",
+  "q": "Oracle에서 SELECT LENGTH(TRIM('  DATA  ')) + INSTR('DATA', 'T') FROM DUAL 결과는?",
+  "options": [
+   "8",
+   "5",
+   "6",
+   "7"
+  ],
+  "answer": 3,
+  "explain": "TRIM으로 양 끝 공백을 제거하면 DATA의 길이는 4, INSTR에서 T의 위치는 3이므로 4+3=7이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-028",
+  "unit": "SQLD CASE NULL 관련 함수와 조건식",
+  "level": "하",
+  "q": "Oracle에서 SELECT NVL(NULL, 17) FROM DUAL의 결과는?",
+  "options": [
+   "0",
+   "오류",
+   "17",
+   "NULL"
+  ],
+  "answer": 2,
+  "explain": "NVL(expr1,expr2)는 첫 인수가 NULL일 때 두 번째 인수를 반환한다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-029",
+  "unit": "SQLD CASE NULL 관련 함수와 조건식",
+  "level": "중",
+  "q": "Oracle에서 T(a)=[(NULL),(0),(5)]다. SELECT COUNT(*) FROM T WHERE NVL(a,0)=0 결과는?",
+  "options": [
+   "0",
+   "1",
+   "2",
+   "3"
+  ],
+  "answer": 2,
+  "explain": "NULL은 NVL로 0이 되고 원래 0도 조건에 맞아 2행이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-030",
+  "unit": "SQLD CASE NULL 관련 함수와 조건식",
+  "level": "중",
+  "q": "Oracle에서 SELECT DECODE(NULL, NULL, 'MATCH', 'MISS') FROM DUAL의 결과는?",
+  "options": [
+   "MISS",
+   "MATCH",
+   "NULL",
+   "비교 오류"
+  ],
+  "answer": 1,
+  "explain": "Oracle DECODE는 일반 동등 비교와 달리 NULL과 NULL을 서로 일치하는 값으로 취급한다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-031",
+  "unit": "SQLD CASE NULL 관련 함수와 조건식",
+  "level": "중",
+  "q": "Oracle에서 T(v)=[(7),(12),(NULL)]다. SELECT COUNT(*) FROM T WHERE CASE WHEN v>=10 THEN 'H' ELSE 'L' END='L' 결과는?",
+  "options": [
+   "3",
+   "0",
+   "1",
+   "2"
+  ],
+  "answer": 3,
+  "explain": "7은 L, 12는 H, NULL>=10은 UNKNOWN이라 ELSE L이므로 총 2행이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-032",
+  "unit": "SQLD CASE NULL 관련 함수와 조건식",
+  "level": "상",
+  "q": "Oracle에서 T(a,b,c)=[(NULL,NULL,8),(5,NULL,9),(NULL,4,2)]다. SELECT SUM(COALESCE(a,b,c)) FROM T 결과는?",
+  "options": [
+   "17",
+   "NULL",
+   "19",
+   "14"
+  ],
+  "answer": 0,
+  "explain": "COALESCE는 첫 번째 NULL이 아닌 값을 택한다. 행별 8,5,4를 더하면 17이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-033",
+  "unit": "SQLD GROUP BY HAVING 집계",
+  "level": "하",
+  "q": "Oracle에서 T(x)=[(NULL),(5),(NULL),(9)]다. SELECT COUNT(*), COUNT(x) FROM T의 결과는?",
+  "options": [
+   "(2, 2)",
+   "(4, 2)",
+   "(2, 4)",
+   "(4, 4)"
+  ],
+  "answer": 1,
+  "explain": "COUNT(*)는 전 행 4개, COUNT(x)는 NULL 아닌 5와 9만 세어 2개다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-034",
+  "unit": "SQLD GROUP BY HAVING 집계",
+  "level": "중",
+  "q": "Oracle에서 T(dept,amt)=[('A',10),('A',15),('B',8),('B',12)]다. SELECT dept FROM T GROUP BY dept HAVING SUM(amt)>20의 결과는?",
+  "options": [
+   "A와 B",
+   "0행",
+   "A만",
+   "B만"
+  ],
+  "answer": 2,
+  "explain": "A의 합은 25, B의 합은 20이다. 20 초과 조건에 A만 해당한다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-035",
+  "unit": "SQLD GROUP BY HAVING 집계",
+  "level": "중",
+  "q": "Oracle에서 T(team,x)=[('R',3),('R',NULL),('R',9),('S',6)]다. SELECT team,AVG(x) FROM T GROUP BY team ORDER BY team의 결과는?",
+  "options": [
+   "(R, 6), (S, 6)",
+   "(R, NULL), (S, 6)",
+   "(R, 12), (S, 6)",
+   "(R, 4), (S, 6)"
+  ],
+  "answer": 0,
+  "explain": "AVG(x)는 NULL을 제외한다. R=(3+9)/2=6, S=6/1=6이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-036",
+  "unit": "SQLD GROUP BY HAVING 집계",
+  "level": "상",
+  "q": "Oracle에서 T(g,v)=[('X',4),('X',NULL),('Y',8),('Y',12)]다. SELECT COUNT(*) FROM (SELECT g FROM T GROUP BY g HAVING COUNT(v)=2)의 결과는?",
+  "options": [
+   "4",
+   "1",
+   "2",
+   "0"
+  ],
+  "answer": 1,
+  "explain": "X의 COUNT(v)는 1(NULL 제외), Y는 2이므로 그룹 Y만 남고 바깥 COUNT(*)는 1이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-037",
+  "unit": "SQLD GROUP BY HAVING 집계",
+  "level": "상",
+  "q": "Oracle에서 T(v)=[(3),(3),(7),(NULL),(11)]다. SELECT AVG(DISTINCT v) FROM T 결과는?",
+  "options": [
+   "7",
+   "8.0보다 큰 값",
+   "8",
+   "6"
+  ],
+  "answer": 0,
+  "explain": "NULL을 제외하고 중복 3을 한 번만 사용하므로 (3+7+11)/3=21/3=7이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-038",
+  "unit": "SQLD JOIN 내부 외부 셀프 크로스",
+  "level": "하",
+  "q": "Oracle에서 A(k)=[(1),(1),(2)], B(k)=[(1),(1),(1),(3)]다. SELECT COUNT(*) FROM A JOIN B ON A.k=B.k 결과는?",
+  "options": [
+   "4",
+   "7",
+   "6",
+   "3"
+  ],
+  "answer": 2,
+  "explain": "k=1인 A 2행과 B 3행이 조합되어 2×3=6행이며 나머지 키는 일치하지 않는다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-039",
+  "unit": "SQLD JOIN 내부 외부 셀프 크로스",
+  "level": "중",
+  "q": "Oracle에서 A(id)=[(1),(2),(3)], B(id,val)=[(2,10),(2,20)]다. SELECT COUNT(*) FROM A LEFT JOIN B ON A.id=B.id 결과는?",
+  "options": [
+   "4",
+   "3",
+   "5",
+   "2"
+  ],
+  "answer": 0,
+  "explain": "A id1·id3은 각각 NULL 확장 1행, id2는 B의 2행과 결합하므로 1+2+1=4행이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-040",
+  "unit": "SQLD JOIN 내부 외부 셀프 크로스",
+  "level": "중",
+  "q": "Oracle에서 EMP(id,mgr)=[(1,NULL),(2,1),(3,1),(4,2)]이다. SELECT COUNT(*) FROM EMP e JOIN EMP m ON e.mgr=m.id 결과는?",
+  "options": [
+   "4",
+   "3",
+   "1",
+   "2"
+  ],
+  "answer": 1,
+  "explain": "상사 id가 존재하는 사원 2,3,4 세 행이 셀프 조인에 성공한다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-041",
+  "unit": "SQLD JOIN 내부 외부 셀프 크로스",
+  "level": "상",
+  "q": "Oracle에서 A(id)=[(1),(2)], B(aid,flag)=[(2,'Y'),(2,'N')]이다. SELECT COUNT(*) FROM A LEFT JOIN B ON A.id=B.aid WHERE B.flag='Y' 결과는?",
+  "options": [
+   "2",
+   "0",
+   "3",
+   "1"
+  ],
+  "answer": 3,
+  "explain": "LEFT JOIN 후 id1은 B.flag가 NULL이 되어 WHERE에서 제거되고 id2의 Y 행만 남는다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-042",
+  "unit": "SQLD JOIN 내부 외부 셀프 크로스",
+  "level": "상",
+  "q": "Oracle에서 A(x)=[(1),(2),(3)], B(y)=[(7),(8)]다. SELECT COUNT(*) FROM A CROSS JOIN B 결과는?",
+  "options": [
+   "6",
+   "2",
+   "3",
+   "5"
+  ],
+  "answer": 0,
+  "explain": "교차 조인은 모든 조합을 만들므로 A 3행×B 2행=6행이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-043",
+  "unit": "SQLD 서브쿼리 단일행 다중행 상관 스칼라 인라인뷰",
+  "level": "하",
+  "q": "Oracle에서 T(x)=[(1),(6),(10)]이다. SELECT COUNT(*) FROM T WHERE x>(SELECT AVG(x) FROM T)의 결과는?",
+  "options": [
+   "0",
+   "2",
+   "3",
+   "1"
+  ],
+  "answer": 1,
+  "explain": "평균은 (1+6+10)/3=17/3≈5.667이므로 6과 10 두 행이 남는다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-044",
+  "unit": "SQLD 서브쿼리 단일행 다중행 상관 스칼라 인라인뷰",
+  "level": "중",
+  "q": "Oracle에서 T(x)=[(2),(4),(6)], S(y)=[(2),(6),(NULL)]이다. SELECT COUNT(*) FROM T WHERE x IN (SELECT y FROM S)의 결과는?",
+  "options": [
+   "0",
+   "2",
+   "3",
+   "1"
+  ],
+  "answer": 1,
+  "explain": "IN은 2와 6을 일치시킨다. NULL은 4가 TRUE가 되는 근거가 되지 못하므로 2행이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-045",
+  "unit": "SQLD 서브쿼리 단일행 다중행 상관 스칼라 인라인뷰",
+  "level": "중",
+  "q": "Oracle에서 C(id)=[(1),(2),(3)], O(cid)=[(1),(1),(3)]이다. SELECT COUNT(*) FROM C c WHERE EXISTS (SELECT 1 FROM O o WHERE o.cid=c.id)의 결과는?",
+  "options": [
+   "1",
+   "0",
+   "3",
+   "2"
+  ],
+  "answer": 3,
+  "explain": "주문 존재 고객은 1과 3이다. EXISTS는 일치하는 주문 행이 둘이어도 고객을 중복 산출하지 않는다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-046",
+  "unit": "SQLD 서브쿼리 단일행 다중행 상관 스칼라 인라인뷰",
+  "level": "상",
+  "q": "Oracle에서 A(id)=[(1)], B(aid,val)=[(1,5),(1,9)]이다. SELECT (SELECT val FROM B WHERE aid=A.id) FROM A 를 실행하면?",
+  "options": [
+   "단일 행 서브쿼리가 2행을 반환해 ORA-01427 오류가 발생한다.",
+   "5 하나가 반환된다.",
+   "NULL 하나가 반환된다.",
+   "9 하나가 반환된다."
+  ],
+  "answer": 0,
+  "explain": "SELECT 절의 스칼라 서브쿼리는 각 외부 행에 대해 최대 한 행을 반환해야 한다. 여기서는 두 행이 반환되어 오류다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-047",
+  "unit": "SQLD 서브쿼리 단일행 다중행 상관 스칼라 인라인뷰",
+  "level": "상",
+  "q": "Oracle에서 A(x)=[(1),(2),(3)], B(y)=[(2),(NULL)]이다. SELECT COUNT(*) FROM A a WHERE NOT EXISTS (SELECT 1 FROM B b WHERE b.y=a.x)의 결과는?",
+  "options": [
+   "0",
+   "3",
+   "1",
+   "2"
+  ],
+  "answer": 3,
+  "explain": "NOT EXISTS는 해당 x와 동등한 B행이 없는지 판단한다. 1과 3에는 일치 행이 없고 NULL은 =로 일치하지 않아 두 행이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-048",
+  "unit": "SQLD 집합연산자와 그룹함수 ROLLUP CUBE GROUPING SETS",
+  "level": "중",
+  "q": "Oracle에서 A(x)=[(1),(1),(2)]이고 B(x)=[(1),(3)]이다. SELECT x FROM A UNION SELECT x FROM B의 행 수는?",
+  "options": [
+   "2",
+   "3",
+   "5",
+   "4"
+  ],
+  "answer": 1,
+  "explain": "UNION은 중복을 제거해 1,2,3의 세 행만 반환한다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-049",
+  "unit": "SQLD 집합연산자와 그룹함수 ROLLUP CUBE GROUPING SETS",
+  "level": "중",
+  "q": "Oracle에서 T(a,b,v)=[('A','X',1),('A','Y',2),('B','X',3)]다. SELECT a,b,SUM(v) FROM T GROUP BY ROLLUP(a,b)의 결과 행 수는?",
+  "options": [
+   "4",
+   "8",
+   "5",
+   "6"
+  ],
+  "answer": 3,
+  "explain": "상세 조합 (A,X),(A,Y),(B,X) 3행 + a별 소계 A,B 2행 + 총계 1행=6행이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-050",
+  "unit": "SQLD 집합연산자와 그룹함수 ROLLUP CUBE GROUPING SETS",
+  "level": "상",
+  "q": "Oracle에서 T(a,b,v)=[('A','X',1),('A','Y',2),('B','X',3)]다. SELECT a,b,SUM(v) FROM T GROUP BY CUBE(a,b)의 결과 행 수는?",
+  "options": [
+   "8",
+   "7",
+   "9",
+   "6"
+  ],
+  "answer": 0,
+  "explain": "CUBE(a,b)는 상세 그룹 3개, a별 그룹 2개, b별 그룹 2개, 전체 그룹 1개로 총 8행이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-051",
+  "unit": "SQLD 집합연산자와 그룹함수 ROLLUP CUBE GROUPING SETS",
+  "level": "상",
+  "q": "Oracle에서 T(dept,region,v)=[('D1','R1',1),('D1','R2',2),('D2','R2',3),('D2','R3',4)]다. SELECT dept,region,SUM(v) FROM T GROUP BY GROUPING SETS ((dept),(region),())의 결과 행 수는?",
+  "options": [
+   "6",
+   "8",
+   "5",
+   "7"
+  ],
+  "answer": 0,
+  "explain": "dept별 2그룹, region별 3그룹, 전체 합계 1그룹이므로 2+3+1=6행이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-052",
+  "unit": "SQLD 윈도우함수 순위 집계 행순서",
+  "level": "하",
+  "q": "Oracle에서 T(id,v)=[(1,20),(2,30),(3,10)]이다. SELECT id,ROW_NUMBER() OVER(ORDER BY v DESC, id ASC) rn FROM T에서 id=1의 rn은?",
+  "options": [
+   "3",
+   "2",
+   "0",
+   "1"
+  ],
+  "answer": 1,
+  "explain": "값 내림차순으로 id2(30)→id1(20)→id3(10)이므로 id1의 행번호는 2다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-053",
+  "unit": "SQLD 윈도우함수 순위 집계 행순서",
+  "level": "중",
+  "q": "Oracle에서 T(id,v)=[(1,90),(2,90),(3,80)]이다. SELECT id,RANK() OVER(ORDER BY v DESC) r,DENSE_RANK() OVER(ORDER BY v DESC) d FROM T에서 id=3의 (r,d)는?",
+  "options": [
+   "(3, 3)",
+   "(2, 2)",
+   "(3, 2)",
+   "(2, 3)"
+  ],
+  "answer": 2,
+  "explain": "동점 90이 1위 두 개이므로 RANK는 다음을 3위, DENSE_RANK는 2위로 부여한다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-054",
+  "unit": "SQLD 윈도우함수 순위 집계 행순서",
+  "level": "중",
+  "q": "Oracle에서 T(day,v)=[(1,4),(2,7),(3,5)]다. SELECT day,SUM(v) OVER(ORDER BY day ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) s FROM T에서 day=3의 s는?",
+  "options": [
+   "5",
+   "9",
+   "16",
+   "12"
+  ],
+  "answer": 2,
+  "explain": "day 3까지 누적합이므로 4+7+5=16이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-055",
+  "unit": "SQLD 윈도우함수 순위 집계 행순서",
+  "level": "중",
+  "q": "Oracle에서 T(seq,v)=[(1,8),(2,13),(3,21)]이다. SELECT seq,LAG(v,1,0) OVER(ORDER BY seq) p FROM T에서 seq=2의 p는?",
+  "options": [
+   "13",
+   "0",
+   "21",
+   "8"
+  ],
+  "answer": 3,
+  "explain": "LAG(v,1,0)는 정렬된 바로 앞 행 v를 반환한다. seq2의 이전 행은 seq1, 값 8이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-056",
+  "unit": "SQLD 윈도우함수 순위 집계 행순서",
+  "level": "상",
+  "q": "Oracle에서 T(dept,id,v)=[('A',1,4),('A',2,6),('B',3,11)]이다. SELECT id,SUM(v) OVER(PARTITION BY dept) s FROM T ORDER BY id의 s 출력 순서는?",
+  "options": [
+   "10, 6, 11",
+   "10, 10, 11",
+   "4, 10, 11",
+   "21, 21, 21"
+  ],
+  "answer": 1,
+  "explain": "부서 A 합계는 4+6=10으로 id1·id2에 동일하게 붙고, B의 단일 행 합계는 11이므로 순서대로 10,10,11이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-057",
+  "unit": "SQLD DML DDL TCL과 제약조건",
+  "level": "하",
+  "q": "Oracle에서 기본키(PK)로 지정된 열에 허용되지 않는 값은?",
+  "options": [
+   "유일한 문자열(문자형 열일 때)",
+   "NULL",
+   "유일한 음의 정수",
+   "유일한 양의 정수"
+  ],
+  "answer": 1,
+  "explain": "PRIMARY KEY는 NOT NULL과 UNIQUE 성질을 함께 요구하므로 NULL을 허용하지 않는다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-058",
+  "unit": "SQLD DML DDL TCL과 제약조건",
+  "level": "중",
+  "q": "Oracle에서 COMMIT 직후 T에 3행이 있다. 한 트랜잭션에서 1행을 DELETE한 다음 ROLLBACK했다. 다른 동작이 없을 때 최종 행 수는?",
+  "options": [
+   "3",
+   "4",
+   "0",
+   "2"
+  ],
+  "answer": 0,
+  "explain": "COMMIT 이후 실행된 DELETE 1행은 아직 미확정 변경이므로 ROLLBACK으로 취소되어 3행이 유지된다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-059",
+  "unit": "SQLD DML DDL TCL과 제약조건",
+  "level": "상",
+  "q": "Oracle에서 COMMIT 후 T에 4행이 있다. DELETE로 2행 제거한 뒤 SAVEPOINT p를 만들고 다시 1행 제거했다. ROLLBACK TO p를 실행하면 현재 트랜잭션에서 T의 행 수는?",
+  "options": [
+   "2",
+   "3",
+   "1",
+   "4"
+  ],
+  "answer": 0,
+  "explain": "4행에서 2행 삭제 후 2행, SAVEPOINT 후 1행 추가 삭제해 1행, ROLLBACK TO p는 두 번째 삭제만 취소해 2행이 된다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x29-060",
+  "unit": "SQLD DML DDL TCL과 제약조건",
+  "level": "상",
+  "q": "Oracle에서 기존 T에 5행이 있고 마지막 COMMIT 이후 DELETE로 1행을 제거했다. 이어서 유효한 CREATE TABLE U(id NUMBER)를 성공적으로 실행한 후 ROLLBACK했다. T의 최종 행 수는?",
+  "options": [
+   "1",
+   "0",
+   "4",
+   "5"
+  ],
+  "answer": 2,
+  "explain": "Oracle의 DDL 실행 전 암묵적 COMMIT으로 앞선 DELETE가 확정된다. 이후 ROLLBACK해도 되돌릴 수 없어 T는 4행이다.",
+  "src": "자체제작"
+ }
+]
