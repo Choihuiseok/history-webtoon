@@ -1,0 +1,842 @@
+[
+ {
+  "subject": "TCP/IP",
+  "unit": "TCP/IP",
+  "level": "중",
+  "q": "호스트 IPv4 주소가 10.82.17.142/27일 때 이 호스트가 속한 서브넷의 네트워크 주소는?",
+  "options": [
+   "10.82.17.128",
+   "10.82.17.96",
+   "10.82.17.140",
+   "10.82.17.160"
+  ],
+  "answer": 0,
+  "explain": "/27은 마지막 옥텟의 블록 크기가 2^(32-27)=32다. 142는 128~159 구간에 속하므로 네트워크 주소는 10.82.17.128이다."
+ },
+ {
+  "subject": "TCP/IP",
+  "unit": "TCP/IP",
+  "level": "상",
+  "q": "호스트가 172.23.44.201/29에 있을 때 서브넷의 브로드캐스트 주소는?",
+  "options": [
+   "172.23.44.200",
+   "172.23.44.207",
+   "172.23.44.208",
+   "172.23.44.255"
+  ],
+  "answer": 1,
+  "explain": "/29의 블록 크기는 2^(32-29)=8이다. 201의 서브넷은 200~207이므로 마지막 주소 207이 브로드캐스트다."
+ },
+ {
+  "subject": "TCP/IP",
+  "unit": "TCP/IP",
+  "level": "중",
+  "q": "일반적인 IPv4 /26 서브넷 하나에서 네트워크 주소와 브로드캐스트 주소를 제외한 사용 가능한 호스트 주소 개수는?",
+  "options": [
+   "30개",
+   "64개",
+   "62개",
+   "126개"
+  ],
+  "answer": 2,
+  "explain": "/26의 호스트 비트는 6개이므로 총 주소 2^6=64개이며, 전통적인 IPv4 서브넷에서 예약된 2개를 빼면 62개다."
+ },
+ {
+  "subject": "TCP/IP",
+  "unit": "TCP/IP",
+  "level": "상",
+  "q": "IPv4 주소 192.168.74.130을 포함하는 /25 대역을 올바른 CIDR 표기로 쓴 것은?",
+  "options": [
+   "192.168.74.0/25",
+   "192.168.74.130/25",
+   "192.168.74.192/25",
+   "192.168.74.128/25"
+  ],
+  "answer": 3,
+  "explain": "/25의 마지막 옥텟 블록은 0~127과 128~255로 나뉜다. 130은 뒤 블록에 속하므로 대역 시작 주소는 .128이다."
+ },
+ {
+  "subject": "TCP/IP",
+  "unit": "TCP/IP",
+  "level": "상",
+  "q": "10.65.4.119/28이 속한 서브넷의 바로 다음 연속 서브넷 네트워크 주소는?",
+  "options": [
+   "10.65.4.128",
+   "10.65.4.112",
+   "10.65.4.120",
+   "10.65.4.144"
+  ],
+  "answer": 0,
+  "explain": "/28의 블록 크기는 2^4=16이다. 119는 112~127에 속하므로 바로 다음 /28 블록은 128부터 시작한다."
+ },
+ {
+  "subject": "TCP/IP",
+  "unit": "TCP/IP",
+  "level": "중",
+  "q": "IPv4 203.0.113.92/30 서브넷에서 네트워크·브로드캐스트 주소를 제외한 사용 가능한 호스트 주소 범위는?",
+  "options": [
+   "203.0.113.92 ~ 203.0.113.93",
+   "203.0.113.93 ~ 203.0.113.94",
+   "203.0.113.94 ~ 203.0.113.95",
+   "203.0.113.93 ~ 203.0.113.95"
+  ],
+  "answer": 1,
+  "explain": "/30의 블록 크기는 4로 .92 네트워크, .95 브로드캐스트다. 중간 주소 .93과 .94 두 개만 호스트에 사용할 수 있다."
+ },
+ {
+  "subject": "TCP/IP",
+  "unit": "TCP/IP",
+  "level": "하",
+  "q": "DNS에서 호스트 이름에 연결된 IPv6 주소를 저장하는 표준 리소스 레코드 유형은?",
+  "options": [
+   "A",
+   "MX",
+   "AAAA",
+   "PTR"
+  ],
+  "answer": 2,
+  "explain": "AAAA는 IPv6 주소를 보관하며, A는 IPv4 주소, MX는 메일 교환 서버, PTR은 역방향 이름 조회에 사용된다."
+ },
+ {
+  "subject": "TCP/IP",
+  "unit": "TCP/IP",
+  "level": "중",
+  "q": "일반적인 DHCPv4 초기 주소 할당에서 클라이언트가 브로드캐스트 Discover를 보낸 뒤 서버 제안과 클라이언트 요청을 거쳐 확인받는 순서로 옳은 것은?",
+  "options": [
+   "Discover → Request → Offer → ACK",
+   "Offer → Discover → ACK → Request",
+   "Discover → ACK → Offer → Request",
+   "Discover → Offer → Request → ACK"
+  ],
+  "answer": 3,
+  "explain": "기본 DHCPv4 초기 임대 절차는 DORA(Discover, Offer, Request, Acknowledgement) 순서다."
+ },
+ {
+  "subject": "TCP/IP",
+  "unit": "TCP/IP",
+  "level": "하",
+  "q": "표준적인 TCP와 UDP의 특성을 비교한 설명 중 옳은 것은?",
+  "options": [
+   "TCP는 연결 설정 및 순서 있는 바이트 스트림을 제공하고 UDP는 연결 설정 없는 데이터그램을 보낸다.",
+   "UDP는 기본적으로 전달 순서를 보장한다.",
+   "TCP와 UDP 모두 연결 수립에 3-way handshake를 의무화한다.",
+   "TCP의 데이터 전송에는 포트 번호가 없고 UDP에만 있다."
+  ],
+  "answer": 0,
+  "explain": "TCP는 연결 지향이며 순서·재전송 등의 기능을 가진다. UDP는 연결 수립 없이 데이터그램을 전송하며 전달·순서를 보장하지 않는다."
+ },
+ {
+  "subject": "TCP/IP",
+  "unit": "TCP/IP",
+  "level": "중",
+  "q": "여러 내부 IPv4 기기가 공인 IPv4 주소 하나를 공유하며 동시에 인터넷에 나갈 때, TCP/UDP 포트 번호를 구분해 주소 변환하는 방식은?",
+  "options": [
+   "정적 1:1 NAT",
+   "PAT(포트 주소 변환)",
+   "ARP 브로드캐스트",
+   "DNS 라운드로빈"
+  ],
+  "answer": 1,
+  "explain": "PAT는 내부 IP와 포트를 외부 IP 및 포트 조합으로 매핑해 하나의 공인 주소를 여러 세션이 공유하도록 한다."
+ },
+ {
+  "subject": "TCP/IP",
+  "unit": "TCP/IP",
+  "level": "중",
+  "q": "다음 IPv4 주소 중 RFC 1918의 사설 주소 범위에 포함되는 하나는?",
+  "options": [
+   "172.32.1.2",
+   "192.169.1.20",
+   "172.31.245.1",
+   "100.64.12.9"
+  ],
+  "answer": 2,
+  "explain": "RFC 1918 사설 IPv4 대역은 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16이다. 172.31.245.1은 172.16~31에 포함된다."
+ },
+ {
+  "subject": "TCP/IP",
+  "unit": "TCP/IP",
+  "level": "상",
+  "q": "IPv4 패킷의 TTL 초기값이 13이고 라우터를 정확히 다섯 번 통과하며 각 라우터가 1씩만 줄였다면 수신 직전 TTL은?",
+  "options": [
+   "5",
+   "7",
+   "13",
+   "8"
+  ],
+  "answer": 3,
+  "explain": "라우터 한 홉마다 TTL이 1 감소한다고 주어졌다. 초기 13에서 5를 빼면 8이고 0에 도달하지 않았으므로 폐기되지 않는다."
+ },
+ {
+  "subject": "TCP/IP",
+  "unit": "TCP/IP",
+  "level": "하",
+  "q": "일반적인 HTTPS 서비스에 접속할 때 TLS 기반 HTTP 통신에 사용하는 TCP 목적지 포트 번호는?",
+  "options": [
+   "443",
+   "53",
+   "67",
+   "110"
+  ],
+  "answer": 0,
+  "explain": "HTTPS의 기본 목적지 포트는 TCP 443이다. 53은 DNS, 67은 DHCP 서버, 110은 POP3의 일반적인 포트 번호다."
+ },
+ {
+  "subject": "TCP/IP",
+  "unit": "TCP/IP",
+  "level": "상",
+  "q": "한 라우터에서 IPv4 접두사가 198.51.100.0/24로 지정되어 있다. 이를 크기가 같은 /26 서브넷으로 분할하면 서로 겹치지 않는 /26 서브넷은 몇 개인가?",
+  "options": [
+   "2개",
+   "4개",
+   "6개",
+   "8개"
+  ],
+  "answer": 1,
+  "explain": "/24에서 /26으로 네트워크 비트를 2개 더 사용하므로 2^(26-24)=4개의 /26 서브넷이 생긴다."
+ },
+ {
+  "subject": "TCP/IP",
+  "unit": "TCP/IP",
+  "level": "중",
+  "q": "한 LAN의 PC가 다른 IPv4 서브넷에 있는 서버로 패킷을 보낼 때, PC가 일반적으로 ARP로 알아내려는 MAC 주소는? (기본 게이트웨이가 설정되고 동일 LAN에서 연결되어 있다고 가정)",
+  "options": [
+   "원격 서버의 MAC 주소",
+   "DNS 서버의 MAC 주소만",
+   "기본 게이트웨이 인터페이스의 MAC 주소",
+   "브로드캐스트 주소의 MAC 주소"
+  ],
+  "answer": 2,
+  "explain": "원격 서브넷에 대한 이더넷 프레임은 다음 홉인 기본 게이트웨이로 보낸다. 따라서 PC는 해당 게이트웨이의 MAC 주소를 ARP로 확인한다."
+ },
+ {
+  "subject": "네트워크 일반",
+  "unit": "네트워크 일반",
+  "level": "중",
+  "q": "오버헤드와 지연을 무시하고, 6 MB(1 MB=10^6바이트)를 80 Mbit/s(1 Mbit=10^6비트) 링크 하나로 전송하면 순수 직렬화 시간은?",
+  "options": [
+   "0.075초",
+   "0.8초",
+   "6초",
+   "0.6초"
+  ],
+  "answer": 3,
+  "explain": "6×10^6바이트×8=48×10^6비트다. 48 Mbit ÷ 80 Mbit/s=0.6초다."
+ },
+ {
+  "subject": "네트워크 일반",
+  "unit": "네트워크 일반",
+  "level": "중",
+  "q": "빛의 전파 속도를 광섬유 안에서 정확히 2.0×10^8 m/s로 가정한다. 1,500 km 구간의 한 방향 전파 지연은?",
+  "options": [
+   "7.5 ms",
+   "0.75 ms",
+   "3 ms",
+   "15 ms"
+  ],
+  "answer": 0,
+  "explain": "1,500 km=1.5×10^6m이고 지연은 거리/속도=1.5×10^6/(2.0×10^8)=0.0075초=7.5ms다."
+ },
+ {
+  "subject": "네트워크 일반",
+  "unit": "네트워크 일반",
+  "level": "중",
+  "q": "헤더 포함 1,500바이트 프레임 하나를 100 Mbit/s 링크에서 보내는 순수 직렬화 시간은?",
+  "options": [
+   "12 μs",
+   "120 μs",
+   "150 μs",
+   "1.2 ms"
+  ],
+  "answer": 1,
+  "explain": "1,500×8=12,000비트다. 12,000/(100×10^6)초=0.00012초=120μs다."
+ },
+ {
+  "subject": "네트워크 일반",
+  "unit": "네트워크 일반",
+  "level": "상",
+  "q": "최대 물리 속도가 250 Mbit/s인 링크에서 유효 데이터 처리 효율이 정확히 80%라면, 실효 데이터 전송률은?",
+  "options": [
+   "125 Mbit/s",
+   "250 Mbit/s",
+   "200 Mbit/s",
+   "312.5 Mbit/s"
+  ],
+  "answer": 2,
+  "explain": "유효 전송률=250×0.80=200 Mbit/s다. 효율 80%는 단위 시간을 기준으로 한 비율이다."
+ },
+ {
+  "subject": "네트워크 일반",
+  "unit": "네트워크 일반",
+  "level": "상",
+  "q": "전달 노드가 정확히 1개 있는 두 구간의 저장 후 전달(store-and-forward) 경로에서 각각 10 Mbit/s이며, 1,000바이트 프레임 하나를 전부 받은 뒤 다음 링크로 보내야 한다. 전파·처리·대기 지연을 무시하면 송신 시작부터 최종 수신 완료까지 걸리는 시간은?",
+  "options": [
+   "0.4 ms",
+   "0.8 ms",
+   "2.0 ms",
+   "1.6 ms"
+  ],
+  "answer": 3,
+  "explain": "한 링크 직렬화 시간은 1000×8/10^7=0.8ms다. 저장 후 전달로 두 링크에서 각 0.8ms가 필요하므로 합계 1.6ms다."
+ },
+ {
+  "subject": "네트워크 일반",
+  "unit": "네트워크 일반",
+  "level": "하",
+  "q": "한 경로의 한 방향 지연이 14 ms로 일정하고 왕복 경로가 대칭이며 처리·대기 시간은 없다고 가정할 때 왕복 지연(RTT)은?",
+  "options": [
+   "28 ms",
+   "7 ms",
+   "14 ms",
+   "56 ms"
+  ],
+  "answer": 0,
+  "explain": "왕복 지연은 양 방향 지연을 더한 값이므로 14+14=28ms다."
+ },
+ {
+  "subject": "네트워크 일반",
+  "unit": "네트워크 일반",
+  "level": "중",
+  "q": "IEEE 802.1Q의 기본 VLAN 태그가 기존 이더넷 프레임에 추가하는 태그 길이는?",
+  "options": [
+   "2바이트",
+   "4바이트",
+   "6바이트",
+   "8바이트"
+  ],
+  "answer": 1,
+  "explain": "일반적인 802.1Q 태그는 TPID 2바이트와 TCI 2바이트를 더해 총 4바이트다."
+ },
+ {
+  "subject": "네트워크 일반",
+  "unit": "네트워크 일반",
+  "level": "하",
+  "q": "OSI 7계층에서 이더넷 프레임의 목적지 MAC 주소로 전달을 결정하는 주요 계층은?",
+  "options": [
+   "물리 계층(1계층)",
+   "네트워크 계층(3계층)",
+   "데이터 링크 계층(2계층)",
+   "전송 계층(4계층)"
+  ],
+  "answer": 2,
+  "explain": "MAC 주소를 보고 프레임을 중계하는 스위칭은 데이터 링크 계층의 기능이다."
+ },
+ {
+  "subject": "네트워크 일반",
+  "unit": "네트워크 일반",
+  "level": "중",
+  "q": "옛 공유 매체 반이중 이더넷과 현대의 스위치 기반 전이중 이더넷을 비교한 설명 중 정확한 것은?",
+  "options": [
+   "정상 전이중 링크에서는 모든 프레임이 반드시 충돌한다.",
+   "CSMA/CD는 무선 LAN의 기본 매체 접근 방식이다.",
+   "공유 매체 반이중 이더넷에는 충돌이라는 개념이 없다.",
+   "CSMA/CD 충돌 검출은 공유 매체 반이중 환경과 연관되고, 정상적인 전이중 링크에서는 충돌을 전제로 하지 않는다."
+  ],
+  "answer": 3,
+  "explain": "공유된 반이중 이더넷에서는 충돌 탐지를 수행했지만 전이중 스위치 링크에는 충돌 도메인 경합이 없다."
+ },
+ {
+  "subject": "네트워크 일반",
+  "unit": "네트워크 일반",
+  "level": "중",
+  "q": "동일한 LAN에서 목적지 IPv4 주소가 자기 서브넷에 속하는 경우 ARP가 제공하는 핵심 정보는?",
+  "options": [
+   "목적지 IPv4에 대응하는 MAC 주소",
+   "목적지까지의 AS 경로",
+   "목적지 도메인의 MX 레코드",
+   "수신 응용 계층의 포트 번호"
+  ],
+  "answer": 0,
+  "explain": "동일 링크의 IPv4 통신에서 ARP는 다음 홉의 IPv4 주소를 이더넷 MAC 주소로 해석한다."
+ },
+ {
+  "subject": "네트워크 일반",
+  "unit": "네트워크 일반",
+  "level": "상",
+  "q": "송신 전력이 수신 전력의 10배일 때 전력비를 10log10(P송신/P수신) dB로 정의하면 그 값은?",
+  "options": [
+   "3 dB",
+   "10 dB",
+   "20 dB",
+   "100 dB"
+  ],
+  "answer": 1,
+  "explain": "전력비 10을 공식에 대입하면 10log10(10)=10×1=10dB다."
+ },
+ {
+  "subject": "네트워크 일반",
+  "unit": "네트워크 일반",
+  "level": "중",
+  "q": "한 비트 주기의 중앙에서 신호 전이가 발생하도록 정의한 표준 맨체스터(Manchester) 선로 부호의 특징으로 맞는 것은?",
+  "options": [
+   "모든 비트에서 전이가 전혀 없다.",
+   "오직 패킷 마지막 비트에서만 전이가 나타난다.",
+   "각 비트 중앙의 전이로 클록 동기 정보를 제공한다.",
+   "비트 값을 나타내기 위해 별도의 IP 헤더가 필요하다."
+  ],
+  "answer": 2,
+  "explain": "맨체스터 부호는 비트 중앙에 전이가 있어 수신 측이 타이밍을 추출하기 쉽다."
+ },
+ {
+  "subject": "네트워크 일반",
+  "unit": "네트워크 일반",
+  "level": "하",
+  "q": "한 스위치에서 포트들을 서로 다른 VLAN으로 나누고 VLAN 간 라우팅을 설정하지 않았다. VLAN 분리의 직접적인 효과는?",
+  "options": [
+   "모든 VLAN이 단일 브로드캐스트 도메인으로 합쳐진다.",
+   "물리 포트의 전송속도가 자동으로 두 배가 된다.",
+   "VLAN마다 반드시 별도 인터넷 회선이 개통된다.",
+   "VLAN별로 2계층 브로드캐스트 도메인이 분리된다."
+  ],
+  "answer": 3,
+  "explain": "VLAN은 동일 물리 인프라에서도 논리적으로 서로 다른 브로드캐스트 영역을 만든다. VLAN 간 통신에는 라우팅이 필요하다."
+ },
+ {
+  "subject": "네트워크 일반",
+  "unit": "네트워크 일반",
+  "level": "상",
+  "q": "한 100 Mbit/s 단일 링크에서 매번 2,500바이트를 전송한다고 할 때, 오버헤드·지연을 무시하면 초당 보낼 수 있는 최대 완전한 2,500바이트 데이터 블록 수는?",
+  "options": [
+   "5,000개",
+   "500개",
+   "4,000개",
+   "50,000개"
+  ],
+  "answer": 0,
+  "explain": "한 블록은 2,500×8=20,000비트다. 100,000,000비트/초를 20,000으로 나누면 5,000개/초다."
+ },
+ {
+  "subject": "네트워크 일반",
+  "unit": "네트워크 일반",
+  "level": "중",
+  "q": "단일 이더넷 스위치를 중심으로 PC가 각각 개별 케이블로 연결되는 물리적 연결 형태는?",
+  "options": [
+   "링형 토폴로지",
+   "스타형(성형) 토폴로지",
+   "버스형 토폴로지",
+   "완전 메시형 토폴로지"
+  ],
+  "answer": 1,
+  "explain": "중앙 장치의 각 포트에 단말이 개별적으로 연결되므로 스타형 구조다."
+ },
+ {
+  "subject": "NOS",
+  "unit": "NOS",
+  "level": "하",
+  "q": "Ubuntu Server 24.04에서 `ip -4 addr show`를 실행했을 때 주로 표시되는 정보는?",
+  "options": [
+   "현재 사용자 계정 목록",
+   "디스크별 inode 사용량",
+   "네트워크 인터페이스별 IPv4 주소 정보",
+   "SSH 서버의 비밀번호 정책"
+  ],
+  "answer": 2,
+  "explain": "ip addr는 네트워크 인터페이스 주소를 표시하며 -4는 IPv4 주소 표시를 선택한다."
+ },
+ {
+  "subject": "NOS",
+  "unit": "NOS",
+  "level": "중",
+  "q": "Linux iproute2의 `ss -ltn`에서 `-l`, `-t`, `-n` 옵션의 조합으로 조회하는 것은?",
+  "options": [
+   "성공한 DNS 질의 캐시",
+   "모든 실행 중인 파일의 SHA-256",
+   "서버의 방화벽 규칙만",
+   "수신 대기 중인 TCP 소켓의 주소와 숫자 포트"
+  ],
+  "answer": 3,
+  "explain": "ss의 -l은 listening, -t는 TCP, -n은 숫자로 주소와 포트를 표시하라는 옵션이다."
+ },
+ {
+  "subject": "NOS",
+  "unit": "NOS",
+  "level": "하",
+  "q": "Ubuntu Server 24.04에서 OpenSSH 서버가 표준 `ssh.service` 이름으로 설치된 상황이다. 실행 중인지 확인하는 systemd 명령은?",
+  "options": [
+   "systemctl is-active ssh",
+   "systemctl stop ssh",
+   "userdel ssh",
+   "fsck ssh"
+  ],
+  "answer": 0,
+  "explain": "systemctl is-active ssh는 ssh.service의 활성 상태를 조회한다. stop은 서비스를 중지한다."
+ },
+ {
+  "subject": "NOS",
+  "unit": "NOS",
+  "level": "중",
+  "q": "Linux에서 소유자가 읽기·쓰기, 그룹이 읽기, 기타 사용자는 어떤 권한도 갖지 못하게 `report.log`의 권한을 설정하는 명령은?",
+  "options": [
+   "chmod 644 report.log",
+   "chmod 640 report.log",
+   "chmod 600 report.log",
+   "chmod 760 report.log"
+  ],
+  "answer": 1,
+  "explain": "8진 권한은 읽기 4, 쓰기 2, 실행 1이다. 소유자 6(rw-), 그룹 4(r--), 기타 0(---)이므로 640이다."
+ },
+ {
+  "subject": "NOS",
+  "unit": "NOS",
+  "level": "중",
+  "q": "Linux에서 파일 `app.log`의 소유자와 소유 그룹을 각각 사용자 `alice`, 그룹 `ops`로 변경하려는 root의 명령은?",
+  "options": [
+   "chmod alice:ops app.log",
+   "chgrp alice:ops app.log",
+   "chown alice:ops app.log",
+   "passwd alice:ops app.log"
+  ],
+  "answer": 2,
+  "explain": "chown USER:GROUP FILE은 소유자와 소유 그룹을 함께 바꾼다. chmod는 접근 권한을 바꾼다."
+ },
+ {
+  "subject": "NOS",
+  "unit": "NOS",
+  "level": "상",
+  "q": "GNU grep에서 `log.txt`의 행 시작이 정확히 대문자 `ERROR`로 시작하는 행의 개수만 숫자로 출력하는 명령은? (입력은 UTF-8 텍스트, 기본 정규표현식 적용)",
+  "options": [
+   "grep -c ERROR$ log.txt",
+   "grep -i ^ERROR log.txt",
+   "grep -n ^ERROR log.txt",
+   "grep -c ^ERROR log.txt"
+  ],
+  "answer": 3,
+  "explain": "^ERROR는 행의 맨 앞에 ERROR가 있는지 검사한다. -c는 매칭 행의 개수만 출력한다. -i는 대소문자를 무시하고 -n은 행 번호를 출력한다."
+ },
+ {
+  "subject": "NOS",
+  "unit": "NOS",
+  "level": "하",
+  "q": "Ubuntu Server 24.04의 `df -h`로 확인하는 대표적인 값은?",
+  "options": [
+   "마운트된 파일시스템의 용량 및 사용 가능 공간",
+   "사용자별 로그인 실패 횟수",
+   "네트워크 인터페이스의 IP만",
+   "메모리의 커널 스택 크기만"
+  ],
+  "answer": 0,
+  "explain": "df는 파일시스템별 총량·사용량·가용 공간을 보여 주며 -h는 사람이 읽기 쉬운 단위를 적용한다."
+ },
+ {
+  "subject": "NOS",
+  "unit": "NOS",
+  "level": "중",
+  "q": "Linux iproute2에서 현재 IPv4 기본 경로를 명시적으로 조회하는 명령은?",
+  "options": [
+   "ip -6 addr show",
+   "ip -4 route show default",
+   "lsmod default",
+   "route -n add default"
+  ],
+  "answer": 1,
+  "explain": "ip -4 route show default는 IPv4 라우팅 테이블의 기본 경로 항목을 표시한다."
+ },
+ {
+  "subject": "NOS",
+  "unit": "NOS",
+  "level": "상",
+  "q": "BIND 9 DNS 서버에서 `service.example.test.`의 CNAME이 `host.example.test.`를 가리킨다. 단독 CNAME 질의의 의미로 옳은 것은?",
+  "options": [
+   "service.example.test.의 IPv4 주소가 반드시 127.0.0.1이라는 뜻이다.",
+   "host.example.test.의 메일 수신 우선순위를 정의한다.",
+   "service.example.test.가 host.example.test.의 별칭이라는 뜻이다.",
+   "도메인 전체의 NS 레코드를 강제로 삭제한다."
+  ],
+  "answer": 2,
+  "explain": "CNAME 레코드는 별칭 소유자 이름을 정식 이름(canonical name)에 매핑한다. IPv4 주소는 일반적으로 정식 이름의 A 조회로 확인한다."
+ },
+ {
+  "subject": "NOS",
+  "unit": "NOS",
+  "level": "하",
+  "q": "Windows Server 2022 PowerShell에서 인쇄 스풀러 서비스의 상태와 기본 속성을 보는 명령은?",
+  "options": [
+   "Remove-Service -Name Spooler",
+   "Get-Process -Name spoolsv.exe -Stop",
+   "Restart-Computer -Name Spooler",
+   "Get-Service -Name Spooler"
+  ],
+  "answer": 3,
+  "explain": "Get-Service는 서비스의 상태 등을 조회한다. Spooler는 인쇄 스풀러의 서비스 이름이다."
+ },
+ {
+  "subject": "NOS",
+  "unit": "NOS",
+  "level": "중",
+  "q": "Windows Server 2022 PowerShell의 `Test-NetConnection -ComputerName 203.0.113.20 -Port 443` 결과에서 해당 TCP 연결 시도 성공 여부를 나타내는 속성은?",
+  "options": [
+   "TcpTestSucceeded",
+   "PingReplyDetails.RoundtripTime",
+   "InterfaceAlias",
+   "NameResolutionResults"
+  ],
+  "answer": 0,
+  "explain": "-Port 지정 시 TCP 포트 테스트 결과는 TcpTestSucceeded에 참·거짓으로 표시된다. 실제 접속 성공 여부를 추측하는 문제가 아니다."
+ },
+ {
+  "subject": "NOS",
+  "unit": "NOS",
+  "level": "상",
+  "q": "Linux의 일반적인 사용자 crontab에서 `0 3 * * 1 /opt/task.sh`가 의미하는 실행 시각은? (cron 구현은 Vixie cron 계열, 서버 로컬 시간 사용)",
+  "options": [
+   "매월 1일 03:00",
+   "매주 월요일 03:00",
+   "매주 일요일 01:03",
+   "매일 01:00"
+  ],
+  "answer": 1,
+  "explain": "cron 필드 순서는 분·시·일·월·요일이다. 0분, 3시, 매일, 매월, 요일 1(월요일)이므로 매주 월요일 03:00이다."
+ },
+ {
+  "subject": "NOS",
+  "unit": "NOS",
+  "level": "중",
+  "q": "systemd 기반 Ubuntu Server 24.04에서 `nginx.service`를 부팅 시 자동 시작하도록 설정하면서 지금 즉시 시작하는 명령은?",
+  "options": [
+   "systemctl disable --now nginx",
+   "systemctl mask nginx",
+   "systemctl enable --now nginx",
+   "systemctl daemon-reload nginx"
+  ],
+  "answer": 2,
+  "explain": "enable은 부팅 시 자동 시작을 설정하고 --now를 붙이면 즉시 시작까지 수행한다."
+ },
+ {
+  "subject": "NOS",
+  "unit": "NOS",
+  "level": "하",
+  "q": "Windows Server 2022 명령 프롬프트에서 로컬 DNS 확인자 캐시를 비우는 명령은?",
+  "options": [
+   "ipconfig /renew6",
+   "netstat -r",
+   "nslookup /clear-cache",
+   "ipconfig /flushdns"
+  ],
+  "answer": 3,
+  "explain": "ipconfig /flushdns는 Windows DNS Resolver 캐시를 비운다. /renew6는 주소 갱신과 관련된 옵션이다."
+ },
+ {
+  "subject": "NOS",
+  "unit": "NOS",
+  "level": "중",
+  "q": "GNU tar 환경의 Linux에서 `data/` 디렉터리를 gzip 압축된 tar 아카이브 `snapshot.tgz`로 생성하는 명령은?",
+  "options": [
+   "tar -czf snapshot.tgz data/",
+   "tar -xzf snapshot.tgz data/",
+   "tar -tf snapshot.tgz data/",
+   "gzip -d snapshot.tgz data/"
+  ],
+  "answer": 0,
+  "explain": "tar의 c는 생성, z는 gzip, f는 파일명을 지정한다. x는 추출, t는 목록 조회다."
+ },
+ {
+  "subject": "네트워크 운용기기",
+  "unit": "네트워크 운용기기",
+  "level": "하",
+  "q": "일반적인 이더넷 2계층 스위치가 같은 VLAN 내에서 프레임의 출력 포트를 선택할 때 주로 참조하는 것은?",
+  "options": [
+   "DNS MX 레코드",
+   "목적지 MAC 주소와 MAC 주소 테이블",
+   "HTTP 쿠키 만료 시간",
+   "TCP 윈도우 크기만"
+  ],
+  "answer": 1,
+  "explain": "2계층 스위치는 학습한 MAC 주소 테이블을 기반으로 해당 VLAN의 프레임 출력 포트를 결정한다."
+ },
+ {
+  "subject": "네트워크 운용기기",
+  "unit": "네트워크 운용기기",
+  "level": "중",
+  "q": "서로 다른 IPv4 서브넷 간 패킷 전달 경로를 선택하는 대표 장비는?",
+  "options": [
+   "리피터 허브",
+   "수동 패치 패널",
+   "라우터",
+   "단순 미디어 컨버터"
+  ],
+  "answer": 2,
+  "explain": "라우터는 3계층 IP 주소와 라우팅 정보를 바탕으로 다른 네트워크로 패킷을 전달한다."
+ },
+ {
+  "subject": "네트워크 운용기기",
+  "unit": "네트워크 운용기기",
+  "level": "하",
+  "q": "구형 공유 매체 이더넷에서 모든 포트로 수신 신호를 반복하며, 목적지 MAC 학습 기능이 없는 1계층 장치는?",
+  "options": [
+   "학습형 2계층 스위치",
+   "IP 라우터",
+   "상태 기반 방화벽",
+   "리피터 허브"
+  ],
+  "answer": 3,
+  "explain": "리피터 허브는 물리 계층 신호를 재생·전달하며 MAC 테이블을 사용하지 않는다."
+ },
+ {
+  "subject": "네트워크 운용기기",
+  "unit": "네트워크 운용기기",
+  "level": "중",
+  "q": "일반적인 광케이블 통신 장비에서 소형 1.25 mm 페룰을 사용하는 광섬유 커넥터 유형은?",
+  "options": [
+   "LC",
+   "SC",
+   "ST",
+   "8P8C"
+  ],
+  "answer": 0,
+  "explain": "LC는 소형 1.25mm 페룰을 사용하며 SC·ST는 일반적으로 2.5mm 페룰을 사용한다. 8P8C는 구리 트위스티드페어에 쓰인다."
+ },
+ {
+  "subject": "네트워크 운용기기",
+  "unit": "네트워크 운용기기",
+  "level": "상",
+  "q": "일반적인 이더넷 UTP 패치 케이블 양끝의 모듈형 플러그를 접점·자리 수로 정확히 표현한 것은?",
+  "options": [
+   "6P2C",
+   "8P8C",
+   "4P4C",
+   "10P10C"
+  ],
+  "answer": 1,
+  "explain": "흔히 RJ-45라고 부르는 이더넷 모듈형 플러그의 물리적 접점 배치는 8 positions, 8 contacts(8P8C)다."
+ },
+ {
+  "subject": "네트워크 운용기기",
+  "unit": "네트워크 운용기기",
+  "level": "중",
+  "q": "IEEE 802.3ab 1000BASE-T를 규격에 맞는 Cat 5e 이상 4쌍 구리 배선 채널에서 사용할 때 표준 채널 최대 길이는?",
+  "options": [
+   "10 m",
+   "300 m",
+   "100 m",
+   "2 km"
+  ],
+  "answer": 2,
+  "explain": "1000BASE-T 구리 배선 채널은 일반적으로 총 길이 100m까지를 규격으로 한다. 광 링크 거리와 혼동하지 않는다."
+ },
+ {
+  "subject": "네트워크 운용기기",
+  "unit": "네트워크 운용기기",
+  "level": "하",
+  "q": "일반적인 장거리 단일 파장 광 전송에서 수 km 이상 광구간에 주로 사용하는 광섬유 유형은?",
+  "options": [
+   "동축 RG-58",
+   "일반 Cat 5e UTP",
+   "전화용 2심 구리선",
+   "단일모드 광섬유(SMF)"
+  ],
+  "answer": 3,
+  "explain": "단일모드 광섬유는 장거리 전송에 적합하다. 특정 장거리 전송 가능 거리는 광 송수신기와 예산에 따라 달라진다."
+ },
+ {
+  "subject": "네트워크 운용기기",
+  "unit": "네트워크 운용기기",
+  "level": "중",
+  "q": "네트워크 스위치의 SFP 슬롯에 꽂아 광/전기 신호를 변환하는 분리형 부품으로 가장 적절한 것은?",
+  "options": [
+   "SFP 트랜시버 모듈",
+   "고정형 RJ-11 패치 패널",
+   "모니터용 HDMI 분배기",
+   "무정전전원장치(UPS)"
+  ],
+  "answer": 0,
+  "explain": "SFP 트랜시버는 스위치·라우터의 모듈 슬롯에 장착하여 송수신 매체 인터페이스를 제공한다."
+ },
+ {
+  "subject": "네트워크 운용기기",
+  "unit": "네트워크 운용기기",
+  "level": "상",
+  "q": "구리 이더넷 포트에서 자동 MDI-X 기능을 켰을 때의 주된 목적은?",
+  "options": [
+   "IPv4 사설 주소를 공인 주소로 자동 변환하는 것",
+   "연결 상대에 맞게 송수신 선쌍 구성을 자동으로 맞추는 것",
+   "DNS 서버 레코드를 자동 삭제하는 것",
+   "광케이블 파장을 소프트웨어만으로 바꾸는 것"
+  ],
+  "answer": 1,
+  "explain": "Auto MDI-X는 MDI/MDI-X 선쌍 매핑을 자동 선택해 직결·교차 케이블 구분 부담을 줄인다."
+ },
+ {
+  "subject": "네트워크 운용기기",
+  "unit": "네트워크 운용기기",
+  "level": "중",
+  "q": "무선 AP가 2계층 브리지 모드로 설정되고 NAT·라우팅이 비활성화되었다. 이때 AP의 주된 네트워크 역할은?",
+  "options": [
+   "사설 IP를 공인 IP로 PAT하는 것",
+   "원격 DNS의 권한 서버가 되는 것",
+   "무선 LAN 클라이언트 프레임을 유선 LAN에 브리지하는 것",
+   "광섬유의 중심 파장을 전환하는 것"
+  ],
+  "answer": 2,
+  "explain": "브리지 모드 AP는 무선과 유선 구간을 2계층에서 연결한다. NAT나 IP 라우팅은 조건에서 사용하지 않는다."
+ },
+ {
+  "subject": "네트워크 운용기기",
+  "unit": "네트워크 운용기기",
+  "level": "중",
+  "q": "여러 2계층 스위치가 중복 경로로 연결되었다. 같은 VLAN 내 무한 프레임 순환을 방지하기 위한 표준 계열 기능은?",
+  "options": [
+   "DHCP Discover",
+   "NTP 동기화",
+   "FTP 액티브 모드",
+   "STP/RSTP"
+  ],
+  "answer": 3,
+  "explain": "STP/RSTP는 중복된 2계층 경로 중 일부를 차단해 브리지 루프를 방지한다."
+ },
+ {
+  "subject": "네트워크 운용기기",
+  "unit": "네트워크 운용기기",
+  "level": "상",
+  "q": "IEEE 802.3at Type 2 PoE의 규격상 최대 PSE(급전 장치) 출력 전력은 한 포트당 얼마인가?",
+  "options": [
+   "30 W",
+   "15.4 W",
+   "60 W",
+   "90 W"
+  ],
+  "answer": 0,
+  "explain": "IEEE 802.3at Type 2의 PSE 측 최대 출력은 포트당 30W다. 케이블 손실 후 PD 측 보장 전력인 25.5W와 구별한다."
+ },
+ {
+  "subject": "네트워크 운용기기",
+  "unit": "네트워크 운용기기",
+  "level": "하",
+  "q": "여러 랜 케이블을 기계적으로 종단·정리하여 스위치 포트에 짧은 패치 코드로 연결하도록 하는 수동 배선 장치는?",
+  "options": [
+   "IP 라우터",
+   "패치 패널",
+   "광 스위칭 라우터",
+   "무선 컨트롤러"
+  ],
+  "answer": 1,
+  "explain": "패치 패널은 통신실의 케이블을 정리·종단하는 수동 장치이며 자체적으로 프레임을 라우팅하지 않는다."
+ },
+ {
+  "subject": "네트워크 운용기기",
+  "unit": "네트워크 운용기기",
+  "level": "중",
+  "q": "1 Gbit/s 이더넷 포트 두 개가 하나의 전이중 링크로 연결되어 양방향 모두 동시에 최대속도 1 Gbit/s를 달성했다. 양방향 처리량의 단순 합계는?",
+  "options": [
+   "0.5 Gbit/s",
+   "1 Gbit/s",
+   "2 Gbit/s",
+   "4 Gbit/s"
+  ],
+  "answer": 2,
+  "explain": "전이중 링크는 송신 1Gbit/s와 수신 1Gbit/s를 동시에 수행할 수 있다. 방향별 속도의 합은 1+1=2Gbit/s이며 한 방향 속도가 2Gbit/s가 되는 것은 아니다."
+ },
+ {
+  "subject": "네트워크 운용기기",
+  "unit": "네트워크 운용기기",
+  "level": "중",
+  "q": "짧은 정전 동안 장비에 전력을 공급하고 정상적인 종료 시간을 벌어 주는 전원 보호 장치는?",
+  "options": [
+   "패시브 패치 패널",
+   "UTP 커플러",
+   "이더넷 루프백 플러그",
+   "UPS(무정전 전원장치)"
+  ],
+  "answer": 3,
+  "explain": "UPS는 배터리 등으로 짧은 전원 중단을 보완한다. 지속 시간은 구성과 부하에 따라 달라진다."
+ }
+]
