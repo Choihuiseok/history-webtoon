@@ -1,0 +1,1122 @@
+[
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "하",
+    "q": "실행 중인 커널의 릴리스 버전 문자열만 출력하려고 한다. 적절한 명령은?",
+    "options": [
+      "uname -r",
+      "uname -n",
+      "uname -p",
+      "uname -o"
+    ],
+    "answer": 0,
+    "explain": "uname -r은 커널 릴리스(예: 6.8.0-31-generic)를 출력한다. -n은 호스트명, -p는 프로세서, -o는 운영체제 이름이다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "하",
+    "q": "UEFI 시스템에서 EFI 시스템 파티션(ESP)이 일반적으로 사용하는 파일시스템은?",
+    "options": [
+      "ext4",
+      "FAT32(vfat)",
+      "XFS",
+      "NTFS 전용 포맷"
+    ],
+    "answer": 1,
+    "explain": "UEFI 펌웨어가 직접 읽어야 하므로 ESP는 FAT 계열(vfat)로 포맷하는 것이 표준이다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "하",
+    "q": "BSD 3-Clause 라이선스가 BSD 2-Clause에 더해 추가로 금지하는 행위는?",
+    "options": [
+      "상업적 이용 자체",
+      "소스 코드 수정",
+      "저작권자·기여자 이름을 사전 서면 허가 없이 제품 보증·홍보에 사용하는 것",
+      "바이너리 형태 배포"
+    ],
+    "answer": 2,
+    "explain": "3-Clause의 세 번째 조항은 이름 사용을 통한 보증·홍보를 금지한다. 상업 이용과 수정·배포는 허용된다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "하",
+    "q": "FHS에서 웹 서버 문서처럼 해당 시스템이 외부에 제공하는 서비스 데이터를 두는 디렉터리로 권장되는 곳은?",
+    "options": [
+      "/media",
+      "/run",
+      "/mnt",
+      "/srv"
+    ],
+    "answer": 3,
+    "explain": "/srv는 시스템이 제공하는 서비스용 데이터를 위한 디렉터리다. /media는 이동식 매체, /run은 런타임 상태, /mnt는 임시 마운트 지점이다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "하",
+    "q": "커널 모듈 목록과 각 모듈의 사용 횟수·의존 관계를 확인하는 명령은?",
+    "options": [
+      "lsmod",
+      "modinfo",
+      "depmod",
+      "insmod"
+    ],
+    "answer": 0,
+    "explain": "lsmod는 /proc/modules를 읽기 쉽게 보여준다. modinfo는 모듈 정보, depmod는 의존성 맵 생성, insmod는 모듈 적재 명령이다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "하",
+    "q": "/dev/null에 데이터를 쓰면 어떻게 되는가?",
+    "options": [
+      "파일에 계속 누적 저장된다",
+      "데이터가 버려지고 쓰기는 성공한 것으로 처리된다",
+      "읽을 때 쓴 내용이 그대로 반환된다",
+      "쓰기 오류가 발생한다"
+    ],
+    "answer": 1,
+    "explain": "/dev/null은 쓰인 데이터를 모두 버리며, 읽으면 즉시 EOF를 반환한다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "하",
+    "q": "man 페이지 섹션 번호 중 시스템 설정 파일 형식을 다루는 섹션은?",
+    "options": [
+      "1",
+      "8",
+      "5",
+      "3"
+    ],
+    "answer": 2,
+    "explain": "섹션 5는 파일 형식과 관례(예: passwd(5), fstab(5)), 1은 사용자 명령, 8은 관리 명령, 3은 라이브러리 함수다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "중",
+    "q": "Mozilla Public License(MPL) 2.0의 카피레프트 범위를 가장 잘 설명한 것은?",
+    "options": [
+      "프로그램 전체에 GPL을 강제한다",
+      "소스 공개 의무가 전혀 없다",
+      "상업 배포 시 로열티를 MPL 재단에 내야 한다",
+      "파일 단위 약한 카피레프트로, MPL 파일의 수정본은 공개하되 별도 파일의 독점 코드와 결합할 수 있다"
+    ],
+    "answer": 3,
+    "explain": "MPL은 파일 단위 카피레프트라 MPL 적용 파일의 소스 공개만 요구하고, 다른 라이선스의 파일과 결합한 저작물을 허용한다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "중",
+    "q": "initramfs의 주된 역할로 옳은 것은?",
+    "options": [
+      "실제 루트 파일시스템을 마운트하는 데 필요한 드라이버·도구를 담은 임시 루트 환경을 제공한다",
+      "사용자 계정 비밀번호를 암호화해 보관한다",
+      "부팅 후 모든 로그를 압축 보관한다",
+      "그래픽 로그인 화면을 그린다"
+    ],
+    "answer": 0,
+    "explain": "커널은 initramfs에서 스토리지 드라이버 등을 로드해 실제 루트를 찾아 switch_root로 전환한다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "중",
+    "q": "동적 링커가 공유 라이브러리를 찾는 경로에 사용자 지정 디렉터리를 일시적으로 추가하는 환경 변수는?",
+    "options": [
+      "PATH",
+      "LD_LIBRARY_PATH",
+      "LD_PRELOAD_PATH",
+      "LIBRARY_HOME"
+    ],
+    "answer": 1,
+    "explain": "LD_LIBRARY_PATH는 동적 링커의 라이브러리 탐색 경로를 지정한다. PATH는 실행 파일 탐색용이다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "중",
+    "q": "LANG=ko_KR.UTF-8인 환경에서 날짜 표기 형식만 미국식으로 바꾸려 한다. 설정할 로캘 범주는?",
+    "options": [
+      "LC_CTYPE=en_US.UTF-8",
+      "LC_MESSAGES=en_US.UTF-8",
+      "LC_TIME=en_US.UTF-8",
+      "LC_NUMERIC=en_US.UTF-8"
+    ],
+    "answer": 2,
+    "explain": "LC_TIME은 날짜·시간 표기, LC_CTYPE은 문자 분류·인코딩, LC_MESSAGES는 메시지 언어, LC_NUMERIC은 숫자 표기를 담당한다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "중",
+    "q": "컨테이너가 가상 머신과 달리 호스트 커널을 공유하면서도 프로세스를 격리하는 핵심 커널 기능 조합은?",
+    "options": [
+      "하이퍼바이저와 가상 펌웨어",
+      "UEFI와 Secure Boot",
+      "스왑과 페이지 캐시",
+      "네임스페이스와 cgroup"
+    ],
+    "answer": 3,
+    "explain": "네임스페이스는 PID·네트워크·마운트 등의 뷰를 격리하고, cgroup은 CPU·메모리 등 자원 사용을 제한·계량한다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "중",
+    "q": "/proc/cmdline 파일에 기록되는 내용은?",
+    "options": [
+      "부트로더가 커널에 전달한 커널 명령행 매개변수",
+      "최근 실행한 셸 명령 이력",
+      "현재 로그인한 사용자 목록",
+      "설치된 패키지 목록"
+    ],
+    "answer": 0,
+    "explain": "/proc/cmdline에는 부팅 시 커널에 넘어간 매개변수(예: root=, quiet)가 들어 있다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "중",
+    "q": "특정 커널 모듈이 자동으로 로드되지 않도록 막을 때 /etc/modprobe.d/ 아래 설정 파일에 쓰는 지시어는?",
+    "options": [
+      "disable 모듈명",
+      "blacklist 모듈명",
+      "deny 모듈명",
+      "remove 모듈명"
+    ],
+    "answer": 1,
+    "explain": "blacklist 지시어는 해당 모듈의 자동 로드를 막는다. install 지시어로 /bin/true를 지정하는 방식도 함께 쓰인다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "중",
+    "q": "sysctl vm.swappiness 값을 낮추면 일반적으로 기대되는 효과는?",
+    "options": [
+      "스왑 공간이 자동으로 확장된다",
+      "모든 프로세스의 우선순위가 올라간다",
+      "커널이 익명 페이지를 스왑으로 내보내기보다 파일 페이지 캐시를 회수하는 쪽을 선호하게 된다",
+      "페이지 캐시가 완전히 비활성화된다"
+    ],
+    "answer": 2,
+    "explain": "swappiness가 낮을수록 스왑 사용을 꺼려 파일 캐시 회수를 먼저 시도한다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "중",
+    "q": "하드 링크를 디렉터리에 만들 수 없도록 일반적으로 제한하는 주된 이유는?",
+    "options": [
+      "디렉터리에는 inode가 없기 때문이다",
+      "디렉터리는 항상 다른 파일시스템에 있기 때문이다",
+      "링크 수가 0으로 고정되어 있기 때문이다",
+      "디렉터리 그래프에 순환이 생겨 파일시스템 탐색·검사 로직이 복잡해지는 것을 막기 위해서다"
+    ],
+    "answer": 3,
+    "explain": "디렉터리 하드 링크는 순환 구조를 만들 수 있어 슈퍼유저 전용 등 극히 제한적으로만 허용된다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "중",
+    "q": "스파스(sparse) 파일에 대해 ls -l의 크기와 du가 보고하는 실제 디스크 사용량이 크게 다를 수 있는 이유는?",
+    "options": [
+      "0으로 채워진 구간이 실제 블록 할당 없이 구멍(hole)으로 표현될 수 있기 때문이다",
+      "ls가 압축된 크기를 보여주기 때문이다",
+      "du가 inode 크기를 포함하지 않기 때문이다",
+      "파일 권한 때문에 du가 일부를 못 읽기 때문이다"
+    ],
+    "answer": 0,
+    "explain": "스파스 파일의 구멍은 블록을 차지하지 않으므로 논리 크기에 비해 실제 사용량이 작다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "중",
+    "q": "Btrfs의 Copy-on-Write(CoW) 방식이 스냅숏 생성 속도에 주는 이점은?",
+    "options": [
+      "스냅숏마다 전체 데이터를 새 디스크에 복제한다",
+      "데이터를 복사하지 않고 메타데이터 참조만 공유해 거의 즉시 스냅숏을 만들 수 있다",
+      "스냅숏 생성 시 파일시스템을 언마운트해야 한다",
+      "스냅숏은 읽기 전용으로만 존재할 수 있다"
+    ],
+    "answer": 1,
+    "explain": "CoW에서는 수정 시에만 새 블록을 할당하므로 스냅숏은 블록 참조 공유만으로 빠르게 생성된다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "중",
+    "q": "로그인 셸이 시작될 때 Bash가 읽는 파일 조합으로 옳은 것은?",
+    "options": [
+      "~/.bashrc만 읽는다",
+      "/etc/bash.bashrc와 ~/.bashrc를 모두 읽는다",
+      "/etc/profile을 읽고 이어서 ~/.bash_profile, ~/.bash_login, ~/.profile 중 처음 존재하는 하나를 읽는다",
+      "어떤 시작 파일도 읽지 않는다"
+    ],
+    "answer": 2,
+    "explain": "로그인 셸은 /etc/profile 후 개인 프로파일 중 하나를, 비대화형·비로그인 대화형 셸은 주로 ~/.bashrc를 읽는다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "중",
+    "q": "PATH 환경 변수 값에 빈 항목(연속된 콜론 ::)이 들어 있을 때의 보안상 문제는?",
+    "options": [
+      "PATH가 완전히 무시된다",
+      "모든 명령이 root 권한으로 실행된다",
+      "셸이 시작되지 않는다",
+      "현재 디렉터리가 탐색 경로에 포함되어 의도하지 않은 실행 파일이 실행될 수 있다"
+    ],
+    "answer": 3,
+    "explain": "빈 PATH 항목은 현재 디렉터리를 뜻하므로, 악성 실행 파일이 있는 디렉터리에서 명령을 가로챌 위험이 있다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "상",
+    "q": "RAID 6 구성에서 동시에 고장 나도 데이터를 잃지 않고 견딜 수 있는 디스크 수와 패리티 방식은?",
+    "options": [
+      "2개, 이중 패리티(P와 Q)",
+      "1개, 단일 패리티",
+      "2개, 미러링 2중",
+      "3개, 삼중 패리티"
+    ],
+    "answer": 0,
+    "explain": "RAID 6는 두 종류의 패리티를 사용해 디스크 2개의 동시 고장을 견딘다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "상",
+    "q": "LVM에서 물리 볼륨(PV), 볼륨 그룹(VG), 논리 볼륨(LV)의 관계로 옳은 것은?",
+    "options": [
+      "LV 여러 개를 묶어 PV를 만들고 VG는 그 위에 파일시스템을 올린다",
+      "PV들이 VG라는 풀을 이루고, LV는 VG 안에서 익스텐트 단위로 할당받아 만들어진다",
+      "VG는 디스크 한 개에만 만들 수 있다",
+      "LV는 물리 디스크와 1:1로만 대응한다"
+    ],
+    "answer": 1,
+    "explain": "LVM은 PV→VG→LV 계층으로, LV 크기를 VG 여유 공간 안에서 유연하게 조정할 수 있다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "상",
+    "q": "fork() 직후 부모와 자식이 물리 페이지를 공유하다가 어느 한쪽이 쓰기를 시도할 때 복사가 일어나는 기법의 이름과 이점은?",
+    "options": [
+      "Demand paging, 디스크에서 페이지를 미리 읽는다",
+      "Swapping, 프로세스 전체를 디스크로 내보낸다",
+      "Copy-on-Write, 수정되지 않은 페이지는 복사 비용 없이 공유된다",
+      "Memory compaction, 단편화를 제거한다"
+    ],
+    "answer": 2,
+    "explain": "CoW 덕분에 exec()로 곧바로 교체될 자식의 메모리까지 복사하는 낭비를 피할 수 있다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "상",
+    "q": "메모리 부족 상황에서 커널 OOM Killer가 종료 대상 프로세스를 고르는 기준으로 가장 관련 깊은 것은?",
+    "options": [
+      "프로세스 이름의 사전순 순서",
+      "PID가 가장 큰 프로세스",
+      "CPU 사용률이 가장 낮은 프로세스",
+      "메모리 사용량, 실행 시간, oom_score_adj 등으로 계산한 oom_score"
+    ],
+    "answer": 3,
+    "explain": "OOM Killer는 oom_score가 높은 프로세스를 우선 종료하며, oom_score_adj로 가중치를 조정할 수 있다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "상",
+    "q": "systemd 유닛 파일에서 [Install] 섹션의 WantedBy=multi-user.target이 하는 역할은?",
+    "options": [
+      "systemctl enable 시 multi-user.target.wants 디렉터리에 심볼릭 링크를 만들어 부팅 시 함께 시작되게 한다",
+      "서비스가 실패하면 자동으로 재시작하게 한다",
+      "서비스 실행 사용자를 지정한다",
+      "네트워크가 준비된 뒤에만 시작하게 한다"
+    ],
+    "answer": 0,
+    "explain": "WantedBy는 enable 동작의 연결 지점을 정하며, 순서 보장(Before/After)과는 별개다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "상",
+    "q": "ELF 실행 파일에 PT_INTERP 항목이 가리키는 것은?",
+    "options": [
+      "프로그램 진입점 주소",
+      "동적 링커(인터프리터)의 경로",
+      "디버그 심볼 테이블 위치",
+      "필요한 커널 최소 버전"
+    ],
+    "answer": 1,
+    "explain": "PT_INTERP에는 /lib64/ld-linux-x86-64.so.2 같은 동적 링커 경로가 기록되며, 정적 바이너리에는 없다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "하",
+    "q": "현재 시스템의 가동 시간과 1·5·15분 평균 부하를 함께 보여주는 명령은?",
+    "options": [
+      "free -h",
+      "vmstat 1",
+      "uptime",
+      "dmesg"
+    ],
+    "answer": 2,
+    "explain": "uptime은 현재 시각, 가동 시간, 접속 사용자 수, 평균 부하를 한 줄로 보여준다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "하",
+    "q": "사용자 계정을 삭제하면서 홈 디렉터리와 메일 스풀까지 함께 지우는 명령은?",
+    "options": [
+      "userdel -f 계정명",
+      "usermod -r 계정명",
+      "deluser --home 계정명",
+      "userdel -r 계정명"
+    ],
+    "answer": 3,
+    "explain": "userdel -r은 홈 디렉터리와 메일 스풀을 함께 제거한다. -f는 로그인 중에도 강제 삭제하는 옵션이다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "하",
+    "q": "파일의 소유 그룹만 dev로 바꾸는 명령은?",
+    "options": [
+      "chgrp dev 파일",
+      "chown dev 파일",
+      "chmod g=dev 파일",
+      "newgrp dev 파일"
+    ],
+    "answer": 0,
+    "explain": "chgrp는 그룹 소유권만 변경한다. chown dev 파일은 소유자를 dev로 바꾸는 명령이다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "하",
+    "q": "마운트된 파일시스템의 종류(TYPE)까지 함께 표시하는 df 옵션은?",
+    "options": [
+      "df -i",
+      "df -T",
+      "df -h",
+      "df -a"
+    ],
+    "answer": 1,
+    "explain": "df -T는 파일시스템 종류를, -i는 inode 사용량을, -h는 사람이 읽기 쉬운 단위를 표시한다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "하",
+    "q": "systemd 서비스 nginx의 현재 상태와 최근 로그 일부를 함께 확인하는 명령은?",
+    "options": [
+      "systemctl show nginx",
+      "systemctl cat nginx",
+      "systemctl status nginx",
+      "systemctl list-dependencies nginx"
+    ],
+    "answer": 2,
+    "explain": "systemctl status는 활성 상태, 메인 PID, 최근 저널 로그를 함께 보여준다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "하",
+    "q": "cron 작업이 실행될 때 명령의 표준 출력을 버리고 표준 오류만 파일에 남기려면?",
+    "options": [
+      "명령 2> /dev/null > error.log",
+      "명령 &> /dev/null",
+      "명령 > error.log 2>&1",
+      "명령 > /dev/null 2> error.log"
+    ],
+    "answer": 3,
+    "explain": "표준 출력(fd 1)은 /dev/null로, 표준 오류(fd 2)는 파일로 각각 리다이렉션한다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "중",
+    "q": "umask가 027일 때 기본 모드 0777을 요청해 만든 새 디렉터리의 권한을 8진수로 계산하면?",
+    "options": [
+      "750",
+      "755",
+      "640",
+      "770"
+    ],
+    "answer": 0,
+    "explain": "0777에서 umask 027을 제거하면 소유자 rwx(7), 그룹 r-x(5), 기타 없음(0)인 750이 된다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "중",
+    "q": "권한 644인 파일에 chmod a+x를 적용하면 권한은? (특수 비트 없음)",
+    "options": [
+      "655",
+      "755",
+      "744",
+      "777"
+    ],
+    "answer": 1,
+    "explain": "모든 사용자(a)에게 실행 권한을 더하면 644에 111이 더해져 755가 된다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "중",
+    "q": "/etc/fstab의 여섯 번째 필드(pass)에 루트 파일시스템은 보통 1, 다른 파일시스템은 2를 적는 이유는?",
+    "options": [
+      "마운트 우선순위를 정하기 위해서다",
+      "백업 순서를 정하기 위해서다",
+      "부팅 시 fsck 검사 순서를 정하기 위해서다",
+      "디스크 회전 속도를 나타내기 위해서다"
+    ],
+    "answer": 2,
+    "explain": "pass 필드는 fsck 순서로, 0이면 검사하지 않는다. 루트를 먼저 검사하도록 1을 준다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "중",
+    "q": "Debian 계열에서 설치된 패키지 중 어떤 패키지가 /usr/bin/curl 파일을 제공하는지 찾는 명령은?",
+    "options": [
+      "dpkg -L curl",
+      "apt-cache show curl",
+      "dpkg -i /usr/bin/curl",
+      "dpkg -S /usr/bin/curl"
+    ],
+    "answer": 3,
+    "explain": "dpkg -S는 파일 경로를 소유한 패키지를 찾고, -L은 패키지가 설치한 파일 목록을 보여준다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "중",
+    "q": "RHEL 계열에서 설치된 패키지 파일들의 무결성을 검증해 변경된 파일을 찾는 rpm 옵션은?",
+    "options": [
+      "rpm -V 패키지명",
+      "rpm -q 패키지명",
+      "rpm -i 패키지명",
+      "rpm -e 패키지명"
+    ],
+    "answer": 0,
+    "explain": "rpm -V는 파일 크기·권한·체크섬 등을 패키지 메타데이터와 비교해 차이를 표시한다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "중",
+    "q": "apt-mark hold nginx를 실행한 효과로 옳은 것은?",
+    "options": [
+      "nginx 서비스가 중지된다",
+      "nginx 패키지가 업그레이드 대상에서 제외되어 현재 버전이 유지된다",
+      "nginx 패키지가 삭제 예약된다",
+      "nginx 설정 파일이 잠긴다"
+    ],
+    "answer": 1,
+    "explain": "hold로 표시된 패키지는 apt upgrade 시 건너뛰어 버전이 고정된다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "중",
+    "q": "프로세스 상태 코드 T가 ps 출력에서 의미하는 것은?",
+    "options": [
+      "종료되어 부모의 회수를 기다리는 상태",
+      "디스크 I/O를 기다리며 중단 불가 상태",
+      "작업 제어나 디버거에 의해 중지(stopped)된 상태",
+      "실행 중이거나 실행 대기 상태"
+    ],
+    "answer": 2,
+    "explain": "T는 SIGSTOP·Ctrl+Z 등으로 중지된 상태, Z는 좀비, D는 중단 불가 수면, R은 실행/대기 상태다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "중",
+    "q": "SIGSTOP과 SIGKILL의 공통점으로 옳은 것은?",
+    "options": [
+      "정상 종료 처리를 위한 정리 시간을 보장한다",
+      "종료 코드를 0으로 만든다",
+      "부모 프로세스만 보낼 수 있다",
+      "프로세스가 잡거나 무시할 수 없어 커널이 강제 적용한다"
+    ],
+    "answer": 3,
+    "explain": "SIGSTOP(19)과 SIGKILL(9)은 핸들러 등록·무시가 불가능한 신호다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "중",
+    "q": "systemd에서 서비스 설정 일부만 바꾸는 드롭인(drop-in) 파일을 두는 위치와 적용 절차로 옳은 것은?",
+    "options": [
+      "/etc/systemd/system/서비스.d/override.conf를 만들고 systemctl daemon-reload 후 재시작한다",
+      "/usr/lib/systemd/system/ 원본을 직접 수정하고 재부팅한다",
+      "~/.config/systemd/user/에 두고 로그아웃한다",
+      "/etc/default/서비스를 수정하면 즉시 반영된다"
+    ],
+    "answer": 0,
+    "explain": "드롭인은 원본 유닛을 건드리지 않고 설정을 덮어쓰며, daemon-reload로 다시 읽혀야 한다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "중",
+    "q": "journalctl에서 우선순위가 error 이상인 로그만 보려는 옵션은?",
+    "options": [
+      "journalctl -u err",
+      "journalctl -p err",
+      "journalctl --since err",
+      "journalctl -f err"
+    ],
+    "answer": 1,
+    "explain": "-p는 syslog 우선순위 필터로 err는 error(3) 이상을 뜻한다. -u는 유닛, -f는 실시간 추적이다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "중",
+    "q": "logrotate 설정에서 copytruncate 방식의 특징으로 옳은 것은?",
+    "options": [
+      "로그 파일을 이동한 뒤 데몬에 재오픈 신호를 보낸다",
+      "압축을 다음 로테이션까지 미룬다",
+      "로그 파일을 복사한 뒤 원본을 제자리에서 비워, 데몬 재시작 없이 로테이션할 수 있다",
+      "오래된 로그를 삭제하지 않고 영구 보관한다"
+    ],
+    "answer": 2,
+    "explain": "copytruncate는 파일 디스크립터를 유지하는 데몬에 적합하지만 복사·비우기 사이 일부 로그가 유실될 수 있다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "중",
+    "q": "/etc/cron.d/ 아래 파일의 crontab 형식과 사용자별 crontab 형식의 차이는?",
+    "options": [
+      "/etc/cron.d 파일은 초 단위 필드가 추가된다",
+      "사용자별 crontab만 요일 필드를 쓸 수 있다",
+      "차이가 없다",
+      "/etc/cron.d 파일은 분 시 일 월 요일 뒤에 실행 사용자 필드가 추가로 들어간다"
+    ],
+    "answer": 3,
+    "explain": "시스템 crontab(/etc/crontab, /etc/cron.d/*)은 사용자 필드가 있어 root 등 지정 사용자로 실행된다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "중",
+    "q": "사용자 alice를 보조 그룹 docker에 추가하면서 기존 보조 그룹 소속을 유지하는 명령은?",
+    "options": [
+      "usermod -aG docker alice",
+      "usermod -G docker alice",
+      "groupmod -a docker alice",
+      "usermod -g docker alice"
+    ],
+    "answer": 0,
+    "explain": "-a(append) 없이 -G만 쓰면 기존 보조 그룹이 모두 교체된다. -g는 기본 그룹 변경이다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "중",
+    "q": "sudoers에서 특정 사용자에게 비밀번호 없이 명령 실행을 허용하는 표기는?",
+    "options": [
+      "alice ALL=(ALL) PASSWD=NO: /usr/bin/systemctl",
+      "alice ALL=(ALL) NOPASSWD: /usr/bin/systemctl",
+      "alice NOPASSWD ALL",
+      "alice ALL=(ALL) /usr/bin/systemctl --no-password"
+    ],
+    "answer": 1,
+    "explain": "NOPASSWD: 태그를 명령 앞에 붙이며, 편집은 문법 검사를 해 주는 visudo로 해야 한다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "상",
+    "q": "ACL이 설정된 파일에서 mask 항목이 제한하는 대상은?",
+    "options": [
+      "소유자의 최대 권한",
+      "기타 사용자의 권한",
+      "소유자와 기타 사용자를 제외한, 명명 사용자·그룹 및 소유 그룹의 유효 권한 상한",
+      "파일이 속한 디렉터리의 접근 권한"
+    ],
+    "answer": 2,
+    "explain": "mask는 그룹 클래스 권한의 상한으로, ls -l의 그룹 권한 자리에 mask 값이 표시된다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "상",
+    "q": "setfacl로 기본(default) ACL을 디렉터리에 설정했을 때 기대되는 효과는?",
+    "options": [
+      "기존 파일들의 ACL이 모두 즉시 바뀐다",
+      "디렉터리 자체의 접근 권한이 사라진다",
+      "하위 모든 파일이 읽기 전용이 된다",
+      "그 디렉터리 안에 새로 생성되는 파일·하위 디렉터리가 기본 ACL을 상속받는다"
+    ],
+    "answer": 3,
+    "explain": "기본 ACL은 생성 시점 상속 규칙이며 기존 항목에는 소급 적용되지 않는다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "상",
+    "q": "파일에 chattr +a 속성을 설정하면 어떤 동작이 허용되는가?",
+    "options": [
+      "내용 추가(append)만 가능하고 기존 내용 수정·삭제·이름 변경은 막힌다",
+      "읽기만 가능하고 추가도 막힌다",
+      "실행만 가능하다",
+      "소유자 변경만 가능하다"
+    ],
+    "answer": 0,
+    "explain": "+a는 append-only, +i는 변경 자체를 막는 immutable 속성이다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "상",
+    "q": "리눅스 파일 능력(capability) 중 cap_net_bind_service를 실행 파일에 부여하는 목적은?",
+    "options": [
+      "네트워크 인터페이스를 무차별 모드로 만들기 위해서다",
+      "root가 아니어도 1024 미만의 특권 포트에 바인드할 수 있게 하기 위해서다",
+      "방화벽 규칙을 수정할 수 있게 하기 위해서다",
+      "다른 프로세스의 메모리를 읽을 수 있게 하기 위해서다"
+    ],
+    "answer": 1,
+    "explain": "setcap으로 필요한 능력만 부여하면 setuid root 없이 특권 포트 바인드가 가능하다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "상",
+    "q": "삭제된 대형 로그 파일이 공간을 계속 차지할 때 lsof에서 확인할 수 있는 단서는?",
+    "options": [
+      "파일이 휴지통 디렉터리에 남아 있다",
+      "inode 번호가 0으로 표시된다",
+      "프로세스가 열고 있는 파일 목록에 (deleted) 표시와 함께 해당 파일이 나타난다",
+      "파일 권한이 000으로 바뀐다"
+    ],
+    "answer": 2,
+    "explain": "열린 채 삭제된 파일은 마지막 프로세스가 닫을 때까지 블록이 해제되지 않으며 lsof에 (deleted)로 보인다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "상",
+    "q": "systemd 타이머 유닛에서 Persistent=true의 효과는?",
+    "options": [
+      "타이머를 영구히 삭제할 수 없게 한다",
+      "서비스를 항상 실행 상태로 유지한다",
+      "실행 간격을 초 단위로 고정한다",
+      "시스템이 꺼져 있어 놓친 실행을 다음 부팅 후 곧바로 한 번 실행한다"
+    ],
+    "answer": 3,
+    "explain": "Persistent는 OnCalendar 타이머가 놓친 일정을 보충 실행하게 한다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "상",
+    "q": "디스크 할당량(quota)에서 소프트 한도와 하드 한도의 차이로 옳은 것은?",
+    "options": [
+      "소프트 한도는 유예 기간 동안 초과할 수 있지만 하드 한도는 절대 초과할 수 없다",
+      "소프트 한도는 root에게만, 하드 한도는 일반 사용자에게만 적용된다",
+      "하드 한도는 경고만 하고 막지 않는다",
+      "소프트 한도를 넘으면 계정이 즉시 잠긴다"
+    ],
+    "answer": 0,
+    "explain": "소프트 한도 초과 시 유예 기간(grace period)이 주어지고, 하드 한도는 즉시 차단 기준이다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "상",
+    "q": "bind mount를 이용해 /data/app을 /srv/app에도 보이게 하려는 명령은?",
+    "options": [
+      "mount -t bind /data/app /srv/app",
+      "mount --bind /data/app /srv/app",
+      "ln -s /data/app /srv/app",
+      "mount /dev/loop0 /srv/app"
+    ],
+    "answer": 1,
+    "explain": "bind mount는 같은 디렉터리 트리를 다른 지점에 마운트하며, 심볼릭 링크와 달리 마운트 네임스페이스 안에서 실제 경로로 취급된다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "하",
+    "q": "printf 'a:b:c\\nd:e:f\\n' | cut -d: -f2 의 출력은?",
+    "options": [
+      "a와 d가 각각 한 줄씩",
+      "c와 f가 각각 한 줄씩",
+      "b와 e가 각각 한 줄씩",
+      "b:e 한 줄"
+    ],
+    "answer": 2,
+    "explain": "cut -d: -f2는 콜론 구분 두 번째 필드인 b와 e를 줄마다 출력한다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "하",
+    "q": "echo 'Linux' | tr 'a-z' 'A-Z' 의 출력은?",
+    "options": [
+      "linux",
+      "Linux",
+      "LInux",
+      "LINUX"
+    ],
+    "answer": 3,
+    "explain": "tr은 소문자를 대응하는 대문자로 변환하므로 LINUX가 된다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "하",
+    "q": "printf '10\\n9\\n100\\n' | sort -n | tail -1 의 출력은?",
+    "options": [
+      "100",
+      "9",
+      "10",
+      "빈 출력"
+    ],
+    "answer": 0,
+    "explain": "sort -n은 숫자 크기 순(9, 10, 100)으로 정렬하므로 마지막 줄은 100이다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "하",
+    "q": "echo 'hello' | wc -c 의 출력은?",
+    "options": [
+      "5",
+      "6",
+      "1",
+      "0"
+    ],
+    "answer": 1,
+    "explain": "echo가 줄바꿈 문자를 붙이므로 바이트 수는 hello 5자 + 줄바꿈 1 = 6이다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "하",
+    "q": "네트워크 인터페이스의 링크 상태와 MAC 주소를 확인하는 iproute2 명령은?",
+    "options": [
+      "ip route show",
+      "ip neigh show",
+      "ip link show",
+      "ip rule show"
+    ],
+    "answer": 2,
+    "explain": "ip link는 인터페이스 상태·MTU·MAC을, ip route는 경로, ip neigh는 ARP/NDP 이웃 테이블을 보여준다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "하",
+    "q": "DNS에서 도메인의 IPv6 주소를 담은 레코드 종류는?",
+    "options": [
+      "A",
+      "CNAME",
+      "PTR",
+      "AAAA"
+    ],
+    "answer": 3,
+    "explain": "A는 IPv4, AAAA는 IPv6, CNAME은 별칭, PTR은 역방향 조회를 위한 레코드다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "하",
+    "q": "curl로 파일을 내려받으면서 원격 파일 이름을 그대로 로컬 이름으로 쓰려는 옵션은?",
+    "options": [
+      "curl -O URL",
+      "curl -o URL",
+      "curl -I URL",
+      "curl -L URL"
+    ],
+    "answer": 0,
+    "explain": "-O는 원격 파일명을 사용하고, -o는 뒤에 로컬 파일명을 지정한다. -I는 헤더, -L은 리다이렉션 추적이다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "중",
+    "q": "printf 'one two three\\nfour five\\n' | awk '{print NF, $NF}' 의 출력은?",
+    "options": [
+      "3 one과 2 four가 각각 한 줄씩",
+      "3 three와 2 five가 각각 한 줄씩",
+      "one three와 four five",
+      "3 3과 2 2"
+    ],
+    "answer": 1,
+    "explain": "NF는 필드 수, $NF는 마지막 필드이므로 3 three, 2 five가 출력된다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "중",
+    "q": "echo 'hello123world' | sed -E 's/[0-9]+/-/g' 의 출력은?",
+    "options": [
+      "hello123world",
+      "hello---world",
+      "hello-world",
+      "-123-"
+    ],
+    "answer": 2,
+    "explain": "확장 정규표현식 [0-9]+는 연속된 숫자 전체를 한 번에 매칭해 하이픈 하나로 바꾼다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "중",
+    "q": "echo 'abcabc' | grep -o 'a.c' | wc -l 의 출력은?",
+    "options": [
+      "1",
+      "6",
+      "0",
+      "2"
+    ],
+    "answer": 3,
+    "explain": "grep -o는 매칭 부분만 줄마다 출력하므로 abc가 두 번 나와 wc -l 결과는 2다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "중",
+    "q": "echo 'a,b,,c' | awk -F, '{print NF}' 의 출력은?",
+    "options": [
+      "4",
+      "3",
+      "5",
+      "2"
+    ],
+    "answer": 0,
+    "explain": "빈 필드도 필드로 세므로 a, b, 빈 문자열, c의 4개 필드가 된다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "중",
+    "q": "printf 'foo bar foo\\n' | sed 's/foo/baz/' 의 출력은?",
+    "options": [
+      "baz bar baz",
+      "baz bar foo",
+      "foo bar baz",
+      "bar"
+    ],
+    "answer": 1,
+    "explain": "g 플래그가 없으면 각 줄에서 첫 번째 매칭만 치환된다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "중",
+    "q": "echo '2026-12-31' | cut -c1-4,6-7 의 출력은?",
+    "options": [
+      "2026-12",
+      "202631",
+      "202612",
+      "12-31"
+    ],
+    "answer": 2,
+    "explain": "문자 위치 1~4(2026)와 6~7(12)만 골라 이어 붙인 202612가 출력된다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "중",
+    "q": "printf 'b\\na\\nb\\n' | sort -u | tr '\\n' ' ' 의 출력으로 옳은 것은?",
+    "options": [
+      "b a b",
+      "a b b",
+      "b a",
+      "a b (각 문자 뒤에 공백)"
+    ],
+    "answer": 3,
+    "explain": "sort -u는 중복을 제거해 a, b만 남기고 tr이 줄바꿈을 공백으로 바꾼다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "중",
+    "q": "echo 'file.tar.gz' | sed 's/.*\\.//' 의 출력은?",
+    "options": [
+      "gz",
+      "tar.gz",
+      "file",
+      "tar"
+    ],
+    "answer": 0,
+    "explain": ".*는 탐욕적으로 마지막 점 앞까지 매칭하므로 확장자 gz만 남는다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "중",
+    "q": "echo 'abc123def' | grep -oE '^[a-z]+' 의 출력은?",
+    "options": [
+      "abc123",
+      "abc",
+      "def",
+      "123"
+    ],
+    "answer": 1,
+    "explain": "^는 줄 시작, [a-z]+는 연속된 소문자이므로 abc만 매칭된다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "중",
+    "q": "MX 레코드의 우선순위(preference) 값 해석으로 옳은 것은?",
+    "options": [
+      "값이 클수록 먼저 시도된다",
+      "값은 포트 번호를 뜻한다",
+      "값이 작을수록 먼저 시도되는 메일 서버다",
+      "값이 0이면 메일을 받지 않는다"
+    ],
+    "answer": 2,
+    "explain": "MX preference는 작을수록 우선순위가 높으며, 같은 값이면 임의 순서로 시도한다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "중",
+    "q": "DHCP 클라이언트가 주소를 얻는 일반 과정의 순서로 옳은 것은?",
+    "options": [
+      "Request → Discover → Acknowledge → Offer",
+      "Offer → Discover → Request → Acknowledge",
+      "Discover → Request → Offer → Acknowledge",
+      "Discover → Offer → Request → Acknowledge"
+    ],
+    "answer": 3,
+    "explain": "DORA 과정으로, 클라이언트 탐색, 서버 제안, 클라이언트 요청, 서버 승인 순이다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "중",
+    "q": "ssh-copy-id 명령의 역할로 옳은 것은?",
+    "options": [
+      "로컬 공개키를 원격 계정의 ~/.ssh/authorized_keys에 추가한다",
+      "로컬 개인키를 원격 서버로 복사한다",
+      "SSH 서버 설정을 원격으로 수정한다",
+      "원격 호스트 키를 로컬에 등록한다"
+    ],
+    "answer": 0,
+    "explain": "ssh-copy-id는 공개키 인증을 설정하며 개인키는 로컬에 남는다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "중",
+    "q": "find /var -type f -size +10M 명령에서 +10M의 의미는?",
+    "options": [
+      "정확히 10MiB인 파일",
+      "10MiB보다 큰 파일",
+      "10MiB보다 작은 파일",
+      "최근 10분 안에 수정된 파일"
+    ],
+    "answer": 1,
+    "explain": "find -size에서 +는 초과, -는 미만, 접두사 없음은 해당 단위로 올림한 값과 같음을 뜻한다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "상",
+    "q": "printf 'x\\ny\\nx\\n' | sort | uniq -c 의 출력 구조로 옳은 것은?",
+    "options": [
+      "1 x, 1 y, 1 x",
+      "3 x와 1 y",
+      "2 x와 1 y가 각각 한 줄씩",
+      "2 y와 1 x"
+    ],
+    "answer": 2,
+    "explain": "정렬 후 인접한 중복을 세므로 x가 2회, y가 1회로 집계된다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "상",
+    "q": "printf 'a b\\tc\\n' | awk '{print NF}' 의 출력은? (\\t는 탭 문자)",
+    "options": [
+      "2",
+      "4",
+      "1",
+      "3"
+    ],
+    "answer": 3,
+    "explain": "awk 기본 필드 구분자는 연속된 공백·탭을 하나로 취급하므로 필드는 a, b, c 세 개다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "상",
+    "q": "Bash에서 name=report.tar.gz 일 때 ${name%%.*} 의 값은?",
+    "options": [
+      "report",
+      "report.tar",
+      "tar.gz",
+      "gz"
+    ],
+    "answer": 0,
+    "explain": "%%는 가장 긴 접미사 패턴 .*를 제거하므로 첫 점 앞부분인 report만 남는다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "상",
+    "q": "Bash에서 ${var:-default}와 ${var-default}의 차이는?",
+    "options": [
+      "전자는 var를 default로 덮어쓴다",
+      "전자는 var가 미설정이거나 빈 값일 때, 후자는 미설정일 때만 default를 쓴다",
+      "후자는 var가 빈 값일 때만 동작한다",
+      "차이가 없다"
+    ],
+    "answer": 1,
+    "explain": "콜론이 있는 형태는 빈 문자열도 미설정처럼 취급한다. 값을 대입하는 형태는 ${var:=default}다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "상",
+    "q": "xargs -0 옵션을 find -print0과 함께 쓰는 주된 이유는?",
+    "options": [
+      "명령 실행 속도를 높이기 위해서다",
+      "파일을 0바이트로 만들기 위해서다",
+      "공백·줄바꿈이 든 파일명도 구분자 혼동 없이 안전하게 전달하기 위해서다",
+      "병렬 실행 개수를 0으로 제한하기 위해서다"
+    ],
+    "answer": 2,
+    "explain": "NUL 문자는 파일명에 들어갈 수 없어 안전한 구분자가 된다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "상",
+    "q": "tcpdump -i eth0 -n 'port 53' 명령에서 -n 옵션의 효과는?",
+    "options": [
+      "패킷을 파일로 저장한다",
+      "인터페이스를 무차별 모드로 만들지 않는다",
+      "패킷 내용을 16진수로 표시한다",
+      "호스트명·포트명을 이름으로 변환하지 않고 숫자로 표시한다"
+    ],
+    "answer": 3,
+    "explain": "-n은 이름 해석을 끄며, 저장 옵션은 -w, 16진수 표시는 -X다."
+  }
+]
