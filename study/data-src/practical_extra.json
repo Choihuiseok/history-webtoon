@@ -5518,5 +5518,485 @@
   "q": "배포 가능한 소프트웨어 패키지의 공급망 신뢰성을 높이기 위해 SBOM, 재현 가능한 빌드, 아티팩트 서명을 어떻게 활용하는지 서술하시오.",
   "answerText": "SBOM은 배포물에 포함된 의존 구성요소를 기록해 취약 구성요소를 추적할 수 있게 한다. 재현 가능한 빌드는 동일한 입력에서 동일한 결과물이 나오는지 확인하여 임의 변조를 탐지하는 데 도움을 준다. 아티팩트 서명은 검증된 발행 주체와 배포 파일의 무결성을 검증하게 한다.",
   "explain": "채점 요소: SBOM 구성요소 목록, 재현성 확인, 서명의 발행자·무결성 검증."
+ },
+ {
+  "id": "jc-p-721",
+  "type": "코드 빈칸",
+  "level": "하",
+  "q": "[Python 3.12] 코드를 실행했을 때 표준 출력에 나타나는 값을 정확히 쓰시오.\n```python\nvalues = [13, 4, 9, 6, 11]\nprint(sum(v for i, v in enumerate(values) if i % 2 == 1))\n```",
+  "answerText": "10",
+  "explain": "인덱스 1과 3의 값인 4와 6을 더하므로 10이다."
+ },
+ {
+  "id": "jc-p-722",
+  "type": "단답",
+  "level": "하",
+  "q": "요구사항과 해당 설계·시험 항목을 서로 연결해 변경 영향과 검증 여부를 추적하는 표의 약어를 쓰시오.",
+  "answerText": "RTM (Requirements Traceability Matrix)",
+  "explain": "요구사항 추적 매트릭스는 각 요구사항을 설계·구현·시험 산출물과 연결한다."
+ },
+ {
+  "id": "jc-p-723",
+  "type": "서술",
+  "level": "하",
+  "q": "기능 요구사항과 비기능 요구사항을 구분하고 서비스 예시를 각각 하나 제시하시오.",
+  "answerText": "기능 요구사항은 시스템이 수행해야 할 동작을 규정하며 예를 들면 예약 취소 기능이 있다. 비기능 요구사항은 품질·제약 조건을 규정하며 예를 들면 95%의 요청을 2초 이내에 응답하도록 하는 것이다.",
+  "explain": "채점 포인트: 기능=동작·행위; 비기능=품질·성능·제약; 각각의 구체적 예시 허용"
+ },
+ {
+  "id": "jc-p-724",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[C17] 코드를 실행했을 때 표준 출력에 나타나는 값을 정확히 쓰시오.\n```c\n#include <stdio.h>\nint main(void) {\n    int a = -17;\n    int b = 5;\n    printf(\"%d %d\\n\", a / b, a % b);\n    return 0;\n}\n```",
+  "answerText": "-3 -2",
+  "explain": "C17의 정수 나눗셈은 0 방향으로 버리므로 몫은 -3이고 나머지는 -17-(-3×5)=-2이다."
+ },
+ {
+  "id": "jc-p-725",
+  "type": "단답",
+  "level": "중",
+  "q": "합성 키 (수강생ID, 강좌ID)를 기본 키로 하는 테이블에서 비키 속성 수강생이름이 수강생ID에만 종속될 때, 그 종속을 무엇이라 부르는가?",
+  "answerText": "부분 함수 종속 (Partial Functional Dependency)",
+  "explain": "복합 후보키의 일부인 수강생ID만으로 비키 속성이 결정되므로 부분 함수 종속이다."
+ },
+ {
+  "id": "jc-p-726",
+  "type": "서술",
+  "level": "중",
+  "q": "공연 예약 테이블의 (공연ID, 좌석번호)를 기본 키로 사용할 때, 좌석등급은 좌석번호만으로 결정되며 공연제목은 공연ID만으로 결정된다고 가정한다. 발생 가능한 정규화 문제와 분해 방향을 서술하시오.",
+  "answerText": "비키 속성이 복합 키 일부에만 종속하므로 부분 함수 종속이 존재하며 제2정규형을 위반한다. 공연제목은 공연 테이블로, 좌석등급은 좌석 테이블로 분리하고 예약 테이블에는 공연ID와 좌석번호의 결합을 남기는 방향으로 분해한다.",
+  "explain": "채점 포인트: 복합 키 일부 종속/2NF 위반; 공연 정보·좌석 정보·예약 관계의 분리; 좌석번호의 등급 결정이라는 문제의 가정 수용"
+ },
+ {
+  "id": "jc-p-727",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[SQLite 3.46.1] 다음은 빈 데이터베이스에서 순서대로 실행하는 전체 스키마·데이터·조회문이다. 마지막 SELECT의 결과를 행 순서대로 리스트(각 행은 튜플)로 쓰시오. NULL은 NULL로 표시한다.\n```sql\nCREATE TABLE orders (oid INTEGER PRIMARY KEY, buyer TEXT NOT NULL);\nCREATE TABLE payments (oid INTEGER, amount INTEGER NOT NULL);\nINSERT INTO orders VALUES (11,'가'),(12,'나'),(13,'다');\nINSERT INTO payments VALUES (11,80),(11,25),(13,40);\nSELECT o.oid, COALESCE(SUM(p.amount),0) AS total\nFROM orders AS o LEFT JOIN payments AS p ON o.oid=p.oid\nGROUP BY o.oid ORDER BY o.oid;\n```",
+  "answerText": "[(11, 105), (12, 0), (13, 40)]",
+  "explain": "주문 11의 결제는 80+25=105, 주문 12는 대응 행이 없어 COALESCE로 0, 주문 13은 40이다. ORDER BY로 주문 번호 순서가 고정된다."
+ },
+ {
+  "id": "jc-p-728",
+  "type": "단답",
+  "level": "하",
+  "q": "입력 영역을 유효·무효의 대표적인 묶음으로 나누고 각 묶음의 대표값을 시험하는 블랙박스 기법의 이름은?",
+  "answerText": "동등 분할 (Equivalence Partitioning)",
+  "explain": "같은 방식으로 처리될 것으로 예상되는 입력 범주를 나누어 대표값을 선택한다."
+ },
+ {
+  "id": "jc-p-729",
+  "type": "서술",
+  "level": "상",
+  "q": "테스트 커버리지에서 구문 커버리지 100%를 달성해도 분기 커버리지 100%가 보장되지 않는 이유를 예시와 함께 설명하시오.",
+  "answerText": "구문 커버리지는 실행문을 한 번 이상 수행했는지를 보고, 분기 커버리지는 각 조건 판단의 참·거짓 결과를 모두 통과했는지를 본다. 예를 들어 if의 참 경로만 실행해도 해당 실행문과 이후 공통문은 모두 실행할 수 있지만 거짓 분기 결과는 관찰하지 못할 수 있다.",
+  "explain": "채점 포인트: 구문=문장 실행; 분기=조건 결과; 참/거짓 중 한 경로 누락 예시"
+ },
+ {
+  "id": "jc-p-730",
+  "type": "코드 빈칸",
+  "level": "상",
+  "q": "[Python 3.12] 코드를 실행했을 때 표준 출력에 나타나는 값을 정확히 쓰시오.\n```python\ndef f(n, cache={}):\n    if n in cache:\n        return cache[n]\n    cache[n] = n * n\n    return cache[n]\nprint(f(3), f(4), f(3))\n```",
+  "answerText": "9 16 9",
+  "explain": "기본 딕셔너리 인자는 같은 함수 객체에 유지된다. 처음 3과 4에서 제곱을 저장하고 다시 3을 조회하여 9, 16, 9가 출력된다."
+ },
+ {
+  "id": "jc-p-731",
+  "type": "단답",
+  "level": "중",
+  "q": "로그인된 사용자가 원치 않는 상태 변경 요청을 하도록 다른 사이트가 유도하는 공격을 영문 약어로 쓰시오.",
+  "answerText": "CSRF (Cross-Site Request Forgery)",
+  "explain": "CSRF는 피해자 브라우저가 가진 인증 상태를 악용해 의도하지 않은 요청을 전송한다."
+ },
+ {
+  "id": "jc-p-732",
+  "type": "서술",
+  "level": "중",
+  "q": "비밀번호 저장에 단순 SHA-256 해시만 사용했을 때의 한계를 적고 개선책 두 가지를 서술하시오.",
+  "answerText": "일반 SHA-256은 계산이 빨라 유출된 해시에 대한 대량 추측 공격 비용이 낮다. 사용자별 고유 솔트를 쓰고 Argon2id·scrypt 같은 비밀번호 전용 느린 키 유도 함수를 적절한 비용 설정으로 적용한다.",
+  "explain": "채점 포인트: 빠른 해시의 위험; 고유 솔트; 느린 비밀번호 해싱/키 유도 함수(Argon2id·scrypt·PBKDF2 허용)"
+ },
+ {
+  "id": "jc-p-733",
+  "type": "코드 빈칸",
+  "level": "하",
+  "q": "[C17] 코드를 실행했을 때 표준 출력에 나타나는 값을 정확히 쓰시오.\n```c\n#include <stdio.h>\nint main(void) {\n    int xs[4] = {7, 2, 5, 9};\n    int *p = xs + 1;\n    *p += 4;\n    printf(\"%d %d\\n\", xs[1], *(p + 1));\n    return 0;\n}\n```",
+  "answerText": "6 5",
+  "explain": "p는 xs[1]을 가리키므로 2에 4가 더해져 6이 된다. p+1은 xs[2]를 가리켜 5이다."
+ },
+ {
+  "id": "jc-p-734",
+  "type": "단답",
+  "level": "중",
+  "q": "스크럼에서 스프린트 종료 후 팀의 협업 방식과 개선 행동을 논의하는 정기 행사는?",
+  "answerText": "스프린트 회고 (Sprint Retrospective)",
+  "explain": "회고는 결과물 평가보다 팀의 일하는 방식을 점검하고 개선안을 정한다."
+ },
+ {
+  "id": "jc-p-735",
+  "type": "서술",
+  "level": "하",
+  "q": "스크럼의 스프린트 리뷰와 스프린트 회고를 목적 관점에서 비교하시오.",
+  "answerText": "스프린트 리뷰는 이해관계자와 완성된 결과물을 확인하고 제품 백로그의 향후 방향을 조정한다. 스프린트 회고는 개발팀의 협업 과정과 문제를 돌아보고 다음 스프린트에서 실천할 개선 행동을 정한다.",
+  "explain": "채점 포인트: 리뷰=제품 결과·이해관계자 피드백; 회고=팀 프로세스·개선 행동"
+ },
+ {
+  "id": "jc-p-736",
+  "type": "코드 빈칸",
+  "level": "상",
+  "q": "[SQLite 3.46.1] 다음은 빈 데이터베이스에서 순서대로 실행하는 전체 스키마·데이터·조회문이다. 마지막 SELECT의 결과를 행 순서대로 리스트(각 행은 튜플)로 쓰시오. NULL은 NULL로 표시한다.\n```sql\nCREATE TABLE visits (uid INTEGER NOT NULL, day TEXT NOT NULL, score INTEGER NOT NULL);\nINSERT INTO visits VALUES\n(1,'월',7),(1,'화',9),(1,'수',9),\n(2,'월',5),(2,'화',8);\nSELECT uid, day, score FROM (\n SELECT uid, day, score,\n ROW_NUMBER() OVER (PARTITION BY uid ORDER BY score DESC, day ASC) AS rn\n FROM visits\n) AS t WHERE rn=1 ORDER BY uid;\n```",
+  "answerText": "[(1, \"수\", 9), (2, \"화\", 8)]",
+  "explain": "uid=1은 점수 9가 두 건이며 day 오름차순에서 수가 화보다 먼저다(유니코드 문자열 비교). uid=2의 최대 점수는 화의 8이다."
+ },
+ {
+  "id": "jc-p-737",
+  "type": "단답",
+  "level": "하",
+  "q": "HTTP 요청에서 클라이언트가 원하는 응답 표현의 미디어 타입을 서버에 알리는 요청 헤더 이름은?",
+  "answerText": "Accept",
+  "explain": "Accept 헤더는 클라이언트가 수용 가능한 응답 미디어 타입을 협상할 때 사용한다."
+ },
+ {
+  "id": "jc-p-738",
+  "type": "서술",
+  "level": "중",
+  "q": "페이지 번호 기반 오프셋 페이징과 마지막 조회 키를 이용하는 키셋 페이징의 차이와 데이터 변경 시 주의점을 설명하시오.",
+  "answerText": "오프셋 페이징은 OFFSET·LIMIT로 특정 위치를 건너뛰지만 중간에 행이 삽입·삭제되면 중복·누락이 생길 수 있다. 키셋 페이징은 고유하고 안정적인 정렬 키의 마지막 값을 조건으로 이어 조회하므로 큰 오프셋을 피하고 변경 중에도 상대적으로 일관된 탐색을 돕는다.",
+  "explain": "채점 포인트: OFFSET/LIMIT; 고유 정렬 키·커서; 삽입/삭제 시 중복·누락 위험"
+ },
+ {
+  "id": "jc-p-739",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[Python 3.12] 코드를 실행했을 때 표준 출력에 나타나는 값을 정확히 쓰시오.\n```python\nitems = {'kiwi': 2, 'pear': 3}\na = items.get('melon', 5)\nb = items.setdefault('kiwi', 8)\nc = items.setdefault('melon', 4)\nprint(a + b + c, len(items))\n```",
+  "answerText": "11 3",
+  "explain": "get은 없는 키의 기본값 5만 반환한다. 기존 kiwi는 2를 반환하고, melon은 4로 새로 저장하므로 합은 11이고 키는 3개다."
+ },
+ {
+  "id": "jc-p-740",
+  "type": "단답",
+  "level": "상",
+  "q": "기본 키가 아닌 속성이 다른 비키 속성을 거쳐 기본 키에 이행적으로 종속하는 상황을 해소하는 정규형은? 단, 제2정규형은 이미 만족한다.",
+  "answerText": "제3정규형 (3NF)",
+  "explain": "제3정규형은 비주요 속성이 후보키에 이행적으로 종속하는 구조를 제거하도록 분해한다."
+ },
+ {
+  "id": "jc-p-741",
+  "type": "서술",
+  "level": "상",
+  "q": "동일한 잔액을 두 트랜잭션이 읽고 서로 다른 금액을 더해 저장하면서 한 갱신이 사라지는 현상을 설명하고 방지책 두 가지를 제시하시오.",
+  "answerText": "두 트랜잭션이 동일한 이전 값을 바탕으로 수정하여 나중 쓰기가 먼저 쓰기를 덮는 현상은 갱신 손실이다. 원자적 UPDATE balance=balance+금액을 사용하거나 행 잠금·낙관적 버전 검사로 충돌을 제어한다.",
+  "explain": "채점 포인트: 갱신 손실(Lost Update); 원자적 증가 갱신; 행 잠금 또는 버전 검증"
+ },
+ {
+  "id": "jc-p-742",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[C17] 코드를 실행했을 때 표준 출력에 나타나는 값을 정확히 쓰시오.\n```c\n#include <stdio.h>\nunsigned int adjust(unsigned int v) { return ((v << 1) & 15u) | 1u; }\nint main(void) {\n    unsigned int x = 11u;\n    printf(\"%u\\n\", adjust(x));\n    return 0;\n}\n```",
+  "answerText": "7",
+  "explain": "11을 왼쪽으로 1비트 이동하면 22(10110₂), 15(01111₂)와 AND하면 6, 1과 OR하면 7이다. 모두 부호 없는 정수 연산이다."
+ },
+ {
+  "id": "jc-p-743",
+  "type": "단답",
+  "level": "중",
+  "q": "기존 버전과 새 버전을 각각 독립 운영 환경에 올린 후 서비스 진입 트래픽을 새 환경으로 한 번에 전환하는 배포 방식은?",
+  "answerText": "블루-그린 배포 (Blue-Green Deployment)",
+  "explain": "두 개의 완전한 환경을 준비하고 라우팅 전환으로 배포하는 기법이다."
+ },
+ {
+  "id": "jc-p-744",
+  "type": "서술",
+  "level": "중",
+  "q": "롤링 배포에서 구버전과 신버전이 잠시 동시에 실행될 때 데이터베이스 스키마 변경을 안전하게 처리하는 원칙을 설명하시오.",
+  "answerText": "먼저 구버전과 신버전이 모두 처리할 수 있는 호환 스키마를 추가하고 애플리케이션을 점진적으로 갱신한다. 구버전 인스턴스가 사라지고 데이터 이관·검증을 마친 뒤 기존 열을 제거하는 확장 후 축소 방식으로 진행한다.",
+  "explain": "채점 포인트: expand/contract(확장 후 축소); 양 버전 호환; 이관·검증 후 제거"
+ },
+ {
+  "id": "jc-p-745",
+  "type": "코드 빈칸",
+  "level": "하",
+  "q": "[SQLite 3.46.1] 다음은 빈 데이터베이스에서 순서대로 실행하는 전체 스키마·데이터·조회문이다. 마지막 SELECT의 결과를 행 순서대로 리스트(각 행은 튜플)로 쓰시오. NULL은 NULL로 표시한다.\n```sql\nCREATE TABLE inventory (code TEXT PRIMARY KEY, qty INTEGER);\nINSERT INTO inventory VALUES ('K',NULL),('L',8),('M',3);\nSELECT code, CASE WHEN qty IS NULL THEN '미확인'\n                  WHEN qty < 5 THEN '부족' ELSE '충분' END AS state\nFROM inventory ORDER BY code;\n```",
+  "answerText": "[(\"K\", \"미확인\"), (\"L\", \"충분\"), (\"M\", \"부족\")]",
+  "explain": "NULL인 K는 IS NULL 분기에 먼저 해당한다. L=8은 충분, M=3은 부족이며 ORDER BY code 순서로 나온다."
+ },
+ {
+  "id": "jc-p-746",
+  "type": "단답",
+  "level": "하",
+  "q": "사용자마다 서로 다른 임의값을 비밀번호와 결합해 해시를 계산할 때 사용하는 임의값의 명칭은?",
+  "answerText": "솔트 (Salt)",
+  "explain": "솔트를 사용하면 같은 비밀번호여도 서로 다른 해시를 만들어 사전 계산 공격에 대한 저항을 높인다."
+ },
+ {
+  "id": "jc-p-747",
+  "type": "서술",
+  "level": "하",
+  "q": "유스케이스의 include와 extend 관계를 필수성 관점에서 비교하시오.",
+  "answerText": "include는 원본 유스케이스가 반드시 호출하는 공통 기능을 재사용할 때 쓴다. extend는 지정한 확장점과 조건이 맞을 때 기본 흐름에 선택적으로 동작을 추가할 때 쓴다.",
+  "explain": "채점 포인트: include=필수 재사용; extend=조건부·선택적 확장"
+ },
+ {
+  "id": "jc-p-748",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[Python 3.12] 코드를 실행했을 때 표준 출력에 나타나는 값을 정확히 쓰시오.\n```python\ndef take(seq):\n    return [x * 2 for x in seq[1:6:2]]\nprint(take([3, 7, 4, 8, 2, 5, 9]))\n```",
+  "answerText": "[14, 16, 10]",
+  "explain": "슬라이스 [1:6:2]는 인덱스 1,3,5의 값 [7,8,5]를 고른다. 각 값을 두 배로 만들면 [14,16,10]이다."
+ },
+ {
+  "id": "jc-p-749",
+  "type": "단답",
+  "level": "상",
+  "q": "같은 자원을 갱신하는 HTTP PUT 요청을 동일한 내용으로 반복해도 첫 성공 이후 자원 상태가 달라지지 않는 성질은?",
+  "answerText": "멱등성 (Idempotency)",
+  "explain": "멱등성은 동일 연산의 1회 적용과 여러 번 적용 결과 상태가 동일한 성질이다."
+ },
+ {
+  "id": "jc-p-750",
+  "type": "서술",
+  "level": "상",
+  "q": "외부 API가 같은 결제 생성 요청을 네트워크 오류로 재시도할 수 있을 때 중복 생성을 막는 설계를 서술하시오.",
+  "answerText": "클라이언트는 논리적으로 동일한 요청에 동일한 멱등 키를 넣어 전송한다. 서버는 키와 요청 식별 정보를 원자적으로 저장하고 이미 처리된 키라면 기존 처리 결과를 반환해 중복 생성하지 않는다.",
+  "explain": "채점 포인트: 멱등 키/중복 요청 식별; 원자적 저장·경합 방지; 동일 결과 재반환"
+ },
+ {
+  "id": "jc-p-751",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[C17] 코드를 실행했을 때 표준 출력에 나타나는 값을 정확히 쓰시오.\n```c\n#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char s[] = {'A', 'B', '\\0', 'C', '\\0'};\n    printf(\"%zu %zu\\n\", sizeof(s), strlen(s));\n    return 0;\n}\n```",
+  "answerText": "5 2",
+  "explain": "배열 전체 크기는 char 5개라 5바이트이고 strlen은 첫 널 문자 앞의 A와 B만 세어 2이다."
+ },
+ {
+  "id": "jc-p-752",
+  "type": "단답",
+  "level": "중",
+  "q": "UML 유스케이스에서 공통 기능이 원래 유스케이스 실행 시 반드시 수행되는 관계를 표기하는 스테레오타입은?",
+  "answerText": "«include»",
+  "explain": "include는 여러 유스케이스에서 재사용하는 필수 공통 행위를 표현한다."
+ },
+ {
+  "id": "jc-p-753",
+  "type": "서술",
+  "level": "중",
+  "q": "테스트 더블에서 스텁과 목의 주요 사용 목적을 비교하시오.",
+  "answerText": "스텁은 외부 의존성의 반환값이나 동작을 미리 준비해 테스트를 결정적으로 만든다. 목은 지정된 함수 호출이나 인자·횟수 등의 상호작용이 예상대로 수행됐는지 검증하는 데 초점을 둔다.",
+  "explain": "채점 포인트: 스텁=정해진 응답 제공; 목=호출·상호작용 검증"
+ },
+ {
+  "id": "jc-p-754",
+  "type": "코드 빈칸",
+  "level": "상",
+  "q": "[SQLite 3.46.1] 다음은 빈 데이터베이스에서 순서대로 실행하는 전체 스키마·데이터·조회문이다. 마지막 SELECT의 결과를 행 순서대로 리스트(각 행은 튜플)로 쓰시오. NULL은 NULL로 표시한다.\n```sql\nCREATE TABLE authors (aid INTEGER PRIMARY KEY, name TEXT);\nCREATE TABLE works (wid INTEGER PRIMARY KEY, aid INTEGER, published INTEGER);\nINSERT INTO authors VALUES (1,'솔'),(2,'달'),(3,'별'),(4,'산');\nINSERT INTO works VALUES (101,1,2024),(102,1,2026),(103,2,2025),(104,4,2023);\nSELECT a.name FROM authors AS a\nWHERE NOT EXISTS (\n SELECT 1 FROM works AS w WHERE w.aid=a.aid AND w.published < 2025\n) ORDER BY a.aid;\n```",
+  "answerText": "[(\"달\",), (\"별\",)]",
+  "explain": "2025년 이전 작품이 있는 솔(2024), 산(2023)은 제외된다. 달은 2025년 작품만 있고 별은 작품 자체가 없어 NOT EXISTS가 참이다."
+ },
+ {
+  "id": "jc-p-755",
+  "type": "단답",
+  "level": "상",
+  "q": "기존 테스트를 통해 탐지되는지 확인하기 위해 프로그램에 작은 인위적 결함을 삽입하는 테스트 기법은?",
+  "answerText": "변이 테스트 (Mutation Testing)",
+  "explain": "결함을 주입한 변이체를 테스트 스위트가 실패시키는지를 검사해 검출력을 평가한다."
+ },
+ {
+  "id": "jc-p-756",
+  "type": "서술",
+  "level": "상",
+  "q": "웹 페이지에서 사용자 입력값을 HTML 본문에 출력할 때 발생할 수 있는 공격과 대응 방법을 서술하시오.",
+  "answerText": "검증되지 않은 입력이 스크립트로 실행되면 저장형 또는 반사형 XSS가 발생할 수 있다. 출력 위치에 맞는 HTML 이스케이프를 적용하고 안전한 템플릿 렌더링을 사용하며 CSP를 보조 방어로 설정한다.",
+  "explain": "채점 포인트: XSS; 문맥별 출력 인코딩/이스케이프; 안전한 렌더링; CSP 보조 방어"
+ },
+ {
+  "id": "jc-p-757",
+  "type": "코드 빈칸",
+  "level": "하",
+  "q": "[Python 3.12] 코드를 실행했을 때 표준 출력에 나타나는 값을 정확히 쓰시오.\n```python\nword = 'database'\nprint(word.count('a'), word[-4:-1])\n```",
+  "answerText": "3 bas",
+  "explain": "database에는 a가 3회 나오고 -4:-1 인덱스는 마지막 네 번째 문자인 b부터 끝에서 두 번째 문자인 s까지이므로 bas이다."
+ },
+ {
+  "id": "jc-p-758",
+  "type": "단답",
+  "level": "중",
+  "q": "주체에게 업무 수행에 필요한 최소한의 접근 권한만 부여하는 보안 설계 원칙은?",
+  "answerText": "최소 권한 원칙 (Principle of Least Privilege)",
+  "explain": "불필요한 접근을 줄여 계정 오용이나 침해 시 영향을 제한한다."
+ },
+ {
+  "id": "jc-p-759",
+  "type": "서술",
+  "level": "중",
+  "q": "일반 뷰와 물리적으로 결과를 저장하는 구체화 뷰의 조회·갱신 특성을 비교하시오.",
+  "answerText": "일반 뷰는 보통 저장된 질의 정의를 통해 원본 데이터를 조회한다. 구체화 뷰는 결과를 별도로 저장해 조회를 빠르게 할 수 있지만 원본 변경을 반영하려면 새로고침이나 동기화가 필요하다.",
+  "explain": "채점 포인트: 일반 뷰=논리적 질의; 구체화 뷰=결과 저장; 갱신/새로고침 지연과 성능"
+ },
+ {
+  "id": "jc-p-760",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[C17] 코드를 실행했을 때 표준 출력에 나타나는 값을 정확히 쓰시오.\n```c\n#include <stdio.h>\nstruct Pair { int x; int y; };\nint main(void) {\n    struct Pair p = {4, 7};\n    struct Pair *ptr = &p;\n    ptr->y -= ptr->x;\n    printf(\"%d\\n\", p.x * p.y);\n    return 0;\n}\n```",
+  "answerText": "12",
+  "explain": "ptr은 p를 가리킨다. y는 7-4=3으로 갱신되고 4×3=12가 출력된다."
+ },
+ {
+  "id": "jc-p-761",
+  "type": "단답",
+  "level": "하",
+  "q": "관계형 데이터베이스에서 다른 테이블의 기본 키 또는 후보 키를 참조하도록 정의하는 열 또는 열 집합은?",
+  "answerText": "외래 키 (Foreign Key)",
+  "explain": "외래 키는 테이블 간 참조 관계를 표현하고 참조 무결성 유지에 사용된다."
+ },
+ {
+  "id": "jc-p-762",
+  "type": "서술",
+  "level": "하",
+  "q": "서비스 패치 배포 후 즉시 5xx 오류가 급증할 때 기본적인 대응 순서를 두 단계 이상 설명하시오.",
+  "answerText": "우선 오류율과 영향 범위를 확인하고 배포 중지를 선언한다. 직전의 정상 버전으로 트래픽을 되돌리거나 롤백한 뒤 로그·지표로 원인을 조사하고 복구 여부를 확인한다.",
+  "explain": "채점 포인트: 영향·지표 확인; 배포 중단; 롤백/트래픽 복귀; 복구 검증"
+ },
+ {
+  "id": "jc-p-763",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[SQLite 3.46.1] 다음은 빈 데이터베이스에서 순서대로 실행하는 전체 스키마·데이터·조회문이다. 마지막 SELECT의 결과를 행 순서대로 리스트(각 행은 튜플)로 쓰시오. NULL은 NULL로 표시한다.\n```sql\nCREATE TABLE quiz (student TEXT NOT NULL, unit TEXT NOT NULL, pass INTEGER NOT NULL);\nINSERT INTO quiz VALUES\n('가','A',1),('가','B',1),('가','C',0),\n('나','A',1),('나','B',1),('나','C',1),\n('다','A',1),('다','A',1),('다','B',0);\nSELECT student, COUNT(DISTINCT unit) AS passed_units\nFROM quiz WHERE pass=1 GROUP BY student\nHAVING COUNT(DISTINCT unit)>=2 ORDER BY student;\n```",
+  "answerText": "[(\"가\", 2), (\"나\", 3)]",
+  "explain": "통과한 서로 다른 단원을 센다. 가는 A,B로 2개, 나는 A,B,C로 3개다. 다의 A 중복은 1개로 세어 제외된다."
+ },
+ {
+  "id": "jc-p-764",
+  "type": "단답",
+  "level": "중",
+  "q": "새 버전에 적은 비율의 실제 사용자 트래픽만 우선 배정한 뒤 이상이 없으면 비율을 늘리는 배포 기법은?",
+  "answerText": "카나리 배포 (Canary Deployment)",
+  "explain": "일부 트래픽에 신버전을 먼저 노출해 관측하며 단계적으로 확대한다."
+ },
+ {
+  "id": "jc-p-765",
+  "type": "서술",
+  "level": "상",
+  "q": "경계값 분석과 동등 분할을 비교하고 정수 입력 허용 범위가 12~48일 때의 대표 테스트값을 제시하시오.",
+  "answerText": "동등 분할은 유효·무효 범주마다 대표값을 고르는 방식이고 경계값 분석은 오류가 집중되는 경계 안팎을 확인한다. 범위 12~48에서는 11, 12, 13, 47, 48, 49를 경계값 시험에 사용할 수 있으며 동등 분할 대표값으로는 10, 30, 50 등을 선택할 수 있다.",
+  "explain": "채점 포인트: 범주 대표=동등 분할; 경계 안팎=경계값 분석; 11·12·13·47·48·49"
+ },
+ {
+  "id": "jc-p-766",
+  "type": "코드 빈칸",
+  "level": "상",
+  "q": "[Python 3.12] 코드를 실행했을 때 표준 출력에 나타나는 값을 정확히 쓰시오.\n```python\ndef calc(n):\n    if n <= 1:\n        return 1\n    return n + calc(n - 2)\nprint(calc(7) - calc(4))\n```",
+  "answerText": "9",
+  "explain": "calc(7)=7+5+3+1=16, calc(4)=4+2+1=7이므로 차는 9이다."
+ },
+ {
+  "id": "jc-p-767",
+  "type": "단답",
+  "level": "상",
+  "q": "HTTP 조건부 요청에서 서버가 제공한 ETag와 함께 사용하여 자원이 바뀌지 않았을 때만 수정하게 하는 요청 헤더는?",
+  "answerText": "If-Match",
+  "explain": "If-Match는 서버의 현재 표현 태그와 일치할 경우에만 수정 요청의 사전 조건을 만족시킨다."
+ },
+ {
+  "id": "jc-p-768",
+  "type": "서술",
+  "level": "중",
+  "q": "폭포수 방식과 반복·점진 방식의 변경 대응을 비교하시오.",
+  "answerText": "폭포수 방식은 요구사항·설계·구현 등을 순차 단계로 진행하므로 후기 요구 변경의 재작업 비용이 클 수 있다. 반복·점진 방식은 짧은 주기로 작동하는 일부 기능을 전달하고 피드백을 다음 반복에 반영한다.",
+  "explain": "채점 포인트: 폭포수=순차·후기 변경 비용; 반복점진=작은 증분·피드백 수용"
+ },
+ {
+  "id": "jc-p-769",
+  "type": "코드 빈칸",
+  "level": "하",
+  "q": "[C17] 코드를 실행했을 때 표준 출력에 나타나는 값을 정확히 쓰시오.\n```c\n#include <stdio.h>\nint main(void) {\n    int total = 0;\n    for (int i = 2; i <= 8; i += 3) total += i;\n    printf(\"%d\\n\", total);\n    return 0;\n}\n```",
+  "answerText": "15",
+  "explain": "반복 변수는 2, 5, 8이므로 합계는 2+5+8=15이다."
+ },
+ {
+  "id": "jc-p-770",
+  "type": "단답",
+  "level": "중",
+  "q": "스크럼에서 제품에 필요한 기능과 개선 작업을 우선순위로 정리해 둔 목록은?",
+  "answerText": "제품 백로그 (Product Backlog)",
+  "explain": "제품 백로그는 제품에 필요한 작업의 정렬된 목록이다."
+ },
+ {
+  "id": "jc-p-771",
+  "type": "서술",
+  "level": "하",
+  "q": "API 응답 필드 이름을 변경해야 할 때 기존 클라이언트의 장애를 줄이기 위한 방법을 두 가지 제시하시오.",
+  "answerText": "새 필드를 먼저 추가하고 기존 필드는 일정 기간 함께 제공하여 하위 호환성을 유지한다. 클라이언트 전환이 끝나면 명시적 버전 관리와 사용 현황 확인 후 기존 필드를 단계적으로 제거한다.",
+  "explain": "채점 포인트: 새 필드 추가/구 필드 병행; 버전 관리; 점진적 폐기"
+ },
+ {
+  "id": "jc-p-772",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[SQLite 3.46.1] 다음은 빈 데이터베이스에서 순서대로 실행하는 전체 스키마·데이터·조회문이다. 마지막 SELECT의 결과를 행 순서대로 리스트(각 행은 튜플)로 쓰시오. NULL은 NULL로 표시한다.\n```sql\nCREATE TABLE loads (period TEXT NOT NULL, machine INTEGER NOT NULL, minutes INTEGER);\nINSERT INTO loads VALUES ('오전',1,20),('오전',2,NULL),('오전',3,40),\n('오후',1,45),('오후',2,30);\nSELECT period, COUNT(minutes) AS n, CAST(AVG(minutes) AS INTEGER) AS avg_int\nFROM loads GROUP BY period ORDER BY period;\n```",
+  "answerText": "[(\"오전\", 2, 30), (\"오후\", 2, 37)]",
+  "explain": "COUNT(minutes)와 AVG(minutes)는 NULL을 제외한다. 오전은 (20+40)/2=30, 오후는 (45+30)/2=37.5이며 CAST AS INTEGER는 37로 변환한다. 정렬은 오전 다음 오후이다."
+ },
+ {
+  "id": "jc-p-773",
+  "type": "단답",
+  "level": "중",
+  "q": "입력 조건의 조합과 그에 따른 동작을 행과 열의 규칙으로 정리해 시험 사례를 구성하는 블랙박스 기법은?",
+  "answerText": "결정 테이블 테스트 (Decision Table Testing)",
+  "explain": "조건 조합과 예상 결과를 규칙별로 표현해 누락된 조합을 점검한다."
+ },
+ {
+  "id": "jc-p-774",
+  "type": "서술",
+  "level": "중",
+  "q": "인증과 인가의 차이를 설명하고 사용자 데이터 조회 기능의 예를 제시하시오.",
+  "answerText": "인증은 사용자의 신원을 확인하는 과정으로 로그인 토큰 검증이 그 예다. 인가는 확인된 사용자가 특정 데이터에 접근할 권한이 있는지 검사하는 과정으로 다른 계정의 비공개 기록 조회를 차단하는 것이 그 예다.",
+  "explain": "채점 포인트: 인증=신원 확인; 인가=접근 권한 확인; 각 예시"
+ },
+ {
+  "id": "jc-p-775",
+  "type": "코드 빈칸",
+  "level": "상",
+  "q": "[C17] 코드를 실행했을 때 표준 출력에 나타나는 값을 정확히 쓰시오.\n```c\n#include <stdio.h>\nint recur(int n) {\n    if (n < 2) return n;\n    return recur(n - 1) + 2 * recur(n - 2);\n}\nint main(void) {\n    printf(\"%d\\n\", recur(5));\n    return 0;\n}\n```",
+  "answerText": "11",
+  "explain": "r(0)=0,r(1)=1에서 r(2)=1,r(3)=3,r(4)=5,r(5)=11이다."
+ },
+ {
+  "id": "jc-p-776",
+  "type": "단답",
+  "level": "상",
+  "q": "공유 비밀키와 해시 함수를 결합해 메시지의 무결성과 송신 측의 비밀키 보유 여부를 확인하는 메시지 인증 코드의 약어는?",
+  "answerText": "HMAC (Hash-based Message Authentication Code)",
+  "explain": "HMAC는 해시 함수와 비밀키를 결합해 메시지 인증 코드를 생성한다. 공유 비밀키를 사용하므로 대칭 키 기반 방식이다."
+ },
+ {
+  "id": "jc-p-777",
+  "type": "서술",
+  "level": "중",
+  "q": "요구사항 변경 요청이 들어왔을 때 영향 분석부터 승인까지 수행할 절차를 기술하시오.",
+  "answerText": "변경 내용을 기록한 뒤 요구사항 추적 관계를 통해 관련 설계·구현·시험·일정에 미치는 영향을 분석한다. 변경 비용과 위험을 정리하여 책임 있는 승인 주체의 결정을 받은 뒤 승인된 경우에만 기준선과 작업 계획을 갱신한다.",
+  "explain": "채점 포인트: 변경 기록; 추적성 기반 영향 분석; 비용·위험; 승인·기준선 갱신"
+ },
+ {
+  "id": "jc-p-778",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[Python 3.12] 코드를 실행했을 때 표준 출력에 나타나는 값을 정확히 쓰시오.\n```python\nmatrix = [[2, 7, 1], [9, 4, 6]]\npicked = [row[i] for i, row in enumerate(matrix)]\nprint(picked, sum(picked))\n```",
+  "answerText": "[2, 4] 6",
+  "explain": "enumerate로 첫 행에서는 인덱스 0의 2, 둘째 행에서는 인덱스 1의 4를 고른다. 리스트 [2,4]와 합 6을 출력한다."
+ },
+ {
+  "id": "jc-p-779",
+  "type": "단답",
+  "level": "중",
+  "q": "버전을 MAJOR.MINOR.PATCH 세 부분으로 구분하는 버전 관리 관례의 명칭은?",
+  "answerText": "시맨틱 버저닝 (Semantic Versioning, SemVer)",
+  "explain": "호환성이 깨지는 변경은 MAJOR, 호환되는 기능은 MINOR, 호환되는 버그 수정은 PATCH에 반영한다."
+ },
+ {
+  "id": "jc-p-780",
+  "type": "서술",
+  "level": "중",
+  "q": "다중 지역에 배포된 서비스에서 점진 배포를 할 때 장애 확산을 줄이는 단계 두 가지와 관찰 지표 두 가지를 제시하시오.",
+  "answerText": "먼저 낮은 위험의 한 지역과 일부 트래픽에 새 버전을 배치하고 문제가 없을 때 다른 지역으로 확대한다. 각 단계에서 오류율과 응답 지연, 그리고 필요하면 자원 사용량을 관찰해 기준 초과 시 확대를 멈춘다.",
+  "explain": "채점 포인트: 단일 지역/일부 트래픽; 단계적 확대; 오류율; 지연시간(또는 자원 지표)"
  }
 ]
