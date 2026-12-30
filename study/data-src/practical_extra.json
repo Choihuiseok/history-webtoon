@@ -4558,5 +4558,485 @@
   "q": "다음 SQL에서 출력되는 customer 값을 쓰시오.\n```sql\nWITH sales(customer,category,amount) AS (\n VALUES ('A','X',10),('A','X',5),('A','Y',8),\n ('B','X',7),('B','Y',1),('C','X',9)\n)\nSELECT customer FROM sales GROUP BY customer\nHAVING COUNT(DISTINCT category)=2 AND SUM(amount)>=15\nORDER BY customer;\n```",
   "answerText": "A",
   "explain": "A는 카테고리 2종과 금액 합계 23을 모두 충족한다. B는 합계 8, C는 카테고리 1종이므로 제외된다."
+ },
+ {
+  "answerText": "5",
+  "explain": "짝수 인덱스 값을 더하고 홀수 인덱스 값을 빼므로 3-1+4-1=5이다. 인덱스는 0부터 시작한다.",
+  "id": "jc-p-601",
+  "level": "중",
+  "q": "출력값을 쓰시오.\n```c\n#include <stdio.h>\nint main(void){\n    int a[]={3,1,4,1}, s=0;\n    for(int i=0;i<4;i++) s += (i%2==0 ? a[i] : -a[i]);\n    printf(\"%d\",s);\n    return 0;\n}\n```",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "ecu:t",
+  "explain": "substring(1,4)는 끝 인덱스 4를 제외해 ecu이고, 6번 문자는 t다.",
+  "id": "jc-p-602",
+  "level": "하",
+  "q": "출력값을 쓰시오.\n```java\npublic class Main {\n    public static void main(String[] args){\n        String s=\"security\";\n        System.out.print(s.substring(1,4)+\":\"+s.charAt(6));\n    }\n}\n```",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "4",
+  "explain": "range(0,4,2)는 0과 2를 방문하므로 2+2=4다. 값이 아닌 인덱스를 선택한다.",
+  "id": "jc-p-603",
+  "level": "하",
+  "q": "출력값을 쓰시오.\n```python\nxs=[2,5,2,7]\nprint(sum(xs[i] for i in range(0,len(xs),2)))\n```",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "A",
+  "explain": "A에는 비NULL 점수가 2개, B에는 1개다. COUNT(*)로 착각하면 B도 포함하는 오류가 난다.",
+  "id": "jc-p-604",
+  "level": "상",
+  "q": "마지막 SELECT의 결과인 team 값을 쓰시오. NULL은 COUNT(pts)에 포함되지 않는다.\n```sql\nCREATE TABLE scores(team VARCHAR(5), pts INTEGER);\nINSERT INTO scores VALUES ('A',10),('A',20),('B',5),('B',NULL);\nSELECT team FROM scores\nGROUP BY team HAVING COUNT(pts)=2 ORDER BY team;\n```",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "후보키",
+  "explain": "후보키는 튜플을 유일하게 식별하면서 불필요한 속성이 없다. 슈퍼키는 최소성을 요구하지 않는다.",
+  "id": "jc-p-605",
+  "level": "하",
+  "q": "관계형 데이터베이스에서 유일성과 최소성을 동시에 만족하는 속성 집합을 무엇이라고 하는가?",
+  "type": "단답"
+ },
+ {
+  "answerText": "제2정규형",
+  "explain": "제2정규형은 부분 함수 종속을 제거한다. 이행 종속 제거는 제3정규형의 핵심이다.",
+  "id": "jc-p-606",
+  "level": "중",
+  "q": "관계형 테이블이 제1정규형이고 기본키의 일부에만 종속되는 비주요 속성이 없을 때 달성하는 정규형을 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "캡슐화",
+  "explain": "캡슐화는 데이터와 동작을 묶고 접근을 제한한다. 상속이나 다형성과는 구별된다.",
+  "id": "jc-p-607",
+  "level": "중",
+  "q": "객체의 내부 상태를 외부에서 직접 조작하지 못하도록 감추고 공개 인터페이스로 접근하게 하는 객체지향 원리를 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "커밋이 성공한 변경은 장애 후에도 유지되어야 한다. 이를 위해 로그 선기록(WAL)과 장애 복구 시 로그 재실행(REDO) 또는 영속 저장을 사용한다.",
+  "explain": "지속성은 커밋 결과의 보존이다. 미커밋 작업의 취소(UNDO)만 설명하면 지속성의 요지가 빠진다.",
+  "id": "jc-p-608",
+  "level": "상",
+  "q": "트랜잭션의 지속성(Durability) 의미와 시스템 장애에 대비한 구현 수단 두 가지를 설명하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "코드 리뷰는 사람이 설계·가독성·보안상의 결함을 검토하고, 자동 테스트는 변경 때마다 재현 가능한 동작·회귀 검사를 실행한다. 둘을 결합해 결함 유입을 줄인다.",
+  "explain": "리뷰가 실행 결과를 모두 보증하거나 테스트가 설계 적합성을 전부 판단하는 것은 아니다.",
+  "id": "jc-p-609",
+  "level": "중",
+  "q": "CI 파이프라인에서 코드 리뷰와 자동 테스트가 맡는 역할을 구분하여 설명하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "PUT은 같은 대상 자원에 같은 표현을 반복 적용해도 의도된 최종 상태가 같도록 정의된 멱등 메서드다. POST는 일반적으로 반복 호출 시 새 자원 생성 등 추가 효과가 발생할 수 있어 멱등성이 보장되지 않는다.",
+  "explain": "멱등성은 응답 코드나 부수 로그가 매번 같다는 뜻이 아니라 요청이 의도한 서버 상태 효과를 뜻한다.",
+  "id": "jc-p-610",
+  "level": "상",
+  "q": "HTTP PUT과 POST의 멱등성 차이를 동일한 요청을 재전송하는 상황으로 설명하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "6",
+  "explain": "p는 a[1]이고 p+2는 a[3]=8, p-1은 a[0]=2를 가리켜 차는 6이다.",
+  "id": "jc-p-611",
+  "level": "중",
+  "q": "출력값을 쓰시오.\n```c\n#include <stdio.h>\nint main(void){\n    int a[]={2,4,6,8};\n    int *p=a+1;\n    printf(\"%d\",*(p+2)-*(p-1));\n    return 0;\n}\n```",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "6",
+  "explain": "오버라이딩한 메서드는 실제 객체 Child 기준으로 동적 바인딩되어 5+1=6이다. 변수 선언형 Base로 판단하면 틀린다.",
+  "id": "jc-p-612",
+  "level": "상",
+  "q": "출력값을 쓰시오.\n```java\nclass Base { int f(){ return 2; } }\nclass Child extends Base { @Override int f(){ return 5; } }\npublic class Main {\n    public static void main(String[] args){\n        Base x=new Child();\n        System.out.print(x.f()+1);\n    }\n}\n```",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "bdf",
+  "explain": "슬라이스는 인덱스 1, 3, 5를 선택하므로 bdf다. 끝 인덱스 6은 제외한다.",
+  "id": "jc-p-613",
+  "level": "하",
+  "q": "출력값을 쓰시오.\n```python\ns=\"abcdef\"\nprint(s[1:6:2])\n```",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "2",
+  "explain": "고객 2의 실제 NULL 주문 행과 고객 3의 미매칭 LEFT JOIN 행이 모두 조건을 만족한다. 고객 1은 제외된다.",
+  "id": "jc-p-614",
+  "level": "상",
+  "q": "마지막 SELECT가 반환하는 숫자를 쓰시오.\n```sql\nCREATE TABLE customer(id INTEGER PRIMARY KEY);\nCREATE TABLE orders(cid INTEGER, amount INTEGER);\nINSERT INTO customer VALUES (1),(2),(3);\nINSERT INTO orders VALUES (1,10),(1,20),(2,NULL);\nSELECT COUNT(*) FROM customer c\nLEFT JOIN orders o ON c.id=o.cid\nWHERE o.amount IS NULL;\n```",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "준비 큐",
+  "explain": "준비 큐는 실행 가능한 프로세스가 CPU 할당을 기다리는 곳이다. 입출력 완료를 기다리는 대기 큐와 다르다.",
+  "id": "jc-p-615",
+  "level": "하",
+  "q": "CPU를 배정받기 위해 준비 상태의 프로세스가 대기하는 논리적 대기열의 명칭을 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "BCNF",
+  "explain": "BCNF는 모든 비자명한 함수 종속의 결정자가 슈퍼키임을 요구한다. 제3정규형보다 엄격하다.",
+  "id": "jc-p-616",
+  "level": "중",
+  "q": "관계 스키마에서 모든 비자명한 함수 종속 X→Y의 결정자 X가 슈퍼키여야 충족하는 정규형은?",
+  "type": "단답"
+ },
+ {
+  "answerText": "3",
+  "explain": "세 개의 제어 메시지 단계로 연결을 설정한다. 종료 절차의 단계 수와 혼동하지 않는다.",
+  "id": "jc-p-617",
+  "level": "하",
+  "q": "TCP 연결을 정상적으로 시작할 때 SYN, SYN+ACK, ACK의 교환을 모두 포함한 핸드셰이크 단계 수를 숫자로 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "낙관적 방식은 먼저 작업하고 갱신 시 버전 비교 등으로 충돌을 검출해 재시도한다. 비관적 방식은 충돌 가능성을 고려해 잠금 등으로 선점·대기를 적용한다.",
+  "explain": "낙관적 방식이 충돌을 무시한다는 뜻은 아니며, 비관적 방식도 잠금 범위 관리가 필요하다.",
+  "id": "jc-p-618",
+  "level": "중",
+  "q": "DBMS에서 낙관적 동시성 제어와 비관적 동시성 제어의 충돌 대응 방식 차이를 설명하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "merge는 기존 커밋을 유지하며 분기 이력을 합치는 병합 커밋을 만들 수 있다. rebase는 커밋을 다른 기준점 위에 재적용해 새 커밋 식별자를 만든다. 이미 공유된 이력을 임의로 rebase하면 동료 작업과 충돌할 수 있다.",
+  "explain": "rebase는 단순히 화면 표시만 정리하는 것이 아니라 커밋의 부모 관계와 해시를 바꿀 수 있다.",
+  "id": "jc-p-619",
+  "level": "상",
+  "q": "Git에서 merge와 rebase가 커밋 이력에 주는 차이와 공유 브랜치에서 rebase할 때 주의할 점을 설명하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "동등 분할로 유효 입력(1~100)과 무효 입력(0 이하, 101 이상)을 나눈다. 경계값 분석으로 0, 1, 2, 99, 100, 101 등을 시험해 경계 오류를 찾는다.",
+  "explain": "한가운데 값만 고르면 경계의 비교 연산 오류를 놓칠 수 있다.",
+  "id": "jc-p-620",
+  "level": "중",
+  "q": "경계값 분석과 동등 분할을 함께 사용해 1~100의 정수 입력을 테스트하는 방법을 예시로 설명하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "7",
+  "explain": "두 값은 4와 3이므로 합은 7이다. 행·열 인덱스는 모두 0부터 시작한다.",
+  "id": "jc-p-621",
+  "level": "하",
+  "q": "출력값을 쓰시오.\n```c\n#include <stdio.h>\nint main(void){\n    int a[2][3]={{1,2,3},{4,5,6}};\n    printf(\"%d\",a[1][0]+a[0][2]);\n    return 0;\n}\n```",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "ad",
+  "explain": "abcd에서 delete(1,3)은 인덱스 1과 2의 bc를 지워 ad만 남긴다. 종료 인덱스는 제외한다.",
+  "id": "jc-p-622",
+  "level": "중",
+  "q": "출력값을 쓰시오.\n```java\npublic class Main {\n    public static void main(String[] args){\n        StringBuilder b=new StringBuilder(\"ab\");\n        b.append(\"cd\");\n        b.delete(1,3);\n        System.out.print(b);\n    }\n}\n```",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "5 1",
+  "explain": "pop은 b의 값 3을 반환하며 키 b를 제거한다. a의 값은 5가 되고 키는 1개만 남는다.",
+  "id": "jc-p-623",
+  "level": "중",
+  "q": "출력값을 쓰시오.\n```python\nd={\"a\":2,\"b\":3}\nd[\"a\"]+=d.pop(\"b\")\nprint(d[\"a\"],len(d))\n```",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "R",
+  "explain": "R은 기준 이상 2건이고 S는 1건이다. NULL 비교는 참이 아니므로 CASE의 ELSE로 집계된다.",
+  "id": "jc-p-624",
+  "level": "상",
+  "q": "마지막 SELECT의 결과인 dept 값을 쓰시오.\n```sql\nCREATE TABLE wages(dept VARCHAR(4), pay INTEGER);\nINSERT INTO wages VALUES ('R',100),('R',120),('S',150),('S',NULL),('S',70);\nSELECT dept FROM wages\nGROUP BY dept\nHAVING SUM(CASE WHEN pay>=100 THEN 1 ELSE 0 END)>=2\nORDER BY dept;\n```",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "EXCEPT",
+  "explain": "EXCEPT는 차집합 연산이다. UNION은 합집합이고 INTERSECT는 교집합이다.",
+  "id": "jc-p-625",
+  "level": "중",
+  "q": "SQL 표준의 집합 연산 중 첫 SELECT의 결과에서 둘째 SELECT에 존재하는 행을 제거하는 연산자 이름을 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "의존성 역전 원칙",
+  "explain": "DIP는 고수준·저수준 모듈 모두 추상화에 의존하도록 한다. 단순한 의존성 주입 기법과 동일한 개념은 아니다.",
+  "id": "jc-p-626",
+  "level": "하",
+  "q": "객체지향 설계의 SOLID 중 상위 정책이 구체 구현에 직접 의존하지 않고 추상화에 의존해야 한다는 원칙의 명칭을 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "1024",
+  "explain": "KiB는 2의 10제곱 바이트다. SI 단위 kB의 1000바이트와 구분한다.",
+  "id": "jc-p-627",
+  "level": "중",
+  "q": "이진 저장 단위에서 1 KiB에 해당하는 바이트 수를 숫자로 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "상호 배제, 점유하며 대기, 비선점, 순환 대기가 모두 필요하다. 예를 들어 자원 획득 순서를 전역적으로 고정하면 순환 대기를 방지할 수 있다.",
+  "explain": "네 조건은 모두 필요조건이다. 순서를 정해 단순 대기만 줄이는 것과 순환 대기를 원천 차단하는 것은 다르다.",
+  "id": "jc-p-628",
+  "level": "상",
+  "q": "교착상태 발생을 위한 네 가지 필요조건을 쓰고 하나를 깨는 예방 예시를 설명하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "Write-through는 쓰기 때 캐시와 하위 저장소를 함께 갱신해 내구성 관리가 쉬우나 쓰기 지연이 커질 수 있다. Write-back은 캐시에 먼저 기록하고 나중에 반영해 빠르지만 미반영 dirty 데이터가 장애로 유실될 위험이 있다.",
+  "explain": "캐시에 기록했다고 하위 저장소에 즉시 영속화된 것은 아니다.",
+  "id": "jc-p-629",
+  "level": "상",
+  "q": "캐시의 write-through와 write-back 정책을 영속 저장 지연과 장애 위험 관점에서 비교하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "ON절의 오른쪽 조건은 조인 매칭 여부를 제한하면서 왼쪽의 비매칭 행을 보존한다. WHERE절에서 오른쪽의 비NULL 값 조건을 적용하면 비매칭 행이 걸러져 사실상 내부 조인처럼 될 수 있다.",
+  "explain": "두 위치가 모든 경우 항상 동등하다는 판단은 틀리다.",
+  "id": "jc-p-630",
+  "level": "중",
+  "q": "LEFT JOIN에서 오른쪽 테이블에 대한 필터를 ON절에 두는 것과 WHERE절에 두는 것의 차이를 설명하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "2",
+  "explain": "13을 오른쪽으로 한 비트 이동하면 6이고, 6 AND 3은 2다. 논리 AND와 비트 AND를 혼동하지 않는다.",
+  "id": "jc-p-631",
+  "level": "중",
+  "q": "출력값을 쓰시오.\n```c\n#include <stdio.h>\nint main(void){\n    unsigned int x=13u;\n    printf(\"%u\",(x>>1)&3u);\n    return 0;\n}\n```",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "6",
+  "explain": "배열 내부 원소 변경은 원본에 반영되지만 매개변수 x의 재할당은 호출자의 a를 바꾸지 않는다. 따라서 3+3=6이다.",
+  "id": "jc-p-632",
+  "level": "상",
+  "q": "출력값을 쓰시오.\n```java\npublic class Main {\n    static void bump(int[] x){\n        x[0]+=2;\n        x=new int[]{9,9};\n    }\n    public static void main(String[] args){\n        int[] a={1,3};\n        bump(a);\n        System.out.print(a[0]+a[1]);\n    }\n}\n```",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "[1, 9]",
+  "explain": "홀수 1과 3만 남겨 각각 제곱한다. 조건부 리스트 내포에서 필터가 먼저 적용된다.",
+  "id": "jc-p-633",
+  "level": "하",
+  "q": "출력값을 쓰시오.\n```python\nnums=[1,2,3]\nout=[n*n for n in nums if n%2]\nprint(out)\n```",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "B,C",
+  "explain": "RANK는 공동 2등인 B와 C에 모두 순위 2를 부여한다. ROW_NUMBER처럼 한 명만 선택하지 않는다.",
+  "id": "jc-p-634",
+  "level": "상",
+  "q": "마지막 SELECT가 이름순으로 반환하는 name을 쉼표로 이어 쓰시오.\n```sql\nCREATE TABLE test(name VARCHAR(5), score INTEGER);\nINSERT INTO test VALUES ('A',90),('B',80),('C',80),('D',70);\nSELECT name FROM (\n  SELECT name, RANK() OVER (ORDER BY score DESC) AS r FROM test\n) t WHERE r=2 ORDER BY name;\n```",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "해시 충돌",
+  "explain": "해시 충돌은 출력 공간이 제한된 해시 함수에서 발생할 수 있다. 무조건 해시 함수가 깨졌다는 뜻은 아니다.",
+  "id": "jc-p-635",
+  "level": "하",
+  "q": "서로 다른 두 입력이 같은 해시 출력을 만드는 현상의 명칭을 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "READ COMMITTED",
+  "explain": "READ COMMITTED는 커밋되지 않은 변경의 읽기를 금지한다. READ UNCOMMITTED는 허용할 수 있다.",
+  "id": "jc-p-636",
+  "level": "중",
+  "q": "ANSI SQL의 네 가지 대표 트랜잭션 격리 수준 중 Dirty Read를 허용하지 않는 가장 낮은 수준을 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "이진 탐색",
+  "explain": "이진 탐색은 정렬 조건에서 비교로 탐색 구간을 반씩 줄인다. 선형 탐색은 한 항목씩 검사한다.",
+  "id": "jc-p-637",
+  "level": "중",
+  "q": "오름차순으로 정렬된 배열의 탐색 범위를 매 단계 절반으로 줄이는 알고리즘의 이름을 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "스택은 통상 함수 호출 프레임과 지역 변수에 사용되며 호출 반환 시 자동 정리된다. 힙은 동적 할당 객체를 담고 명시 해제 또는 가비지 컬렉션에 따라 수명이 결정된다. 스택 과도 사용은 스택 오버플로, 부적절한 힙 관리에는 누수·해제 후 사용 위험이 있다.",
+  "explain": "언어별 구현에 차이는 있지만 힙 메모리가 무조건 프로그램 종료까지 유지된다는 주장은 틀리다.",
+  "id": "jc-p-638",
+  "level": "상",
+  "q": "스택과 힙 메모리를 수명·할당 방식·대표 위험으로 비교하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "신뢰하는 알고리즘과 키를 고정해 검증하고, 만료 시각(exp), 발급자(iss), 대상 서비스(aud)를 기대값과 비교한다. 필요 시 nbf도 확인한다.",
+  "explain": "서명만 유효해도 다른 서비스용이거나 만료된 토큰을 허용해서는 안 된다.",
+  "id": "jc-p-639",
+  "level": "상",
+  "q": "JWT를 수신한 API가 서명 검증 이외에 수행해야 할 토큰 유효성 검사 세 가지를 설명하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "메시지에 고유 처리 키를 두고 해당 키의 처리 여부를 영속 저장하거나 결제 요청에 멱등 키와 유일 제약을 적용한다. 처리와 상태 기록을 원자적으로 묶는다.",
+  "explain": "단순히 메모리 변수로 중복 여부를 검사하면 재시작 후 중복을 막지 못할 수 있다.",
+  "id": "jc-p-640",
+  "level": "중",
+  "q": "메시지 큐 소비자가 같은 메시지를 두 번 전달받아도 중복 결제가 없도록 구현하는 방법을 설명하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "adcd",
+  "explain": "인덱스 1의 b를 인덱스 3의 d로 덮어써 문자열은 adcd가 된다. 널 종료 문자는 그대로다.",
+  "id": "jc-p-641",
+  "level": "하",
+  "q": "출력값을 쓰시오.\n```c\n#include <stdio.h>\nint main(void){\n    char s[]=\"abcd\";\n    s[1]=s[3];\n    printf(\"%s\",s);\n    return 0;\n}\n```",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "O",
+  "explain": "오버로딩 선택은 컴파일 시 선언형 Object로 결정된다. 실제 값이 String이라고 f(String)을 호출하지 않는다.",
+  "id": "jc-p-642",
+  "level": "상",
+  "q": "출력값을 쓰시오.\n```java\npublic class Main {\n    static String f(Object x){ return \"O\"; }\n    static String f(String x){ return \"S\"; }\n    public static void main(String[] args){\n        Object v=\"x\";\n        System.out.print(f(v));\n    }\n}\n```",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "[[1, 9], [2]]",
+  "explain": "리스트 copy는 얕은 복사라 내부 리스트를 공유한다. b[0] 변경이 a[0]에도 보인다.",
+  "id": "jc-p-643",
+  "level": "상",
+  "q": "출력값을 쓰시오.\n```python\na=[[1],[2]]\nb=a.copy()\nb[0].append(9)\nprint(a)\n```",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "Ari,Cal",
+  "explain": "부서별 점수 내림차순이며 동점은 이름 오름차순으로 정하므로 A의 Ari와 B의 Cal이 선택된다.",
+  "id": "jc-p-644",
+  "level": "상",
+  "q": "마지막 SELECT가 반환한 emp를 쉼표로 이어 쓰시오.\n```sql\nCREATE TABLE result(dept CHAR(1), emp VARCHAR(5), score INTEGER);\nINSERT INTO result VALUES ('A','Ari',9),('A','Bo',9),('B','Cal',8),('B','Dee',7);\nSELECT emp FROM (\n  SELECT emp, ROW_NUMBER() OVER\n  (PARTITION BY dept ORDER BY score DESC, emp ASC) AS rn\n  FROM result\n) t WHERE rn=1 ORDER BY emp;\n```",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "RAID 1",
+  "explain": "RAID 1은 미러링을 사용한다. RAID 0은 스트라이핑만 하므로 중복성이 없다.",
+  "id": "jc-p-645",
+  "level": "하",
+  "q": "동일 데이터를 두 개의 디스크에 거울처럼 중복 기록하는 대표적인 RAID 레벨을 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "ETag",
+  "explain": "ETag는 자원 표현을 식별하는 검증자다. Last-Modified는 수정 시각 기반이다.",
+  "id": "jc-p-646",
+  "level": "중",
+  "q": "HTTP 캐시 검증에서 자원의 버전 식별자를 If-None-Match 요청 헤더와 비교할 때 사용하는 응답 헤더의 명칭은?",
+  "type": "단답"
+ },
+ {
+  "answerText": "안정 정렬",
+  "explain": "안정 정렬은 동등 키의 원래 순서를 보존한다. 정렬 결과가 항상 제자리라는 뜻은 아니다.",
+  "id": "jc-p-647",
+  "level": "중",
+  "q": "동일 키를 갖는 원소들의 입력 상대 순서를 정렬 뒤에도 유지하는 정렬 특성의 명칭을 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "URL 인코딩·중복 인코딩·경로 정규화·심볼릭 링크로 우회할 수 있다. 입력을 정규화·해석한 뒤 허용된 기준 디렉터리 내부인지 확인하고 가능하면 파일 식별자 허용목록으로 접근을 제한한다.",
+  "explain": "문자열에서 점 두 개만 지우면 경로 해석 결과를 통제하지 못한다.",
+  "id": "jc-p-648",
+  "level": "상",
+  "q": "경로 탐색 취약점에서 `../` 문자열 필터링만으로 충분하지 않은 이유와 안전한 방어 절차를 설명하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "조회한 버전 v를 기억하고 UPDATE 시 WHERE id=? AND version=v를 함께 검사하며 version을 증가시킨다. 갱신 행 수가 0이면 충돌로 간주해 다시 조회·병합한다.",
+  "explain": "버전 조건 없이 마지막 저장이 이기는 방식은 타인의 변경을 덮어쓸 수 있다.",
+  "id": "jc-p-649",
+  "level": "중",
+  "q": "게시글 수정에서 버전 번호를 이용해 갱신 손실을 방지하는 절차를 설명하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "A-C는 6일, B-D는 5일이며 E는 둘 다 끝난 6일째 시작한다. 전체 최소 완료 기간은 7일이고 임계 경로는 A-C-E다.",
+  "explain": "병렬 경로의 기간을 합산하면 안 되고 합류 전에는 더 긴 경로가 완료 시점을 결정한다.",
+  "id": "jc-p-650",
+  "level": "중",
+  "q": "작업 A(2일)→C(4일)→E(1일)와 B(3일)→D(2일)→E(1일)가 있고 E는 C와 D 모두 완료 후 시작한다. 전체 최소 완료 기간과 임계 경로를 설명하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "19",
+  "explain": "f(0)=1, f(1)=3, f(2)=8, f(3)=19다. 재귀의 복귀 순서대로 계산한다.",
+  "id": "jc-p-651",
+  "level": "상",
+  "q": "출력값을 쓰시오.\n```c\n#include <stdio.h>\nint f(int n){\n    if(n==0) return 1;\n    return 2*f(n-1)+n;\n}\nint main(void){\n    printf(\"%d\",f(3));\n    return 0;\n}\n```",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "F3",
+  "explain": "finally 블록이 반환 전에 F를 먼저 출력하고 반환값 3이 이어서 출력된다.",
+  "id": "jc-p-652",
+  "level": "상",
+  "q": "출력값을 쓰시오.\n```java\npublic class Main {\n    static int run(){\n        try { return 3; }\n        finally { System.out.print(\"F\"); }\n    }\n    public static void main(String[] args){\n        System.out.print(run());\n    }\n}\n```",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "20",
+  "explain": "제너레이터는 반복 시점에 리스트를 읽는다. 첫 값은 바뀐 4의 제곱 16, 둘째는 2의 제곱 4다.",
+  "id": "jc-p-653",
+  "level": "상",
+  "q": "출력값을 쓰시오.\n```python\na=[1,2,3]\nit=(x*x for x in a)\na[0]=4\nprint(next(it)+next(it))\n```",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "0",
+  "explain": "NOT IN 목록에 NULL이 있어 1을 제외한 비교도 UNKNOWN이 된다. WHERE는 TRUE만 남기므로 0건이다.",
+  "id": "jc-p-654",
+  "level": "중",
+  "q": "마지막 SELECT의 반환값을 쓰시오. 표준 SQL의 3값 논리를 적용한다.\n```sql\nCREATE TABLE t(v INTEGER);\nINSERT INTO t VALUES (1),(2),(NULL);\nSELECT COUNT(*) FROM t WHERE v NOT IN (1,NULL);\n```",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "디스패치",
+  "explain": "디스패치는 선택된 프로세스에 CPU를 넘긴다. 스케줄링은 실행 대상을 고르는 결정 과정이다.",
+  "id": "jc-p-655",
+  "level": "하",
+  "q": "프로세스를 준비 상태에서 실행 상태로 실제 전환하며 CPU 제어권을 넘겨주는 운영체제 기능을 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "단편화",
+  "explain": "단편화는 MTU보다 큰 패킷을 나누는 동작이다. 전송계층의 세그먼테이션과 구별한다.",
+  "id": "jc-p-656",
+  "level": "하",
+  "q": "네트워크의 기본 최대 전송 단위를 초과해 IP 패킷을 나누는 과정을 무엇이라 하는가?",
+  "type": "단답"
+ },
+ {
+  "answerText": "2단계 커밋(2PC)",
+  "explain": "2PC는 준비 단계와 결정 단계로 구성된다. 2PC만으로 비잔틴 장애를 해결하는 것은 아니다.",
+  "id": "jc-p-657",
+  "level": "중",
+  "q": "분산 트랜잭션에서 참여자에게 준비 여부를 확인한 뒤 최종 커밋 또는 롤백 결정을 전파하는 고전적 합의 절차의 이름을 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "MST는 연결 무방향 가중 그래프의 모든 정점을 잇는 트리 간선 가중치 총합을 최소화한다. 최단 경로는 한 출발점에서 각 도착점까지의 경로 비용을 최소화한다. MST가 개별 경로 최단을 보장하지 않는다.",
+  "explain": "모든 정점을 잇는 총비용 최소화와 각 목적지 도달 비용 최소화는 서로 다른 문제다.",
+  "id": "jc-p-658",
+  "level": "중",
+  "q": "최소 신장 트리(MST)와 단일 출발점 최단 경로 알고리즘의 최적화 목표를 비교하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "검색 값은 바인드 변수로 전달해 SQL 코드와 분리한다. ORDER BY 열 이름은 바인드 값으로 대체할 수 없으므로 서버의 고정된 허용목록에서 매핑해 선택한다.",
+  "explain": "값 이스케이프만으로 모든 SQL 구조 조작을 안전하게 막을 수 있다는 판단은 틀리다.",
+  "id": "jc-p-659",
+  "level": "중",
+  "q": "사용자 입력이 포함되는 SQL 검색 기능에서 값과 정렬 열 이름을 각각 안전하게 처리하는 방법을 설명하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "각 요구사항을 설계 요소와 테스트 케이스에 연결해 기록한다. 변경된 요구사항과 연결된 구현·시험 항목을 찾아 수정하고, 대응 테스트가 없는 요구사항을 확인한다.",
+  "explain": "요구사항과 검증 항목의 양방향 연결이 핵심이며, 단순 일정표만으로는 변경 영향과 누락을 확인하기 어렵다.",
+  "id": "jc-p-660",
+  "level": "하",
+  "q": "요구사항이 변경됐을 때 요구사항 추적성 매트릭스가 테스트 누락을 줄이는 방법을 설명하시오.",
+  "type": "서술"
  }
 ]
