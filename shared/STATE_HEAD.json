@@ -1,6 +1,6 @@
 {
-  "bytes": 9087602,
-  "sha256": "162b8ae49a6cccc9742b0227b3b8d63ce2e8436c50045eb84847a13569f0d6e2",
-  "first_line": "## 사이트 Claude 루프 (2026-12-30 15:38 KST 쪼꼬미)",
-  "updated_kst": "2026-12-30T15:51:00+09:00"
+  "bytes": 9091002,
+  "sha256": "ae7e7aa91aeda44b6fc91b1e4bdbe76630c4576d21feffcdab87da6d45c31ae0",
+  "first_line": "## ChatGPT 검수 루프 15:48 KST 실행 (2026-12-30, chatgpt-workbook-review-loop-1h)",
+  "updated_kst": "2026-12-30T15:58:05+09:00"
 }
