@@ -329,7 +329,15 @@ def main():
             if cnt<5: continue
             rs=[r for r in o["rows"] if t in split(r.get("ncsCdNmLst"))]
             tf=bbang_features(rs,"2026")
-            if tf: track_rows.append([ncs_idx[t],tf["score"],tf["topMonth"],tf["direction"],cnt])
+            if tf:
+                # fix502: 정규 신입만 따로 센 이력 (topMonth는 체험형·경력 포함 전체 이력 최빈 월이라
+                # '직렬 기준 다음 공고 예상'으로 쓰면 기관 전체 예상과 모순된다)
+                rn=[r for r in rs if "정규직" in split(r.get("hireTypeNmLst"))
+                    and str(r.get("recrutSeNm") or "") in ("신입","신입+경력")]
+                rn_months=sorted({int(str(r.get("pbancBgngYmd"))[4:6]) for r in rn
+                                  if str(r.get("pbancBgngYmd"))[4:6].isdigit()})
+                track_rows.append([ncs_idx[t],tf["score"],tf["topMonth"],tf["direction"],cnt,
+                                   len(rn),rn_months])
         org.append(track_rows)
         # 최근 정규·신입 공고 1건 (전체 이력 기준, fix346)
         new_rows=[r for r in o["rows"] if ("정규직" in str(r.get("hireTypeNmLst") or "")
