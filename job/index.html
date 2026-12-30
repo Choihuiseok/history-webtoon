@@ -370,7 +370,7 @@ select,input[type=search],input[type=number],input[type=date]{min-height:54px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<span class="foot-links"><a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (별도 페이지 · 88개 기관 수록)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br></span><span class="src">버전 <span id="footVer">2026-12-30-fix508</span> · 일정 데이터 2026-12-22<span id="schedAge"></span> · 기관 분석(경쟁률·전형·가점) 2026-12-23 · 알리오 공고·총건수 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<span class="foot-links"><a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (별도 페이지 · 88개 기관 수록)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br></span><span class="src">버전 <span id="footVer">2026-12-30-fix509</span> · 일정 데이터 2026-12-22<span id="schedAge"></span> · 기관 분석(경쟁률·전형·가점) 2026-12-23 · 알리오 공고·총건수 <span id="alioAsofFoot">2026-12-23</span></span></footer>
 <script src="data.js?v=20261224fix367"></script><script src="alio.js?v=20261224fix367"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF;const _ha0=document.getElementById('heroAsof');if(_ha0)_ha0.textContent=ALIO_ASOF}catch(e){}
@@ -1822,7 +1822,7 @@ function trackHistHTML(trackLabel,row,headless){
  else if(!reg)h+='<p class="small" style="margin:6px 0">이 직렬로 분류된 정규 신입 공채는 추출 데이터에서 확인되지 않았어요 — 기관 전체 신입 공채는 다른 직렬로 분류됐을 수 있어요.</p>';
  return h}
 function trackHistRow(rows,ncsTypes,ncs){const t=(rows||[]).find(r=>ncsTypes[r[0]]===ncs);return t?[t[1],t[2],t[3],t[4]]:null}
-function collapseTrackHist(btn){const box=btn.closest('[data-trackhist]');if(!box)return;try{const open=trackHistOpenSet();open.delete(box.dataset.trackhist);sessionStorage.setItem('trackHistOpen',JSON.stringify([...open]))}catch(e){}box.innerHTML='<button class="chip" onclick="loadTrackHist(this)">'+esc(selTrack)+' 정규 신입 공채 이력 보기'+((window.__analyzedCond&&typeof condSnapshot==='function'&&condSnapshot()!==window.__analyzedCond)?' (분석 전 직렬)':'')+'</button>'}
+function collapseTrackHist(btn){const box=btn.closest('[data-trackhist]');if(!box)return;const name=box.dataset.trackhist;try{const open=trackHistOpenSet();open.delete(name);sessionStorage.setItem('trackHistOpen',JSON.stringify([...open]))}catch(e){}const label='<button class="chip" onclick="loadTrackHist(this)">'+esc(selTrack)+' 정규 신입 공채 이력 보기'+((window.__analyzedCond&&typeof condSnapshot==='function'&&condSnapshot()!==window.__analyzedCond)?' (분석 전 직렬)':'')+'</button>';document.querySelectorAll('[data-trackhist]').forEach(b=>{if(b.dataset.trackhist===name)b.innerHTML=label})}
 function fillTrackHist(box){
  const name=box.dataset.trackhist,ncs=(typeof AO_TRACK_NCS!=='undefined')?AO_TRACK_NCS[selTrack]:'';
  if(!ncs){box.innerHTML='<p class="small" style="margin:6px 0">내 직렬과 맞는 알리오 분류가 없어 이력을 셀 수 없어요.</p><button class="chip" onclick="collapseTrackHist(this)">이력 접기</button>';return}
@@ -1834,10 +1834,11 @@ function restoreTrackHist(){try{const open=trackHistOpenSet();if(!open.size)retu
 function loadTrackHist(btn){
  const box=btn.closest('[data-trackhist]');if(!box)return;
  try{const open=trackHistOpenSet();open.add(box.dataset.trackhist);sessionStorage.setItem('trackHistOpen',JSON.stringify([...open]))}catch(e){}
- if(typeof TRACKHIST!=='undefined'){fillTrackHist(box);return}
+ const fillAll=()=>document.querySelectorAll('[data-trackhist]').forEach(b=>{if(b.dataset.trackhist===box.dataset.trackhist)fillTrackHist(b)});
+ if(typeof TRACKHIST!=='undefined'){fillAll();return}
  btn.disabled=true;btn.textContent='이력 불러오는 중…';
  const sc=document.createElement('script');sc.src='trackhist.js?v='+(typeof ASSET_V!=='undefined'?ASSET_V:'');
- sc.onload=()=>fillTrackHist(box);
+ sc.onload=fillAll;
  sc.onerror=()=>{btn.disabled=false;btn.textContent='불러오지 못했어요 — 다시 시도'};
  document.head.appendChild(sc)}
 function pickSchedFilter(el){document.querySelectorAll('#schedFilters .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');schedFilter=el.dataset.f;renderSchedule()}
@@ -1952,7 +1953,7 @@ function renderSchedule(){try{renderAlioNow()}catch(e){}
  let html=`<p class="small"><b>기관 × 월 막대표</b> — 숫자는 월, 막대는 예상 접수 시기, <b style="color:var(--bad)">●는 전년 필기일</b>이에요(기관명 아래 ● 월/일은 첫 필기일 1개만 표시하고 전체 날짜는 기관별 상세에 있어요, 달 칸의 ●는 그 달에 필기가 있었다는 표시). 노란 세로줄은 ${cur?cur+'월(가장 가까운 달)':'올해'}이에요. 기관 전체 이름과 자세한 시기는 아래 기관별 상세에서 확인하세요. (${chartItems.length}곳)</p>
  <div class="gantt-wrap"><table class="gantt"><colgroup><col class="gcol-name">${'<col>'.repeat(12)}</colgroup><thead><tr><th class="gname">기관</th>${Array.from({length:12},(_,i)=>'<th'+(i+1===cur?' class="cur" title="가장 가까운 달"':'')+'>'+(i+1)+'</th>').join('')}</tr></thead><tbody>
  ${sorted.map(ganttRow).join('')}</tbody></table></div>
- <details class="fold"${q?' open':''}><summary>기관별 상세 (${chartItems.length}곳) — 접수 시기·설명 펼쳐보기</summary>${chartItems.map(schedItemHTML).join('')}</details>`;
+ <details class="fold" id="schedDetailFold" ontoggle="try{sessionStorage.setItem('schedDetailOpen',this.open?'1':'0')}catch(e){}"${(q||(()=>{try{return sessionStorage.getItem('schedDetailOpen')==='1'}catch(e){return false}})())?' open':''}><summary>기관별 상세 (${chartItems.length}곳) — 접수 시기·설명 펼쳐보기</summary>${chartItems.map(schedItemHTML).join('')}</details>`;
  document.getElementById('schedOut').innerHTML=html;try{restoreTrackHist()}catch(e){}}
 function nextCertApply(c){
  const today=kstToday();
@@ -2107,7 +2108,7 @@ markScrollableTables();
 
 </script>
 <script>
-const ASSET_V='20261230fix508';
+const ASSET_V='20261230fix509';
 // ===== 한눈에 (fix353): 내 조건 → 갈 만한 기업·자격증·적정선·빵꾸·컷·공고 한 번에 =====
 function goAo(preset){
  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};
@@ -2791,4 +2792,4 @@ function renderAllOrgs(){
  if(orgs.length>shownOrgs.length)more.textContent='기관 카드 더 보기 ('+shownOrgs.length+'/'+orgs.length+'곳)'}
 try{aoEnsureTodayData()}catch(e){}
 </script>
-<script>try{const _sa=Math.round((new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'})).setHours(0,0,0,0)-new Date(2026,11,22))/86400000);document.querySelectorAll('#schedAge,.schedAge').forEach(e=>e.textContent=_sa>0?' ('+_sa+'일 전 기준 — 필기 예상일 판단 시 참고)':'')}catch(e){}</script><script>const PAGE_VERSION='2026-12-30-fix508';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+<script>try{const _sa=Math.round((new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'})).setHours(0,0,0,0)-new Date(2026,11,22))/86400000);document.querySelectorAll('#schedAge,.schedAge').forEach(e=>e.textContent=_sa>0?' ('+_sa+'일 전 기준 — 필기 예상일 판단 시 참고)':'')}catch(e){}</script><script>const PAGE_VERSION='2026-12-30-fix509';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
