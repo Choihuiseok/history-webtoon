@@ -87,14 +87,15 @@ def main():
     print(f"정보처리기사 실기: {len(practical_qs)}문항 (별도 집계)")
 
     adsp_units = json.loads((SRC / "adsp.json").read_text(encoding="utf-8"))
-    adsp_extra = SRC / "extra7_adsp.json"
-    if adsp_extra.exists():
-        by_unit = {u["unit"]: u for u in adsp_units}
-        for q in json.loads(adsp_extra.read_text(encoding="utf-8")):
-            if q["unit"] in by_unit:
-                by_unit[q["unit"]]["questions"].append(q)
-            else:
-                problems.append(f"ADsP {q['id']} 단원 오류: {q['unit']}")
+    for adsp_extra_name in ("extra7_adsp.json", "extra8_adsp.json"):
+        adsp_extra = SRC / adsp_extra_name
+        if adsp_extra.exists():
+            by_unit = {u["unit"]: u for u in adsp_units}
+            for q in json.loads(adsp_extra.read_text(encoding="utf-8")):
+                if q["unit"] in by_unit:
+                    by_unit[q["unit"]]["questions"].append(q)
+                else:
+                    problems.append(f"ADsP {q['id']} 단원 오류: {q['unit']}")
     adsp_subjects = []
     for gname, idxs in ADSP_GROUPS:
         qs = [q for i in idxs for q in adsp_units[i]["questions"]]
@@ -138,7 +139,7 @@ def main():
     infosec_subjects = load_subjects("infosec.json", "정보보안기사",
                                      ["extra7_infosec.json", "extra8_infosec.json", "extra9_infosec.json", "extra19_infosec.json"])
     history_subjects = load_subjects("history.json", "한국사능력검정",
-                                     ["extra7_history.json", "extra8_history.json", "extra9_history.json"])
+                                     ["extra7_history.json", "extra8_history.json", "extra9_history.json", "extra10_history.json"])
 
     # 문항 보유 확장 자격증: data-src/<id>_new.json (subject 필드로 과목 구분, id는 순서대로 부여)
     def load_flat(cid, name, subs, note=None):
