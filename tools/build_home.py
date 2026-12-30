@@ -35,6 +35,10 @@ for o in A['orgs']:
     t = [None] * 16
     for i in KEEP:
         t[i] = o[i]
+    # fix503: 직렬 행의 정규 신입 최근 공고 목록(8번째 칸)은 홈 축약본에서 뺀다(용량).
+    # 일정 카드에서 필요할 때 전체 allorgs.js를 늦게 불러와 채운다.
+    if t[15]:
+        t[15] = [row[:7] for row in t[15]]
     orgs.append(t)
 payload = {'asof': A['asof'], 'total': A['total'], 'orgCount': A['orgCount'],
            'open': A['open'], 'orgs': orgs, 'certs': A['certs'],

@@ -336,8 +336,13 @@ def main():
                     and str(r.get("recrutSeNm") or "") in ("신입","신입+경력")]
                 rn_months=sorted({int(str(r.get("pbancBgngYmd"))[4:6]) for r in rn
                                   if str(r.get("pbancBgngYmd"))[4:6].isdigit()})
+                # fix503: 정규 신입 이력 건수를 사용자가 직접 대조할 수 있게 최근 6건
+                # (공고 시작일·공고명·잡알리오 번호)을 함께 싣는다. 홈 축약본에서는 뺀다.
+                rn_detail=[[str(r.get("pbancBgngYmd") or ""),r.get("recrutPbancTtl") or "",
+                            int(r["recrutPblntSn"])]
+                           for r in sorted(rn,key=lambda r:str(r.get("pbancBgngYmd")),reverse=True)[:6]]
                 track_rows.append([ncs_idx[t],tf["score"],tf["topMonth"],tf["direction"],cnt,
-                                   len(rn),rn_months])
+                                   len(rn),rn_months,rn_detail])
         org.append(track_rows)
         # 최근 정규·신입 공고 1건 (전체 이력 기준, fix346)
         new_rows=[r for r in o["rows"] if ("정규직" in str(r.get("hireTypeNmLst") or "")
