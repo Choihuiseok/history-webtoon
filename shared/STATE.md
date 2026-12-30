@@ -1,3 +1,11 @@
+## study 1시간 루프 (2026-12-30 12:38 KST 쪼꼬미)
+- 실측(build_data.py): 정처기 필기 1680·실기 300/1500, SQLD 440, ADsP·ADP·컴활·리눅스 각 320, 빅분기·정보보안·한국사·네트워크 각 280, DAsP·프로그래밍기능사·SQLP 각 260. 직전 클로드 권고대로 정처기 실기 60 + SQLP 60을 이번 배치로 선택.
+- 지피티: ChatGPT sanmantec01@gmail.com·프로필 최희석 확인, '최희석' 프로젝트 새 채팅 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b347d7c-3a60-83ec-b087-d9e28e2a1ea9 , 6 Pro 한도(Locked/Usage limit reached)로 Extra High 대체(전송 전 '6 Extra High', 완료 후 표시는 Medium), 실기 60+SQLP 60 수령(12:39~12:52 KST).
+- 클로드: 기존 사이트 대화 https://claude.ai/chat/6e564cd8-1c0b-3aec-82be-9c798d5deb8f 에서 한 번 모아 짧게 고칠 점만 수령(12:40 KST, 새 채팅 0). 요지: 선택·배분 맞음, SQLP 고급튜닝 35/60(58%)은 실제 비중에 맞으나 누적 기준 50% 초과 여부 확인(누적 145/320=45%로 아직 미달, 다음 SQLP 배치에서 상향 필요), 실행계획 문항은 인덱스 구성·통계정보 미명시 시 복수 정답 위험, NOT IN NULL·집계 NULL·윈도우 동점 함정 Oracle 실행 대조 권고, 다음 배치는 정처기 실기 1순위·DAsP 2순위(원문 과목 수 확인 후)·프로그래밍기능사 보류.
+- 쪼꼬미 검증: 기존 5,600문항과 정확 중복 0·ID 중복 0·내부 중복 0, 실기 유형 코드 빈칸 24·단답 18·서술 18·난이도 하15·중30·상15, SQLP 과목 10/15/35·난이도 하15·중30·상15·정답분포 각 15. Python 6문항 실행, C 6문항 gcc 컴파일 실행(plan·2·aabcd·42·0·4), SQL 일부 sqlite 대조, 계산 재계산(OPT 부재 7회·교체 3→4→1→3, VLSM /25·/26·/27, HRRN 2·3·1.5, 토큰버킷 70 거부, 선택도 1.2%, 카디널리티 16,000, 조인 추정 360,000, 블록 방문 152, 암달 16/7) 완료. Java 6문항은 실행 환경이 없어 수기 검산만 했다. 치명적 오류 수정 0건, 오류 0 단정 아님.
+- 반영: study/data-src/practical_extra.json에 실기 60 추가, study/data-src/extra16_sqlp.json 신규, build_data.py extra16 배치 추가, study/data.js 커밋 03ed164 푸시 완료. 정처기 실기 300→360(목표 1500까지 1140), SQLP 260→320(목표 2000까지 1680). 라이브 data.js 신규 문항 전파는 확인 시점(12:58 KST) 미확인.
+
+
 ## ChatGPT 검수 루프 12:48 KST 실행 (2026-12-30, chatgpt-workbook-review-loop-1h)
 
 - 역할: 지피티(ChatGPT)=Extra High 1차 제작(6 Pro "Locked/Usage limit reached" 비활성, 2026-12-27 승인 대체 체계로 6 Pro 최종 재검수는 2027-01-02 이후 병행·등록 미루지 않음), 쪼꼬미=총괄·검토·기록, 하희=실물 검수 대기(0/5), 버드=스마트스토어(사용자 "냅둬" 결정 유지, 신규 책도 버드 발송 없음).
