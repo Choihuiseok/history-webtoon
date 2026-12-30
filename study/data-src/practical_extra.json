@@ -1678,5 +1678,485 @@
   "q": "개발자 A와 B가 같은 소스에서 서로 다른 실행 파일을 만들었다. 재현 가능한 빌드를 위한 관리 항목 두 가지를 쓰라.",
   "answerText": "의존성 버전을 잠금 파일로 고정하고, 빌드 도구·환경/옵션·시간정보 등 변동 요인을 통제한다.",
   "explain": "채점 기준: ① 의존성 버전 고정 ② 툴체인/환경/옵션/비결정적 입력 통제 중 하나 이상. 소스 코드만 같으면 언제나 바이너리가 동일하다는 답은 오답."
+ },
+ {
+  "answerText": "1",
+  "explain": "p의 값은 3+5=8로 누적되고 q는 7이다. 따라서 8-7=1이다.",
+  "id": "jc-p-241",
+  "level": "하",
+  "q": "[Python] 다음 프로그램이 출력하는 정수를 쓰시오. 입력은 코드에 모두 주어졌다.\nrecords = [(\"p\", 3), (\"q\", 7), (\"p\", 5)]\ntotal = {}\nfor k, v in records:\n    total[k] = total.get(k, 0) + v\nprint(total[\"p\"] - total[\"q\"])",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "xB",
+  "explain": "AB에 인덱스 1 위치의 x를 삽입하면 AxB이고, 인덱스 0의 A를 제거하면 xB가 된다.",
+  "id": "jc-p-242",
+  "level": "중",
+  "q": "[Java] 다음 완전한 프로그램의 출력 문자열을 쓰시오.\npublic class Main {\n  public static void main(String[] args) {\n    StringBuilder s = new StringBuilder(\"AB\");\n    s.insert(1, \"x\");\n    s.deleteCharAt(0);\n    System.out.print(s.toString());\n  }\n}",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "4",
+  "explain": "문자 배열에는 o, w, l과 마지막 널 문자가 포함되므로 sizeof(name)은 4바이트다.",
+  "id": "jc-p-243",
+  "level": "중",
+  "q": "[C] 다음 C11 프로그램의 출력값을 정수로 쓰시오.\n#include <stdio.h>\nint main(void) {\n  char name[] = \"owl\";\n  printf(\"%zu\", sizeof(name));\n  return 0;\n}",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "2",
+  "explain": "LAG로 비교한 전날 units는 day 2에서 5, day 3에서 9다. 9>5만 참이며 첫 행은 NULL과 비교하므로 제외된다.",
+  "id": "jc-p-244",
+  "level": "상",
+  "q": "[SQL] 다음 표준 SQL 질의의 결과로 반환되는 day 값 하나를 쓰시오.\nWITH sales(day, units) AS (VALUES (1,5),(2,9),(3,4))\nSELECT day FROM (\n  SELECT day, units, LAG(units) OVER (ORDER BY day) AS prev\n  FROM sales\n) s\nWHERE units > prev\nORDER BY day;",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "9",
+  "explain": "딕셔너리 컴프리헨션에서 중복 키 1의 마지막 값 4가 남는다. d[2]=5이므로 9다.",
+  "id": "jc-p-245",
+  "level": "중",
+  "q": "[Python] 다음 코드의 출력값을 정수로 쓰시오.\nd = {k: v for k, v in [(1, 2), (2, 5), (1, 4)]}\nprint(d[1] + d[2])",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "8",
+  "explain": "선택되는 좌표는 (0,2)와 (1,1)이고 값은 3과 5이므로 합계는 8이다.",
+  "id": "jc-p-246",
+  "level": "하",
+  "q": "[Java] 다음 프로그램의 출력값을 쓰시오.\npublic class Main {\n  public static void main(String[] args) {\n    int[][] m = {{1,2,3},{4,5,6}};\n    int result = 0;\n    for (int r = 0; r < 2; r++) result += m[r][2-r];\n    System.out.print(result);\n  }\n}",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "2",
+  "explain": "널 종료 전의 문자열 문자 4개 중 a가 처음과 마지막에 2번 등장한다.",
+  "id": "jc-p-247",
+  "level": "중",
+  "q": "[C] 다음 C11 프로그램의 출력값을 쓰시오.\n#include <stdio.h>\nint main(void) {\n  char s[] = \"abca\";\n  int count = 0;\n  for (int i = 0; s[i] != '\\0'; i++)\n    if (s[i] == 'a') count++;\n  printf(\"%d\", count);\n  return 0;\n}",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "800",
+  "explain": "err 행의 ms 300과 500만 합산하고 ok 행은 0을 더해 800을 반환한다.",
+  "id": "jc-p-248",
+  "level": "상",
+  "q": "[SQL] 다음 표준 SQL의 단일 출력 숫자를 쓰시오.\nWITH events(kind, ms) AS (\n  VALUES ('ok',100),('err',300),('ok',200),('err',500)\n)\nSELECT SUM(CASE WHEN kind = 'err' THEN ms ELSE 0 END) FROM events;",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "8 5",
+  "explain": "오른쪽으로 1회 회전하면 [8,2,5]이다. popleft는 8을 제거하며 남은 마지막 원소는 5다.",
+  "id": "jc-p-249",
+  "level": "중",
+  "q": "[Python] 다음 코드의 출력 결과를 공백을 포함해 쓰시오.\nfrom collections import deque\nq = deque([2, 5, 8])\nq.rotate(1)\nprint(q.popleft(), q[-1])",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "3",
+  "explain": "split은 정규표현식을 사용한다. 리터럴 파이프 문자로 처리되어 a, bb, ccc의 3부분으로 나뉜다.",
+  "id": "jc-p-250",
+  "level": "하",
+  "q": "[Java] 다음 프로그램이 출력하는 정수 한 개를 쓰시오.\npublic class Main {\n  public static void main(String[] args) {\n    String s = \"a|bb|ccc\";\n    System.out.print(s.split(\"\\\\|\").length);\n  }\n}",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "p:3",
+  "explain": "인덱스 2의 문자는 p이며 strlen은 종료 널 문자를 제외한 길이 3을 반환한다.",
+  "id": "jc-p-251",
+  "level": "중",
+  "q": "[C] 다음 C11 프로그램의 출력 문자열을 쓰시오.\n#include <stdio.h>\n#include <string.h>\nint main(void) {\n  char text[8] = \"map\";\n  printf(\"%c:%zu\", text[2], strlen(text));\n  return 0;\n}",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "9",
+  "explain": "UNION ALL은 중복 행을 제거하지 않는다. 합계는 2+2+2+3=9다.",
+  "id": "jc-p-252",
+  "level": "중",
+  "q": "[SQL] 다음 표준 SQL의 단일 결과 숫자를 쓰시오.\nWITH a(x) AS (VALUES (2),(2)), b(x) AS (VALUES (2),(3))\nSELECT SUM(x) FROM (SELECT x FROM a UNION ALL SELECT x FROM b) u;",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "xxy",
+  "explain": "partition은 첫 번째 y를 기준으로 나누며 구분자 y를 제외하고 이어 붙여 xxy가 된다.",
+  "id": "jc-p-253",
+  "level": "상",
+  "q": "[Python] 다음 코드의 출력 문자열을 따옴표 없이 쓰시오.\ntext = \"xyxy\"\nleft, sep, right = text.partition(\"y\")\nprint(left + right)",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "4",
+  "explain": "i=1에서 a[1]은 4-2=2가 된다. i=2에서는 변경된 a[1]=2를 사용하므로 a[2]=6-2=4다.",
+  "id": "jc-p-254",
+  "level": "중",
+  "q": "[Java] 다음 프로그램의 출력값을 쓰시오. 반복 중 배열 원소는 즉시 변경된다.\npublic class Main {\n  public static void main(String[] args) {\n    int[] a = {2,4,6};\n    for (int i = 1; i < a.length; i++) a[i] -= a[i-1];\n    System.out.print(a[2]);\n  }\n}",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "7",
+  "explain": "구조체 멤버 size는 12에서 checksum 5를 빼 7로 변경된다.",
+  "id": "jc-p-255",
+  "level": "하",
+  "q": "[C] 다음 C11 프로그램의 출력값을 쓰시오.\n#include <stdio.h>\nstruct Packet { int size; int checksum; };\nint main(void) {\n  struct Packet p = {12,5};\n  p.size -= p.checksum;\n  printf(\"%d\", p.size);\n  return 0;\n}",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "16",
+  "explain": "생성되는 수열은 1,3,5,7이다. 합계는 16이다.",
+  "id": "jc-p-256",
+  "level": "중",
+  "q": "[SQL] 다음 표준 재귀 CTE의 결과 숫자 하나를 쓰시오.\nWITH RECURSIVE seq(n) AS (\n  SELECT 1\n  UNION ALL\n  SELECT n + 2 FROM seq WHERE n < 7\n)\nSELECT SUM(n) FROM seq;",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "[(1, 2), (3, 4)]",
+  "explain": "zip은 같은 열 위치끼리 묶어 두 개의 튜플을 만든다.",
+  "id": "jc-p-257",
+  "level": "상",
+  "q": "[Python] 다음 코드의 출력 결과를 파이썬 리스트 표기 그대로 쓰시오.\nmatrix = [[1,3],[2,4]]\nprint(list(zip(*matrix)))",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "code/c0de",
+  "explain": "String은 불변이라 replace는 원래 a를 변경하지 않고 새 문자열 c0de를 반환한다.",
+  "id": "jc-p-258",
+  "level": "중",
+  "q": "[Java] 다음 프로그램의 출력 문자열을 쓰시오.\npublic class Main {\n  public static void main(String[] args) {\n    String a = \"code\";\n    String b = a.replace('o', '0');\n    System.out.print(a + \"/\" + b);\n  }\n}",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "12",
+  "explain": "w는 3, h는 4이므로 곱셈 결과는 12이다.",
+  "id": "jc-p-259",
+  "level": "하",
+  "q": "[C] 다음 C11 프로그램의 출력값을 쓰시오.\n#include <stdio.h>\ntypedef struct { int w; int h; } Rect;\nint main(void) {\n  Rect r = {3,4};\n  printf(\"%d\", r.w * r.h);\n  return 0;\n}",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "1,3",
+  "explain": "평균 점수는 7이다. 평균보다 큰 점수 8과 9의 id인 1,3이 출력된다.",
+  "id": "jc-p-260",
+  "level": "상",
+  "q": "[SQL] 다음 표준 SQL 질의의 결과 id를 오름차순으로 쉼표로 구분해 쓰시오.\nWITH t(id, mark) AS (VALUES (1,8),(2,4),(3,9))\nSELECT id FROM t\nWHERE mark > (SELECT AVG(mark) FROM t)\nORDER BY id;",
+  "type": "코드 빈칸"
+ },
+ {
+  "answerText": "사전조건",
+  "explain": "사전조건(precondition)은 호출 전 충족해야 할 전제이며 사후조건은 실행 뒤 만족해야 할 조건이다.",
+  "id": "jc-p-261",
+  "level": "하",
+  "q": "소프트웨어 계약 기반 설계에서 메서드 실행을 호출하기 전에 반드시 성립해야 한다고 규정한 조건을 한 용어로 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "노드",
+  "explain": "배치 다이어그램의 노드(node)는 장치 또는 실행 환경을 표현한다.",
+  "id": "jc-p-262",
+  "level": "중",
+  "q": "UML 배치 다이어그램에서 장치나 실행 환경처럼 아티팩트가 배치되는 물리적·논리적 실행 자원을 나타내는 기본 요소를 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "팩트 테이블",
+  "explain": "팩트 테이블(fact table)은 분석 측정값과 차원 키를 저장한다.",
+  "id": "jc-p-263",
+  "level": "중",
+  "q": "스타 스키마에서 판매수량·판매금액 등의 측정값과 차원 참조 키를 보유하는 중심 테이블을 무엇이라 하는가?",
+  "type": "단답"
+ },
+ {
+  "answerText": "SAVEPOINT",
+  "explain": "SAVEPOINT는 부분 롤백의 기준점을 만든다.",
+  "id": "jc-p-264",
+  "level": "상",
+  "q": "트랜잭션을 완전히 취소하지 않고 특정 중간 지점까지 부분적으로 되돌릴 수 있도록 설정하는 SQL 구문 이름을 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "alt",
+  "explain": "alt 속성의 값은 이미지가 전달하는 정보나 기능에 맞는 대체 텍스트다.",
+  "id": "jc-p-265",
+  "level": "중",
+  "q": "HTML img 요소에서 이미지를 볼 수 없는 사용자에게 동등한 의미를 전달할 대체 문구를 지정하는 속성 이름을 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "MTTR",
+  "explain": "MTTR은 장애 복구까지 걸리는 평균 시간을 나타낸다.",
+  "id": "jc-p-266",
+  "level": "하",
+  "q": "서비스 운영에서 장애 발생 후 정상 상태로 복구하는 데 걸린 시간의 평균을 나타내는 지표의 약어를 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "눈사태 효과",
+  "explain": "눈사태 효과(avalanche effect)는 입력의 작은 변화가 암호 출력에 큰 변화를 일으키는 성질이다.",
+  "id": "jc-p-267",
+  "level": "중",
+  "q": "암호학에서 입력 비트 하나의 변화가 출력 비트 다수에 크게 확산되는 바람직한 성질의 명칭을 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "팩터리 메서드 패턴",
+  "explain": "팩터리 메서드 패턴은 인스턴스 생성 책임을 하위 클래스로 위임한다.",
+  "id": "jc-p-268",
+  "level": "상",
+  "q": "객체 생성 인터페이스를 정의하되 어떤 구체 클래스의 객체를 생성할지는 하위 클래스가 결정하도록 위임하는 생성 패턴의 이름을 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "Time Exceeded",
+  "explain": "ICMP Time Exceeded(시간 초과)는 TTL 만료 등을 알린다.",
+  "id": "jc-p-269",
+  "level": "중",
+  "q": "라우터가 IPv4 패킷의 TTL을 감소시켜 0으로 만들었을 때 발신자에게 통상 전송하는 ICMP 오류 메시지의 이름을 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "회귀 테스트",
+  "explain": "회귀 테스트(regression testing)는 변경의 부작용으로 이전 기능이 깨지는지를 확인한다.",
+  "id": "jc-p-270",
+  "level": "하",
+  "q": "기능 수정 뒤 이전에 정상 동작하던 기능이 다시 실패하지 않는지 확인하기 위해 반복 실행하는 테스트를 무엇이라 하는가?",
+  "type": "단답"
+ },
+ {
+  "answerText": "라우터 광고",
+  "explain": "라우터 광고(Router Advertisement, RA)는 IPv6 네트워크 접두사 및 라우터 정보를 알린다.",
+  "id": "jc-p-271",
+  "level": "중",
+  "q": "IPv6 호스트가 네트워크 접두사와 기본 라우터 정보 등을 얻기 위해 수신하는 ICMPv6 메시지 종류를 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "트리거",
+  "explain": "트리거(trigger)는 테이블 변경과 같은 이벤트에 반응하여 지정된 동작을 수행한다.",
+  "id": "jc-p-272",
+  "level": "중",
+  "q": "데이터베이스에서 INSERT·UPDATE·DELETE 등 지정 이벤트가 발생하면 자동 실행되도록 정의한 객체를 무엇이라 하는가?",
+  "type": "단답"
+ },
+ {
+  "answerText": "MMU",
+  "explain": "MMU(Memory Management Unit)는 주소 변환을 지원한다.",
+  "id": "jc-p-273",
+  "level": "상",
+  "q": "가상 메모리 시스템에서 CPU가 참조하는 가상 주소를 물리 주소로 변환하는 하드웨어 장치의 약어를 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "테스트 오라클",
+  "explain": "테스트 오라클(test oracle)은 기대 결과와 실제 결과를 비교해 성공·실패를 판정하는 근거다.",
+  "id": "jc-p-274",
+  "level": "중",
+  "q": "소프트웨어 테스트에서 특정 입력의 실제 실행 결과가 정답인지 판단하는 기준 또는 장치를 일컫는 용어를 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "임계구역",
+  "explain": "임계구역(critical section)은 동시에 하나의 실행 흐름만 진입하게 제어한다.",
+  "id": "jc-p-275",
+  "level": "하",
+  "q": "멀티스레드 코드에서 여러 스레드가 동시에 실행하면 경쟁 상태가 생길 수 있어 상호배제해야 하는 공유 자원 접근 구간을 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "MC/DC",
+  "explain": "MC/DC는 각 기본 조건의 독립적인 결정 결과 영향을 확인한다.",
+  "id": "jc-p-276",
+  "level": "중",
+  "q": "여러 기본 조건 중 한 조건만 바꾸었을 때 전체 판단 결과가 독립적으로 변함을 입증하는 구조 기반 테스트 기준의 약어를 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "LIKE",
+  "explain": "LIKE는 %와 _ 등의 패턴 문자를 사용하는 문자열 비교 술어다.",
+  "id": "jc-p-277",
+  "level": "상",
+  "q": "SQL에서 문자열이 지정된 와일드카드 패턴과 일치하는지 비교할 때 사용하는 표준 술어 이름을 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "어휘 분석",
+  "explain": "어휘 분석(lexical analysis)은 문자 스트림을 토큰으로 변환한다.",
+  "id": "jc-p-278",
+  "level": "중",
+  "q": "소스코드를 예약어·식별자·연산자 같은 토큰 단위로 나누는 컴파일러의 첫 처리 단계를 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "JSON Schema",
+  "explain": "JSON Schema는 JSON 인스턴스에 적용할 구조적 제약을 선언한다.",
+  "id": "jc-p-279",
+  "level": "하",
+  "q": "JSON 문서에 요구되는 속성·자료형·값 범위 등을 선언해 구조를 검증하는 데 쓰는 명세의 이름을 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "블록 암호",
+  "explain": "블록 암호(block cipher)는 일정 길이의 입력 블록을 비밀키로 변환한다.",
+  "id": "jc-p-280",
+  "level": "상",
+  "q": "블록 단위로 평문을 나누어 고정 크기 블록마다 변환을 수행하는 대칭키 암호 방식의 명칭을 쓰시오.",
+  "type": "단답"
+ },
+ {
+  "answerText": "Must Have는 출시 조건인 필수 요구사항이고 Could Have는 여유가 있을 때 구현하는 선택 요구사항이다. Must 미충족이면 합의한 출시 기준을 충족하지 못하므로 보통 배포를 보류하거나 범위를 공식 재합의한다.",
+  "explain": "채점 기준: ① Must와 Could의 필수성 차이 명시 ② 배포 기준 미달 시 보류 또는 공식 범위 변경 절차 제시.",
+  "id": "jc-p-281",
+  "level": "하",
+  "q": "요구사항 목록을 MoSCoW 방식으로 우선순위화한다. Must Have와 Could Have의 의미를 구분하고, 필수 기능 미구현 상태에서 배포 여부를 판단하는 기준을 설명하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "컨테이너 다이어그램은 애플리케이션·DB 등 실행 및 배포 단위와 통신 관계를 나타낸다. 컴포넌트 다이어그램은 특정 컨테이너 내부의 주요 구성요소와 책임·의존 관계를 나타낸다.",
+  "explain": "채점 기준: ① 컨테이너 수준의 실행 단위·통신 관계 설명 ② 내부 컴포넌트 수준의 책임·관계 설명.",
+  "id": "jc-p-282",
+  "level": "중",
+  "q": "사내 애플리케이션 설계를 C4 모델로 표현한다. 컨테이너 다이어그램과 컴포넌트 다이어그램이 각각 무엇을 보여주는지 설명하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "휴대전화번호는 마스킹하거나 안전한 가명 식별자로 대체하고, 액세스 토큰 원문은 수집 단계에서 제거한다. 로그 접근 권한 제한과 보존 기간 설정도 병행한다.",
+  "explain": "채점 기준: ① 전화번호 마스킹·가명화 등 노출 최소화 ② 토큰 원문 제거 또는 로그 접근·보존 통제.",
+  "id": "jc-p-283",
+  "level": "중",
+  "q": "장애 분석용 로그에 사용자의 휴대전화번호와 액세스 토큰 전체가 기록되고 있다. 추적 가능성은 유지하면서 유출 위험을 줄이는 조치 두 가지를 설명하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "서버 실패·입력 오류 등의 결과에 맞는 4xx/5xx 상태 코드를 사용한다. 본문에는 기계가 해석 가능한 오류 코드와 사용자에게 유용한 설명을 일관된 구조로 제공한다.",
+  "explain": "채점 기준: ① 오류 성격에 부합하는 HTTP 상태 코드 사용 ② 구조화된 오류 본문과 일관된 인터페이스 제공.",
+  "id": "jc-p-284",
+  "level": "상",
+  "q": "API 서버가 작업 처리 성공과 관계없이 HTTP 200을 반환하고 응답 본문에만 오류 코드가 담긴다. HTTP 상태와 본문 오류를 개선하는 설계를 두 가지 관점에서 서술하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "페이지 부재는 2,1,3,4,5에서 발생해 총 5회이다. 4를 적재할 때 가장 먼저 들어온 2를 교체하고, 이후 1은 적중하며, 5를 적재할 때 가장 오래된 1을 교체한다.",
+  "explain": "채점 기준: ① 최초 세 페이지 적재와 적중을 구분해 부재 5회 계산 ② 교체 대상 2→1의 FIFO 순서 명시.",
+  "id": "jc-p-285",
+  "level": "중",
+  "q": "빈 물리 프레임 3개에서 FIFO 페이지 교체를 적용한다. 참조열은 2,1,3,2,4,1,5이며 모든 페이지의 크기는 같다. 첫 적재도 페이지 부재로 센다. 교체 순서를 포함해 총 페이지 부재 횟수를 구하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "실행 순서는 P2(0~2)→P4(2~5)→P3(5~9)→P1(9~15)이다. 대기시간은 P2 0, P4 2, P3 5, P1 9이므로 평균은 (0+2+5+9)/4=4이다.",
+  "explain": "채점 기준: ① 비선점 SJF 순서 P2→P4→P3→P1 제시 ② 대기시간 합계 16과 평균 4 계산.",
+  "id": "jc-p-286",
+  "level": "하",
+  "q": "비선점 SJF CPU 스케줄링에서 P1, P2, P3, P4가 모두 시각 0에 도착하고 실행시간은 각각 6,2,4,3이다. 동률은 없으며 문맥 교환 비용은 0이다. 실행 순서와 평균 대기시간을 구하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "/26은 블록 크기 64이므로 네트워크 198.51.100.128, 브로드캐스트 198.51.100.191이다. 사용 가능한 호스트 주소는 198.51.100.129~198.51.100.190이다.",
+  "explain": "채점 기준: ① 네트워크 198.51.100.128 및 브로드캐스트 .191 정확 ② 호스트 범위 .129~.190 정확.",
+  "id": "jc-p-287",
+  "level": "중",
+  "q": "IPv4 주소 198.51.100.130/26에 대해 이 호스트가 속한 네트워크 주소, 브로드캐스트 주소, 호스트에 배정 가능한 주소 범위를 구하시오. 전통적인 IPv4 서브넷 규칙을 적용한다.",
+  "type": "서술"
+ },
+ {
+  "answerText": "체이닝은 버킷별 연결 구조 등 별도 저장 구조에 충돌 원소를 보관한다. 개방 주소법은 테이블의 다른 빈 슬롯을 탐사하며, 삭제 시 탐사 경로가 끊기지 않도록 삭제 표식을 쓰거나 재배치할 수 있다.",
+  "explain": "채점 기준: ① 두 방법의 충돌 원소 저장 방식 차이 ② 개방 주소법에서 삭제 표식 등 탐사 연속성 유지 설명.",
+  "id": "jc-p-288",
+  "level": "상",
+  "q": "해시 테이블의 충돌 해결에서 체이닝과 개방 주소법을 비교하되, 충돌한 원소의 저장 위치와 삭제 처리 시 유의점을 각각 설명하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "리프레시 시 이전 토큰을 폐기하고 새 토큰을 발급하며 재사용된 이전 토큰을 탐지한다. 로그아웃·계정 침해 시 서버에 기록된 토큰 계열이나 세션을 무효화한다.",
+  "explain": "채점 기준: ① 갱신 때 이전 토큰 폐기 및 재사용 탐지 ② 계정·세션 단위 서버 측 무효화 방법.",
+  "id": "jc-p-289",
+  "level": "중",
+  "q": "브라우저 로그인 서비스에서 장기 유효한 리프레시 토큰이 유출되면 위험하다. 토큰 회전(rotation)과 서버 측 무효화를 이용해 위험을 줄이는 방법을 서술하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "SELECT day, SUM(val) OVER (ORDER BY day ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_sum FROM reading ORDER BY day; 결과는 (1,3),(2,8),(3,10)이다.",
+  "explain": "채점 기준: ① ORDER BY day 및 명시적 누적 ROWS 프레임 구문 ② 누적합 3,8,10 정확 계산.",
+  "id": "jc-p-290",
+  "level": "하",
+  "q": "테이블 reading(day,val)에 (1,3),(2,5),(3,2)가 있다. day 오름차순으로 첫 행부터 현재 행까지 누적합을 구하는 윈도 함수 SQL을 작성하고, day별 누적합을 쓰시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "원본과 변이체의 결과가 달라지는 테스트가 있으면 그 변이체가 죽었다고 본다. 조건의 경계인 동일값 입력에서는 >와 >=의 결과가 달라져 차이를 탐지할 수 있다.",
+  "explain": "채점 기준: ① 원본·변이체의 실행 결과 차이를 살해 기준으로 설명 ② 경계 동일값이 두 비교 연산을 구별함을 설명.",
+  "id": "jc-p-291",
+  "level": "중",
+  "q": "변이 테스트에서 원래 코드의 비교 연산자 >를 >=로 바꾼 변이체를 만들었다. 어떤 테스트가 변이체를 죽였다고 판정하는지와, 경곗값 입력을 활용하는 이유를 설명하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "소수 트래픽에 새 버전을 노출한 뒤 오류율·지연시간·핵심 비즈니스 지표가 허용 기준 안에 있을 때 단계적으로 비율을 높인다. 기준을 벗어나면 새 버전 유입을 중단하고 이전 버전으로 트래픽을 되돌린다.",
+  "explain": "채점 기준: ① 소규모 시작과 지표 기반 단계적 확대 ② 오류 발생 시 확대 중단 및 트래픽 복구.",
+  "id": "jc-p-292",
+  "level": "중",
+  "q": "대규모 서비스가 신규 기능을 일부 이용자에게만 먼저 배포하는 카나리 배포를 선택했다. 트래픽 확대 조건과 문제 발생 시 조치를 설명하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "readiness probe는 해당 인스턴스가 트래픽을 받을 준비가 됐는지 판단해 서비스 엔드포인트 등록을 제어한다. liveness probe는 애플리케이션의 생존 여부를 판단해 실패 시 재시작을 유도한다.",
+  "explain": "채점 기준: ① readiness는 트래픽 수신 적합성 판단 ② liveness는 비정상 프로세스 재시작 판단.",
+  "id": "jc-p-293",
+  "level": "상",
+  "q": "컨테이너 오케스트레이션 환경에서 애플리케이션은 구동 중이지만 DB 연결 준비가 되기 전까지 요청을 받지 않아야 한다. readiness probe와 liveness probe의 역할을 구분하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "계수 세마포어는 최대 3개 작업이 동시에 프린터 자원을 확보하도록 허용량을 관리한다. 뮤텍스는 한 번에 한 스레드만 특정 임계구역에 진입하도록 배타적으로 보호한다.",
+  "explain": "채점 기준: ① 세마포어의 자원 개수 3 제한 설명 ② 뮤텍스의 단일 임계구역 상호배제 설명.",
+  "id": "jc-p-294",
+  "level": "중",
+  "q": "공유 프린터 3대를 여러 작업 스레드가 사용한다. 계수 세마포어 초기값 3과 상호배제 뮤텍스의 사용 목적을 비교하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "외부 개체는 시스템 경계 밖에서 대여 요청 데이터를 주고받는 회원 등이다. 데이터 저장소는 처리 과정이 읽고 쓰는 대여 내역 DB 같은 지속 데이터 보관소다.",
+  "explain": "채점 기준: ① 회원을 외부 개체로 정확히 식별 ② 대여 내역 DB를 저장소로 식별하고 데이터 흐름 맥락 설명.",
+  "id": "jc-p-295",
+  "level": "하",
+  "q": "도서 대여 서비스의 데이터 흐름도(DFD)를 그린다. 외부 개체와 데이터 저장소를 각각 어떤 대상으로 나타내는지 대여 요청·대여 내역 사례로 설명하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "payload 디코딩은 암호학적 진위를 보장하지 않는다. 서버는 허용한 알고리즘과 신뢰 키로 서명을 검증하고 exp·iss·aud 등의 클레임을 서비스 정책에 맞게 검사해야 한다.",
+  "explain": "채점 기준: ① 디코딩과 무결성·진위 검증을 구분 ② 서명 검증과 만료·발급자·대상 등 클레임 검증 제시.",
+  "id": "jc-p-296",
+  "level": "중",
+  "q": "서버가 서명된 JWT를 받는다. 토큰 payload를 Base64URL로 디코딩하는 행위만으로 사용자를 신뢰하면 안 되는 이유와 서버가 추가로 검사해야 할 사항 두 가지를 서술하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "유한 버퍼는 무한 적재에 따른 메모리 고갈을 막는다. 소비 속도에 맞춰 생산자 처리율을 낮추거나 요청 거절·속도 제한을 전파해 누적량이 무제한 증가하지 않도록 한다.",
+  "explain": "채점 기준: ① 유한 버퍼의 자원 고갈 방지 ② 생산자에게 속도 제어를 전파하는 백프레셔 설명.",
+  "id": "jc-p-297",
+  "level": "상",
+  "q": "실시간 데이터 생산자가 초당 1000건을 보내는데 소비자는 600건만 처리한다. 무제한 큐 적재 대신 백프레셔(backpressure)와 유한 버퍼를 도입하면 어떤 효과가 있는지 설명하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "서버별 시각 차이 때문에 단순 벽시계 타임스탬프 정렬이 실제 인과 순서를 뒤집을 수 있다. 요청 추적 ID와 서비스별 순번·인과 관계를 함께 기록하고 시각 동기화도 관리한다.",
+  "explain": "채점 기준: ① 시계 편차로 시간 순서가 왜곡될 수 있음 ② 추적 ID·순번·인과 정보 등 보완책 제시.",
+  "id": "jc-p-298",
+  "level": "중",
+  "q": "두 서버의 시스템 시간이 몇 초 어긋난 환경에서 주문 처리 순서를 로그 타임스탬프만으로 판정하려 한다. 발생하는 문제와 개선할 기록 방법을 제시하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "큰 추정 오류는 옵티마이저의 조인 방식·인덱스 선택 등에 악영향을 줄 수 있다. 통계정보의 최신성·분포 편향을 확인해 갱신하고 필터 조건과 실행 계획을 비교한다.",
+  "explain": "채점 기준: ① 카디널리티 추정 오류가 실행 계획에 미치는 영향 ② 통계 갱신 또는 조건·계획 점검 제시.",
+  "id": "jc-p-299",
+  "level": "하",
+  "q": "개발자가 실행 계획에서 예상 읽기 행 10건, 실제 읽기 행 100만 건인 SQL을 발견했다. 추정치 차이가 중요한 이유와 우선 확인할 개선 수단을 제시하시오.",
+  "type": "서술"
+ },
+ {
+  "answerText": "RBAC는 사용자에게 부여된 역할과 역할의 권한을 기준으로 통제한다. ABAC는 사용자·자원·환경의 속성에 따른 정책을 평가하므로 부서 일치와 업무시간 조건을 자연스럽게 표현한다.",
+  "explain": "채점 기준: ① RBAC의 역할 기반 권한 방식 설명 ② ABAC의 속성·환경 조건과 사례 연결.",
+  "id": "jc-p-300",
+  "level": "상",
+  "q": "접근 제어 시스템에서 RBAC와 ABAC를 비교하고, “담당 부서가 같고 업무시간일 때만 문서 열람”이라는 조건을 어느 방식에서 자연스럽게 표현하는지 설명하시오.",
+  "type": "서술"
  }
 ]
