@@ -7382,5 +7382,485 @@
   "q": "표준 SQL의 Sales(store_id, order_id, category, amount)에는 한 주문의 여러 상품 행이 저장된다. 매장별로 서로 다른 주문이 3건 이상이고, category='A'의 금액 합계가 300 이상인 매장만 조회하는 SQL을 작성하시오.",
   "answerText": "SELECT store_id FROM Sales GROUP BY store_id HAVING COUNT(DISTINCT order_id) >= 3 AND SUM(CASE WHEN category = 'A' THEN amount ELSE 0 END) >= 300;",
   "explain": "채점 포인트: 매장별 GROUP BY, 주문 건수 중복 방지 COUNT(DISTINCT order_id), 조건부 합계 SUM(CASE WHEN ... THEN amount ELSE 0 END), 집계 조건 HAVING. 모두 표준 SQL이다."
+ },
+ {
+  "id": "jc-p-961",
+  "type": "코드 빈칸",
+  "level": "하",
+  "q": "[Python 3] 정수 목록의 합을 구하는 내장 함수 이름을 쓰시오. 코드의 `____` 한 곳을 채우시오. 나머지 코드는 변경하지 않는다.\n```python\nnums = [3, 5, 7]\ntotal = ____(nums)\nprint(total)\n```",
+  "answerText": "sum",
+  "explain": "빈칸에 `sum`를 넣는다. 실행 출력: `15`. 3+5+7=15이며 sum은 이터러블의 원소를 합산한다."
+ },
+ {
+  "id": "jc-p-962",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[Python 3] 슬라이스의 시작 인덱스 0, 끝 인덱스 5(미포함), 간격 2를 콜론으로 표시하시오. 코드의 `____` 한 곳을 채우시오. 나머지 코드는 변경하지 않는다.\n```python\ntext = \"abcdefg\"\nprint(text[____])\n```",
+  "answerText": "0:5:2",
+  "explain": "빈칸에 `0:5:2`를 넣는다. 실행 출력: `ace`. 선택되는 인덱스는 0, 2, 4이며 각각 a, c, e이다."
+ },
+ {
+  "id": "jc-p-963",
+  "type": "코드 빈칸",
+  "level": "하",
+  "q": "[Python 3] 존재하지 않는 사전 키에 대해 반환할 기본값 정수 0을 넣으시오. 코드의 `____` 한 곳을 채우시오. 나머지 코드는 변경하지 않는다.\n```python\nscores = {\"민\": 80}\nprint(scores.get(\"준\", ____))\n```",
+  "answerText": "0",
+  "explain": "빈칸에 `0`를 넣는다. 실행 출력: `0`. get은 키가 없으면 두 번째 인자를 반환하고 예외를 발생시키지 않는다."
+ },
+ {
+  "id": "jc-p-964",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[Python 3] 기존 변수 b의 값, a의 값을 그 순서대로 묶어 동시에 할당하는 쉼표식으로 두 변수를 바꾸시오. 코드의 `____` 한 곳을 채우시오. 나머지 코드는 변경하지 않는다.\n```python\na, b = 2, 7\na, b = ____\nprint(a, b)\n```",
+  "answerText": "b, a",
+  "explain": "빈칸에 `b, a`를 넣는다. 실행 출력: `7 2`. 우변 값을 먼저 평가한 뒤 언패킹하므로 a와 b가 교환된다."
+ },
+ {
+  "id": "jc-p-965",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[Python 3] 변수 n을 3으로 나눈 나머지가 0인지를 == 연산자로 판별하는 조건식을 쓰시오. 코드의 `____` 한 곳을 채우시오. 나머지 코드는 변경하지 않는다.\n```python\nnums = range(1, 8)\npicked = [n for n in nums if ____]\nprint(picked)\n```",
+  "answerText": "n % 3 == 0",
+  "explain": "빈칸에 `n % 3 == 0`를 넣는다. 실행 출력: `[3, 6]`. 1부터 7까지 중 3의 배수는 3과 6이다."
+ },
+ {
+  "id": "jc-p-966",
+  "type": "코드 빈칸",
+  "level": "하",
+  "q": "[Python 3] start=1을 지원하고 (번호, 원소)를 순서대로 생성하는 파이썬 내장 함수 이름을 쓰시오. 코드의 `____` 한 곳을 채우시오. 나머지 코드는 변경하지 않는다.\n```python\nitems = [\"A\", \"B\"]\nfor index, value in ____(items, start=1):\n    print(index, value)\n```",
+  "answerText": "enumerate",
+  "explain": "빈칸에 `enumerate`를 넣는다. 실행 출력: `1 A` 다음 줄 `2 B`. enumerate는 인덱스와 값을 쌍으로 생산한다."
+ },
+ {
+  "id": "jc-p-967",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[Python 3] 문자열 길이를 정렬 기준으로 전달할 내장 함수 객체 이름을 쓰시오. 동률은 입력 순서를 유지한다. 코드의 `____` 한 곳을 채우시오. 나머지 코드는 변경하지 않는다.\n```python\nwords = [\"pear\", \"kiwi\", \"fig\"]\nprint(sorted(words, key=____))\n```",
+  "answerText": "len",
+  "explain": "빈칸에 `len`를 넣는다. 실행 출력: `['fig', 'pear', 'kiwi']`. 길이는 3, 4, 4이고 sorted는 안정 정렬이다."
+ },
+ {
+  "id": "jc-p-968",
+  "type": "코드 빈칸",
+  "level": "상",
+  "q": "[Python 3] 모든 행의 길이가 같을 때 첫 행의 열 수를 len 호출로 표현하시오. 코드의 `____` 한 곳을 채우시오. 나머지 코드는 변경하지 않는다.\n```python\nmatrix = [[2, 4], [6, 8]]\ntransposed = [[row[j] for row in matrix] for j in range(____)]\nprint(transposed)\n```",
+  "answerText": "len(matrix[0])",
+  "explain": "빈칸에 `len(matrix[0])`를 넣는다. 실행 출력: `[[2, 6], [4, 8]]`. 열 인덱스 0과 1을 순회하여 각 열 원소를 새 행으로 만든다."
+ },
+ {
+  "id": "jc-p-969",
+  "type": "코드 빈칸",
+  "level": "상",
+  "q": "[Python 3] 재귀 호출에 사용할 현재 함수 이름을 정확히 쓰시오. 코드의 `____` 한 곳을 채우시오. 나머지 코드는 변경하지 않는다.\n```python\ndef fact(n):\n    if n == 0:\n        return 1\n    return n * ____(n - 1)\n\nprint(fact(5))\n```",
+  "answerText": "fact",
+  "explain": "빈칸에 `fact`를 넣는다. 실행 출력: `120`. 5×4×3×2×1=120이고 n=0에서 재귀가 끝난다."
+ },
+ {
+  "id": "jc-p-970",
+  "type": "코드 빈칸",
+  "level": "상",
+  "q": "[Python 3] 두 이터러블을 위치별 쌍으로 묶는 내장 함수 이름을 쓰시오. 코드의 `____` 한 곳을 채우시오. 나머지 코드는 변경하지 않는다.\n```python\nkeys = [\"x\", \"y\", \"z\"]\nvalues = [1, 2]\nprint(list(____(keys, values)))\n```",
+  "answerText": "zip",
+  "explain": "빈칸에 `zip`를 넣는다. 실행 출력: `[('x', 1), ('y', 2)]`. zip은 더 짧은 이터러블이 끝나면 중단하여 z는 짝을 만들지 않는다."
+ },
+ {
+  "id": "jc-p-971",
+  "type": "코드 빈칸",
+  "level": "하",
+  "q": "[C11] 배열 요소 한 개의 크기를 구하기 위해 해당 배열의 첫 요소 표현식만 쓰시오. 코드의 `____` 한 곳을 채우시오. 나머지 코드는 변경하지 않는다.\n```c\n#include <stdio.h>\nint main(void) {\n    int a[] = {4, 7, 9};\n    size_t n = sizeof(a) / sizeof(____);\n    printf(\"%zu\\n\", n);\n    return 0;\n}\n```",
+  "answerText": "a[0]",
+  "explain": "빈칸에 `a[0]`를 넣는다. 실행 출력: `3`. 전체 배열 바이트 수를 정수 요소 하나의 바이트 수로 나누어 요소 수 3을 구한다."
+ },
+ {
+  "id": "jc-p-972",
+  "type": "코드 빈칸",
+  "level": "하",
+  "q": "[C11] x를 5로 나눌 때 나머지를 구하도록 양의 정수 리터럴 5를 쓰시오. 코드의 `____` 한 곳을 채우시오. 나머지 코드는 변경하지 않는다.\n```c\n#include <stdio.h>\nint main(void) {\n    int x = 17;\n    printf(\"%d\\n\", x % ____);\n    return 0;\n}\n```",
+  "answerText": "5",
+  "explain": "빈칸에 `5`를 넣는다. 실행 출력: `2`. 17=5×3+2이다."
+ },
+ {
+  "id": "jc-p-973",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[C11] 반복 변수 i가 4를 포함해 증가하도록 필요한 비교 연산자만 쓰시오. 코드의 `____` 한 곳을 채우시오. 나머지 코드는 변경하지 않는다.\n```c\n#include <stdio.h>\nint main(void) {\n    int s = 0;\n    for (int i = 1; i ____ 4; i++) s += i;\n    printf(\"%d\\n\", s);\n    return 0;\n}\n```",
+  "answerText": "<=",
+  "explain": "빈칸에 `<=`를 넣는다. 실행 출력: `10`. 1+2+3+4=10이며 경곗값 4를 포함해야 한다."
+ },
+ {
+  "id": "jc-p-974",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[C11] 포인터 p를 역참조해 가리키는 정수 값을 출력하도록 표현식을 쓰시오. 코드의 `____` 한 곳을 채우시오. 나머지 코드는 변경하지 않는다.\n```c\n#include <stdio.h>\nint main(void) {\n    int x = 6;\n    int *p = &x;\n    *p += 4;\n    printf(\"%d\\n\", ____);\n    return 0;\n}\n```",
+  "answerText": "*p",
+  "explain": "빈칸에 `*p`를 넣는다. 실행 출력: `10`. p는 x의 주소를 담고 있으며 *p를 4 증가시키면 x=10이다."
+ },
+ {
+  "id": "jc-p-975",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[C11] 널 종료 문자열의 길이를 구하는 표준 라이브러리 함수 이름을 쓰시오. 코드의 `____` 한 곳을 채우시오. 나머지 코드는 변경하지 않는다.\n```c\n#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char word[] = \"network\";\n    printf(\"%zu\\n\", ____(word));\n    return 0;\n}\n```",
+  "answerText": "strlen",
+  "explain": "빈칸에 `strlen`를 넣는다. 실행 출력: `7`. 문자 7개를 세며 문자열 종료용 널 문자는 길이에 포함되지 않는다."
+ },
+ {
+  "id": "jc-p-976",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[C11] 포인터 p에서 세 번째 요소를 가리키도록 0 기반 오프셋 정수 2를 쓰시오. 코드의 `____` 한 곳을 채우시오. 나머지 코드는 변경하지 않는다.\n```c\n#include <stdio.h>\nint main(void) {\n    int a[3] = {2, 4, 6};\n    int *p = a;\n    printf(\"%d\\n\", *(p + ____));\n    return 0;\n}\n```",
+  "answerText": "2",
+  "explain": "빈칸에 `2`를 넣는다. 실행 출력: `6`. p+2는 a[2]를 가리키며 그 값은 6이다."
+ },
+ {
+  "id": "jc-p-977",
+  "type": "코드 빈칸",
+  "level": "상",
+  "q": "[C11] 피보나치 수열 재귀 호출을 완성하도록 선언된 함수 이름을 쓰시오. 코드의 `____` 한 곳을 채우시오. 나머지 코드는 변경하지 않는다.\n```c\n#include <stdio.h>\nint fib(int n) {\n    if (n <= 1) return n;\n    return fib(n - 1) + ____(n - 2);\n}\nint main(void) {\n    printf(\"%d\\n\", fib(6));\n    return 0;\n}\n```",
+  "answerText": "fib",
+  "explain": "빈칸에 `fib`를 넣는다. 실행 출력: `8`. F(0)=0, F(1)=1이면 F(6)=8이다. 모든 재귀 경로는 기저 조건에 도달한다."
+ },
+ {
+  "id": "jc-p-978",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[C11] 부호 없는 정수 x를 왼쪽으로 2비트 이동하도록 정수 리터럴 2를 쓰시오. 코드의 `____` 한 곳을 채우시오. 나머지 코드는 변경하지 않는다.\n```c\n#include <stdio.h>\nint main(void) {\n    unsigned int x = 5;\n    x <<= ____;\n    printf(\"%u\\n\", x);\n    return 0;\n}\n```",
+  "answerText": "2",
+  "explain": "빈칸에 `2`를 넣는다. 실행 출력: `20`. 5(이진수 101)를 2비트 왼쪽 이동하면 10100₂=20이다."
+ },
+ {
+  "id": "jc-p-979",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[C11] ctype.h의 문자 대문자 변환 함수 이름을 쓰시오. 코드의 `____` 한 곳을 채우시오. 나머지 코드는 변경하지 않는다.\n```c\n#include <stdio.h>\n#include <ctype.h>\nint main(void) {\n    char ch = 'a';\n    printf(\"%c\\n\", ____((unsigned char)ch));\n    return 0;\n}\n```",
+  "answerText": "toupper",
+  "explain": "빈칸에 `toupper`를 넣는다. 실행 출력: `A`. 소문자 a는 대문자 A로 변환되며 unsigned char 캐스팅은 함수 인자 범위를 안전하게 한다."
+ },
+ {
+  "id": "jc-p-980",
+  "type": "코드 빈칸",
+  "level": "상",
+  "q": "[C11] 최댓값을 갱신할 때 포인터 p가 현재 가리키는 값을 역참조하는 표현식을 쓰시오. 코드의 `____` 한 곳을 채우시오. 나머지 코드는 변경하지 않는다.\n```c\n#include <stdio.h>\nint main(void) {\n    int a[] = {4, 9, 2, 7};\n    int *p = a;\n    int *end = a + 4;\n    int best = *p++;\n    for (; p < end; ++p) {\n        if (*p > best) best = ____;\n    }\n    printf(\"%d\\n\", best);\n    return 0;\n}\n```",
+  "answerText": "*p",
+  "explain": "빈칸에 `*p`를 넣는다. 실행 출력: `9`. best는 처음에 4이고 이후 9, 2, 7을 검사해 최댓값 9를 유지한다."
+ },
+ {
+  "id": "jc-p-981",
+  "type": "단답",
+  "level": "하",
+  "q": "관계형 테이블에서 각 행을 중복 없이 식별하고 NULL을 허용하지 않는 키를 무엇이라 하는가?",
+  "answerText": "기본 키(Primary Key)",
+  "explain": "기본 키는 유일성과 비NULL 제약을 만족하며 복합 키로 구성할 수도 있다."
+ },
+ {
+  "id": "jc-p-982",
+  "type": "단답",
+  "level": "하",
+  "q": "SQL에서 값이 NULL인지 비교할 때 `= NULL` 대신 사용해야 하는 연산자 구문은?",
+  "answerText": "IS NULL",
+  "explain": "NULL은 일반 값과의 동등 비교 결과가 UNKNOWN이므로 IS NULL을 사용한다."
+ },
+ {
+  "id": "jc-p-983",
+  "type": "단답",
+  "level": "하",
+  "q": "HTTPS가 웹 통신의 기밀성과 무결성을 보호할 때 통상 사용하는 전송 보안 프로토콜 약어는?",
+  "answerText": "TLS",
+  "explain": "HTTPS는 HTTP를 TLS로 보호한다. TLS는 인증서 기반 서버 인증에도 활용된다."
+ },
+ {
+  "id": "jc-p-984",
+  "type": "단답",
+  "level": "하",
+  "q": "도메인 이름을 IP 주소 등의 레코드로 조회하는 분산 이름 서비스의 약어는?",
+  "answerText": "DNS",
+  "explain": "DNS 질의로 A/AAAA 등 자원 레코드를 조회한다."
+ },
+ {
+  "id": "jc-p-985",
+  "type": "단답",
+  "level": "하",
+  "q": "후입선출(LIFO) 방식으로 자료를 넣고 빼는 자료구조는?",
+  "answerText": "스택(Stack)",
+  "explain": "마지막에 push한 요소가 pop에서 먼저 나온다."
+ },
+ {
+  "id": "jc-p-986",
+  "type": "단답",
+  "level": "하",
+  "q": "Git처럼 여러 개발자가 자신의 로컬 저장소에 전체 이력을 보유하는 버전 관리 방식은?",
+  "answerText": "분산 버전 관리",
+  "explain": "분산 방식은 각 복제본이 전체 이력과 변경 기록을 보유할 수 있다."
+ },
+ {
+  "id": "jc-p-987",
+  "type": "단답",
+  "level": "하",
+  "q": "SQL에서 결과 집합의 중복 행을 제거하는 SELECT 키워드는?",
+  "answerText": "DISTINCT",
+  "explain": "SELECT DISTINCT는 선택한 열 조합이 동일한 결과 행을 하나로 합친다."
+ },
+ {
+  "id": "jc-p-988",
+  "type": "단답",
+  "level": "중",
+  "q": "교착 상태의 필요조건 중 자원을 보유한 프로세스가 다른 자원을 기다리는 조건은?",
+  "answerText": "점유와 대기(Hold and Wait)",
+  "explain": "하나 이상의 자원을 점유한 채 추가 자원을 기다리는 상태이며, 상호배제·비선점·순환대기와 함께 필요조건이다."
+ },
+ {
+  "id": "jc-p-989",
+  "type": "단답",
+  "level": "중",
+  "q": "트랜잭션 ACID 중 작업이 전부 성공하거나 전부 취소되는 성질은?",
+  "answerText": "원자성(Atomicity)",
+  "explain": "중간 상태의 일부만 확정하지 않는 all-or-nothing 성질이다."
+ },
+ {
+  "id": "jc-p-990",
+  "type": "단답",
+  "level": "중",
+  "q": "복합 기본 키의 일부에만 종속되는 비주요 속성의 부분 함수 종속을 제거한 정규형은? (1NF를 만족한다고 가정)",
+  "answerText": "제2정규형(2NF)",
+  "explain": "2NF는 1NF를 만족하고 비주요 속성의 부분 함수 종속을 허용하지 않는다."
+ },
+ {
+  "id": "jc-p-991",
+  "type": "단답",
+  "level": "중",
+  "q": "왼쪽 테이블의 모든 행을 보존하고 오른쪽에 대응 행이 없으면 NULL을 채우는 조인은?",
+  "answerText": "LEFT OUTER JOIN",
+  "explain": "LEFT JOIN은 왼쪽 외부 조인의 동의어이며 매칭이 없어도 왼쪽 행이 유지된다."
+ },
+ {
+  "id": "jc-p-992",
+  "type": "단답",
+  "level": "중",
+  "q": "TCP 연결 수립 시 SYN, SYN-ACK, ACK로 진행되는 절차 이름은?",
+  "answerText": "3-way handshake",
+  "explain": "세 단계의 교환으로 양쪽이 연결 수립에 필요한 순서 번호를 동기화한다."
+ },
+ {
+  "id": "jc-p-993",
+  "type": "단답",
+  "level": "중",
+  "q": "REST 환경에서 같은 요청을 여러 번 수행해도 목표 자원의 최종 상태가 동일한 성질은?",
+  "answerText": "멱등성(Idempotency)",
+  "explain": "동일한 PUT 요청의 반복은 대상 자원의 목표 상태를 바꾸지 않는 멱등 동작의 예다."
+ },
+ {
+  "id": "jc-p-994",
+  "type": "단답",
+  "level": "중",
+  "q": "임의 길이 입력을 고정 길이 다이제스트로 바꾸는, 충돌 저항성이 중요한 함수 종류는?",
+  "answerText": "암호학적 해시 함수",
+  "explain": "충돌 저항성과 일방향성은 메시지 무결성 점검 등에 중요하다. 해시 단독은 송신자 인증을 제공하지 않는다."
+ },
+ {
+  "id": "jc-p-995",
+  "type": "단답",
+  "level": "중",
+  "q": "공격자가 웹 페이지에 악성 스크립트를 주입해 다른 사용자의 브라우저에서 실행되게 하는 취약점 약어는?",
+  "answerText": "XSS",
+  "explain": "Cross-Site Scripting은 신뢰 경계 밖의 스크립트 실행 문제로, 출력 인코딩과 CSP 등이 완화책이다."
+ },
+ {
+  "id": "jc-p-996",
+  "type": "단답",
+  "level": "중",
+  "q": "인증된 사용자의 브라우저가 의도하지 않은 상태 변경 요청을 보내게 유도하는 공격 약어는?",
+  "answerText": "CSRF",
+  "explain": "Cross-Site Request Forgery는 세션 쿠키 등 자동 포함되는 인증 상태를 악용할 수 있다."
+ },
+ {
+  "id": "jc-p-997",
+  "type": "단답",
+  "level": "중",
+  "q": "헤더·페이로드·서명 형태로 표현하는 JSON 기반 토큰 형식의 약어는?",
+  "answerText": "JWT",
+  "explain": "서명된 JWT는 헤더와 페이로드 및 서명으로 구성된다. 인코딩만으로 내용이 암호화되지는 않는다."
+ },
+ {
+  "id": "jc-p-998",
+  "type": "단답",
+  "level": "상",
+  "q": "같은 트랜잭션이 조건 범위 검색을 반복할 때 다른 트랜잭션의 삽입·삭제 때문에 결과 행의 집합이 달라지는 현상은?",
+  "answerText": "팬텀 리드(Phantom Read)",
+  "explain": "범위 조건에 들어오는 행이 새로 나타나거나 사라져, 동일 조건 질의의 결과 집합이 바뀌는 이상 현상이다."
+ },
+ {
+  "id": "jc-p-999",
+  "type": "단답",
+  "level": "상",
+  "q": "레코드의 버전 번호를 비교해 갱신 시 충돌을 검출하며 평소에는 잠금을 적게 사용하는 동시성 제어 방식은?",
+  "answerText": "낙관적 동시성 제어(Optimistic Concurrency Control)",
+  "explain": "조회 당시 버전과 갱신 시 버전을 비교하고 달라졌으면 실패·재시도하도록 구현한다."
+ },
+ {
+  "id": "jc-p-1000",
+  "type": "단답",
+  "level": "상",
+  "q": "모든 비자명 함수 종속 X→Y에서 결정자 X가 슈퍼키여야 한다는 관계형 정규형은?",
+  "answerText": "BCNF(보이스-코드 정규형)",
+  "explain": "BCNF의 판단 기준은 비자명 함수 종속의 결정자가 슈퍼키인가이다. 3NF보다 강하다."
+ },
+ {
+  "id": "jc-p-1001",
+  "type": "서술",
+  "level": "하",
+  "q": "[SQLite 3.46.1] `candidates(id INTEGER PRIMARY KEY, name TEXT, score INTEGER NOT NULL)`에서 점수 80점 이상인 지원자의 `name, score`를 점수 내림차순, 이름 오름차순으로 조회하는 SQL을 작성하시오.",
+  "answerText": "SELECT name, score FROM candidates WHERE score >= 80 ORDER BY score DESC, name ASC;",
+  "explain": "채점 포인트: SELECT 열 2개, WHERE score >= 80, ORDER BY score DESC와 name ASC의 우선순서가 모두 맞아야 한다. 동점자는 이름으로 정렬한다."
+ },
+ {
+  "id": "jc-p-1002",
+  "type": "서술",
+  "level": "중",
+  "q": "[SQLite 3.46.1] `employees(emp_id INTEGER PRIMARY KEY, dept TEXT, active INTEGER)`에서 active=1인 직원만 세어 부서별 2명 이상인 부서의 `dept, headcount`를 부서명 오름차순으로 출력하시오.",
+  "answerText": "SELECT dept, COUNT(*) AS headcount FROM employees WHERE active = 1 GROUP BY dept HAVING COUNT(*) >= 2 ORDER BY dept ASC;",
+  "explain": "채점 포인트: 사전 필터 WHERE active=1, GROUP BY dept, 그룹 필터 HAVING COUNT(*)>=2, 별칭 headcount, ORDER BY를 구분한다."
+ },
+ {
+  "id": "jc-p-1003",
+  "type": "서술",
+  "level": "중",
+  "q": "[SQLite 3.46.1] `customers(customer_id INTEGER PRIMARY KEY, name TEXT)`와 `orders(order_id INTEGER PRIMARY KEY, customer_id INTEGER, total INTEGER)`가 있다. total이 100000 이상인 주문의 `order_id, name`을 주문번호 오름차순으로 조회하시오.",
+  "answerText": "SELECT o.order_id, c.name FROM orders AS o INNER JOIN customers AS c ON o.customer_id = c.customer_id WHERE o.total >= 100000 ORDER BY o.order_id ASC;",
+  "explain": "채점 포인트: 조인 키 일치, orders.total 비교에 >= 사용, 요청한 두 열과 정렬을 포함한다."
+ },
+ {
+  "id": "jc-p-1004",
+  "type": "서술",
+  "level": "상",
+  "q": "[SQLite 3.46.1] `customers(customer_id INTEGER PRIMARY KEY, name TEXT)`와 `orders(order_id INTEGER PRIMARY KEY, customer_id INTEGER)`가 있다. 주문 기록이 한 건도 없는 고객의 `customer_id, name`을 고객번호 오름차순으로 구하시오.",
+  "answerText": "SELECT c.customer_id, c.name FROM customers AS c LEFT JOIN orders AS o ON o.customer_id = c.customer_id WHERE o.order_id IS NULL ORDER BY c.customer_id ASC;",
+  "explain": "채점 포인트: LEFT JOIN으로 모든 고객을 보존한 뒤 기본 키 order_id의 NULL을 검사한다. NOT EXISTS를 사용한 동등한 쿼리도 정답이다."
+ },
+ {
+  "id": "jc-p-1005",
+  "type": "서술",
+  "level": "중",
+  "q": "[SQLite 3.46.1] `sales(sale_id INTEGER PRIMARY KEY, product_id INTEGER, qty INTEGER NOT NULL, unit_price INTEGER NOT NULL)`에 판매 내역이 있다. 상품별 매출액 합계를 `product_id, revenue`로 조회하고 매출 내림차순, 상품번호 오름차순으로 정렬하시오.",
+  "answerText": "SELECT product_id, SUM(qty * unit_price) AS revenue FROM sales GROUP BY product_id ORDER BY revenue DESC, product_id ASC;",
+  "explain": "채점 포인트: 건별 qty*unit_price를 먼저 계산하고 SUM으로 묶는다. GROUP BY, 매출 기준 및 동점자 정렬을 정확히 적는다."
+ },
+ {
+  "id": "jc-p-1006",
+  "type": "서술",
+  "level": "상",
+  "q": "[SQLite 3.46.1] `employees(employee_id INTEGER PRIMARY KEY, dept TEXT, salary INTEGER NOT NULL)`에서 부서별 연봉 내림차순 순번(동점 시 employee_id 오름차순으로 다른 번호)을 매기고, `employee_id, dept, salary, dept_rank`를 부서 오름차순·순번 오름차순으로 출력하는 SQL을 작성하시오.",
+  "answerText": "SELECT employee_id, dept, salary, ROW_NUMBER() OVER (PARTITION BY dept ORDER BY salary DESC, employee_id ASC) AS dept_rank FROM employees ORDER BY dept ASC, dept_rank ASC;",
+  "explain": "채점 포인트: PARTITION BY dept, ROW_NUMBER, 급여 내림차순과 ID 오름차순의 복합 기준, 별칭과 최종 출력 정렬이다."
+ },
+ {
+  "id": "jc-p-1007",
+  "type": "서술",
+  "level": "하",
+  "q": "[SQLite 3.46.1] `members(member_id INTEGER PRIMARY KEY, name TEXT, email TEXT)`에서 이메일이 NULL인 회원의 `name`을 이름 오름차순으로 찾는 SQL을 작성하시오.",
+  "answerText": "SELECT name FROM members WHERE email IS NULL ORDER BY name ASC;",
+  "explain": "채점 포인트: `email = NULL`은 틀리고 `IS NULL`을 사용해야 한다. name만 출력하고 ASC로 정렬한다."
+ },
+ {
+  "id": "jc-p-1008",
+  "type": "서술",
+  "level": "상",
+  "q": "[SQLite 3.46.1] `students(student_id INTEGER PRIMARY KEY, name TEXT)`와 `scores(student_id INTEGER, subject TEXT, score INTEGER NOT NULL)`에서 성적 기록이 적어도 1건 있고, 모든 기록의 점수가 60 이상인 학생의 `student_id, name`을 ID 오름차순으로 조회하시오.",
+  "answerText": "SELECT s.student_id, s.name FROM students AS s WHERE EXISTS (SELECT 1 FROM scores AS t WHERE t.student_id = s.student_id) AND NOT EXISTS (SELECT 1 FROM scores AS t WHERE t.student_id = s.student_id AND t.score < 60) ORDER BY s.student_id ASC;",
+  "explain": "채점 포인트: 기록이 하나도 없는 학생을 EXISTS로 제외하고, 60 미만 기록의 부재를 NOT EXISTS로 검사한다. 60은 허용된다."
+ },
+ {
+  "id": "jc-p-1009",
+  "type": "서술",
+  "level": "중",
+  "q": "[SQLite 3.46.1] `logins(user_id INTEGER, login_date TEXT)`는 날짜를 `YYYY-MM-DD` 형식으로 저장한다. 2026년 12월에 로그인 기록이 3건 이상인 회원의 `user_id, cnt`를 ID 오름차순으로 출력하시오. 동일 날짜 여러 기록도 각각 1건이다.",
+  "answerText": "SELECT user_id, COUNT(*) AS cnt FROM logins WHERE login_date BETWEEN '2026-12-01' AND '2026-12-31' GROUP BY user_id HAVING COUNT(*) >= 3 ORDER BY user_id ASC;",
+  "explain": "채점 포인트: YYYY-MM-DD 텍스트의 범위 비교, WHERE로 월 필터, HAVING으로 3건 이상, COUNT(*)와 별칭 cnt가 모두 맞아야 한다."
+ },
+ {
+  "id": "jc-p-1010",
+  "type": "서술",
+  "level": "상",
+  "q": "[SQLite 3.46.1] `employees(employee_id INTEGER PRIMARY KEY, dept TEXT NOT NULL, salary INTEGER NOT NULL)`에서 부서별 최고 급여를 받는 모든 직원(동점자 포함)의 `dept, employee_id, salary`를 부서·직원번호 오름차순으로 조회하시오.",
+  "answerText": "SELECT e.dept, e.employee_id, e.salary FROM employees AS e WHERE e.salary = (SELECT MAX(x.salary) FROM employees AS x WHERE x.dept = e.dept) ORDER BY e.dept ASC, e.employee_id ASC;",
+  "explain": "채점 포인트: 상관 서브쿼리의 부서별 MAX를 사용해 최고 급여 동점자 전체를 살린다. LIMIT 1은 동점자를 누락하므로 부적절하다."
+ },
+ {
+  "id": "jc-p-1011",
+  "type": "서술",
+  "level": "하",
+  "q": "단위 테스트와 통합 테스트의 검증 대상 차이를 각각 한 문장씩 서술하시오.",
+  "answerText": "단위 테스트는 함수·모듈 같은 최소 검증 단위의 동작을 확인한다. 통합 테스트는 결합된 모듈 간 인터페이스와 상호작용을 확인한다.",
+  "explain": "채점 포인트: 단위 테스트는 개별 구성 요소, 통합 테스트는 모듈 간 연동·인터페이스라는 차이를 각각 적는다."
+ },
+ {
+  "id": "jc-p-1012",
+  "type": "서술",
+  "level": "중",
+  "q": "네트워크 분할이 발생한 분산 시스템에서 CAP 정리의 일관성과 가용성 사이의 선택을 설명하시오. 여기서 일관성은 단일 최신 값처럼 보이는 강한 일관성을 뜻한다.",
+  "answerText": "분할(P)이 지속되는 동안 모든 요청에 응답하는 가용성(A)을 우선하면 일부 응답이 최신 값을 반영하지 못할 수 있다. 강한 일관성(C)을 우선하면 일부 노드의 요청을 거부하거나 지연해야 할 수 있다.",
+  "explain": "채점 포인트: P는 분할 상황, C는 강한 일관성, A는 모든 요청에 대한 응답이라는 의미를 정확히 분리하고 분할 시 C·A를 동시에 완전히 보장할 수 없음을 설명한다."
+ },
+ {
+  "id": "jc-p-1013",
+  "type": "서술",
+  "level": "중",
+  "q": "의존성 주입(DI)이 무엇이며 단위 테스트에 어떤 이점이 있는지 서술하시오.",
+  "answerText": "객체가 의존 대상을 내부에서 직접 생성하기보다 생성자나 매개변수 등을 통해 외부에서 전달받는 설계다. 테스트에서는 실제 외부 서비스 대신 테스트 대역을 주입하여 모듈을 독립적으로 검증할 수 있다.",
+  "explain": "채점 포인트: 외부 주입, 결합도 감소, 목·스텁 등의 교체 가능성 중 핵심 둘을 제시한다."
+ },
+ {
+  "id": "jc-p-1014",
+  "type": "서술",
+  "level": "중",
+  "q": "비밀번호 저장 시 사용자마다 임의의 솔트를 사용하고 적절한 비밀번호 전용 해시 함수를 적용하는 이유를 서술하시오.",
+  "answerText": "솔트는 동일 비밀번호가 동일 해시로 저장되는 현상을 줄이고 사전 계산 표의 재사용을 어렵게 한다. 느리거나 비용 조정 가능한 Argon2id·scrypt·bcrypt 같은 비밀번호 해시 함수는 대량 추측 비용을 높인다.",
+  "explain": "채점 포인트: 사용자별 솔트의 역할과 비밀번호 전용 해시 함수의 추측 비용 증대 목적을 구분한다. 솔트만으로 약한 비밀번호가 안전해지는 것은 아니다."
+ },
+ {
+  "id": "jc-p-1015",
+  "type": "서술",
+  "level": "중",
+  "q": "경곗값 분석에서 구간 조건 `10 <= x <= 20`의 대표 입력을 적고 왜 해당 값들을 선택하는지 설명하시오. x는 정수다.",
+  "answerText": "예: 9, 10, 11, 19, 20, 21. 허용 구간의 양쪽 경계 바로 아래·경계·바로 위를 골라 비교 연산자의 포함·제외 오류를 찾는다.",
+  "explain": "채점 포인트: 하한 주변 9·10·11과 상한 주변 19·20·21이 모두 포함되고 오프바이원 오류 탐지가 목적임을 설명한다."
+ },
+ {
+  "id": "jc-p-1016",
+  "type": "서술",
+  "level": "중",
+  "q": "트랜잭션에서 더티 리드(dirty read)와 이를 방지해야 하는 이유를 설명하시오.",
+  "answerText": "다른 트랜잭션이 아직 COMMIT하지 않은 변경 내용을 읽는 현상이다. 변경이 ROLLBACK되면 확정되지 않은 값을 근거로 판단했으므로 잘못된 결과가 될 수 있다.",
+  "explain": "채점 포인트: 미커밋 데이터 읽기와 이후 롤백 가능성으로 인한 불일치를 함께 설명한다."
+ },
+ {
+  "id": "jc-p-1017",
+  "type": "서술",
+  "level": "중",
+  "q": "AES와 RSA의 암호화 키 사용 방식 차이를 설명하고 실제 서비스에서 혼합 사용되는 목적을 쓰시오.",
+  "answerText": "AES는 동일한 비밀 키를 사용하는 대칭키 암호이고 RSA는 공개키와 개인키를 사용하는 비대칭키 암호이다. 실제 통신에서는 공개키 기술로 비밀 공유·인증을 수행하고 데이터 전송에는 효율적인 대칭키 암호를 사용한다.",
+  "explain": "채점 포인트: AES 대칭키, RSA 공개키·개인키, 대량 데이터에 대칭키 암호를 사용하는 성능 목적을 설명한다. 현대 TLS가 항상 RSA 키 교환을 쓰는 것은 아니다."
+ },
+ {
+  "id": "jc-p-1018",
+  "type": "서술",
+  "level": "상",
+  "q": "교착 상태(deadlock)와 라이브락(livelock)을 자원 접근 상황의 예를 들어 구별하시오.",
+  "answerText": "교착 상태는 두 작업이 서로 점유한 잠금을 기다려 모두 진행하지 못하는 상태다. 라이브락은 두 작업이 충돌을 피하려고 계속 양보·재시도하며 상태는 바뀌지만 유의미한 작업이 끝나지 않는 상태다.",
+  "explain": "채점 포인트: 교착은 대기 상태 고착, 라이브락은 지속적 활동에도 진전 없음이라는 차이를 예와 함께 적는다."
+ },
+ {
+  "id": "jc-p-1019",
+  "type": "서술",
+  "level": "상",
+  "q": "웹 애플리케이션의 SQL 삽입 위험을 줄이는 핵심 방법 2가지를 제시하고, 문자열 이스케이프만 사용하는 접근의 한계를 서술하시오.",
+  "answerText": "첫째, 준비된 문장과 바인딩 매개변수로 SQL 구조와 입력값을 분리한다. 둘째, DB 계정에 최소 권한을 부여한다. 단순 문자열 이스케이프는 인코딩·방언·구현 실수에 취약해 매개변수화의 대안으로 보기 어렵다.",
+  "explain": "채점 포인트: 매개변수화, 최소 권한, 이스케이프만 의존할 때의 한계를 모두 설명한다."
+ },
+ {
+  "id": "jc-p-1020",
+  "type": "서술",
+  "level": "상",
+  "q": "두 트랜잭션이 같은 재고 행의 수량 10을 각각 조회한 뒤 1씩 감소한 값을 저장하는 경우 발생할 수 있는 갱신 손실을 설명하고, 버전 열을 사용한 방지 절차를 서술하시오.",
+  "answerText": "두 트랜잭션이 모두 10을 읽어 9를 저장하면 실제로 두 번 감소해야 할 재고가 9에 머무는 갱신 손실이 생긴다. 갱신 시 `UPDATE stock SET qty=9, version=version+1 WHERE id=? AND version=읽은버전`처럼 버전이 같은 경우만 변경하고, 변경 행 수가 0이면 다시 읽어 재시도한다.",
+  "explain": "채점 포인트: 원래 10에서 두 번 감소 시 기대 수량은 8이라는 점, 결과 9의 오류, WHERE 버전 비교·영향 행 수 확인·충돌 재시도 절차다."
  }
 ]
