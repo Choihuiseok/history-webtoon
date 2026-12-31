@@ -1,6 +1,6 @@
 {
-  "bytes": 10369381,
-  "sha256": "790e4d706b0b66f7e55a668c45b70bc8766684ded837292254c6dc27ac4fe9b1",
-  "first_line": "## 사이트 루프 16:38 KST 실행 (2026-12-31, site-claude-loop) — Claude 로그인 끊김 지속, fix536 배포",
-  "updated_kst": "2026-12-31T16:59:51+09:00"
+  "bytes": 10374060,
+  "sha256": "a8a5ee3a989bf61e988c0fccff99651fe668818c3d5600f660830a3dd6dfab24",
+  "first_line": "## ChatGPT 검수 루프 16:48 KST 실행 (2026-12-31, chatgpt-workbook-review-loop-1h) — 정처기 문제책 실전 모의 1회 제작",
+  "updated_kst": "2026-12-31T17:09:53+09:00"
 }
