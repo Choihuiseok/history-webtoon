@@ -1,0 +1,842 @@
+[
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "하",
+  "q": "리눅스 운영체제에서 하드웨어 자원과 프로세스·메모리 등을 직접 관리하는 핵심 구성 요소는?",
+  "options": [
+   "웹 브라우저 북마크",
+   "문서 편집기 테마",
+   "터미널 글꼴",
+   "커널"
+  ],
+  "answer": 3,
+  "explain": "커널은 프로세스 스케줄링, 메모리·장치·파일시스템 등의 핵심 자원을 관리한다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "GPL로 배포된 프로그램을 수정해 실행 파일 형태로 외부에 배포할 때 일반적으로 따라야 하는 요구는?",
+  "options": [
+   "해당 GPL 조건에 따라 대응 소스 코드를 제공할 수 있도록 한다",
+   "수정한 프로그램은 반드시 비공개 독점 라이선스로만 배포한다",
+   "GPL 프로그램은 실행 자체가 금지된다",
+   "GPL 프로그램의 저작권 표시를 모두 삭제한다"
+  ],
+  "answer": 0,
+  "explain": "GPL은 단순한 무료 사용 표시가 아니라 라이선스 의무를 수반한다. 프로그램을 배포하는 경우 해당 버전의 소스 제공 조건 등을 지켜야 한다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "하",
+  "q": "현재 작업 디렉터리의 절대 경로를 출력하는 표준 명령어는?",
+  "options": [
+   "pwd",
+   "whoami",
+   "date",
+   "uname"
+  ],
+  "answer": 0,
+  "explain": "pwd(print working directory)는 현재 작업 디렉터리 경로를 표시한다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "일반적인 리눅스 파일시스템 계층 구조(FHS)에서 시스템 전반의 설정 파일이 주로 위치하는 디렉터리는?",
+  "options": [
+   "/dev",
+   "/etc",
+   "/proc",
+   "/tmp"
+  ],
+  "answer": 1,
+  "explain": "/etc는 시스템과 서비스의 설정 파일이 저장되는 표준 위치다. /dev는 장치 파일, /proc는 가상 정보 파일시스템이다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "하",
+  "q": "리눅스에서 최상위 루트 디렉터리를 나타내는 경로는?",
+  "options": [
+   "/",
+   "~",
+   "..",
+   "."
+  ],
+  "answer": 0,
+  "explain": "/는 파일시스템 계층의 출발점이다. ~는 일반적으로 사용자 홈, .은 현재 위치, ..은 상위 위치를 나타낸다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "하",
+  "q": "ls 명령으로 이름이 점(.)으로 시작하는 숨김 항목까지 확인하려면 사용할 옵션은?",
+  "options": [
+   "-S",
+   "-d만",
+   "-t",
+   "-a"
+  ],
+  "answer": 3,
+  "explain": "ls -a는 .으로 시작하는 숨김 파일과 디렉터리도 출력한다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "현재 경로가 /srv/site/css일 때 cd ../images를 실행하면 이동을 시도하는 경로는? (해당 디렉터리가 존재한다고 가정)",
+  "options": [
+   "/images",
+   "/srv/site/images",
+   "/srv/site/css/images",
+   "/srv/images"
+  ],
+  "answer": 1,
+  "explain": "..는 현재 디렉터리의 부모인 /srv/site를 가리킨다. 거기서 images로 이동하므로 /srv/site/images가 된다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "/tmp/lab/a/b가 아직 존재하지 않고 중간 경로도 없을 수 있다. 경로를 한 번에 생성하는 명령은?",
+  "options": [
+   "mkdir -p /tmp/lab/a/b",
+   "mkdir -r /tmp/lab/a/b",
+   "ls -p /tmp/lab/a/b",
+   "touch -p /tmp/lab/a/b"
+  ],
+  "answer": 0,
+  "explain": "mkdir -p는 필요하면 중간 부모 디렉터리까지 만든다. -r은 mkdir의 재귀 생성 옵션이 아니다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "상",
+  "q": "같은 파일시스템의 일반 파일 report를 대상으로 하드 링크 alias를 만들었다. 원본 이름 report만 삭제한 직후의 설명으로 맞는 것은?",
+  "options": [
+   "alias의 파일 크기가 자동으로 0이 된다",
+   "하드 링크는 다른 inode를 새로 복제하므로 원본 내용을 잃는다",
+   "alias를 통해 원래 파일 내용에 계속 접근할 수 있다",
+   "alias는 반드시 끊어진 심볼릭 링크가 된다"
+  ],
+  "answer": 2,
+  "explain": "하드 링크는 동일 inode를 가리키는 또 다른 디렉터리 항목이다. 한 이름을 삭제해도 다른 하드 링크가 남아 있으면 데이터에 접근할 수 있다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "하",
+  "q": "명령어 ls의 매뉴얼 페이지를 열기 위한 명령은?",
+  "options": [
+   "helpfile ls",
+   "man ls",
+   "readme -ls",
+   "whereis --manual ls"
+  ],
+  "answer": 1,
+  "explain": "man ls는 시스템에 설치된 ls 매뉴얼을 보여준다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "ln -s /data/current /tmp/latest로 심볼릭 링크를 만들었다. /data/current가 삭제되면 /tmp/latest의 상태는?",
+  "options": [
+   "항상 /data/current의 내용을 복구한다",
+   "자동으로 원본 데이터가 /tmp/latest로 복사된다",
+   "존재하지만 대상을 찾지 못하는 끊어진 심볼릭 링크가 된다",
+   "심볼릭 링크가 하드 링크로 변환된다"
+  ],
+  "answer": 2,
+  "explain": "심볼릭 링크는 대상 경로 이름을 저장한다. 대상이 없어지면 링크 항목은 남지만 역참조에 실패한다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "하",
+  "q": "일반 사용자 계정의 홈 디렉터리가 흔히 생성되는 표준 상위 경로는?",
+  "options": [
+   "/boot",
+   "/sys",
+   "/run",
+   "/home"
+  ],
+  "answer": 3,
+  "explain": "일반 사용자 홈은 통상 /home/계정명 아래에 둔다. root 계정의 홈은 보통 /root이다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "상",
+  "q": "일반 파일에 대해 하드 링크를 하나 추가했을 때, 같은 파일시스템에서 변경되는 것이 일반적으로 맞는 것은?",
+  "options": [
+   "해당 파일이 자동으로 심볼릭 링크가 된다",
+   "파일 본문이 반드시 두 배 크기로 복제된다",
+   "기존 inode의 하드 링크 수가 1 증가한다",
+   "파일의 inode 번호가 두 개로 갈라진다"
+  ],
+  "answer": 2,
+  "explain": "하드 링크는 동일 inode를 참조하는 이름을 하나 더 만든다. 따라서 inode의 링크 수(st_nlink)가 1 증가한다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "/var/log 아래에서 확장자가 .log인 일반 파일 이름을 찾으려 한다. 적절한 명령은?",
+  "options": [
+   "ls --name '*.log' /var/log",
+   "find /var/log -type f -name '*.log'",
+   "find /var/log -type d -name '*.log'",
+   "grep -type f /var/log '*.log'"
+  ],
+  "answer": 1,
+  "explain": "find -type f는 일반 파일만 고르고, -name 패턴은 파일 이름에 적용된다. 작은따옴표는 셸의 조기 와일드카드 확장을 막는다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "GNU coreutils cp에서 디렉터리의 속성·심볼릭 링크 등을 가능한 한 보존하여 복사하려 한다. 일반적으로 사용하는 옵션은?",
+  "options": [
+   "cp -u만",
+   "cp -i만",
+   "cp -n만",
+   "cp -a"
+  ],
+  "answer": 3,
+  "explain": "GNU cp의 -a(archive)는 재귀 복사와 링크·권한·시간 등 속성 보존을 묶은 옵션이다. 해당 기능은 GNU coreutils 기준이다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "하",
+  "q": "현재 사용자의 비밀번호 변경을 시작하는 표준 명령은?",
+  "options": [
+   "passwd",
+   "hostname",
+   "who",
+   "groups"
+  ],
+  "answer": 0,
+  "explain": "passwd는 계정 인증 정책에 따라 현재 사용자의 비밀번호 변경 작업을 수행한다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "shadow-utils의 useradd를 사용하는 시스템에서 새 계정 trainee를 만들면서 홈 디렉터리를 생성하려 한다. 명령은?",
+  "options": [
+   "useradd -r -d trainee",
+   "useradd -m trainee",
+   "passwd -m trainee",
+   "userdel -m trainee"
+  ],
+  "answer": 1,
+  "explain": "useradd -m은 계정 생성 시 홈 디렉터리를 만들도록 지정한다. 이후 비밀번호 설정 등의 추가 작업은 별도다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "상",
+  "q": "UEFI 방식으로 부팅하는 일반적인 x86-64 리눅스 설치에서 펌웨어가 EFI 실행 파일을 읽도록 사용하는 파티션은?",
+  "options": [
+   "EFI 시스템 파티션(ESP)",
+   "사용자 홈 디렉터리의 캐시",
+   "ext4 루트 파티션의 inode 테이블",
+   "swap 파티션만"
+  ],
+  "answer": 0,
+  "explain": "UEFI 펌웨어는 ESP의 EFI 부트로더를 읽는다. ESP는 보통 FAT 계열 파일시스템으로 포맷하며 Linux의 /boot/efi 등에 마운트한다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "하",
+  "q": "마운트된 파일시스템별 사용량과 남은 공간을 확인할 때 주로 쓰는 명령은?",
+  "options": [
+   "id",
+   "echo",
+   "df",
+   "alias"
+  ],
+  "answer": 2,
+  "explain": "df는 마운트된 파일시스템의 전체·사용·가용 공간을 조회한다. 디렉터리별 크기는 du가 적합하다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "상",
+  "q": "일반적인 리눅스에서 /proc/1234/status 같은 파일을 읽는 경우 가장 적절한 설명은? (PID 1234가 존재한다고 가정)",
+  "options": [
+   "커널이 제공하는 프로세스 상태 정보를 가상 파일을 통해 조회한다",
+   "일반 문서 파일이라 프로세스가 사라져도 같은 내용이 반드시 남는다",
+   "항상 디스크에 영구 저장된 1234번 프로세스 로그를 읽는다",
+   "파일을 읽기만 해도 해당 프로세스가 종료된다"
+  ],
+  "answer": 0,
+  "explain": "/proc는 대개 procfs 가상 파일시스템으로, /proc/<PID>/status는 실행 중인 프로세스의 상태를 커널이 제공한다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "하",
+  "q": "일반 파일에 chmod 640 memo.txt를 적용했다. 소유자·그룹·기타 사용자 권한의 올바른 조합은?",
+  "options": [
+   "소유자 읽기·쓰기, 그룹 읽기, 기타 권한 없음",
+   "소유자 읽기만, 그룹 읽기·쓰기, 기타 권한 없음",
+   "소유자 읽기·쓰기, 그룹 쓰기, 기타 읽기",
+   "소유자 모든 권한, 그룹 읽기, 기타 읽기"
+  ],
+  "answer": 0,
+  "explain": "8진수 6=4(읽기)+2(쓰기), 4=읽기, 0=권한 없음이다. 따라서 rw-r-----다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "chmod o-rwx shared.txt를 실행했을 때 수정되는 권한은?",
+  "options": [
+   "소유자의 실행 권한만 추가한다",
+   "기타 사용자(other)의 읽기·쓰기·실행 권한을 모두 제거한다",
+   "모든 사용자에게 실행 권한을 부여한다",
+   "그룹에 모든 권한을 부여한다"
+  ],
+  "answer": 1,
+  "explain": "chmod 기호 표기에서 o는 기타 사용자, -는 권한 제거, rwx는 읽기·쓰기·실행을 뜻한다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "하",
+  "q": "관리자 권한으로 파일 note의 소유자를 alice, 소유 그룹을 writers로 바꾸려 한다. 명령은?",
+  "options": [
+   "chmod alice:writers note",
+   "chown alice:writers note",
+   "passwd alice:writers note",
+   "chgrp alice:writers note"
+  ],
+  "answer": 1,
+  "explain": "chown 사용자:그룹 파일 형태로 소유자와 그룹을 동시에 바꿀 수 있다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "기본 생성 모드가 일반 파일 0666이고 ACL 등 추가 제약이 없을 때 umask 027로 새 일반 파일을 만들면 권한은?",
+  "options": [
+   "0750",
+   "0660",
+   "0627",
+   "0640"
+  ],
+  "answer": 3,
+  "explain": "새 일반 파일의 권한은 0666 & ~0027=0640이다. 실행 비트는 기본 파일 생성 모드에 없으므로 자동 부여되지 않는다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "하",
+  "q": "시스템에 실행 중인 프로세스들을 PID 등과 함께 조회하는 전형적인 명령은?",
+  "options": [
+   "mkdir -ef",
+   "cp -ef",
+   "ps -ef",
+   "man -ef"
+  ],
+  "answer": 2,
+  "explain": "ps -ef는 전체 프로세스를 전통적인 전체 형식으로 표시한다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "하",
+  "q": "PID 4321인 프로세스에 정상 종료를 요청하는 SIGTERM 신호를 보내는 명령은?",
+  "options": [
+   "kill -STOP 4321",
+   "kill -CONT 4321",
+   "kill -KILL 4321",
+   "kill -TERM 4321"
+  ],
+  "answer": 3,
+  "explain": "SIGTERM은 종료 요청 신호다. SIGKILL은 강제 종료, SIGSTOP은 일시 정지, SIGCONT는 재개를 뜻한다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "일반적인 리눅스에서 nice -n 10 ./job을 실행했다. 기본 nice 값 0에서의 의미는?",
+  "options": [
+   "디스크 용량을 10MB로 제한한다",
+   "상대적으로 낮은 CPU 스케줄링 우선순위의 새 프로세스를 시작한다",
+   "프로세스를 즉시 강제 종료한다",
+   "실시간 최고 우선순위 프로세스로 강제 전환한다"
+  ],
+  "answer": 1,
+  "explain": "nice 값이 커질수록 통상 일반 스케줄러에서 CPU 할당 우선순위는 낮아진다. 명령의 -n 10은 새 프로세스의 nice 조정값이다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "현재 대화형 Bash 셸에서 Ctrl+Z로 일시 중지한 작업을 확인하려 한다. 가장 직접적인 내장 명령은?",
+  "options": [
+   "df",
+   "passwd",
+   "uptime",
+   "jobs"
+  ],
+  "answer": 3,
+  "explain": "jobs는 현재 셸의 작업 테이블을 보여준다. Ctrl+Z로 정지된 셸 작업도 확인할 수 있다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "상",
+  "q": "일반적인 ext4 디렉터리에 chmod 2775 teamdir를 설정했다. setgid 비트가 적용된 디렉터리에서 새 파일을 만들 때 일반적으로 나타나는 현상은?",
+  "options": [
+   "새 파일의 일반 권한이 무조건 0777이 된다",
+   "디렉터리 안 파일의 내용이 암호화된다",
+   "새 파일의 소유 사용자가 언제나 root로 바뀐다",
+   "새 파일의 소유 그룹이 부모 디렉터리의 그룹을 상속한다"
+  ],
+  "answer": 3,
+  "explain": "디렉터리 setgid 비트(2000)는 새 파일·하위 디렉터리가 부모 디렉터리의 그룹을 상속하게 하는 데 사용한다. 나머지 권한은 생성 모드·umask 등의 영향을 받는다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "하",
+  "q": "grep으로 일치하는 행과 함께 원본 파일의 줄 번호를 출력하는 옵션은?",
+  "options": [
+   "-v",
+   "-n",
+   "-q",
+   "-c"
+  ],
+  "answer": 1,
+  "explain": "grep -n은 일치 행 앞에 줄 번호를 붙인다. -q는 출력 억제, -v는 반전, -c는 일치 행 수다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "GNU sed에서 sed -n '2,4p' data.txt 명령이 출력하는 내용은?",
+  "options": [
+   "data.txt의 2~4번째 행",
+   "data.txt의 모든 행",
+   "data.txt의 4번째 행부터 끝까지",
+   "data.txt의 2번째와 4번째 행만"
+  ],
+  "answer": 0,
+  "explain": "-n은 기본 출력을 억제하고 '2,4p'는 2~4번 행 범위만 출력한다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "하",
+  "q": "GNU tar로 dir/ 디렉터리를 gzip 압축 아카이브 backup.tar.gz에 저장하는 명령은?",
+  "options": [
+   "gzip -d backup.tar.gz dir/",
+   "tar -czf backup.tar.gz dir/",
+   "tar -xzf backup.tar.gz dir/",
+   "tar -tf backup.tar.gz dir/"
+  ],
+  "answer": 1,
+  "explain": "tar -c는 아카이브 생성, -z는 gzip, -f는 뒤따르는 파일명을 지정한다. -x는 추출, -t는 목록 출력이다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "상",
+  "q": "Bash에서 set -o pipefail을 활성화했다. 명령 'false | true'의 최종 종료 상태는?",
+  "options": [
+   "항상 0(성공)",
+   "항상 SIGKILL로 종료",
+   "파이프라인이 실행되지 않아 상태 자체가 없다",
+   "0이 아닌 값(실패)"
+  ],
+  "answer": 3,
+  "explain": "Bash의 pipefail은 파이프라인에서 0이 아닌 상태로 종료한 마지막 명령의 상태를 반환한다. false가 1, true가 0이므로 전체 결과는 1이다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "Bash에서 export MODE=prod를 실행한 뒤 같은 셸에서 자식 프로세스를 실행했다. 일반적으로 맞는 설명은?",
+  "options": [
+   "MODE는 파일 권한으로만 기록된다",
+   "export는 현재 디렉터리를 prod로 이동시킨다",
+   "자식 프로세스 환경에 MODE=prod가 전달된다",
+   "MODE는 현재 셸에만 존재하고 자식에게는 전달되지 않는다"
+  ],
+  "answer": 2,
+  "explain": "export로 표시한 셸 변수는 이후 실행되는 자식 프로세스의 환경변수에 포함된다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "Debian의 dpkg로 설치한 패키지 curl에 포함된 파일 목록을 확인하려 한다. 가장 적절한 명령은?",
+  "options": [
+   "rpm -qa curl",
+   "dpkg -r -L curl",
+   "apt purge curl",
+   "dpkg -L curl"
+  ],
+  "answer": 3,
+  "explain": "Debian 계열의 dpkg -L 패키지명은 설치된 패키지가 제공하는 파일 목록을 표시한다. 제거 명령과 혼동하면 안 된다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "하",
+  "q": "Vim의 일반 모드에서 현재 파일의 변경 내용을 저장하고 편집기를 종료하는 명령은?",
+  "options": [
+   ":q!",
+   "/wq",
+   "dd",
+   ":wq"
+  ],
+  "answer": 3,
+  "explain": ":wq는 write와 quit을 차례로 수행한다. :q!는 변경 내용을 버리고 종료한다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "systemd가 PID 1로 동작하는 Debian 시스템에서 ssh 서비스를 부팅 시 자동 시작하도록 등록하고 지금도 시작하려 한다. 적절한 명령은? (openssh-server 설치, 서비스명 ssh)",
+  "options": [
+   "systemctl disable --now ssh",
+   "systemctl mask ssh",
+   "systemctl enable --now ssh",
+   "systemctl daemon-reexec ssh"
+  ],
+  "answer": 2,
+  "explain": "systemctl enable은 부팅 시 활성화를 설정하고 --now는 해당 유닛을 즉시 시작한다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "상",
+  "q": "기존 보조 그룹을 유지한 채 사용자 alice를 보조 그룹 research에 추가하려 한다. 가장 안전한 표준 명령은?",
+  "options": [
+   "usermod -aG research alice",
+   "chgrp -R research alice",
+   "userdel -G research alice",
+   "usermod -G research alice"
+  ],
+  "answer": 0,
+  "explain": "usermod -G만 쓰면 기존 보조 그룹 목록을 대체할 수 있다. -aG는 append와 supplementary group 지정의 조합이다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "하",
+  "q": "마운트된 파일시스템의 남은 저장 공간을 사람이 읽기 쉬운 단위로 표시하는 명령은?",
+  "options": [
+   "df -h",
+   "ps aux",
+   "free -m",
+   "du -a --max-depth=0만"
+  ],
+  "answer": 0,
+  "explain": "df -h는 파일시스템 사용량과 가용 공간을 KiB·MiB·GiB 등 읽기 쉬운 단위로 보여준다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "상",
+  "q": "공유 디렉터리에 chmod 1777을 설정했다. 일반적인 리눅스 권한 검사에서 sticky bit의 핵심 효과는?",
+  "options": [
+   "root를 포함한 누구도 파일을 삭제하지 못하도록 완전히 금지한다",
+   "디렉터리에 쓸 수 있어도 다른 사용자가 소유한 파일을 임의로 삭제·이름변경하지 못하게 제한한다",
+   "디렉터리 안의 파일을 모두 읽기 전용으로 바꾼다",
+   "모든 일반 파일에 setuid 비트를 자동 설정한다"
+  ],
+  "answer": 1,
+  "explain": "디렉터리 sticky bit는 삭제·이름 변경을 파일 소유자, 디렉터리 소유자 또는 적절한 특권 보유자로 제한한다. /tmp의 1777 설정이 대표적이다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "하",
+  "q": "일반적인 HTTPS 연결의 기본 목적지 TCP 포트 번호는?",
+  "options": [
+   "110",
+   "21",
+   "443",
+   "53"
+  ],
+  "answer": 2,
+  "explain": "HTTPS의 기본 포트는 TCP 443이다. FTP 제어 21, DNS 53, POP3 110과 구분한다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "iproute2 도구에서 네트워크 인터페이스의 주소 정보를 짧은 형식으로 확인할 수 있는 명령은?",
+  "options": [
+   "ip -br addr",
+   "ip monitor terminate",
+   "ip -br route flush",
+   "ip link delete all"
+  ],
+  "answer": 0,
+  "explain": "ip -br addr는 주소 목록을 요약 형식으로 표시한다. 설정 제거 명령과 구분해야 한다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "하",
+  "q": "DNS에서 호스트 이름에 대응하는 IPv4 주소를 조회할 때 사용하는 레코드 유형은?",
+  "options": [
+   "TXT",
+   "MX",
+   "AAAA",
+   "A"
+  ],
+  "answer": 3,
+  "explain": "A 레코드는 IPv4 주소를 지정하고, AAAA는 IPv6 주소, MX는 메일 교환 서버를 지정한다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "일반적인 IPv4 서브넷 192.0.2.0/27에서 네트워크·브로드캐스트 주소를 제외한 사용 가능한 호스트 주소 수는?",
+  "options": [
+   "14개",
+   "32개",
+   "30개",
+   "62개"
+  ],
+  "answer": 2,
+  "explain": "/27은 호스트 비트가 5개이므로 2^5=32개 주소다. 일반적인 서브넷에서는 네트워크·브로드캐스트 각 1개를 빼 30개다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "하",
+  "q": "ICMP Echo Request와 Echo Reply를 이용해 대상 호스트 응답을 확인하는 대표적인 명령은?",
+  "options": [
+   "ping",
+   "ls",
+   "useradd",
+   "chmod"
+  ],
+  "answer": 0,
+  "explain": "ping은 ICMP Echo 메시지를 이용해 네트워크 경로의 응답 여부와 왕복시간을 확인한다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "하",
+  "q": "원격 셸 접속에서 통신을 암호화하는 대표적인 프로토콜은?",
+  "options": [
+   "TFTP",
+   "SSH",
+   "Telnet 평문 접속",
+   "HTTP 평문 접속"
+  ],
+  "answer": 1,
+  "explain": "SSH는 원격 로그인과 명령 실행 시 인증 및 암호화된 통신 채널을 제공한다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "iproute2/ss 도구에서 현재 리스닝 중인 TCP 소켓을 숫자 주소·포트로 표시하려는 명령은?",
+  "options": [
+   "ss -xap만",
+   "ss -lun",
+   "ss -uan",
+   "ss -lnt"
+  ],
+  "answer": 3,
+  "explain": "ss -lnt에서 -l은 LISTEN, -n은 숫자 표시, -t는 TCP를 선택한다. -u는 UDP다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "dig 유틸리티로 example.org의 MX 레코드를 질의하려 한다. 적절한 명령은?",
+  "options": [
+   "dig example.org --smtp",
+   "dig example.org A -x MX",
+   "dig MX -delete example.org",
+   "dig example.org MX"
+  ],
+  "answer": 3,
+  "explain": "dig 도메인 유형 형식으로 조회한다. MX는 메일 교환 서버 레코드다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "상",
+  "q": "192.168.5.130/26 주소가 속한 일반적인 IPv4 서브넷의 브로드캐스트 주소는?",
+  "options": [
+   "192.168.5.159",
+   "192.168.5.127",
+   "192.168.5.191",
+   "192.168.5.255"
+  ],
+  "answer": 2,
+  "explain": "/26은 마지막 옥텟을 64개 단위로 나눈다. 130은 128~191 블록에 속하므로 네트워크 .128, 브로드캐스트 .191이다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "하",
+  "q": "SSH 서버가 기본 포트가 아닌 TCP 2222에서 대기할 때 접속하는 OpenSSH 클라이언트 명령은?",
+  "options": [
+   "ssh user@host:2222",
+   "ssh -p 2222 user@host",
+   "ssh -P 2222 user@host",
+   "ssh --listen 2222 user@host"
+  ],
+  "answer": 1,
+  "explain": "OpenSSH ssh 클라이언트는 소문자 -p로 목적지 포트를 지정한다. scp의 포트 옵션 대문자 -P와 혼동하지 않는다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "rsync -av --delete src/ dest/를 실행한다. dest/에만 있던 extra.txt가 있고 필터 예외는 없다. 일반적인 결과는?",
+  "options": [
+   "--delete는 파일 전송을 암호화만 한다",
+   "src/의 모든 파일이 삭제된다",
+   "dest/의 extra.txt가 삭제 대상이 된다",
+   "dest/의 extra.txt가 src/로 역복사된다"
+  ],
+  "answer": 2,
+  "explain": "rsync --delete는 동기화 대상 위치의 여분 파일을 삭제해 원본 디렉터리 내용과 맞춘다. src/의 끝 슬래시는 내부 내용 동기화를 뜻한다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "하",
+  "q": "curl에서 HTTP 응답 헤더만 요청하기 위해 일반적으로 사용하는 옵션은? (서버가 HEAD 메서드를 지원한다고 가정)",
+  "options": [
+   "-F",
+   "-I",
+   "-d",
+   "-o"
+  ],
+  "answer": 1,
+  "explain": "curl -I는 HTTP HEAD 요청을 사용하여 헤더를 확인한다. -d는 데이터 전송, -F는 폼, -o는 출력 파일 옵션이다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "상",
+  "q": "처음 보는 SSH 서버에 접속할 때 OpenSSH 클라이언트가 known_hosts에 기록하여 이후 변조 여부를 확인하는 핵심 값은?",
+  "options": [
+   "서버의 접속 포트 번호만",
+   "클라이언트의 개인키 원문",
+   "서버의 호스트 공개키 정보",
+   "사용자 계정의 평문 비밀번호"
+  ],
+  "answer": 2,
+  "explain": "known_hosts는 접속 대상 서버 호스트키의 식별 정보를 저장해 다음 접속에서 호스트키 변경 여부를 검증하는 데 사용한다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "리눅스의 Samba가 주로 제공하는 서비스는?",
+  "options": [
+   "오직 DNS 루트 서버 운영",
+   "주변장치 커널 모듈 컴파일 전용",
+   "SMB 프로토콜을 이용한 파일·프린터 공유",
+   "리눅스 커널의 CPU 스케줄러 교체"
+  ],
+  "answer": 2,
+  "explain": "Samba는 SMB/CIFS 계열 프로토콜을 통해 다양한 운영체제 사이에서 파일과 프린터 공유 등을 제공한다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "X11 환경에서 DISPLAY=:0 값이 의미하는 대상으로 가장 적절한 것은?",
+  "options": [
+   "로컬 호스트의 디스플레이 번호 0",
+   "사용자 계정 UID가 0이라는 의미다",
+   "원격 서버가 반드시 0.0.0.0이라는 뜻이다",
+   "TCP 포트 번호 0만 의미한다"
+  ],
+  "answer": 0,
+  "explain": "X11 DISPLAY에서 호스트를 생략하고 :0이라고 쓰면 일반적으로 로컬 X 디스플레이 번호 0을 가리킨다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "하",
+  "q": "X 윈도 시스템에서 전통적인 X 서버의 주요 역할은?",
+  "options": [
+   "커널 모듈을 자동 컴파일하는 컴파일러다",
+   "패키지를 설치하는 APT 저장소 역할만 한다",
+   "IPv4 주소를 자동 할당하는 DHCP 서버다",
+   "화면 출력과 키보드·포인팅 장치의 입력을 클라이언트에 제공한다"
+  ],
+  "answer": 3,
+  "explain": "X 서버는 디스플레이와 입력 장치를 관리하고 X 클라이언트가 화면을 표시하고 입력을 받게 한다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "Bash 스크립트에서 여러 위치 인자를 각각의 독립된 인자로 유지하며 다른 명령에 전달하려 한다. 올바른 확장은?",
+  "options": [
+   "${#}는 인자 문자열 전부다",
+   "\"$*\"는 어떤 IFS에서도 항상 각 인자를 따로 유지한다",
+   "\"$@\"",
+   "\"$0\"은 모든 위치 인자를 나열한다"
+  ],
+  "answer": 2,
+  "explain": "Bash에서 \"$@\"는 각 위치 인자를 별도의 인수로 확장한다. \"$*\"는 보통 구분자로 연결한 하나의 인수가 된다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "상",
+  "q": "Bash에서 'false && echo OK'를 실행했다. echo OK의 실행 여부는?",
+  "options": [
+   "실행되지 않는다",
+   "항상 실행된다",
+   "false가 실패하므로 echo OK를 두 번 실행한다",
+   "Bash가 &&를 파이프 문자로 취급하여 OK를 출력한다"
+  ],
+  "answer": 0,
+  "explain": "&&의 오른쪽 명령은 왼쪽 명령이 종료 상태 0으로 성공할 때만 실행한다. false는 1을 반환하므로 echo는 건너뛴다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "하",
+  "q": "OpenSSH scp를 사용해 로컬 report.csv를 remote 호스트의 user 계정 홈 디렉터리(/home/user/)로 복사하는 명령은?",
+  "options": [
+   "cp report.csv user@remote:/home/user/",
+   "scp user@remote:/home/user/ report.csv --reverse",
+   "scp report.csv user@remote:/home/user/",
+   "ssh report.csv user@remote:/home/user/"
+  ],
+  "answer": 2,
+  "explain": "scp 로컬파일 user@호스트:원격경로 형식으로 로컬 파일을 원격 서버로 복사한다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "상",
+  "q": "OpenSSH에서 ssh -L 8080:127.0.0.1:80 user@remote 명령을 실행했다. 기본 바인드 설정에서 적절한 설명은?",
+  "options": [
+   "로컬 파일 8080을 원격 파일 80으로 복사한다",
+   "로컬 TCP 8080으로 들어온 연결을 SSH 터널을 통해 원격 호스트 관점의 127.0.0.1:80으로 전달한다",
+   "원격 80번 포트를 로컬 시스템에서 영구적으로 삭제한다",
+   "원격 호스트의 SSH 서버 포트를 무조건 8080으로 변경한다"
+  ],
+  "answer": 1,
+  "explain": "-L localport:targethost:targetport는 로컬 포트 전달이다. 여기서는 로컬 8080에서 받은 연결을 SSH 서버 측에서 접근 가능한 127.0.0.1:80으로 전달한다."
+ }
+]
