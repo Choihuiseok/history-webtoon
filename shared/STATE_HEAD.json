@@ -1,6 +1,6 @@
 {
-  "bytes": 10495963,
-  "sha256": "ffc08a6dc0ff4bac2770e0cec4f0bea4221c62f90f776de1efd36f545439f5ca",
-  "first_line": "## 클로드 사이트 검토 20:38 KST (2026-12-31, site-claude-loop) — fix539 반영",
-  "updated_kst": "2026-12-31T20:43:03+09:00"
+  "bytes": 10501168,
+  "sha256": "6b5142fbc21b2c6bee64ce5694ff82e09a2dc723f06ca31962e12c355cd6de25",
+  "first_line": "## ChatGPT 검수 루프 20:28 KST 실행 (2026-12-31, chatgpt-workbook-review-loop-1h) — 컴활 문제책 3차 교정본 재확인, 선택지 분리 16건 교정·재조판",
+  "updated_kst": "2026-12-31T20:46:06+09:00"
 }
