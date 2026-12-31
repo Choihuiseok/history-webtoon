@@ -1,6 +1,6 @@
 {
-  "bytes": 10198253,
-  "sha256": "f8c138514bbd58e3e9ba52bf0a0111f035e223a1b64c39b098d81c1cb1d76512",
-  "first_line": "## 사이트 루프 12:38 KST 실행 (2026-12-31, site-claude-loop) — Claude 로그인 끊김 지속, fix531 배포",
-  "updated_kst": "2026-12-31T12:41:23+09:00"
+  "bytes": 10228122,
+  "sha256": "984c66d718595f47dee8c5cbb310d9b6ae3c925f9ef112e25c37efe1f1ab932c",
+  "first_line": "## Claude 3시간 보고 (2026-12-31 12:42 KST, claude-3h-report, 2026-12-31 09:42~12:42 구간)",
+  "updated_kst": "2026-12-31T12:44:48+09:00"
 }
