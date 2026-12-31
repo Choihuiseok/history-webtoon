@@ -152,12 +152,12 @@ def main():
     infosec_subjects = load_subjects("infosec.json", "정보보안기사",
                                      ["extra7_infosec.json", "extra8_infosec.json", "extra9_infosec.json", "extra19_infosec.json", "extra20_infosec.json", "extra26_infosec.json", "extra27_infosec.json", "extra38_infosec.json"])
     history_subjects = load_subjects("history.json", "한국사능력검정",
-                                     ["extra7_history.json", "extra8_history.json", "extra9_history.json", "extra10_history.json", "extra21_history.json", "extra26_history.json", "extra33_history.json"])
+                                     ["extra7_history.json", "extra8_history.json", "extra9_history.json", "extra10_history.json", "extra21_history.json", "extra26_history.json", "extra33_history.json", "extra39_history.json"])
 
     # 문항 보유 확장 자격증: data-src/<id>_new.json (subject 필드로 과목 구분, id는 순서대로 부여)
     def load_flat(cid, name, subs, note=None):
         raw = json.loads((SRC / f"{cid}_new.json").read_text(encoding="utf-8"))
-        for batch in ("extra7", "extra8", "extra9", "extra10", "extra11", "extra12", "extra13", "extra14", "extra15", "extra16", "extra17", "extra18", "extra19", "extra20", "extra21", "extra22", "extra23", "extra24", "extra26", "extra28", "extra30", "extra31", "extra32", "extra35", "extra36", "extra37", "extra38"):
+        for batch in ("extra7", "extra8", "extra9", "extra10", "extra11", "extra12", "extra13", "extra14", "extra15", "extra16", "extra17", "extra18", "extra19", "extra20", "extra21", "extra22", "extra23", "extra24", "extra26", "extra28", "extra30", "extra31", "extra32", "extra35", "extra36", "extra37", "extra38", "extra39"):
             extra_flat = SRC / f"{batch}_{cid}.json"
             if extra_flat.exists():
                 raw += json.loads(extra_flat.read_text(encoding="utf-8"))
