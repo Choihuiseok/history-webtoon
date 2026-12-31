@@ -370,7 +370,7 @@ select,input[type=search],input[type=number],input[type=date]{min-height:54px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<span class="foot-links"><a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (별도 페이지 · 88개 기관 수록)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br></span><span class="src">버전 <span id="footVer">2026-12-31-fix530</span> · 일정 데이터 2026-12-22<span id="schedAge"></span> · 기관 분석(경쟁률·전형·가점) 2026-12-23 · 알리오 공고·총건수 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<span class="foot-links"><a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (별도 페이지 · 88개 기관 수록)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br></span><span class="src">버전 <span id="footVer">2026-12-31-fix531</span> · 일정 데이터 2026-12-22<span id="schedAge"></span> · 기관 분석(경쟁률·전형·가점) 2026-12-23 · 알리오 공고·총건수 <span id="alioAsofFoot">2026-12-23</span></span></footer>
 <script src="data.js?v=20261224fix367"></script><script src="alio.js?v=20261224fix367"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF;const _ha0=document.getElementById('heroAsof');if(_ha0)_ha0.textContent=ALIO_ASOF}catch(e){}
@@ -619,7 +619,7 @@ function prob(org,toeic,gpa,hankuk,certState,hankukState){
   if(gpa>=3.8){p*=1.1;f.push('학점 3.8 이상 +10% (기관 배점 데이터 없음 · 임의 가정)')}else if(gpa&&gpa<3.0){p*=0.9;f.push('학점 3.0 미만 −10% (기관 배점 데이터 없음 · 임의 가정)')}}
  const scope=tr&&/전 직렬 합산|^전체/.test(tr.track)?'전 직렬 합산':(/IT/.test(d.basis||'')&&!tr?'IT 계산값 · 근거 C':null);
  if(base!=null&&!(basis||'').includes('÷')){basis=(basis||'').replace('서류 합격률','서류 합격률 · 표본 미확인');basis+=(basis||'').includes('응시·합격 수 기반')?' · 모수 미기록(응시·합격 수 화면 미표기)':' · 모수 미기록(응시·합격 수 없음)'};
- const _by=(basis||'').match(/(20\d\d)/);if(_by&&2026-+_by[1]>=2)basis+=' ('+(2026-+_by[1])+'년 전 값 · 최근 회차와 다를 수 있음)';
+ const _by=(basis||'').match(/(20\d\d)/);const _cy=kstToday().getFullYear();if(_by&&_cy-+_by[1]>=2)basis+=' ('+(_cy-+_by[1])+'년 전 값 · 최근 회차와 다를 수 있음)';
  if(/전 직렬 합산/.test(basis||'')&&!(basis||'').includes('직렬 분리 아님'))basis+=' (직렬 분리 아님)';
  const _mults=f.map(x=>{const m=x.match(/([+−])(\d+)%/);return m?(m[1]==='+'?1+ +m[2]/100:1- +m[2]/100):null}).filter(x=>x!=null);const _pct=Math.min(99,Math.round(p*10)/10);const formula=_mults.length?base+'%'+_mults.map(x=>' × '+x.toFixed(2)).join('')+' ≈ '+_pct+'% (임의 가정 '+_mults.length+'개 적용)':'';return{pct:_pct,base:base,corrected:_mults.length>0,formula:formula,type:d.type,scope:scope,label:'보정 추정 서류합격 확률 (임의 가정)',basis:basis+trackNote+(f.length?' · 보정(임의 가정): '+f.join(', '):'')};
 }
@@ -983,9 +983,9 @@ function essayCalc(fit){
 function essayOrderHtml(fit){
  const {orgs,rows,confN,p1,p2,p3}=essayCalc(fit);
  if(!orgs.length)return '';
- const _stale=orgs.filter(g=>g.es&&g.es.year&&(DATA[g.o]?.latestYear||2026)-g.es.year>=2);
+ const _stale=orgs.filter(g=>g.es&&g.es.year&&(DATA[g.o]?.latestYear||kstToday().getFullYear())-g.es.year>=2);
  const _confNames=orgs.filter(g=>!g.weak).map(g=>g.o+' '+(g.es&&g.es.year?g.es.year+'년':'연도 미확인')).join('·');const _weakNames=orgs.filter(g=>g.weak).map(g=>g.o).join('·');
- let h='<div class="card" id="essayCard"><h2>자소서 준비 순서</h2>'+(_stale.length?'<p class="small" style="color:#b3261e"><b>'+_stale.map(g=>esc(g.o)+' 문항 '+g.es.year+'년('+(2026-g.es.year)+'년 전)').join(' · ')+'</b> — 최근 공고 문항이 아니에요. 주제 준비는 참고로만 쓰고 공고가 나오면 문항을 다시 확인하세요.</p>':'')+'<p class="small" style="color:#888">노릴 곳 문항이 모두 2차 정리·초안이에요 (근거 C) — 2027 공고 원문이 나오면 교체해요. 원문 확정 불가 기관은 회색으로 보여만 주고 점수에서 빼요.</p>'
+ let h='<div class="card" id="essayCard"><h2>자소서 준비 순서</h2>'+(_stale.length?'<p class="small" style="color:#b3261e"><b>'+_stale.map(g=>esc(g.o)+' 문항 '+g.es.year+'년('+(kstToday().getFullYear()-g.es.year)+'년 전)').join(' · ')+'</b> — 최근 공고 문항이 아니에요. 주제 준비는 참고로만 쓰고 공고가 나오면 문항을 다시 확인하세요.</p>':'')+'<p class="small" style="color:#888">노릴 곳 문항이 모두 2차 정리·초안이에요 (근거 C) — 2027 공고 원문이 나오면 교체해요. 원문 확정 불가 기관은 회색으로 보여만 주고 점수에서 빼요.</p>'
  +'<p class="small">노릴 곳 '+orgs.length+'곳의 최신 자소서 문항 주제를 모아, 무엇을 먼저 준비할지 정해요. 문항 원문은 기관 데이터 기준, 주제 분류·우선순위는 <span class="ev ev-c">근거 C</span> 임의 기준이에요. 연도 미확인·인턴 문항은 참고로만 세고 우선순위 계산에서 빼요.</p>';
  const line=(n,label,list,act)=>list.length?'<p class="small" style="font-size:16px"><b>'+n+'순위 주제'+(n===1?'(참고·문항 데이터 '+confN+'곳 기준: '+_confNames+' · '+(confN>=2?'모두':'')+' 2차 정리 근거 C'+(_weakNames?' · '+_weakNames+' 문항 미확정':'')+' · 문항 바뀌면 재계산)':'')+' '+label+':</b> '+list.map(r=>esc(r.t)+' (점수 반영 '+confN+'곳 중 '+r.conf.length+'곳)').join(' · ')+' — '+act+'</p>':'';
  h+=line(1,'경험부터 찾기',p1.slice(0,2),'이번 주에 이 주제를 보여줄 경험 1개씩 떠올려 아래 대응표에 등록하세요.');
@@ -1008,7 +1008,7 @@ function detailByRe(org,re){const ds=(DATA[org]?.details||[]).filter(x=>re.test(
  return ds.sort((a,b)=>(b.year||0)-(a.year||0)||tm(b)-tm(a))}
 function warnIntern(d){return /인턴/.test((d.item||'')+(d.yearLabel||''))?' <span class="badge b-gray">인턴 후기 · 신입과 다를 수 있음</span>':''}
 function isIntern(d){return /인턴/.test((d.item||'')+(d.yearLabel||''))}
-function oldBadge(d){const y=d.year||0;return y&&y<=2023?' <span class="badge b-warn">⚠️ '+(2026-y)+'년 전 데이터 — 방식 변경 가능</span>':''}
+function oldBadge(d){const y=d.year||0;const cy=kstToday().getFullYear();return y&&cy-y>=3?' <span class="badge b-warn">⚠️ '+(cy-y)+'년 전 데이터 — 방식 변경 가능</span>':''}
 function clipHtml(t,n){t=String(t);return t.length<=n?esc(t):esc(t.slice(0,n))+'… <details class="fold" style="margin:6px 0"><summary>전체 보기</summary><p class="small">'+esc(t)+'</p></details>'}
 function interviewHtml(fit){window.__lastFit=fit;
  const orgs=(fit||[]).slice(0,3); if(!orgs.length)return '';
@@ -2796,4 +2796,4 @@ function renderAllOrgs(){
  if(orgs.length>shownOrgs.length)more.textContent='기관 카드 더 보기 ('+shownOrgs.length+'/'+orgs.length+'곳)'}
 try{aoEnsureTodayData()}catch(e){}
 </script>
-<script>try{const _sa=Math.round((new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'})).setHours(0,0,0,0)-new Date(2026,11,22))/86400000);document.querySelectorAll('#schedAge,.schedAge').forEach(e=>e.textContent=_sa>0?' ('+_sa+'일 전)':'')}catch(e){}</script><script>const PAGE_VERSION='2026-12-31-fix530';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+<script>try{const _sa=Math.round((new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'})).setHours(0,0,0,0)-new Date(2026,11,22))/86400000);document.querySelectorAll('#schedAge,.schedAge').forEach(e=>e.textContent=_sa>0?' ('+_sa+'일 전)':'')}catch(e){}</script><script>const PAGE_VERSION='2026-12-31-fix531';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
