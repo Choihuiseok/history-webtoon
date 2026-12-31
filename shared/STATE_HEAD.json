@@ -1,6 +1,6 @@
 {
-  "bytes": 10323160,
-  "sha256": "3d29f3e63e270bc9505bb678668a3391a6c6b0ffcdecd65b2539f756dd974aae",
-  "first_line": "## 사이트 루프 15:38 KST 실행 (2026-12-31, site-claude-loop) — Claude 로그인 끊김 지속, fix535 배포",
-  "updated_kst": "2026-12-31T15:43:57+09:00"
+  "bytes": 10341253,
+  "sha256": "2d2898955d00e8a984a2e4c9955e78fc36e1702020f4dfe7955650c7d9896dd6",
+  "first_line": "## study 루프 15:38 기록 (2026-12-31, study-gpt-hourly)",
+  "updated_kst": "2026-12-31T15:50:11+09:00"
 }
