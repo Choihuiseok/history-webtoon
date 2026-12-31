@@ -1,0 +1,902 @@
+[
+ {
+  "id": "sqld-x37-001",
+  "unit": "데이터 모델의 이해",
+  "level": "하",
+  "q": "폐기물 수거 서비스의 개념 모델을 처음 작성한다. DBMS 제품과 성능 요구가 아직 정해지지 않았다. 우선 확정할 결과물은?",
+  "options": [
+   "클러스터형 인덱스 키와 채움 비율",
+   "수거 지점·수거 요청·차량 사이의 업무 개념과 관계",
+   "파티션 파일그룹 배치",
+   "T-SQL 저장 프로시저의 실행계획"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: 개념 모델은 기술 구현보다 업무 대상과 관계를 나타낸다. 오답 1번(클러스터형 인덱스 키와 채움 비율): 구체 DBMS의 물리 설계 사항이다. 오답 3번(파티션 파일그룹 배치): 저장 구조 설계에 속한다. 오답 4번(T-SQL 저장 프로시저의 실행계획): 논리 구조가 정해진 뒤 구현·튜닝 단계에서 다룬다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-002",
+  "unit": "데이터 모델의 이해",
+  "level": "중",
+  "q": "온라인 대여점의 [회원번호, 회원명, 대여번호, 대여일]을 한 표에 반복 저장한다. 같은 회원 이름을 여러 대여 행에서 갱신해야 한다. 모델을 고칠 가장 직접적인 근거는?",
+  "options": [
+   "회원명에 영문이 포함된다는 사실",
+   "대여번호가 정수라는 사실",
+   "회원 정보의 반복에 따른 갱신 이상 발생 가능성",
+   "조회 시 반드시 테이블 하나만 사용해야 한다는 규칙"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: 회원명을 대여별로 중복 보관하면 일부 행만 갱신되는 불일치가 생긴다. 오답 1번(회원명에 영문이 포함된다는 사실): 문자 집합 문제이지 분리의 직접 근거가 아니다. 오답 2번(대여번호가 정수라는 사실): 자료형은 이상 현상을 설명하지 못한다. 오답 4번(조회 시 반드시 테이블 하나만 사용해야 한다는 규칙): 그런 일반 규칙은 없다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-003",
+  "unit": "데이터 모델의 이해",
+  "level": "상",
+  "q": "지역 도서관에서 논리 모델은 대출과 반납의 사실을 정확히 표현하지만, 조회량 증가로 물리적으로 월별 파티션을 도입하려 한다. 가장 적절한 판단은?",
+  "options": [
+   "논리적 업무 의미는 유지하고 저장·접근 구조만 물리 단계에서 조정한다",
+   "물리 설계에서는 데이터 무결성을 검토할 수 없다",
+   "파티션을 사용하면 기본키가 무의미해진다",
+   "논리 모델에서 대출 엔터티를 삭제해야 한다"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: 파티션은 논리적 관계를 바꾸지 않고 물리적으로 도입할 수 있다. 오답 2번(물리 설계에서는 데이터 무결성을 검토할 수 없다): 물리 설계에서도 제약과 무결성을 검토한다. 오답 3번(파티션을 사용하면 기본키가 무의미해진다): 식별 필요성은 없어지지 않는다. 오답 4번(논리 모델에서 대출 엔터티를 삭제해야 한다): 성능 개선이 업무 사실 삭제를 요구하지 않는다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-004",
+  "unit": "엔터티",
+  "level": "하",
+  "q": "공유 킥보드 서비스에서 매번 발생한 주행을 분석하기 위해 주행시작·종료시각·이용자를 보관한다. 가장 적절한 업무 엔터티는?",
+  "options": [
+   "주행 이력",
+   "화면의 시작 버튼",
+   "시계열 차트의 색상",
+   "주행시작시각이라는 단일 속성"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: 주행은 식별 가능한 사건이며 여러 번 발생하는 업무 정보이다. 오답 2번(화면의 시작 버튼): UI 요소가 보관할 업무 사건을 대체하지 않는다. 오답 3번(시계열 차트의 색상): 표현 방식일 뿐 업무 대상이 아니다. 오답 4번(주행시작시각이라는 단일 속성): 시간은 사건의 속성이지 엔터티 전체가 아니다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-005",
+  "unit": "엔터티",
+  "level": "중",
+  "q": "수선 접수 시스템에서 접수 건에는 수리 부품 사용내역이 0개 이상 기록된다. 부품 사용내역마다 수량과 작업순서가 있다. 가장 적절한 모델은?",
+  "options": [
+   "접수 엔터티에 부품1·부품2·부품3 열을 만든다",
+   "부품 사용내역을 화면 출력 때만 생성해 영구히 저장하지 않는다",
+   "부품 사용 수량만 접수 번호에 합산한다",
+   "접수와 부품 사용내역을 각각 엔터티로 두고 1:N 관계를 정의한다"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: 사용내역은 반복 발생하며 수량·순서라는 자체 속성이 있다. 오답 1번(접수 엔터티에 부품1·부품2·부품3 열을 만든다): 반복 그룹 및 개수 상한이 생긴다. 오답 2번(부품 사용내역을 화면 출력 때만 생성해 영구히 저장하지 않는다): 정산·추적에 필요한 발생 사실을 잃는다. 오답 3번(부품 사용 수량만 접수 번호에 합산한다): 개별 부품과 순서 정보가 소실된다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-006",
+  "unit": "엔터티",
+  "level": "하",
+  "q": "야간 배달 플랫폼의 배달원 마스터와 하루의 배달 성공 건을 구분하려 한다. 성격에 관한 옳은 설명은?",
+  "options": [
+   "두 항목 모두 반드시 동일한 엔터티이다",
+   "배달원은 지속 관리하는 주체이고 배달 성공 건은 사건 엔터티이다",
+   "배달 성공 건은 값이 바뀌므로 엔터티가 될 수 없다",
+   "배달원 이름이 엔터티이고 배달원 번호는 화면이다"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: 배달원과 배달 건은 각각 주체와 사건으로 구분된다. 오답 1번(두 항목 모두 반드시 동일한 엔터티이다): 발생 단위와 속성이 다르다. 오답 3번(배달 성공 건은 값이 바뀌므로 엔터티가 될 수 없다): 상태 변화는 사건 엔터티의 배제 사유가 아니다. 오답 4번(배달원 이름이 엔터티이고 배달원 번호는 화면이다): 이름과 번호는 배달원 엔터티의 속성이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-007",
+  "unit": "속성",
+  "level": "중",
+  "q": "사원별 일급과 근무 시간을 원천 데이터로 보관하고 정산금은 매번 일급×시간으로 산출한다. 정산금의 분류는?",
+  "options": [
+   "반복 속성이라 배열로 저장해야 한다",
+   "단순 기본 속성이며 계산 원천과 무관하다",
+   "유도 속성",
+   "관계 식별자"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: 다른 저장 속성으로부터 계산되는 값이다. 오답 1번(반복 속성이라 배열로 저장해야 한다): 여러 값을 반복 보유한다는 조건이 없다. 오답 2번(단순 기본 속성이며 계산 원천과 무관하다): 계산 공식과 원천이 명시되어 있다. 오답 4번(관계 식별자): 엔터티 식별을 위한 키가 아니다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-008",
+  "unit": "속성",
+  "level": "하",
+  "q": "하천 관측소마다 관측소번호·설치일·위치 좌표가 있고 관측 기록은 별도로 보관한다. 관측소의 설치일은 무엇인가?",
+  "options": [
+   "독립적인 주식별자 엔터티",
+   "관측소 엔터티의 속성",
+   "관측 기록 행의 개수",
+   "관측소와 관측 기록 사이의 관계"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: 설치일은 관측소 한 개의 성질을 서술한다. 오답 1번(독립적인 주식별자 엔터티): 설치일만으로 관측소가 식별된다는 조건이 없다. 오답 3번(관측 기록 행의 개수): 설치일은 집계량이 아니다. 오답 4번(관측소와 관측 기록 사이의 관계): 설치일은 두 엔터티 간 연관 자체가 아니다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-009",
+  "unit": "관계",
+  "level": "중",
+  "q": "공연장의 좌석 예약은 반드시 정확히 한 회차에 속하지만, 회차는 아직 예약이 없을 수 있다. 관계의 참여 제약을 옳게 표현한 것은?",
+  "options": [
+   "예약→회차는 2건 이상",
+   "양쪽 모두 필수 1건씩",
+   "예약→회차는 필수 1건, 회차→예약은 0건 이상",
+   "예약→회차 0건 이상, 회차→예약 필수 1건"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: 예약에는 회차가 반드시 하나이고 회차는 예약이 없어도 존재한다. 오답 1번(예약→회차는 2건 이상): 예약 하나가 회차 하나에만 속한다는 조건과 충돌한다. 오답 2번(양쪽 모두 필수 1건씩): 회차에 예약이 없는 상황을 허용하지 못한다. 오답 4번(예약→회차 0건 이상, 회차→예약 필수 1건): 필수·선택 방향이 반대이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-010",
+  "unit": "관계",
+  "level": "상",
+  "q": "협력사 관리에서 업체가 업체를 추천한 추천 관계를 남긴다. 추천한 업체와 추천받은 업체 모두 업체 엔터티에 속한다. 적절한 설계는?",
+  "options": [
+   "추천 관계를 속성 이름으로만 표현하면 건수와 무관하게 충분하다",
+   "추천 업체 이름을 고정 문자열로 저장하고 업체 식별 연결을 없앤다",
+   "업체 엔터티에 추천자·피추천자 역할을 구분한 재귀 관계를 만든다",
+   "업체 엔터티를 동일 구조로 두 번 영구 복제한다"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: 하나의 엔터티가 서로 다른 역할로 자기 자신과 관계를 맺는다. 오답 1번(추천 관계를 속성 이름으로만 표현하면 건수와 무관하게 충분하다): 다대다·이력 등 건별 관계 정보가 있으면 연결 구조가 필요하다. 오답 2번(추천 업체 이름을 고정 문자열로 저장하고 업체 식별 연결을 없앤다): 참조 무결성과 변경 추적이 약해진다. 오답 4번(업체 엔터티를 동일 구조로 두 번 영구 복제한다): 역할 구분만을 위해 중복 마스터를 만들 이유가 없다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-011",
+  "unit": "식별자",
+  "level": "하",
+  "q": "제품 소분 이력에 동일 상품코드의 포장 일련번호가 여러 개 존재한다. 포장일련번호는 상품 안에서만 유일하다. 가능한 식별자 조합은?",
+  "options": [
+   "상품코드 단독",
+   "포장 날짜 단독",
+   "포장일련번호 단독",
+   "(상품코드, 포장일련번호)"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: 두 값의 조합으로 포장 단위를 유일하게 식별할 수 있다. 오답 1번(상품코드 단독): 하나의 상품에 포장 여러 건이 있다. 오답 2번(포장 날짜 단독): 같은 날 다수 포장이 가능하다. 오답 3번(포장일련번호 단독): 서로 다른 상품에서 번호가 반복될 수 있다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-012",
+  "unit": "식별자",
+  "level": "중",
+  "q": "연구실 실험시료의 기존 시료명은 담당자가 변경하며 서로 다른 시료에 같은 이름을 허용한다. PK 선택에서 가장 안전한 것은?",
+  "options": [
+   "변하지 않고 유일한 내부 시료ID를 부여한다",
+   "시료명을 그대로 PK로 지정한다",
+   "담당자명만 PK로 지정한다",
+   "제출일만 PK로 지정한다"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: 변경 가능하고 중복 가능한 시료명은 키가 되기 어렵다. 오답 2번(시료명을 그대로 PK로 지정한다): 중복과 변경을 모두 허용하므로 PK 조건을 위반한다. 오답 3번(담당자명만 PK로 지정한다): 담당자 한 명이 여러 시료를 관리할 수 있다. 오답 4번(제출일만 PK로 지정한다): 동일 날짜 다수 시료가 생길 수 있다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-013",
+  "unit": "SQLD SELECT 기초와 SQL 실행순서",
+  "level": "하",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n입고 T(id, kind) 행: (1,'A'),(2,'A'),(3,'B'),(4,NULL),(5,NULL).\nSELECT COUNT(*) FROM (SELECT DISTINCT kind FROM T) D;",
+  "options": [
+   "2",
+   "3",
+   "5",
+   "4"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: DISTINCT는 A, B, NULL 세 종류만 남긴다. COUNT(*)는 이 세 행을 센다. 오답 1번(2): NULL도 DISTINCT 결과에서 하나의 행으로 남는다. 오답 3번(5): 원본의 행 수를 세지 않는다. 오답 4번(4): A와 NULL의 중복이 제거된다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-014",
+  "unit": "SQLD SELECT 기초와 SQL 실행순서",
+  "level": "중",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n경매 T(id, bid) 행: (10,80),(20,95),(30,95),(40,70).\nSELECT TOP (2) id FROM T ORDER BY bid DESC, id ASC; 순서대로 반환되는 id는?",
+  "options": [
+   "20, 30",
+   "30, 20",
+   "10, 40",
+   "20, 10"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: 최고 입찰가 95인 두 행에서 id 오름차순으로 20, 30을 선택한다. 오답 2번(30, 20): 두 번째 정렬 기준 id ASC에 어긋난다. 오답 3번(10, 40): 입찰가 내림차순과 맞지 않는다. 오답 4번(20, 10): 80보다 95가 우선하므로 30이 먼저다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-015",
+  "unit": "SQLD SELECT 기초와 SQL 실행순서",
+  "level": "하",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n택배 T(id, fee) 행: (1,12),(2,7),(3,12),(4,5).\nSELECT id FROM T WHERE fee >= 7 ORDER BY fee ASC, id DESC; 결과 id 순서는?",
+  "options": [
+   "3, 1, 2",
+   "2, 3, 1",
+   "2, 1, 3",
+   "4, 2, 3, 1"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: 요금 7→12 순서이며 12 동률은 id 내림차순 3→1이다. 오답 1번(3, 1, 2): fee ASC가 아니라 DESC로 정렬한 결과다. 오답 3번(2, 1, 3): 12 동률에서 id DESC를 반영하지 않았다. 오답 4번(4, 2, 3, 1): fee=5는 WHERE에서 제외된다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-016",
+  "unit": "SQLD SELECT 기초와 SQL 실행순서",
+  "level": "중",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n상품 T(region, grade) 행: ('동','A'),('동','B'),('동','A'),('서','A'),('서','A').\nSELECT COUNT(*) FROM (SELECT DISTINCT region, grade FROM T) X; 값은?",
+  "options": [
+   "3",
+   "4",
+   "2",
+   "5"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: (동,A),(동,B),(서,A) 세 조합이 유일하다. 오답 2번(4): 동,A나 서,A의 중복을 제거하지 않았다. 오답 3번(2): region만 DISTINCT한 결과와 혼동했다. 오답 4번(5): DISTINCT 이전의 원본 행 수이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-017",
+  "unit": "SQLD SELECT 기초와 SQL 실행순서",
+  "level": "상",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n공급사 T(id, qty) 행: (1,8),(2,8),(3,6),(4,4).\nSELECT TOP (2) WITH TIES id FROM T ORDER BY qty DESC; 반환되는 행 수는?",
+  "options": [
+   "4",
+   "2",
+   "1",
+   "3"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: 2위의 qty=8 동률을 포함하므로 id 1,2 두 행이며 이후 qty=6은 제외한다. 오답 1번(4): WITH TIES는 모든 행을 반환하는 옵션이 아니다. 오답 3번(1): TOP (2)는 최소 두 행을 반환할 수 있다. 오답 4번(3): 세 번째 행의 qty는 8과 동률이 아니다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-018",
+  "unit": "SQLD WHERE 조건과 연산자",
+  "level": "하",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n온도 T(id, val) 행: (1,12),(2,NULL),(3,15),(4,12).\nSELECT COUNT(*) FROM T WHERE val <> 12; 값은?",
+  "options": [
+   "1",
+   "2",
+   "0",
+   "3"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: 15만 참이다. NULL <> 12는 UNKNOWN으로 제거된다. 오답 2번(2): NULL을 다른 값으로 비교해 참으로 세었다. 오답 3번(0): 15는 12와 달라 선택된다. 오답 4번(3): 12인 행까지 포함했다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-019",
+  "unit": "SQLD WHERE 조건과 연산자",
+  "level": "중",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n결제 T(id, amount) 행: (1,100),(2,101),(3,149),(4,150),(5,151).\nSELECT COUNT(*) FROM T WHERE amount BETWEEN 101 AND 150; 값은?",
+  "options": [
+   "5",
+   "4",
+   "2",
+   "3"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: BETWEEN은 두 경계를 포함하므로 101,149,150이다. 오답 1번(5): 조건 범위 밖의 양 끝까지 포함했다. 오답 2번(4): 100 또는 151도 포함했다고 잘못 판단했다. 오답 3번(2): 경계 중 하나를 배제했다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-020",
+  "unit": "SQLD WHERE 조건과 연산자",
+  "level": "상",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n출입 T(id, zone) 행: (1,3),(2,5),(3,NULL). 예외 목록 B(zone) 행: (3),(NULL).\nSELECT COUNT(*) FROM T WHERE zone NOT IN (SELECT zone FROM B); 값은?",
+  "options": [
+   "0",
+   "1",
+   "3",
+   "2"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: NOT IN 목록에 NULL이 있으므로 일치하지 않는 5도 UNKNOWN이다. 3은 거짓이고 원본 NULL도 선택되지 않는다. 오답 2번(1): zone=5를 참으로 본 오류다. 목록 NULL 때문에 UNKNOWN이다. 오답 3번(3): IN/NOT IN의 3값 논리를 무시했다. 오답 4번(2): 원본 NULL을 참으로 처리하거나 3을 제외한 행을 모두 세었다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-021",
+  "unit": "SQLD WHERE 조건과 연산자",
+  "level": "하",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n운송 T(id, priority, city) 행: (1,1,'북'),(2,2,'북'),(3,2,'남'),(4,3,'남').\nSELECT COUNT(*) FROM T WHERE priority=1 OR priority=2 AND city='남'; 값은?",
+  "options": [
+   "1",
+   "3",
+   "2",
+   "4"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: AND가 OR보다 우선하므로 id=1,3만 참이다. 오답 1번(1): priority=1 분기를 빠뜨렸다. 오답 2번(3): priority=2이고 북인 행까지 선택했다. 오답 4번(4): priority=3인 행은 어느 조건도 만족하지 않는다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-022",
+  "unit": "SQLD WHERE 조건과 연산자",
+  "level": "중",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n회원 T(id, tag) 행: (1,'M4'),(2,'MA4'),(3,'MB'),(4,'M7'),(5,'M44').\nSELECT COUNT(*) FROM T WHERE tag LIKE 'M[0-9]'; 값은? (SQL Server의 []는 문자 집합)",
+  "options": [
+   "1",
+   "4",
+   "2",
+   "3"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: M 뒤에 숫자 한 자리인 M4와 M7만 일치한다. 오답 1번(1): M4와 M7 두 값을 모두 고려해야 한다. 오답 2번(4): MA4·MB는 문자 집합 [0-9]와 일치하지 않는다. 오답 4번(3): M44는 길이 3이라 패턴 길이 2와 다르다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-023",
+  "unit": "SQLD 단일행 함수 문자 숫자 날짜 변환",
+  "level": "하",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\nSELECT UPPER(SUBSTRING('abCDef', 2, 3)); 결과 문자열은?",
+  "options": [
+   "CDE",
+   "BCD",
+   "BCDE",
+   "ABC"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: 두 번째 글자부터 3글자는 bCD이고 대문자화하면 BCD다. 오답 1번(CDE): 시작 위치를 한 칸 뒤로 옮겼다. 오답 3번(BCDE): 요청 길이는 3이지 4가 아니다. 오답 4번(ABC): 첫 번째부터 잘랐을 때의 오답이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-024",
+  "unit": "SQLD 단일행 함수 문자 숫자 날짜 변환",
+  "level": "중",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\nSELECT ROUND(147, -1) + ROUND(163, -2); 결과 숫자는?",
+  "options": [
+   "350",
+   "410",
+   "310",
+   "300"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: 147을 10단위로 반올림하면 150, 163을 100단위로 반올림하면 200이므로 350이다. 오답 2번(410): 각 자릿수 또는 올림 방향을 혼동했다. 오답 3번(310): 163을 100단위에서 160으로 잘못 계산했다. 오답 4번(300): 147을 100으로 잘못 반올림했다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-025",
+  "unit": "SQLD 단일행 함수 문자 숫자 날짜 변환",
+  "level": "하",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\nSELECT CONVERT(char(10), DATEADD(day, 3, CONVERT(date, '2024-02-27')), 23); 결과는?",
+  "options": [
+   "2024-03-02",
+   "2024-03-01",
+   "2024-02-30",
+   "2024-02-29"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: 2024년은 윤년이므로 2월 28일, 29일을 지나 3월 1일이다. 오답 1번(2024-03-02): 윤년의 2월 29일을 반영하지 않았다. 오답 3번(2024-02-30): 2월에는 30일이 없다. 오답 4번(2024-02-29): 3일 더한 결과가 아니라 2일 더한 값이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-026",
+  "unit": "SQLD 단일행 함수 문자 숫자 날짜 변환",
+  "level": "중",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\nSELECT CHARINDEX('ana', 'bananana'); 결과 숫자는? (찾은 첫 위치, 1부터 시작)",
+  "options": [
+   "2",
+   "4",
+   "1",
+   "3"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: b a n a n a n a에서 ana의 첫 시작 위치는 2이다. 오답 2번(4): 뒤쪽 일치 위치를 잘못 선택했다. 오답 3번(1): 첫 글자 b는 a가 아니다. 오답 4번(3): 세 번째 글자는 n이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-027",
+  "unit": "SQLD 단일행 함수 문자 숫자 날짜 변환",
+  "level": "상",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\nSELECT FLOOR(CAST(-2.1 AS decimal(4,1))) * 10 + CEILING(CAST(-2.1 AS decimal(4,1))); 결과는?",
+  "options": [
+   "-22",
+   "-32",
+   "-30",
+   "-31"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: FLOOR(-2.1)=-3, CEILING(-2.1)=-2이므로 -3×10-2=-32다. 오답 1번(-22): FLOOR를 -2로 잘못 적용했다. 오답 3번(-30): CEILING 항 -2를 누락했다. 오답 4번(-31): CEILING을 -1로 잘못 적용했다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-028",
+  "unit": "SQLD CASE NULL 관련 함수와 조건식",
+  "level": "하",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n정산 T(id, tip) 행: (1,NULL),(2,8),(3,12).\nSELECT SUM(ISNULL(tip, 5)) FROM T; 값은?",
+  "options": [
+   "15",
+   "25",
+   "NULL",
+   "20"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: NULL을 5로 치환한 뒤 5+8+12=25다. 오답 1번(15): 12 또는 8을 누락했다. 오답 3번(NULL): ISNULL로 모든 입력을 숫자로 만들었다. 오답 4번(20): NULL을 무시한 원래 합이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-029",
+  "unit": "SQLD CASE NULL 관련 함수와 조건식",
+  "level": "중",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n조회 T(id, score) 행: (1,75),(2,NULL),(3,92).\nSELECT id, CASE WHEN score >= 80 THEN 'P' ELSE 'N' END AS flag FROM T ORDER BY id; flag 순서는?",
+  "options": [
+   "N, NULL, P",
+   "P, N, P",
+   "N, P, P",
+   "N, N, P"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: 75는 거짓, NULL 비교는 UNKNOWN이어서 ELSE, 92는 참이다. 오답 1번(N, NULL, P): CASE ELSE는 NULL 자체를 반환하지 않는다. 오답 2번(P, N, P): 75를 80 이상으로 잘못 판단했다. 오답 3번(N, P, P): NULL 비교를 참으로 취급했다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-030",
+  "unit": "SQLD CASE NULL 관련 함수와 조건식",
+  "level": "하",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n출고 T(a,b) 행: (2,2),(2,3),(NULL,1),(4,4).\nSELECT COUNT(NULLIF(a,b)) FROM T; 값은?",
+  "options": [
+   "3",
+   "4",
+   "1",
+   "2"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: 2=2와 4=4는 NULL로, 원래 a가 NULL인 행도 NULL로 된다. 2≠3인 한 행만 센다. 오답 1번(3): COUNT는 NULL을 세지 않는다. 오답 2번(4): 모든 행을 세는 COUNT(*)와 혼동했다. 오답 4번(2): 원래 NULL 또는 같음 행을 잘못 세었다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-031",
+  "unit": "SQLD CASE NULL 관련 함수와 조건식",
+  "level": "상",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n비용 T(id, a, b, c) 행: (1,NULL,7,9),(2,NULL,NULL,4),(3,3,5,8).\nSELECT SUM(COALESCE(a,b,c)) FROM T; 값은?",
+  "options": [
+   "NULL",
+   "19",
+   "14",
+   "21"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: 각 행에서 첫 NULL 아닌 값 7,4,3을 선택하여 합 14다. 오답 1번(NULL): 각 행에는 NULL 아닌 후보가 있으므로 합도 NULL이 아니다. 오답 2번(19): 첫 행 7과 셋째 행 8 등 우선순위를 혼동했다. 오답 4번(21): 각 행의 마지막 값 9,4,8을 택했다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-032",
+  "unit": "SQLD CASE NULL 관련 함수와 조건식",
+  "level": "중",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n상태 T(id, v) 행: (1,NULL),(2,0),(3,3).\nSELECT SUM(CASE WHEN v IS NULL THEN 2 WHEN v=0 THEN 5 ELSE 7 END) FROM T; 값은?",
+  "options": [
+   "12",
+   "7",
+   "9",
+   "14"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: NULL→2, 0→5, 3→7을 순서대로 선택하여 14다. 오답 1번(12): 분기 중 하나를 잘못 선택했다. 오답 2번(7): 한 행만 계산하고 전체 SUM을 누락했다. 오답 3번(9): ELSE 7 또는 NULL 분기 2를 누락했다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-033",
+  "unit": "SQLD GROUP BY HAVING 집계",
+  "level": "하",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n시험 T(team, score) 행: ('달',10),('달',NULL),('별',5),('별',5).\nSELECT team, COUNT(*) AS n, COUNT(score) AS valid_n FROM T GROUP BY team; 달 팀의 (n, valid_n)은?",
+  "options": [
+   "(2, 2)",
+   "(1, 1)",
+   "(1, 2)",
+   "(2, 1)"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: 달의 전체 두 행 중 NULL 아닌 점수는 한 개이다. 오답 1번((2, 2)): COUNT(score)는 NULL을 제외한다. 오답 2번((1, 1)): COUNT(*)는 NULL이 있는 행도 센다. 오답 3번((1, 2)): 총 행 수보다 비NULL 점수 수가 많을 수 없다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-034",
+  "unit": "SQLD GROUP BY HAVING 집계",
+  "level": "중",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n작업 T(shop, qty) 행: ('바위',4),('바위',8),('나무',11),('구름',2),('구름',3).\nSELECT COUNT(*) FROM (SELECT shop FROM T GROUP BY shop HAVING SUM(qty)>10) H; 값은?",
+  "options": [
+   "1",
+   "2",
+   "5",
+   "3"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: 바위 12와 나무 11만 10 초과이며 구름 5는 제외된다. 오답 1번(1): 바위나 나무 중 한 집계 그룹을 누락했다. 오답 3번(5): 상점 그룹 수와 원본 행 수를 혼동했다. 오답 4번(3): 구름의 합 5는 기준 이하이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-035",
+  "unit": "SQLD GROUP BY HAVING 집계",
+  "level": "하",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n평가 T(id, score) 행: (1,4),(2,8),(3,NULL).\nSELECT AVG(score) FROM T; 값은? (score는 INT)",
+  "options": [
+   "4",
+   "12",
+   "NULL",
+   "6"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: 평균은 NULL 제외 (4+8)/2=6이다. 오답 1번(4): NULL을 0으로 처리해 12/3=4로 계산했다. 오답 2번(12): 합계를 평균으로 잘못 사용했다. 오답 3번(NULL): 유효 점수 두 개가 있으므로 결과는 NULL이 아니다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-036",
+  "unit": "SQLD GROUP BY HAVING 집계",
+  "level": "상",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n보고 T(kind, tag) 행: ('Q',2),('Q',2),('Q',3),('Q',NULL),('R',5),('R',5).\nSELECT kind, COUNT(DISTINCT tag) AS c FROM T GROUP BY kind ORDER BY kind; 결과 c는 순서대로?",
+  "options": [
+   "4, 2",
+   "2, 1",
+   "3, 1",
+   "2, 2"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: Q는 2·3 두 종류, R은 5 한 종류이고 NULL은 COUNT(DISTINCT)에서 제외된다. 오답 1번(4, 2): 중복을 제거하지 않았다. 오답 3번(3, 1): Q의 NULL을 별도 유효 값으로 세었다. 오답 4번(2, 2): R에 5 이외의 태그가 없다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-037",
+  "unit": "SQLD GROUP BY HAVING 집계",
+  "level": "중",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n작물 T(farm, qty) 행: ('A',1),('A',8),('B',6),('B',7),('C',5),('D',1),('D',1).\nSELECT COUNT(*) FROM (SELECT farm FROM T WHERE qty>=5 GROUP BY farm HAVING COUNT(*)>=2) G; 값은?",
+  "options": [
+   "2",
+   "1",
+   "3",
+   "4"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: WHERE에서 A는 8 한 행, B는 6·7 두 행, C는 5 한 행, D는 없음이다. HAVING 충족은 B 하나다. 오답 1번(2): A의 qty=1은 WHERE에서 제외되어 그룹 크기가 1이다. 오답 3번(3): C에는 조건 통과 행이 한 개뿐이다. 오답 4번(4): D는 조건을 만족하는 원본 행이 없다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-038",
+  "unit": "SQLD JOIN 내부 외부 셀프 크로스",
+  "level": "하",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n사원 E(eid, sid) 행: (1,10),(2,10),(3,20), 부서 S(sid, code) 행: (10,'A'),(10,'B'),(30,'C').\nSELECT COUNT(*) FROM E INNER JOIN S ON E.sid=S.sid; 값은?",
+  "options": [
+   "5",
+   "3",
+   "4",
+   "2"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: eid 1,2가 각각 S의 sid=10 두 행과 결합해 총 2×2=4행이다. 오답 1번(5): 일치하지 않는 sid=30을 결과에 포함했다. 오답 2번(3): 일치하지 않는 eid=3을 포함하거나 사원 행 수만 세었다. 오답 4번(2): 부서 중복에 따른 곱셈을 빠뜨렸다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-039",
+  "unit": "SQLD JOIN 내부 외부 셀프 크로스",
+  "level": "중",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n고객 C(cid) 행: (1),(2),(3), 발신 M(cid, ok) 행: (1,1),(1,0),(2,0).\nSELECT COUNT(*) FROM C LEFT JOIN M ON C.cid=M.cid WHERE M.ok=1; 값은?",
+  "options": [
+   "1",
+   "3",
+   "2",
+   "4"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: 조인 후 WHERE M.ok=1을 만족하는 (고객1, ok1)만 남는다. 오답 2번(3): WHERE로 제외되는 미일치 고객3을 포함했다. 오답 3번(2): ok=0인 발신을 포함했다. 오답 4번(4): 왼쪽 조인 전 행 전체를 결과로 세었다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-040",
+  "unit": "SQLD JOIN 내부 외부 셀프 크로스",
+  "level": "상",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n병원 H(hid) 행: (1),(2),(3), 검사 R(hid, status) 행: (1,'완료'),(1,'대기'),(2,'대기').\nSELECT COUNT(*) FROM H LEFT JOIN R ON H.hid=R.hid AND R.status='완료'; 값은?",
+  "options": [
+   "2",
+   "1",
+   "3",
+   "4"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: H1은 완료 한 행, H2·H3은 조건에 맞는 R이 없어 NULL 확장 각 한 행으로 남는다. 오답 1번(2): H3 또는 H2의 NULL 확장 행을 누락했다. 오답 2번(1): 조건을 WHERE로 옮겼을 때처럼 왼쪽 미일치 행을 제거했다. 오답 4번(4): R1의 대기 행은 ON 조건에서 제외된다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-041",
+  "unit": "SQLD JOIN 내부 외부 셀프 크로스",
+  "level": "하",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n직원 E(id, manager_id) 행: (1,NULL),(2,1),(3,1),(4,2).\nSELECT COUNT(*) FROM E child INNER JOIN E boss ON child.manager_id=boss.id; 값은?",
+  "options": [
+   "1",
+   "2",
+   "4",
+   "3"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: 상사가 존재하는 사원은 2,3,4 세 명이다. 오답 1번(1): 직접 상사 관계는 한 건이 아니라 세 건이다. 오답 2번(2): 2,3 외에 4도 상사 2번과 결합된다. 오답 3번(4): 상사가 NULL인 1번은 INNER JOIN에서 빠진다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-042",
+  "unit": "SQLD JOIN 내부 외부 셀프 크로스",
+  "level": "중",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n포장 A(x) 행: (2),(5), 상자 B(y) 행: (1),(3),(6).\nSELECT COUNT(*) FROM A CROSS JOIN B WHERE A.x < B.y; 값은?",
+  "options": [
+   "3",
+   "6",
+   "2",
+   "4"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: x=2에는 y=3,6 두 쌍, x=5에는 y=6 한 쌍이 성립한다. 오답 2번(6): CROSS JOIN 6행 중 WHERE에서 세 행이 제외된다. 오답 3번(2): x=5와 y=6의 한 쌍을 누락했다. 오답 4번(4): x=5와 y=3처럼 조건에 어긋난 쌍을 포함했다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-043",
+  "unit": "SQLD 서브쿼리 단일행 다중행 상관 스칼라 인라인뷰",
+  "level": "하",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n장비 T(id, hours) 행: (1,4),(2,6),(3,11),(4,15).\nSELECT COUNT(*) FROM T WHERE hours > (SELECT AVG(hours) FROM T); 값은? (hours INT)",
+  "options": [
+   "1",
+   "3",
+   "2",
+   "4"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: AVG(INT)는 9이고 11과 15만 9보다 크다. 오답 1번(1): 11을 평균 초과에서 빠뜨렸다. 오답 2번(3): 6도 9를 초과한다고 잘못 판단했다. 오답 4번(4): 모든 행이 평균보다 클 수는 없다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-044",
+  "unit": "SQLD 서브쿼리 단일행 다중행 상관 스칼라 인라인뷰",
+  "level": "상",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n공방 W(wid) 행: (1),(2),(3),(4), 주문 O(wid, amount) 행: (1,5),(1,7),(3,2).\nSELECT COUNT(*) FROM W WHERE NOT EXISTS (SELECT 1 FROM O WHERE O.wid=W.wid); 값은?",
+  "options": [
+   "1",
+   "3",
+   "4",
+   "2"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: 주문이 없는 공방은 wid 2와 4이다. 오답 1번(1): 주문 없는 공방 한 곳을 누락했다. 오답 2번(3): 주문이 있는 wid 1 또는 3을 잘못 포함했다. 오답 3번(4): NOT EXISTS는 모든 공방을 반환하지 않는다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-045",
+  "unit": "SQLD 서브쿼리 단일행 다중행 상관 스칼라 인라인뷰",
+  "level": "중",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n요금 T(id, band) 행: (1,7),(2,8),(3,11),(4,NULL), 허용 A(band) 행: (7),(NULL),(11).\nSELECT COUNT(*) FROM T WHERE band IN (SELECT band FROM A); 값은?",
+  "options": [
+   "4",
+   "3",
+   "1",
+   "2"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: 7,11만 일치한다. 8과 원본 NULL은 참이 아니다. 오답 1번(4): 8은 허용 목록과 일치하지 않는다. 오답 2번(3): 원본 NULL을 NULL 목록과 같다고 판단한 오류이다. 오답 3번(1): 7과 11 두 값 모두 일치한다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-046",
+  "unit": "SQLD 서브쿼리 단일행 다중행 상관 스칼라 인라인뷰",
+  "level": "상",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n점수 X(id, grade) 행: (1,70),(2,85).\nSELECT ISNULL((SELECT grade FROM X WHERE id=99), 0); 결과는?",
+  "options": [
+   "0",
+   "85",
+   "오류 발생",
+   "70"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: 스칼라 서브쿼리가 행 0개면 NULL을 반환하고 ISNULL이 0으로 바꾼다. 오답 2번(85): id=2인 행은 검색 조건과 일치하지 않는다. 오답 3번(오류 발생): 행이 0개인 스칼라 서브쿼리는 오류가 아니라 NULL이며 여러 행 반환 때 오류가 난다. 오답 4번(70): id=99인 행은 존재하지 않는다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-047",
+  "unit": "SQLD 서브쿼리 단일행 다중행 상관 스칼라 인라인뷰",
+  "level": "중",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n업체 V(code) 행: ('A'),('B'),('C'), 발송 L(code,qty) 행: ('A',4),('A',7),('B',2),('B',3),('C',10).\nSELECT COUNT(*) FROM V JOIN (SELECT code, SUM(qty) total FROM L GROUP BY code) X ON X.code=V.code WHERE X.total>9; 값은?",
+  "options": [
+   "3",
+   "5",
+   "1",
+   "2"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: 집계 A=11, B=5, C=10이고 9 초과는 A와 C이다. 오답 1번(3): B의 합 5는 기준 미달이다. 오답 2번(5): 발송 상세 행 수를 업체 집계 건수로 혼동했다. 오답 3번(1): C의 합 10도 9 초과이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-048",
+  "unit": "SQLD 집합연산자와 그룹함수 ROLLUP CUBE GROUPING SETS",
+  "level": "하",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\nA(id) 행: (2),(3),(3), B(id) 행: (3),(4).\nSELECT COUNT(*) FROM (SELECT id FROM A UNION SELECT id FROM B) U; 값은?",
+  "options": [
+   "3",
+   "4",
+   "5",
+   "2"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: UNION은 중복을 제거해 {2,3,4} 세 행이다. 오답 2번(4): 원본 중복 3을 하나 남겨놓았다. 오답 3번(5): UNION ALL을 사용했을 때의 전체 행 수이다. 오답 4번(2): 2 또는 4를 빠뜨렸다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-049",
+  "unit": "SQLD 집합연산자와 그룹함수 ROLLUP CUBE GROUPING SETS",
+  "level": "중",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\nA(v) 행: (1),(1),(2),(NULL), B(v) 행: (2),(NULL),(3).\nSELECT COUNT(*) FROM (SELECT v FROM A INTERSECT SELECT v FROM B) X; 값은?",
+  "options": [
+   "3",
+   "4",
+   "1",
+   "2"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: 집합연산 INTERSECT는 중복을 제거하며 두 집합에 존재하는 2와 NULL을 각 한 번 취급한다. 오답 1번(3): 1은 B에 없고 3은 A에 없다. 오답 2번(4): A의 중복된 1도 결과에 들어가지 않는다. 오답 3번(1): 집합연산에서 양쪽 NULL을 같은 값으로 다루는 규칙을 빠뜨렸다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-050",
+  "unit": "SQLD 집합연산자와 그룹함수 ROLLUP CUBE GROUPING SETS",
+  "level": "상",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n실적 T(area, type, qty) 행: ('동','A',2),('동','B',3),('서','A',4).\nSELECT COUNT(*) FROM (SELECT area,type,SUM(qty) s FROM T GROUP BY ROLLUP(area,type)) X; 값은?",
+  "options": [
+   "6",
+   "5",
+   "8",
+   "4"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: 상세 조합 3개 + 지역 소계 2개 + 전체 합계 1개 = 6개다. 오답 2번(5): 상세 또는 전체 소계 하나를 누락했다. 오답 3번(8): ROLLUP을 CUBE처럼 부분집합 전부로 확장했다. 오답 4번(4): 지역 소계 둘을 누락했다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-051",
+  "unit": "SQLD 집합연산자와 그룹함수 ROLLUP CUBE GROUPING SETS",
+  "level": "중",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n판매 T(region, kind, qty) 행: ('동','빵',1),('동','차',2),('서','빵',3).\nSELECT COUNT(*) FROM (SELECT region,kind,SUM(qty) s FROM T GROUP BY CUBE(region,kind)) X; 값은?",
+  "options": [
+   "8",
+   "6",
+   "9",
+   "7"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: 상세 3개 + 지역별 소계 2개 + 종류별 소계 2개 + 전체 합계 1개 = 8개다. 오답 2번(6): 종류별 소계 2개를 누락했다. 오답 3번(9): 없는 상세 조합 (서,차)까지 생성하는 것으로 혼동했다. 오답 4번(7): 네 집계 수준 중 소계 하나를 빠뜨렸다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-052",
+  "unit": "SQLD 윈도우함수 순위 집계 행순서",
+  "level": "하",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n경기 T(id, pts) 행: (1,90),(2,90),(3,70),(4,60).\nSELECT id, RANK() OVER(ORDER BY pts DESC) r, DENSE_RANK() OVER(ORDER BY pts DESC) d FROM T; id=3의 (r,d)는?",
+  "options": [
+   "(2, 3)",
+   "(3, 3)",
+   "(2, 2)",
+   "(3, 2)"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: 90점 두 명이 공동 1위이므로 70점은 RANK 3, DENSE_RANK 2이다. 오답 1번((2, 3)): 두 함수의 순위 규칙을 반대로 적용했다. 오답 2번((3, 3)): DENSE_RANK는 건너뛰지 않는다. 오답 3번((2, 2)): RANK는 동점 인원 수만큼 다음 순위를 건너뛴다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-053",
+  "unit": "SQLD 윈도우함수 순위 집계 행순서",
+  "level": "중",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n설비 T(team,id,ts) 행: ('A',4,20),('A',2,10),('A',3,20),('B',1,10).\nSELECT team,id,ROW_NUMBER() OVER(PARTITION BY team ORDER BY ts ASC,id ASC) rn FROM T; (A, id=4)의 rn은?",
+  "options": [
+   "2",
+   "4",
+   "3",
+   "1"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: A 그룹은 id2(ts10), id3(ts20), id4(ts20) 순이다. 오답 1번(2): ts 동률일 때 id ASC여서 id3이 앞선다. 오답 2번(4): A 그룹에는 총 세 행뿐이다. 오답 4번(1): ts=10인 id2가 먼저 온다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-054",
+  "unit": "SQLD 윈도우함수 순위 집계 행순서",
+  "level": "상",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n계측 T(id, kwh) 행: (1,10),(2,20),(3,30),(4,40).\nSELECT id,SUM(kwh) OVER(ORDER BY id ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) s FROM T; id=3의 s는?",
+  "options": [
+   "60",
+   "90",
+   "30",
+   "50"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: ROWS 프레임은 바로 앞 id2=20과 현재 id3=30을 더해 50이다. 오답 1번(60): 이전 모든 행을 누적하지 않는다. 오답 2번(90): 앞뒤 한 행이 아니라 현재와 앞 한 행만 포함한다. 오답 3번(30): 현재 행만 센 결과이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-055",
+  "unit": "SQLD 윈도우함수 순위 집계 행순서",
+  "level": "하",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n일자 T(id, day_no, amount) 행: (1,1,5),(2,2,7),(3,2,11),(4,3,2).\nSELECT id,SUM(amount) OVER(ORDER BY day_no) s FROM T; id=2의 s는? (SQL Server 기본 프레임 적용)",
+  "options": [
+   "7",
+   "23",
+   "25",
+   "12"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: ORDER BY만 지정한 집계 윈도우는 기본 RANGE UNBOUNDED PRECEDING~CURRENT ROW이며 day_no=2 동료 행 7과 11, 이전 5를 모두 포함한다. 오답 1번(7): 현재 행만 합산한 결과다. 오답 3번(25): day_no=3인 행까지 더할 수 없다. 오답 4번(12): ROWS 기준으로 id=2까지만 더한 결과이며 동료 행이 누락됐다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-056",
+  "unit": "SQLD 윈도우함수 순위 집계 행순서",
+  "level": "중",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n점검 T(team,id,qty) 행: ('X',1,6),('Y',2,20),('X',3,9),('Y',4,30),('X',5,7).\nSELECT team,id,LAG(qty,1) OVER(PARTITION BY team ORDER BY id) prev_q FROM T; (Y,id=4)의 prev_q는?",
+  "options": [
+   "NULL",
+   "30",
+   "9",
+   "20"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: Y 파티션은 id2 qty20 다음 id4 qty30 순서이므로 이전 값은 20이다. 오답 1번(NULL): Y에는 이전 행 id2가 존재한다. 오답 2번(30): LAG는 현재 값이 아니라 이전 행 값이다. 오답 3번(9): X 파티션의 id3은 참조하지 않는다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-057",
+  "unit": "SQLD DML DDL TCL과 제약조건",
+  "level": "하",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n재고 T(id,qty) 행: (1,6),(2,9). 아래를 한 세션에서 순서대로 실행한다.\nBEGIN TRAN; UPDATE T SET qty=qty+4 WHERE id=1; ROLLBACK; SELECT qty FROM T WHERE id=1; 결과는?",
+  "options": [
+   "NULL",
+   "4",
+   "6",
+   "10"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: ROLLBACK으로 해당 트랜잭션의 UPDATE가 취소되어 원래 6이 남는다. 오답 1번(NULL): 취소가 행 삭제를 뜻하지 않는다. 오답 2번(4): 증가량을 최종 값으로 혼동했다. 오답 4번(10): ROLLBACK 이전의 임시 값이다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-058",
+  "unit": "SQLD DML DDL TCL과 제약조건",
+  "level": "하",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\nCREATE TABLE T(id INT PRIMARY KEY, qty INT NULL CHECK(qty>=0)); 테이블에 (1,7)만 있다. 다음 중 단독으로 실행했을 때 성공하는 INSERT는? (명령마다 별도 초기 상태)",
+  "options": [
+   "INSERT INTO T(id,qty) VALUES (3,-2);",
+   "INSERT INTO T(id,qty) VALUES (NULL,4);",
+   "INSERT INTO T(id,qty) VALUES (2,NULL);",
+   "INSERT INTO T(id,qty) VALUES (1,8);"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: CHECK 제약은 UNKNOWN을 통과시키며 qty는 NULL을 허용한다. id=2는 새로운 PK다. 오답 1번(INSERT INTO T(id,qty) VALUES (3,-2);): qty=-2는 CHECK(qty>=0)를 위반한다. 오답 2번(INSERT INTO T(id,qty) VALUES (NULL,4);): PK에는 NULL을 넣을 수 없다. 오답 4번(INSERT INTO T(id,qty) VALUES (1,8);): id=1은 기존 PK와 중복된다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-059",
+  "unit": "SQLD DML DDL TCL과 제약조건",
+  "level": "중",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\nCREATE TABLE P(pid INT PRIMARY KEY); CREATE TABLE C(cid INT PRIMARY KEY, pid INT REFERENCES P(pid) ON DELETE CASCADE); P 행: (1),(2), C 행: (10,1),(20,1),(30,2).\nDELETE FROM P WHERE pid=1; SELECT COUNT(*) FROM C; 값은?",
+  "options": [
+   "2",
+   "0",
+   "1",
+   "3"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: 부모 1을 삭제하면 그 자식 10,20이 연쇄 삭제되고 pid=2의 자식 30만 남는다. 오답 1번(2): 부모1의 자식은 두 개이므로 하나만 지워지지 않는다. 오답 2번(0): pid=2의 자식은 영향을 받지 않는다. 오답 4번(3): ON DELETE CASCADE가 자식 행을 삭제한다.",
+  "src": "자체제작"
+ },
+ {
+  "id": "sqld-x37-060",
+  "unit": "SQLD DML DDL TCL과 제약조건",
+  "level": "하",
+  "q": "[SQL Server 2022, SET ANSI_NULLS ON] 표에는 표시된 행만 있다. 숫자 열은 INT, 문자 열은 한국어 지원 NVARCHAR로 가정하며, 표의 NULL은 SQL NULL이다.\n운송 T(id,status) 행: (1,0),(2,0),(3,1).\nUPDATE T SET status=1 WHERE id IN (1,3); SELECT SUM(status) FROM T; 결과 숫자는?",
+  "options": [
+   "1",
+   "2",
+   "0",
+   "3"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: 갱신 후 상태는 1,0,1이므로 합 2이다. 오답 1번(1): 기존 id3=1만 계산했다. 오답 3번(0): id1과 id3의 값은 1이 된다. 오답 4번(3): id2는 갱신 대상이 아니므로 0이다.",
+  "src": "자체제작"
+ }
+]
