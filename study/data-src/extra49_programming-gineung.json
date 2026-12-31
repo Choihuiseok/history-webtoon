@@ -1,0 +1,902 @@
+[
+ {
+  "id": "prog-x49-001",
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "하",
+  "q": "다음 Python 3 코드를 실행한 결과는?\nvalues = [7, 4, 9, 4]\ntotal = 0\nfor i, v in enumerate(values):\n    if i % 2 == 0:\n        total += v\nprint(total)",
+  "options": [
+   "11",
+   "24",
+   "9",
+   "16"
+  ],
+  "answer": 3,
+  "explain": "인덱스가 짝수인 위치 0, 2의 값만 합한다. 7+9=16이며 값 자체가 짝수인지 검사하는 코드가 아니다."
+ },
+ {
+  "id": "prog-x49-002",
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "중",
+  "q": "다음 Python 3 코드를 실행한 결과는?\ndata = {\"red\": 2, \"blue\": 5}\ndata[\"red\"] += data.get(\"green\", 3)\nprint(data[\"red\"], len(data))",
+  "options": [
+   "5 2",
+   "5 3",
+   "2 2",
+   "3 3"
+  ],
+  "answer": 0,
+  "explain": "없는 키 green에 대한 get의 기본값 3을 red에 더해 5가 된다. get은 새로운 키를 삽입하지 않으므로 딕셔너리 항목 수는 2다."
+ },
+ {
+  "id": "prog-x49-003",
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "중",
+  "q": "다음 Python 3 코드의 출력은?\ntext = \"network\"\nprint(text[1:7:2])",
+  "options": [
+   "eto",
+   "ewr",
+   "ewrk",
+   "ntok"
+  ],
+  "answer": 1,
+  "explain": "슬라이스는 인덱스 1,3,5를 선택해 e,w,r이 된다. 끝 인덱스 7은 포함하지 않는다."
+ },
+ {
+  "id": "prog-x49-004",
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "상",
+  "q": "다음 Python 3 코드의 출력은?\ndef adjust(x):\n    x += [8]\n    return len(x)\na = [2, 4]\nprint(adjust(a), a[-1])",
+  "options": [
+   "3 4",
+   "2 8",
+   "3 8",
+   "2 4"
+  ],
+  "answer": 2,
+  "explain": "리스트에 대한 +=는 같은 리스트를 제자리 확장한다. a는 [2,4,8]이 되므로 반환 길이 3, 마지막 원소 8이다."
+ },
+ {
+  "id": "prog-x49-005",
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "중",
+  "q": "다음 Python 3 코드의 출력은?\ny = [x*x for x in range(1, 6) if x % 2 == 0]\nprint(sum(y))",
+  "options": [
+   "30",
+   "55",
+   "6",
+   "20"
+  ],
+  "answer": 3,
+  "explain": "range(1,6)에서 짝수는 2와 4다. 제곱한 4와 16을 더해 20이 된다."
+ },
+ {
+  "id": "prog-x49-006",
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "하",
+  "q": "다음 C11 프로그램의 출력은?\n#include <stdio.h>\nint main(void) {\n    int a = 17, b = 5;\n    printf(\"%d\", a / b + a % b);\n    return 0;\n}",
+  "options": [
+   "3",
+   "7",
+   "4",
+   "5"
+  ],
+  "answer": 3,
+  "explain": "정수 나눗셈 17/5는 3, 나머지는 2다. 두 값을 더하면 5다."
+ },
+ {
+  "id": "prog-x49-007",
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "중",
+  "q": "다음 C11 프로그램의 출력은?\n#include <stdio.h>\nint main(void) {\n    int n = 4, sum = 0;\n    while (n > 0) { sum += n; n -= 2; }\n    printf(\"%d\", sum);\n    return 0;\n}",
+  "options": [
+   "4",
+   "10",
+   "6",
+   "2"
+  ],
+  "answer": 2,
+  "explain": "반복 중 n은 4→2→0으로 바뀐다. 더하는 항은 4와 2이므로 합계가 6이다."
+ },
+ {
+  "id": "prog-x49-008",
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "상",
+  "q": "다음 C11 프로그램의 출력은?\n#include <stdio.h>\nint main(void) {\n    int a[] = {2, 5, 7, 11};\n    int *p = a + 1;\n    printf(\"%d\", *(p + 2) - *p);\n    return 0;\n}",
+  "options": [
+   "6",
+   "9",
+   "2",
+   "4"
+  ],
+  "answer": 0,
+  "explain": "p는 a[1]=5를 가리키며 p+2는 a[3]=11을 가리킨다. 11-5=6이다. 유효 배열 범위 내 접근이다."
+ },
+ {
+  "id": "prog-x49-009",
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "중",
+  "q": "다음 C11 프로그램의 출력은?\n#include <stdio.h>\nint main(void) {\n    int x = 6;\n    if (x & 2) x += 4; else x -= 1;\n    printf(\"%d\", x);\n    return 0;\n}",
+  "options": [
+   "5",
+   "10",
+   "8",
+   "6"
+  ],
+  "answer": 1,
+  "explain": "6(110₂)과 2(010₂)의 비트 AND가 2로 0이 아니므로 참이다. x에 4를 더해 10이 된다."
+ },
+ {
+  "id": "prog-x49-010",
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "중",
+  "q": "다음 C11 프로그램의 출력은?\n#include <stdio.h>\nint main(void) {\n    int x = 3;\n    for (int i = 0; i < 3; ++i) x = x * 2 - i;\n    printf(\"%d\", x);\n    return 0;\n}",
+  "options": [
+   "22",
+   "18",
+   "20",
+   "11"
+  ],
+  "answer": 2,
+  "explain": "i=0일 때 6, i=1일 때 11, i=2일 때 20이다. 최종 x는 20이다."
+ },
+ {
+  "id": "prog-x49-011",
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "하",
+  "q": "다음 Java 프로그램의 출력은?\npublic class Main {\n    public static void main(String[] args) {\n        String s = \"ab\";\n        s.concat(\"cd\");\n        System.out.print(s.length());\n    }\n}",
+  "options": [
+   "4",
+   "0",
+   "3",
+   "2"
+  ],
+  "answer": 3,
+  "explain": "String은 불변이며 concat의 반환값을 변수에 다시 대입하지 않았다. s는 여전히 \"ab\"이므로 길이 2다."
+ },
+ {
+  "id": "prog-x49-012",
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "중",
+  "q": "다음 Java 프로그램의 출력은?\npublic class Main {\n    public static void main(String[] args) {\n        int[] a = {4, 1, 6};\n        int t = a[0];\n        a[0] = a[2] - a[1];\n        System.out.print(a[0] + t);\n    }\n}",
+  "options": [
+   "5",
+   "9",
+   "6",
+   "10"
+  ],
+  "answer": 1,
+  "explain": "기존 a[0]인 4를 t에 저장한다. a[0]은 6-1=5가 되므로 출력은 5+4=9다."
+ },
+ {
+  "id": "prog-x49-013",
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "상",
+  "q": "다음 Java 프로그램의 출력은?\npublic class Main {\n    public static void main(String[] args) {\n        int x = 5;\n        System.out.print(x++ + ++x);\n    }\n}",
+  "options": [
+   "11",
+   "13",
+   "12",
+   "10"
+  ],
+  "answer": 2,
+  "explain": "Java는 덧셈 피연산자를 왼쪽부터 평가한다. x++의 값은 5(이후 x=6), ++x의 값은 7이므로 5+7=12다."
+ },
+ {
+  "id": "prog-x49-014",
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "상",
+  "q": "다음 Java 프로그램의 출력은?\npublic class Main {\n    public static void main(String[] args) {\n        int a = 8, b = 3;\n        System.out.print(a > 5 && b++ > 4 ? b : a - b);\n    }\n}",
+  "options": [
+   "4",
+   "5",
+   "3",
+   "8"
+  ],
+  "answer": 0,
+  "explain": "a>5가 참이어서 b++>4까지 평가한다. 비교에 사용한 b는 3으로 거짓이지만 b는 4로 증가하며, 조건이 거짓이므로 a-b=8-4=4를 출력한다."
+ },
+ {
+  "id": "prog-x49-015",
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "하",
+  "q": "다음 Java 프로그램의 출력은?\npublic class Main {\n    public static void main(String[] args) {\n        int sum = 0;\n        for (int j = 2; j <= 6; j += 2) sum += j / 2;\n        System.out.print(sum);\n    }\n}",
+  "options": [
+   "12",
+   "3",
+   "6",
+   "9"
+  ],
+  "answer": 2,
+  "explain": "반복 변수 j는 2,4,6이며 정수 나눗셈 j/2는 1,2,3이다. 합계는 6이다."
+ },
+ {
+  "id": "prog-x49-016",
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "중",
+  "q": "도착 시간이 모두 0이고 선점하지 않는 최단 작업 우선(SJF) 스케줄러가 작업 A(8ms), B(3ms), C(5ms)를 처리한다. 실행 순서는?",
+  "options": [
+   "A → B → C",
+   "B → C → A",
+   "C → B → A",
+   "B → A → C"
+  ],
+  "answer": 1,
+  "explain": "비선점 SJF는 준비된 작업 중 CPU 실행 시간이 가장 짧은 작업부터 처리한다. 3ms, 5ms, 8ms 순이다."
+ },
+ {
+  "id": "prog-x49-017",
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "상",
+  "q": "라운드 로빈에서 시간 할당량은 3ms, A(5ms)와 B(4ms)가 동시에 도착해 A가 먼저 큐에 놓인다. 각 CPU 점유 구간의 순서는? (문맥 교환 시간은 0)",
+  "options": [
+   "A 3ms → B 3ms → A 2ms → B 1ms",
+   "A 5ms → B 4ms",
+   "A 3ms → A 2ms → B 3ms → B 1ms",
+   "A 3ms → B 3ms → B 1ms → A 2ms"
+  ],
+  "answer": 0,
+  "explain": "A는 3ms 뒤 잔여 2ms, B는 3ms 뒤 잔여 1ms다. 큐의 순서에 따라 A의 2ms, B의 1ms를 처리한다."
+ },
+ {
+  "id": "prog-x49-018",
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "하",
+  "q": "배열 기반 순차 리스트에 6개 원소가 있고 맨 앞에 새 원소를 삽입할 공간이 충분하다. 기존 순서를 유지할 때 필요한 대표 작업은?",
+  "options": [
+   "기존 첫 원소부터 순서대로 값을 덮어써 새 원소를 넣는다.",
+   "원소 이동 없이 첫 인덱스의 주소만 변경하면 된다.",
+   "공간이 충분해도 무조건 배열을 다시 할당해야 한다.",
+   "기존 6개 원소를 뒤쪽으로 한 칸씩 이동한다."
+  ],
+  "answer": 3,
+  "explain": "연속 저장 배열의 시작 위치 삽입은 뒤쪽으로 6개 원소를 밀어 공간을 만든다. 삭제나 정렬은 필수가 아니다."
+ },
+ {
+  "id": "prog-x49-019",
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "하",
+  "q": "비어 있는 스택에서 push(13), push(21), pop(), push(34)를 차례로 실행했다. top()의 반환값은?",
+  "options": [
+   "34",
+   "13",
+   "21",
+   "빈 스택"
+  ],
+  "answer": 0,
+  "explain": "LIFO에서 pop이 21을 제거한 뒤 34가 가장 마지막에 쌓인다. 맨 위 값은 34다."
+ },
+ {
+  "id": "prog-x49-020",
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "중",
+  "q": "비어 있는 큐에 A, B, C를 enqueue하고 dequeue 한 번, D를 enqueue하고 dequeue 한 번 실행했다. 현재 맨 앞 원소는?",
+  "options": [
+   "A",
+   "B",
+   "D",
+   "C"
+  ],
+  "answer": 3,
+  "explain": "FIFO이므로 첫 dequeue는 A, 두 번째는 B를 제거한다. 남은 큐는 C,D 순이다."
+ },
+ {
+  "id": "prog-x49-021",
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "중",
+  "q": "오름차순 정렬된 배열 [2,5,8,12,17,19,24,30,36,42,50]에서 36을 표준 이진 탐색으로 찾는다. 첫 중간 인덱스는 5(0부터 시작)이다. 비교 횟수는?",
+  "options": [
+   "1회",
+   "2회",
+   "3회",
+   "4회"
+  ],
+  "answer": 1,
+  "explain": "첫 비교는 인덱스 5의 19이며 오른쪽 범위 6~10을 택한다. 두 번째 중간 인덱스 8의 값 36과 일치한다."
+ },
+ {
+  "id": "prog-x49-022",
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "중",
+  "q": "정점 30,000개에 각 정점당 연결 간선이 약 3개뿐인 그래프를 저장하려 한다. 간선 순회와 메모리 효율을 함께 고려할 때 더 적합한 자료구조는?",
+  "options": [
+   "인접 행렬",
+   "모든 정점 쌍 거리 행렬",
+   "정점 수×정점 수 불리언 배열",
+   "인접 리스트"
+  ],
+  "answer": 3,
+  "explain": "희소 그래프는 인접 리스트가 대체로 O(V+E) 공간을 사용한다. 인접 행렬 계열은 O(V²) 공간이 필요하다."
+ },
+ {
+  "id": "prog-x49-023",
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "상",
+  "q": "음수 가중치 간선이 있는 방향 그래프에서 음수 사이클이 없다고 확인됐다. 단일 출발점 최단 경로를 정확히 구할 일반적인 알고리즘은?",
+  "options": [
+   "음수 간선에도 검증 없이 일반 다익스트라 알고리즘을 적용",
+   "벨만–포드 알고리즘",
+   "가중치를 무시한 너비 우선 탐색(BFS)",
+   "각 간선을 단 한 번만 완화하고 종료하는 방식"
+  ],
+  "answer": 1,
+  "explain": "벨만–포드는 음수 간선이 있어도 음수 사이클이 없다면 최단 거리를 계산한다. 일반 다익스트라는 비음수 가중치 전제가 필요하다."
+ },
+ {
+  "id": "prog-x49-024",
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "중",
+  "q": "IPv4 네트워크 192.0.2.48/28을 일반적인 서브넷으로 할당했다. 네트워크 주소와 브로드캐스트 주소를 제외한 호스트 주소 수는?",
+  "options": [
+   "16개",
+   "12개",
+   "14개",
+   "8개"
+  ],
+  "answer": 2,
+  "explain": "호스트 부분이 4비트여서 주소는 2^4=16개다. 네트워크·브로드캐스트 각 1개를 제외하면 14개다."
+ },
+ {
+  "id": "prog-x49-025",
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "하",
+  "q": "사내 주문 전송에서 수신 순서 보장과 손실 시 재전송이 중요하다. 일반적인 TCP/IP 통신에서 더 알맞은 전송 계층 프로토콜은?",
+  "options": [
+   "UDP",
+   "IP",
+   "TCP",
+   "ARP"
+  ],
+  "answer": 2,
+  "explain": "TCP는 순서 있는 바이트 스트림과 재전송 등 신뢰성 기능을 제공한다. UDP는 그러한 기능을 기본 제공하지 않는다."
+ },
+ {
+  "id": "prog-x49-026",
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "중",
+  "q": "사무실 노트북이 새 네트워크에 접속할 때 IP 주소, 서브넷 마스크, 기본 게이트웨이를 자동 제공받아야 한다. 주로 사용하는 서비스는?",
+  "options": [
+   "DNS",
+   "DHCP",
+   "NTP",
+   "SMTP"
+  ],
+  "answer": 1,
+  "explain": "DHCP는 클라이언트 네트워크 설정을 동적으로 임대한다. DNS는 이름 조회, NTP는 시각 동기화, SMTP는 메일 전송이다."
+ },
+ {
+  "id": "prog-x49-027",
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "상",
+  "q": "운영체제에서 자원을 보유한 프로세스가 다른 자원을 기다리며 교착 상태가 일어난다. 교착 상태의 필요 조건 중 ‘비선점’을 깨는 설계는?",
+  "options": [
+   "특정 조건에서 운영체제가 보유 자원을 회수할 수 있도록 한다.",
+   "자원을 배타적으로 한 프로세스만 쓰게 한다.",
+   "프로세스가 자원을 보유한 채 다른 자원을 요청하게 한다.",
+   "자원을 원형으로 기다리게 한다."
+  ],
+  "answer": 0,
+  "explain": "강제 회수 가능 정책은 자원을 빼앗지 못한다는 비선점 조건을 무너뜨린다. 나머지는 상호 배제·점유 대기·환형 대기를 유지한다."
+ },
+ {
+  "id": "prog-x49-028",
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "중",
+  "q": "모든 간선의 비용이 같은 비가중 그래프에서 시작점으로부터 간선 수가 가장 적은 경로를 찾는다. 적합한 탐색은?",
+  "options": [
+   "일반적인 깊이 우선 탐색(DFS)만 사용",
+   "임의의 정점 정렬",
+   "힙 정렬",
+   "너비 우선 탐색(BFS)"
+  ],
+  "answer": 3,
+  "explain": "BFS는 시작점에서 거리(간선 수)가 작은 순으로 정점을 방문해 비가중 최단 경로를 구한다. DFS의 최초 경로는 최단이 아닐 수 있다."
+ },
+ {
+  "id": "prog-x49-029",
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "상",
+  "q": "페이지 프레임이 3개이며 초기에는 비어 있다. 참조열 1,2,3,1,4를 LRU(가장 오래 사용되지 않은 페이지 교체)로 처리했다. 마지막에 적재된 페이지 집합은?",
+  "options": [
+   "{1,3,4}",
+   "{2,3,4}",
+   "{1,2,4}",
+   "{1,2,3}"
+  ],
+  "answer": 0,
+  "explain": "1,2,3이 적재된 다음 1을 재참조하므로 가장 오래된 2가 교체된다. 4가 들어와 집합은 {1,3,4}다."
+ },
+ {
+  "id": "prog-x49-030",
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "하",
+  "q": "동일 용량 1TB 디스크 2개를 일반적인 RAID 1 미러링으로 구성했다. 메타데이터 등을 무시한 데이터 저장 가능 용량은?",
+  "options": [
+   "2TB",
+   "500GB",
+   "1TB",
+   "4TB"
+  ],
+  "answer": 2,
+  "explain": "RAID 1은 동일 데이터를 두 디스크에 복제하므로 usable 용량은 하나의 디스크 용량인 1TB다."
+ },
+ {
+  "id": "prog-x49-031",
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "상",
+  "q": "테이블 Sale(group_id, amount)에 (A,10),(A,15),(B,7),(B,NULL) 네 행이 있다. 다음 표준 SQL 결과는?\nSELECT group_id, SUM(amount) FROM Sale GROUP BY group_id HAVING COUNT(*) >= 2 ORDER BY group_id;",
+  "options": [
+   "A 25 / B 7 (두 행)",
+   "A 25만 한 행",
+   "A 25 / B NULL (두 행)",
+   "A 25 / B 7 / NULL NULL (세 행)"
+  ],
+  "answer": 0,
+  "explain": "A와 B 모두 2행이므로 HAVING COUNT(*)>=2를 통과한다. SUM은 NULL 값을 제외해 A=25, B=7이다."
+ },
+ {
+  "id": "prog-x49-032",
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "중",
+  "q": "Emp(emp_id, dept_id)에 (1,10),(2,NULL),(3,99),(4,20), Dept(dept_id)에 (10),(20)이 있다. 다음 결과는?\nSELECT COUNT(d.dept_id) FROM Emp e LEFT JOIN Dept d ON e.dept_id = d.dept_id;",
+  "options": [
+   "4",
+   "2",
+   "3",
+   "1"
+  ],
+  "answer": 1,
+  "explain": "LEFT JOIN은 직원 4명을 보존하지만 부서에 매칭된 10과 20만 d.dept_id가 NULL이 아니다. COUNT(열)는 비NULL만 세어 2다."
+ },
+ {
+  "id": "prog-x49-033",
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "하",
+  "q": "배송 테이블에서 delivered_at 열이 NULL인 미배송 행만 찾는 표준 SQL WHERE 절은?",
+  "options": [
+   "WHERE delivered_at = NULL",
+   "WHERE delivered_at <> NULL",
+   "WHERE delivered_at = 'NULL'",
+   "WHERE delivered_at IS NULL"
+  ],
+  "answer": 3,
+  "explain": "SQL에서 NULL은 값과의 = 또는 <> 비교로 판정하지 않는다. IS NULL을 사용한다. 문자열 \"NULL\"도 NULL 표시가 아니다."
+ },
+ {
+  "id": "prog-x49-034",
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "중",
+  "q": "Score(score) 테이블에 (80),(NULL),(70) 세 행이 있을 때 SELECT COUNT(*), COUNT(score) FROM Score;의 결과는?",
+  "options": [
+   "(3, 2)",
+   "(2, 3)",
+   "(3, 3)",
+   "(2, 2)"
+  ],
+  "answer": 0,
+  "explain": "COUNT(*)는 모든 3행을 세고 COUNT(score)는 NULL 행을 제외한 2행을 센다."
+ },
+ {
+  "id": "prog-x49-035",
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "중",
+  "q": "상품 중 category가 A 또는 B이면서 active=1인 행만 조회하려 한다. 조건의 우선순위 실수를 피하는 올바른 WHERE 절은?",
+  "options": [
+   "WHERE category = 'A' OR category = 'B' AND active = 1",
+   "WHERE category IN ('A','B') AND active = 1",
+   "WHERE category = 'A' AND category = 'B' AND active = 1",
+   "WHERE category NOT IN ('A','B') AND active = 1"
+  ],
+  "answer": 1,
+  "explain": "IN은 A와 B 중 하나를 검사하고 AND가 활성 조건을 둘 다에 적용한다. 괄호 없는 OR/AND는 AND가 먼저 적용돼 A 비활성 행까지 포함할 수 있다."
+ },
+ {
+  "id": "prog-x49-036",
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "상",
+  "q": "Orders(region, amount)에 (N,40),(N,70),(S,95),(S,10) 네 행이 있다. 다음 쿼리가 반환하는 region은?\nSELECT region FROM Orders GROUP BY region HAVING SUM(amount) > 105;",
+  "options": [
+   "S만",
+   "N과 S",
+   "아무 행도 없음",
+   "N만"
+  ],
+  "answer": 3,
+  "explain": "N 합계는 40+70=110으로 105 초과, S는 95+10=105로 초과가 아니다. N만 남는다."
+ },
+ {
+  "id": "prog-x49-037",
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "하",
+  "q": "다음 SQL 중 기존 Product 테이블에서 가격이 0 이상인 행만 조회하는 문장은?",
+  "options": [
+   "DELETE FROM Product WHERE price >= 0;",
+   "UPDATE Product SET price = 0;",
+   "CREATE TABLE Product (price INTEGER);",
+   "SELECT * FROM Product WHERE price >= 0;"
+  ],
+  "answer": 3,
+  "explain": "SELECT는 조건에 맞는 행을 조회한다. DELETE는 삭제, UPDATE는 변경, CREATE TABLE은 테이블 생성이다."
+ },
+ {
+  "id": "prog-x49-038",
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "중",
+  "q": "Stock(code, qty)에 (M,9),(N,3)이 있다. UPDATE Stock SET qty = qty - 2 WHERE code = 'M'; 실행 후 저장된 수량은? (작업 성공 후 커밋됨)",
+  "options": [
+   "M=7, N=1",
+   "M=7, N=3",
+   "M=9, N=1",
+   "M=2, N=3"
+  ],
+  "answer": 1,
+  "explain": "WHERE가 code M만 선택하고 9-2=7로 수정한다. N의 수량 3은 그대로다."
+ },
+ {
+  "id": "prog-x49-039",
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "중",
+  "q": "트랜잭션 시작 시 계좌 잔액이 700이다. 잔액을 650으로 UPDATE한 다음 COMMIT 없이 ROLLBACK했다. 다른 트랜잭션의 변경은 없고 UPDATE가 정상 실행됐다고 할 때 최종 잔액은?",
+  "options": [
+   "700",
+   "650",
+   "50",
+   "0"
+  ],
+  "answer": 0,
+  "explain": "ROLLBACK은 해당 트랜잭션의 아직 확정되지 않은 UPDATE를 취소한다. 시작 값 700이 복원된다."
+ },
+ {
+  "id": "prog-x49-040",
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "하",
+  "q": "회원 테이블에서 member_id를 PRIMARY KEY로 선언하려 한다. 이 열에 대해 표준 SQL에서 보장되는 제약은?",
+  "options": [
+   "중복을 허용하지 않으며 NULL도 허용하지 않는다.",
+   "중복만 허용하지 않고 NULL은 항상 허용한다.",
+   "NULL만 금지하고 중복은 허용한다.",
+   "오름차순 저장을 반드시 보장한다."
+  ],
+  "answer": 0,
+  "explain": "PRIMARY KEY는 고유성과 NOT NULL을 요구한다. 물리 저장 순서는 보장하지 않는다."
+ },
+ {
+  "id": "prog-x49-041",
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "중",
+  "q": "OrderLine.order_id가 Orders.order_id를 참조하는 외래 키이고 ON DELETE CASCADE로 정의됐다. 주문 한 건을 삭제하면 해당 주문을 참조하던 상세 행은?",
+  "options": [
+   "고아 행으로 반드시 남는다.",
+   "참조와 무관하게 모든 주문 상세가 삭제된다.",
+   "같이 자동 삭제된다.",
+   "부모 삭제는 어떤 경우에도 불가능하다."
+  ],
+  "answer": 2,
+  "explain": "ON DELETE CASCADE는 참조하는 자식 행에 삭제를 전파한다. 다른 주문의 자식 행은 삭제하지 않는다."
+ },
+ {
+  "id": "prog-x49-042",
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "상",
+  "q": "T1(code)에 A,B, T2(code)에 B,C가 각각 한 행씩 있다. SELECT code FROM T1 UNION SELECT code FROM T2; 결과의 행 수는?",
+  "options": [
+   "4행",
+   "3행",
+   "2행",
+   "1행"
+  ],
+  "answer": 1,
+  "explain": "UNION은 중복 행 B를 제거해 A,B,C 세 행만 반환한다. UNION ALL이었다면 4행이다."
+ },
+ {
+  "id": "prog-x49-043",
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "중",
+  "q": "Item(price)에 19,20,39,40 네 값이 각각 한 행씩 있다. SELECT COUNT(*) FROM Item WHERE price >= 20 AND price < 40; 결과는?",
+  "options": [
+   "2",
+   "1",
+   "3",
+   "4"
+  ],
+  "answer": 0,
+  "explain": "경계 포함 조건은 20을 포함하고 40을 제외한다. 20과 39만 남아 2행이다."
+ },
+ {
+  "id": "prog-x49-044",
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "하",
+  "q": "서로 연관 조건 없이 3행 테이블 A와 4행 테이블 B를 CROSS JOIN하면 결과 행 수는?",
+  "options": [
+   "7행",
+   "4행",
+   "12행",
+   "1행"
+  ],
+  "answer": 2,
+  "explain": "CROSS JOIN은 두 테이블의 모든 조합을 만든다. 3×4=12행이다."
+ },
+ {
+  "id": "prog-x49-045",
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "중",
+  "q": "다음 표준 SQL DDL을 실행한 이후 unit_price=-3인 행을 INSERT하려 한다. 그 결과는?\nCREATE TABLE Goods (id INTEGER PRIMARY KEY, unit_price INTEGER CHECK (unit_price >= 0));",
+  "options": [
+   "CHECK 제약 조건 위반으로 삽입할 수 없다.",
+   "음수는 자동으로 0으로 바뀐다.",
+   "음수 삽입이 허용되고 경고만 남는다.",
+   "id 값과 무관하게 모든 INSERT가 거부된다."
+  ],
+  "answer": 0,
+  "explain": "CHECK(unit_price >= 0)는 음수 -3에 대해 거짓이므로 삽입을 거부한다. 자동 수정 기능이 아니며 0 이상의 정상 가격은 삽입 가능하다."
+ },
+ {
+  "id": "prog-x49-046",
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "중",
+  "q": "2주 단위로 기능을 점진적으로 제공하는 팀이 이번 반복에 실제로 수행할 작업을 확정했다. 해당 작업을 가장 직접적으로 관리하는 것은?",
+  "options": [
+   "제품 전체의 모든 요구 목록만 포함한 제품 백로그",
+   "배포 완료 후 작성하는 장애 보고서",
+   "조직 전체의 장기 자산 목록",
+   "스프린트 백로그"
+  ],
+  "answer": 3,
+  "explain": "스프린트 백로그는 해당 스프린트의 목표와 작업 계획을 담는다. 제품 백로그는 제품 수준의 전체 요구 우선순위를 담는다."
+ },
+ {
+  "id": "prog-x49-047",
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "하",
+  "q": "품질 감사자가 “요구사항 R17을 검증하는 테스트가 무엇인가”를 바로 확인하고 싶다. 가장 적합한 산출물은?",
+  "options": [
+   "테스트 케이스 제목만 나열한 목록",
+   "요구사항–테스트 케이스 추적표",
+   "요구사항을 연결하지 않은 단위 테스트 실행 로그",
+   "테스트 완료 여부만 표시한 진척 차트"
+  ],
+  "answer": 1,
+  "explain": "요구사항 추적표는 요구 항목과 설계·구현·테스트의 연결 관계를 기록한다. 장비나 성능 자료는 R17 검증 범위를 직접 보여 주지 않는다."
+ },
+ {
+  "id": "prog-x49-048",
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "중",
+  "q": "복잡한 시스템을 작은 모듈로 나누어 구현한 뒤 모듈 사이 인터페이스와 데이터 전달이 맞는지 확인하려 한다. 해당 시험 수준은?",
+  "options": [
+   "각 함수를 독립적으로만 검증하는 단위 테스트",
+   "통합 테스트",
+   "최종 사용자 시나리오만 평가하는 인수 테스트",
+   "부하가 늘 때 처리량만 측정하는 성능 테스트"
+  ],
+  "answer": 1,
+  "explain": "통합 테스트는 결합한 모듈 사이 상호작용과 인터페이스를 검증한다. 단위 테스트는 개별 모듈, 인수 테스트는 요구 수용을 평가한다."
+ },
+ {
+  "id": "prog-x49-049",
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "상",
+  "q": "수강(학생ID, 과목ID, 학생이름, 학점) 테이블의 기본 키는 (학생ID,과목ID)이다. 학생이름이 학생ID에만 의존한다. 가장 직접적으로 제거해야 할 문제는?",
+  "options": [
+   "복합 키 일부에 의존하는 부분 함수 종속",
+   "복합 키 전체에 대한 완전 함수 종속",
+   "학생이름이 다른 속성의 기본 키라는 제약",
+   "학생ID와 과목ID가 각각 학생이름을 결정한다는 조건"
+  ],
+  "answer": 0,
+  "explain": "학생이름은 복합키 전체가 아닌 학생ID만으로 결정되므로 부분 함수 종속이 있다. 학생 정보를 분리해 제2정규형 문제를 줄인다."
+ },
+ {
+  "id": "prog-x49-050",
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "상",
+  "q": "직원(사번 PK, 부서코드, 부서전화)에서 부서코드→부서전화가 성립하고 사번→부서코드가 성립한다. 일반적인 제3정규형 분해 방향은?",
+  "options": [
+   "부서전화를 직원 테이블에 여러 번 더 복제한다.",
+   "사번을 모두 지워 기본 키를 없앤다.",
+   "부서코드를 삭제하고 부서전화만 남긴다.",
+   "부서(부서코드,부서전화)를 별도 테이블로 분리한다."
+  ],
+  "answer": 3,
+  "explain": "사번→부서코드→부서전화의 이행 종속이 발생한다. 부서 정보를 분리하면 부서전화 변경 이상을 줄일 수 있다."
+ },
+ {
+  "id": "prog-x49-051",
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "중",
+  "q": "조회는 매우 잦지만 매일 수십만 행을 삽입하는 테이블의 검색 조건 열에 인덱스를 추가한다. 일반적으로 고려해야 할 상충 관계는?",
+  "options": [
+   "조회와 변경 모두 항상 같은 비율로 빨라진다.",
+   "인덱스 생성 후 데이터 변경 비용이 전혀 늘지 않는다.",
+   "검색은 빨라질 수 있으나 삽입·수정 시 인덱스 관리 비용이 늘 수 있다.",
+   "모든 쿼리가 해당 인덱스를 반드시 사용한다."
+  ],
+  "answer": 2,
+  "explain": "인덱스는 검색 경로를 줄이는 대신 데이터 변경 때 유지 관리와 저장 공간을 요구한다. 모든 작업에 무조건 이익은 아니다."
+ },
+ {
+  "id": "prog-x49-052",
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "하",
+  "q": "계좌 A에서 3만 원 차감하고 계좌 B에 3만 원을 더하는 작업 중 두 번째 단계에서 오류가 났다. 두 단계가 모두 실행되거나 모두 취소되도록 하는 ACID 성질은?",
+  "options": [
+   "고립성(Isolation)",
+   "지속성(Durability)",
+   "원자성(Atomicity)",
+   "가용성(Availability)"
+  ],
+  "answer": 2,
+  "explain": "원자성은 트랜잭션 내 연산을 모두 성공 또는 모두 취소로 처리한다. 지속성은 커밋 결과의 보존, 고립성은 동시 실행의 분리를 뜻한다."
+ },
+ {
+  "id": "prog-x49-053",
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "중",
+  "q": "서비스가 같은 암호를 쓰는 두 사용자에게도 서로 다른 저장 해시가 나오도록 하고, 미리 계산된 해시 목록 공격의 효율을 낮추려 한다. 가장 적합한 방법은?",
+  "options": [
+   "모든 사용자에게 동일한 솔트를 고정 적용한다.",
+   "사용자별 고유한 무작위 솔트를 비밀번호 해싱에 결합한다.",
+   "비밀번호를 Base64로 인코딩해 저장한다.",
+   "각 사용자 비밀번호를 단순 SHA-256으로만 해싱한다."
+  ],
+  "answer": 1,
+  "explain": "고유한 솔트는 같은 암호가 다른 해시로 저장되게 하고 사전 계산 공격의 재사용을 어렵게 한다. 솔트는 비밀값 자체가 아니며 느린 암호 해시 함수와 함께 사용한다."
+ },
+ {
+  "id": "prog-x49-054",
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "상",
+  "q": "외부 고객과 대용량 파일을 암호화해 주고받으려 한다. 키 전달과 파일 처리 성능을 함께 고려한 일반적인 하이브리드 암호화 구성은?",
+  "options": [
+   "대용량 파일 전체를 공개키 암호화로만 처리하고 세션 키를 두지 않는다.",
+   "대칭 키를 평문으로 전송하고 파일에 대칭 암호만 적용한다.",
+   "비대칭 암호 방식으로 세션 키를 안전하게 공유하고 파일은 대칭 키로 암호화한다.",
+   "파일의 전자서명만 전송해 암호화와 같은 기밀성을 얻는다."
+  ],
+  "answer": 2,
+  "explain": "대칭 암호는 대용량 데이터 처리에 적합하고, 비대칭 암호 및 키 교환은 세션 키 공유에 쓰인다. 해시나 서명만으로는 기밀성을 제공하지 않는다."
+ },
+ {
+  "id": "prog-x49-055",
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "중",
+  "q": "서버와 클라이언트가 공유 비밀 키를 이용해 메시지가 전송 도중 바뀌지 않았는지 검증하려 한다. 적합한 기법은?",
+  "options": [
+   "비밀 키 없이 SHA-256 해시만 비교한다.",
+   "메시지의 CRC32 체크섬만 서로 비교한다.",
+   "HMAC으로 메시지 인증 태그를 계산·검증한다.",
+   "메시지의 디지털 서명을 만들지 않고 타임스탬프만 확인한다."
+  ],
+  "answer": 2,
+  "explain": "HMAC은 비밀 키와 메시지로 인증 태그를 계산해 무결성과 공유 키 보유자의 인증을 돕는다. 길이나 압축률만으로 변조를 막을 수 없다."
+ },
+ {
+  "id": "prog-x49-056",
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "중",
+  "q": "업무 시스템의 백업 시점 간격이 10분이고 장애가 난 시점에 최근 백업만 복원할 수 있다. 장애 시 최악의 데이터 손실 목표를 표현하는 RPO는 대략?",
+  "options": [
+   "10분",
+   "1분",
+   "1시간",
+   "10시간"
+  ],
+  "answer": 0,
+  "explain": "RPO는 허용 가능한 데이터 손실 시간 범위다. 10분 간격 백업만 활용한다면 최대 약 10분의 변경분을 잃을 수 있다."
+ },
+ {
+  "id": "prog-x49-057",
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "중",
+  "q": "웹 서버 2대를 로드 밸런서 뒤에 두었지만 DB 서버는 1대뿐이고 복제·대체 장비가 없다. 남아 있는 명백한 단일 장애점은?",
+  "options": [
+   "두 웹 서버 전체가 동시에 단일 장애점이다.",
+   "클라이언트의 HTTP 요청 형식",
+   "웹 서버 간 분산 방식 자체",
+   "DB 서버"
+  ],
+  "answer": 3,
+  "explain": "웹 서버는 이중화됐지만 DB 서버 한 대가 고장 나면 DB를 사용하는 서비스가 중단될 수 있다. DB가 단일 장애점이다."
+ },
+ {
+  "id": "prog-x49-058",
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "상",
+  "q": "캐시 쓰기 정책을 변경하되 데이터베이스와 캐시 사이 갱신 반영 시차를 최소화하려 한다. 쓰기 시 캐시와 영속 저장소를 동기적으로 함께 갱신하는 정책은?",
+  "options": [
+   "쓰기 지연(Write-back)",
+   "완전 무효화만 수행",
+   "쓰기 관통(Write-through)",
+   "읽기 전용 캐시 정책"
+  ],
+  "answer": 2,
+  "explain": "Write-through는 쓰기 시 캐시와 저장소 양쪽에 반영한다. Write-back은 캐시에 먼저 기록하고 저장소 반영을 나중으로 미룰 수 있다."
+ },
+ {
+  "id": "prog-x49-059",
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "하",
+  "q": "API에서 리소스 /devices/42의 설정을 동일한 값으로 여러 번 갱신해도 최종 리소스 상태가 같게 만드는 것이 목표다. 일반적인 HTTP 메서드 중 멱등성에 알맞은 것은?",
+  "options": [
+   "POST",
+   "CONNECT",
+   "TRACE만 가능",
+   "PUT"
+  ],
+  "answer": 3,
+  "explain": "PUT은 동일한 대상에 동일 요청을 반복했을 때 의도한 최종 상태가 같도록 정의된 멱등 메서드다. POST는 일반적으로 멱등성이 보장되지 않는다."
+ },
+ {
+  "id": "prog-x49-060",
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "중",
+  "q": "두 개발자가 같은 설정 파일의 같은 줄을 서로 다르게 수정해 각자 커밋했다. 브랜치를 병합하려는데 Git이 자동으로 한쪽을 선택하지 못한다. 올바른 조치는?",
+  "options": [
+   "양쪽 변경을 살피지 않고 첫 커밋의 내용만 유지한다.",
+   "충돌 부분을 검토해 원하는 내용을 정하고 파일을 수정한 뒤 병합을 완료한다.",
+   "충돌 해결 없이 같은 자동 병합 명령을 반복한다.",
+   "두 브랜치를 강제로 재설정해 한쪽 이력을 없앤다."
+  ],
+  "answer": 1,
+  "explain": "같은 부분을 다르게 편집하면 충돌 해결이 필요하다. 의도를 확인해 선택·통합 후 병합 커밋을 마쳐야 하며 임의 한쪽만이 정답은 아니다."
+ }
+]
