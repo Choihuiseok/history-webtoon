@@ -150,7 +150,7 @@ def main():
     infosec_subjects = load_subjects("infosec.json", "정보보안기사",
                                      ["extra7_infosec.json", "extra8_infosec.json", "extra9_infosec.json", "extra19_infosec.json", "extra20_infosec.json", "extra26_infosec.json", "extra27_infosec.json"])
     history_subjects = load_subjects("history.json", "한국사능력검정",
-                                     ["extra7_history.json", "extra8_history.json", "extra9_history.json", "extra10_history.json", "extra21_history.json", "extra26_history.json"])
+                                     ["extra7_history.json", "extra8_history.json", "extra9_history.json", "extra10_history.json", "extra21_history.json", "extra26_history.json", "extra33_history.json"])
 
     # 문항 보유 확장 자격증: data-src/<id>_new.json (subject 필드로 과목 구분, id는 순서대로 부여)
     def load_flat(cid, name, subs, note=None):
