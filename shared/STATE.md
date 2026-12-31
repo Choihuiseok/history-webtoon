@@ -1,3 +1,12 @@
+## 세션 유지 점검 11:35~11:37 KST (2026-12-31, session-keepalive-30m) — Claude 로그인 끊김
+
+- 오류 발생: Claude 로그인 세션이 끊겼다. 사이트 검토 대화 https://claude.ai/chat/6e564cd8-1c0b-3aec-82be-9c798d5deb8f 와 카페 검토 대화 https://claude.ai/chat/befb9dae-8786-3a23-a8b3-422030c0fecb 를 차례로 열었으나 둘 다 https://claude.ai/login?from=logout&reauth=1 로그인 화면으로 이동했다. 화면 문구는 'Continue with Google'(Last used 표시)·'Continue with Apple'·'Enter your email'·'Continue with email'이며, 본인 인증·캡차·봇 확인 화면은 나타나지 않았다.
+- 복구 시도: 저장된 로그인으로 1회 복구를 시도했으나 claude.ai용 저장된 로그인이 없어 복구하지 못했다. 반복 시도하지 않았고, 새 채팅 생성·메시지 전송은 0건이다. 직전 점검 11:06 KST에는 Claude 검토 대화 2개가 최희석·Pro로 정상이었으므로 11:06~11:35 사이에 끊긴 것으로 보인다.
+- 사용자 조치 필요: Claude 로그인 화면에서 'Continue with Google'을 눌러 기존 계정을 선택하거나, 이메일 입력란에 계정 이메일을 넣고 'Continue with email'을 눌러 화면 안내에 따라 인증을 완료한 뒤 원래 대화 URL로 이동했는지 확인해야 한다. 비밀번호·인증 코드를 채팅으로 보낼 필요는 없다.
+- ChatGPT 정상: 첫 화면 사이드바 '최희석' 프로젝트와 프로필 '최희석 / Pro' 표시, sanmantec01@gmail.com 로그인 확인. 대화 본문은 열지 않았고 새 채팅·메시지·첨부 0건이다.
+- 네이버 카페 정상: https://cafe.naver.com/red9fpwu 상단 최희석 표시, 닉네임 vvvvd·매니저·2026.12.11. 가입 표시, '카페 글쓰기' 버튼 표시로 글쓰기 가능 상태. 게시·수정·댓글 0건, 로그아웃하지 않았다.
+- 역할: 쪼꼬미=세션 점검·복구 1회 시도·기록, 사용자=Claude 재로그인 1회. Claude 재로그인 전까지 클로드 검토 루프는 진행할 수 없다.
+
 ## ChatGPT 검수 루프 11:08 KST 실행 (2026-12-31, chatgpt-workbook-review-loop-1h)
 
 - 역할: 지피티=Extra High 1차 제작(6 Pro "Usage limit reached/Locked" 비활성, 2026-12-27 승인 대체 체계로 6 Pro 최종 재검수는 2027-01-02 이후 병행), 쪼꼬미=총괄·검토·기록, 하희=실물 검수 대기(0/5), 버드=스마트스토어(사용자 "냅둬" 유지, 신규 책도 버드 발송 없음).
