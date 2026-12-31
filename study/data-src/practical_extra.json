@@ -6902,5 +6902,485 @@
   "q": "결제 API가 네트워크 시간 초과 때문에 클라이언트에서 같은 주문 요청을 다시 보낼 수 있다. 중복 과금 방지를 위한 멱등성 키 기반 설계 방안을 설명하시오.",
   "answerText": "클라이언트가 동일 논리 주문에 대해 같은 멱등성 키를 보내도록 하고, 서버는 키에 고유 제약을 두어 첫 처리 결과를 트랜잭션과 함께 기록한다. 같은 키의 재요청에는 새 결제를 수행하지 않고 저장된 결과를 반환한다.",
   "explain": "채점 포인트: 동일 요청의 키 재사용, 고유성·원자적 결과 기록, 중복 실행 대신 기존 결과 반환을 포함한다."
+ },
+ {
+  "id": "jc-p-901",
+  "type": "코드 빈칸",
+  "level": "하",
+  "q": "[Python] 목적: 정수 점수 목록에서 60점 이상인 사람 수를 출력한다.\n빈칸 작성 조건: 빈칸에는 비교 연산자 한 개만 적는다.\n```python\nscores = [58, 60, 73, 45, 92, 61]\ncount = 0\nfor score in scores:\n    if score ____ 60:\n        count += 1\nprint(count)\n```",
+  "answerText": ">=",
+  "explain": "60, 73, 92, 61의 네 점수가 조건을 만족한다. 60을 포함하는 비교 연산자는 >=이다."
+ },
+ {
+  "id": "jc-p-902",
+  "type": "코드 빈칸",
+  "level": "하",
+  "q": "[Python] 목적: 주어진 수열을 새 역순 리스트로 출력한다.\n빈칸 작성 조건: 슬라이스 안에서 시작·끝을 생략하고 간격만 -1로 지정하는 표기를 적는다.\n```python\nnumbers = [3, 7, 11, 18]\nreversed_numbers = numbers[____]\nprint(reversed_numbers)\n```",
+  "answerText": "::-1",
+  "explain": "간격 -1로 전체 슬라이스를 순회하므로 [18, 11, 7, 3]이 된다. 원본 리스트는 변경하지 않는다."
+ },
+ {
+  "id": "jc-p-903",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[Python] 목적: 2부터 12까지의 짝수만 더한 결과를 출력한다.\n빈칸 작성 조건: 빈칸에는 for문의 반복 변수 이름만 쓴다.\n```python\ntotal = 0\nfor step in range(2, 13, 2):\n    total += ____\nprint(total)\n```",
+  "answerText": "step",
+  "explain": "반복 변수 step은 2, 4, 6, 8, 10, 12를 차례로 가리킨다. 합은 42이다."
+ },
+ {
+  "id": "jc-p-904",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[Python] 목적: 첫 등장 순서를 유지하며 중복 정수를 제거한다.\n빈칸 작성 조건: 빈칸에는 아래에 선언된 집합 변수 이름 하나만 적는다.\n```python\nitems = [5, 3, 5, 2, 3, 8]\nseen = set()\nkept = []\nfor value in items:\n    if value not in ____:\n        seen.add(value)\n        kept.append(value)\nprint(kept)\n```",
+  "answerText": "seen",
+  "explain": "seen에 이미 있는 5, 3의 재등장은 건너뛰고 첫 등장 값만 kept에 담는다."
+ },
+ {
+  "id": "jc-p-905",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[Python] 목적: 색 이름별 등장 횟수를 딕셔너리로 누적한 뒤 정렬해 출력한다.\n빈칸 작성 조건: 빈칸에는 한 번 등장할 때 더할 양의 정수 리터럴 하나만 적는다.\n```python\ntokens = [\"red\", \"blue\", \"red\", \"gold\", \"blue\", \"red\"]\ncounts = {}\nfor token in tokens:\n    counts[token] = counts.get(token, 0) + ____\nprint(sorted(counts.items()))\n```",
+  "answerText": "1",
+  "explain": "등장할 때마다 1을 더한다. 최종 횟수는 blue 2, gold 1, red 3이다."
+ },
+ {
+  "id": "jc-p-906",
+  "type": "코드 빈칸",
+  "level": "상",
+  "q": "[Python] 목적: 오름차순 정수 배열에서 목표 값 47의 0부터 시작하는 인덱스를 이진 탐색으로 찾는다.\n빈칸 작성 조건: 목표가 중앙값보다 클 때 구간의 왼쪽 경계를 중앙 인덱스의 다음 칸으로 갱신하는 덧셈식을 적는다.\n```python\ndata = [4, 11, 18, 25, 33, 47, 59, 64]\ntarget = 47\nleft, right = 0, len(data) - 1\nfound = -1\nwhile left <= right:\n    mid = (left + right) // 2\n    if data[mid] == target:\n        found = mid\n        break\n    if data[mid] < target:\n        left = ____\n    else:\n        right = mid - 1\nprint(found)\n```",
+  "answerText": "mid + 1",
+  "explain": "mid=3에서 값 25<47이므로 left=4로 이동한 뒤 mid=5에서 47을 찾아 인덱스 5를 출력한다."
+ },
+ {
+  "id": "jc-p-907",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[Python] 목적: 괄호 문자열이 올바르게 짝지어져 있는지 스택으로 확인한다.\n빈칸 작성 조건: 빈칸에는 여는 소괄호 한 글자를 담은 큰따옴표 문자열 리터럴을 적는다.\n```python\ntext = \"(()())()\"\nstack = []\nok = True\nfor ch in text:\n    if ch == ____:\n        stack.append(ch)\n    else:\n        if not stack:\n            ok = False\n            break\n        stack.pop()\nprint(ok and not stack)\n```",
+  "answerText": "\"(\"",
+  "explain": "여는 괄호일 때만 push하고 닫는 괄호이면 pop한다. 음수 스택 깊이 없이 마지막에 스택이 비어 True이다."
+ },
+ {
+  "id": "jc-p-908",
+  "type": "코드 빈칸",
+  "level": "상",
+  "q": "[Python] 목적: 한 번에 1칸 또는 2칸 이동하면서 각 발판의 비용을 내는 최소 누적비용을 구한다. 출발점 0의 비용은 0이다.\n빈칸 작성 조건: 빈칸에는 현재 i번째 발판에 부과되는 비용을 기존 리스트에서 읽는 인덱싱 식을 적는다.\n```python\ncost = [0, 8, 3, 7, 4, 9]\ndp = [0] * len(cost)\ndp[0], dp[1] = 0, cost[1]\nfor i in range(2, len(cost)):\n    dp[i] = min(dp[i - 1], dp[i - 2]) + ____\nprint(dp[-1])\n```",
+  "answerText": "cost[i]",
+  "explain": "dp[2]=3, dp[3]=10, dp[4]=7, dp[5]=16이다. i번째 발판의 고유 비용 cost[i]를 더해야 한다."
+ },
+ {
+  "id": "jc-p-909",
+  "type": "코드 빈칸",
+  "level": "상",
+  "q": "[Python] 목적: 유클리드 호제법으로 두 양의 정수의 최대공약수를 재귀 계산한다.\n빈칸 작성 조건: 빈칸에는 a를 b로 나눈 나머지를 % 연산으로 표현한다.\n```python\ndef gcd(a, b):\n    if b == 0:\n        return a\n    return gcd(b, ____)\n\nprint(gcd(420, 156))\n```",
+  "answerText": "a % b",
+  "explain": "(420,156)→(156,108)→(108,48)→(48,12)→(12,0) 순으로 재귀 호출되어 결과는 12이다."
+ },
+ {
+  "id": "jc-p-910",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[Python] 목적: (이름, 점수) 목록을 점수 내림차순, 동점이면 이름 오름차순으로 정렬한다.\n빈칸 작성 조건: 빈칸에는 튜플 item의 점수 요소만 참조해 부호를 반전시키는 단일 식을 적는다.\n```python\nrecords = [(\"Duna\", 71), (\"Ari\", 88), (\"Bori\", 88), (\"Caro\", 76)]\nordered = sorted(records, key=lambda item: (____, item[0]))\nprint([name for name, score in ordered])\n```",
+  "answerText": "-item[1]",
+  "explain": "점수에 음수 부호를 붙이면 오름차순 정렬이 원점수 내림차순이 된다. 88점 동점에서는 Ari가 Bori보다 앞선다."
+ },
+ {
+  "id": "jc-p-911",
+  "type": "코드 빈칸",
+  "level": "하",
+  "q": "[C] 목적: 정수 배열에서 4의 배수인 원소의 개수를 센다.\n빈칸 작성 조건: 빈칸에는 나눗셈의 양의 정수 제수 하나만 적는다.\n```c\n#include <stdio.h>\nint main(void) {\n    int data[] = {4, 6, 8, 12, 15, 20, 22};\n    int count = 0;\n    for (int i = 0; i < 7; ++i) {\n        if (data[i] % ____ == 0) ++count;\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}\n```",
+  "answerText": "4",
+  "explain": "4, 8, 12, 20이 4의 배수여서 결과는 4이다. 나머지 연산의 제수는 4이다."
+ },
+ {
+  "id": "jc-p-912",
+  "type": "코드 빈칸",
+  "level": "하",
+  "q": "[C] 목적: 배열의 인덱스 0, 2, 4에 있는 값만 합산한다.\n빈칸 작성 조건: 빈칸에는 for문에서 증가하는 인덱스 변수 이름 하나만 적는다.\n```c\n#include <stdio.h>\nint main(void) {\n    int data[] = {2, 5, 8, 13, 21, 34};\n    int total = 0;\n    for (int i = 0; i < 6; i += 2) total += data[____];\n    printf(\"%d\\n\", total);\n    return 0;\n}\n```",
+  "answerText": "i",
+  "explain": "반복 인덱스는 0→2→4이므로 2+8+21=31이다."
+ },
+ {
+  "id": "jc-p-913",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[C] 목적: 초깃값 (a,b)=(0,1)에서 피보나치 상태를 9차례 갱신한 뒤 a를 출력한다.\n빈칸 작성 조건: 빈칸에는 새 항을 만들 때 더해야 할 두 번째 상태 변수 이름을 적는다.\n```c\n#include <stdio.h>\nint main(void) {\n    int a = 0, b = 1;\n    for (int i = 0; i < 9; ++i) {\n        int next = a + ____;\n        a = b;\n        b = next;\n    }\n    printf(\"%d\\n\", a);\n    return 0;\n}\n```",
+  "answerText": "b",
+  "explain": "갱신 후 a는 1,1,2,3,5,8,13,21,34가 된다. next=a+b로 계산해야 한다."
+ },
+ {
+  "id": "jc-p-914",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[C] 목적: 정수 배열에서 최댓값을 출력한다.\n빈칸 작성 조건: 빈칸에는 현재까지의 최댓값을 보관하는 기존 변수 이름을 적는다.\n```c\n#include <stdio.h>\nint main(void) {\n    int values[] = {23, 67, 11, 51, 40, 64};\n    int max_value = values[0];\n    for (int i = 1; i < 6; ++i) {\n        if (values[i] > ____) max_value = values[i];\n    }\n    printf(\"%d\\n\", max_value);\n    return 0;\n}\n```",
+  "answerText": "max_value",
+  "explain": "max_value는 비교를 통해 23에서 67로 갱신된 뒤 유지된다."
+ },
+ {
+  "id": "jc-p-915",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[C] 목적: 오름차순 배열에서 34를 이진 탐색해 0부터 시작하는 인덱스를 출력한다.\n빈칸 작성 조건: 중앙 위치 계산에서 구간 길이의 절반을 얻는 양의 정수 제수를 적는다.\n```c\n#include <stdio.h>\nint main(void) {\n    int a[] = {5, 12, 19, 27, 34, 46, 58, 73};\n    int lo = 0, hi = 7, pos = -1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / ____;\n        if (a[mid] == 34) { pos = mid; break; }\n        if (a[mid] < 34) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    printf(\"%d\\n\", pos);\n    return 0;\n}\n```",
+  "answerText": "2",
+  "explain": "mid=3이면 27<34, 새 구간 [4,7]에서 mid=5이면 46>34, 새 구간 [4,4]에서 mid=4로 확인한다."
+ },
+ {
+  "id": "jc-p-916",
+  "type": "코드 빈칸",
+  "level": "상",
+  "q": "[C] 목적: 양의 unsigned 정수 180의 이진수에서 1인 비트의 개수를 센다.\n빈칸 작성 조건: x와 비트 AND로 최하위 1비트를 지우도록, x를 unsigned 1만큼 감소시키는 괄호 식을 적는다.\n```c\n#include <stdio.h>\nint main(void) {\n    unsigned int x = 180u;\n    unsigned int count = 0u;\n    while (x != 0u) {\n        x = x & ____;\n        ++count;\n    }\n    printf(\"%u\\n\", count);\n    return 0;\n}\n```",
+  "answerText": "(x - 1u)",
+  "explain": "180은 이진수 10110100이므로 켜진 비트가 네 개다. x & (x-1u)은 최하위 1비트를 제거하며 x>0에서만 계산한다."
+ },
+ {
+  "id": "jc-p-917",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[C] 목적: 영문 소문자 문자열이 앞뒤로 같은지 검사해 참이면 1을 출력한다.\n빈칸 작성 조건: 빈칸에는 비교 대상인 오른쪽 끝 위치의 기존 변수 이름을 적는다.\n```c\n#include <stdio.h>\n#include <string.h>\nint main(void) {\n    const char s[] = \"radar\";\n    size_t left = 0, right = strlen(s) - 1;\n    int same = 1;\n    while (left < right) {\n        if (s[left] != s[____]) { same = 0; break; }\n        ++left;\n        --right;\n    }\n    printf(\"%d\\n\", same);\n    return 0;\n}\n```",
+  "answerText": "right",
+  "explain": "r-r, a-a를 비교하고 가운데 문자는 비교할 필요가 없으므로 same=1이다."
+ },
+ {
+  "id": "jc-p-918",
+  "type": "코드 빈칸",
+  "level": "상",
+  "q": "[C] 목적: 길이 6의 배열을 오른쪽으로 2칸 순환 이동시켜 출력한다.\n빈칸 작성 조건: 빈칸에는 선언되어 있는 배열 길이 변수 이름만 적는다.\n```c\n#include <stdio.h>\nint main(void) {\n    int source[] = {10, 20, 30, 40, 50, 60};\n    int out[6] = {0};\n    int n = 6, shift = 2;\n    for (int i = 0; i < n; ++i) {\n        out[(i + shift) % ____] = source[i];\n    }\n    for (int i = 0; i < n; ++i) {\n        if (i) printf(\" \");\n        printf(\"%d\", out[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}\n```",
+  "answerText": "n",
+  "explain": "각 i가 (i+2)%6 위치에 쓰여 out=[50,60,10,20,30,40]이 된다. 모든 배열 인덱스는 0~5이다."
+ },
+ {
+  "id": "jc-p-919",
+  "type": "코드 빈칸",
+  "level": "상",
+  "q": "[C] 목적: 1칸 또는 3칸씩 이동하여 정확히 7칸에 도착하는 순서 있는 이동 방법의 수를 동적 계획법으로 센다.\n빈칸 작성 조건: 3칸 이동한 바로 전 상태를 ways 배열의 인덱싱 식으로 적는다.\n```c\n#include <stdio.h>\nint main(void) {\n    int ways[8] = {0};\n    ways[0] = 1;\n    for (int i = 1; i <= 7; ++i) {\n        ways[i] = ways[i - 1] + (i >= 3 ? ____ : 0);\n    }\n    printf(\"%d\\n\", ways[7]);\n    return 0;\n}\n```",
+  "answerText": "ways[i - 3]",
+  "explain": "점화식 ways[i]=ways[i-1]+ways[i-3](i≥3)이고 0~7의 값은 1,1,1,2,3,4,6,9이다. i<3에서는 삼항 연산자의 해당 가지를 평가하지 않는다."
+ },
+ {
+  "id": "jc-p-920",
+  "type": "코드 빈칸",
+  "level": "중",
+  "q": "[C] 목적: 포인터 산술로 배열의 0부터 시작하는 인덱스 3에 있는 정수를 출력한다.\n빈칸 작성 조건: 빈칸에는 포인터 p에서 이동할 정수 원소 개수를 나타내는 10진 정수 리터럴을 적는다.\n```c\n#include <stdio.h>\nint main(void) {\n    int numbers[] = {7, 13, 29, 41, 53};\n    const int *p = numbers;\n    printf(\"%d\\n\", *(p + ____));\n    return 0;\n}\n```",
+  "answerText": "3",
+  "explain": "p+3은 배열의 네 번째 원소 numbers[3]을 가리키므로 41을 출력한다."
+ },
+ {
+  "id": "jc-p-921",
+  "type": "단답",
+  "level": "하",
+  "q": "고객 문의가 들어온 순서대로 처리하도록 데이터를 넣고 먼저 들어온 항목을 먼저 꺼낸다. 자료구조 이름을 한글로 쓰시오.",
+  "answerText": "큐",
+  "explain": "선입선출(FIFO)의 자료구조는 큐다. 스택은 후입선출이다."
+ },
+ {
+  "id": "jc-p-922",
+  "type": "단답",
+  "level": "하",
+  "q": "각 행을 유일하게 식별하며 NULL을 허용하지 않는 관계형 테이블의 지정 키를 한글로 쓰시오.",
+  "answerText": "기본키",
+  "explain": "기본키(PRIMARY KEY)는 행 식별에 필요한 유일성과 NOT NULL 조건을 만족한다."
+ },
+ {
+  "id": "jc-p-923",
+  "type": "단답",
+  "level": "하",
+  "q": "같은 IPv4 로컬 네트워크에서 목적지 IP 주소에 대응하는 MAC 주소를 확인하는 프로토콜의 영문 약어를 쓰시오.",
+  "answerText": "ARP",
+  "explain": "ARP(Address Resolution Protocol)는 IPv4 주소를 같은 링크의 MAC 주소로 해석한다."
+ },
+ {
+  "id": "jc-p-924",
+  "type": "단답",
+  "level": "하",
+  "q": "임의 길이 입력을 고정 길이의 다이제스트로 매핑하는 단방향 함수의 명칭을 한글로 쓰시오.",
+  "answerText": "해시 함수",
+  "explain": "해시 함수는 입력을 다이제스트로 변환하며 복호화하는 암호화와 다르다."
+ },
+ {
+  "id": "jc-p-925",
+  "type": "단답",
+  "level": "하",
+  "q": "입력값 10~100의 유효 범위에 대해 9, 10, 100, 101을 우선 시험하는 블랙박스 테스트 기법을 한글로 쓰시오.",
+  "answerText": "경계값 분석",
+  "explain": "경계값 분석은 허용 범위의 경계 및 경계 바로 바깥을 중심으로 검증한다."
+ },
+ {
+  "id": "jc-p-926",
+  "type": "단답",
+  "level": "하",
+  "q": "트랜잭션의 모든 작업이 전부 수행되거나 모두 취소되어야 한다는 ACID 성질을 한글로 쓰시오.",
+  "answerText": "원자성",
+  "explain": "원자성(Atomicity)은 부분 완료를 허용하지 않는 성질이다."
+ },
+ {
+  "id": "jc-p-927",
+  "type": "단답",
+  "level": "하",
+  "q": "가중치가 없는 그래프에서 시작점과의 간선 수가 적은 정점부터 방문하여 최단 간선 수 경로를 찾는 탐색 방법을 한글로 쓰시오.",
+  "answerText": "너비 우선 탐색",
+  "explain": "BFS는 큐를 이용하여 거리(간선 수)가 증가하는 순서대로 탐색한다."
+ },
+ {
+  "id": "jc-p-928",
+  "type": "단답",
+  "level": "중",
+  "q": "실행 중인 작업이 점유한 자원을 강제로 빼앗을 수 없다는 교착상태의 필요조건을 한글로 쓰시오.",
+  "answerText": "비선점",
+  "explain": "교착상태 네 가지 필요조건 중 비선점(No preemption)에 해당한다."
+ },
+ {
+  "id": "jc-p-929",
+  "type": "단답",
+  "level": "중",
+  "q": "제2정규형을 만족하고 모든 비주요 속성의 기본키에 대한 이행적 종속을 제거한 정규형의 이름을 한글로 쓰시오.",
+  "answerText": "제3정규형",
+  "explain": "제3정규형(3NF)은 비주요 속성이 기본키에 이행적으로 종속되지 않게 설계한다."
+ },
+ {
+  "id": "jc-p-930",
+  "type": "단답",
+  "level": "중",
+  "q": "애플리케이션 전체에서 특정 클래스 인스턴스 하나만 제공하도록 통제하는 생성 디자인 패턴의 이름을 한글로 쓰시오.",
+  "answerText": "싱글턴 패턴",
+  "explain": "싱글턴 패턴은 객체 생성 경로를 제한해 하나의 인스턴스 접근점을 제공한다."
+ },
+ {
+  "id": "jc-p-931",
+  "type": "단답",
+  "level": "중",
+  "q": "수신 측이 허용할 수 있는 데이터 양을 알리고 송신 측 미확인 데이터의 범위를 조절하는 TCP 흐름 제어 방식 이름을 한글로 쓰시오.",
+  "answerText": "슬라이딩 윈도우",
+  "explain": "TCP 수신 윈도우를 사용한 슬라이딩 윈도우 방식은 수신 버퍼 용량을 반영한다."
+ },
+ {
+  "id": "jc-p-932",
+  "type": "단답",
+  "level": "중",
+  "q": "표준 SQL에서 두 SELECT 결과를 합치되 중복 행을 제거하는 집합 연산자의 영문 키워드를 쓰시오.",
+  "answerText": "UNION",
+  "explain": "UNION은 기본적으로 중복을 제거한다. UNION ALL은 중복을 보존한다."
+ },
+ {
+  "id": "jc-p-933",
+  "type": "단답",
+  "level": "중",
+  "q": "각 자원 종류에 인스턴스가 하나씩인 시스템에서 프로세스의 자원 대기 관계를 방향 그래프로 표시해 순환 여부를 검사한다. 이 그래프를 한글로 쓰시오.",
+  "answerText": "대기 그래프",
+  "explain": "대기 그래프(wait-for graph)는 프로세스 사이의 기다림을 간선으로 나타낸다. 단일 인스턴스 자원에서 순환은 교착상태를 뜻한다."
+ },
+ {
+  "id": "jc-p-934",
+  "type": "단답",
+  "level": "중",
+  "q": "형상 항목의 특정 버전 조합을 공식 검토·승인한 뒤 변경 통제의 기준점으로 고정했다. 이 기준점을 가리키는 한글 용어를 쓰시오.",
+  "answerText": "베이스라인",
+  "explain": "베이스라인은 승인된 형상 기준으로 이후 변경을 관리할 때 사용한다."
+ },
+ {
+  "id": "jc-p-935",
+  "type": "단답",
+  "level": "중",
+  "q": "IPv4 패킷이 라우터를 통과할 때마다 감소해 0이 되면 폐기하도록 하는 헤더 필드의 영문 약어를 쓰시오.",
+  "answerText": "TTL",
+  "explain": "TTL(Time To Live)은 IPv4에서 홉별로 감소하는 필드다."
+ },
+ {
+  "id": "jc-p-936",
+  "type": "단답",
+  "level": "중",
+  "q": "비밀키와 해시 함수를 결합해 메시지 무결성 및 발신자 인증을 확인하는 표준 방식의 영문 약어를 쓰시오.",
+  "answerText": "HMAC",
+  "explain": "HMAC은 키를 가진 메시지 인증 코드로 단순 해시값과 달리 공유 비밀키를 사용한다."
+ },
+ {
+  "id": "jc-p-937",
+  "type": "단답",
+  "level": "중",
+  "q": "내부 노드에는 탐색 키를, 연결된 리프에 실제 레코드 참조를 두어 범위 검색을 지원하는 대표적 인덱스 트리 구조를 영문 기호 포함 표기로 쓰시오.",
+  "answerText": "B+ 트리",
+  "explain": "B+ 트리는 리프가 순서대로 연결되는 구조를 통해 범위 탐색을 효율적으로 지원한다."
+ },
+ {
+  "id": "jc-p-938",
+  "type": "단답",
+  "level": "상",
+  "q": "트랜잭션 T1이 조건 금액≥100의 행을 두 번 조회하는 사이 T2가 새 행을 삽입·커밋해 두 번째 결과에 행이 추가되었다. 이 동시성 이상 현상을 한글로 쓰시오.",
+  "answerText": "팬텀 리드",
+  "explain": "조건 검색 결과 집합에 다른 트랜잭션이 삽입한 행이 나타나는 현상은 팬텀 리드다."
+ },
+ {
+  "id": "jc-p-939",
+  "type": "단답",
+  "level": "상",
+  "q": "낮은 우선순위 태스크가 뮤텍스를 보유한 동안 높은 우선순위 태스크가 대기하고, 중간 우선순위 태스크가 낮은 태스크의 실행을 지연시킨다. 현상을 한글로 쓰시오.",
+  "answerText": "우선순위 역전",
+  "explain": "높은 우선순위 작업이 낮은 작업이 소유한 자원 때문에 지연되고 중간 우선순위 작업이 상황을 악화하는 우선순위 역전이다."
+ },
+ {
+  "id": "jc-p-940",
+  "type": "단답",
+  "level": "상",
+  "q": "함수 종속 A→B, B→C가 주어졌을 때 A로부터 추론할 수 있는 속성 전체 {A,B,C}를 계산한다. 이 연산 결과 집합의 한글 이름을 쓰시오.",
+  "answerText": "속성 폐포",
+  "explain": "A의 속성 폐포 A+는 A, B, C를 포함한다. 단순 후보키와 달리 추론 가능한 속성의 전체 집합을 뜻한다."
+ },
+ {
+  "id": "jc-p-941",
+  "type": "서술",
+  "level": "하",
+  "q": "최근 열어 본 문서를 거꾸로 되돌리는 기능과 접수된 장애 티켓을 도착순 처리하는 기능을 각각 어떤 자료구조로 구현할지, 처리 순서와 함께 설명하시오.",
+  "answerText": "문서 되돌리기는 스택으로 구현해 가장 마지막에 기록된 작업을 먼저 꺼낸다(LIFO). 장애 티켓은 큐로 구현해 먼저 접수한 건부터 꺼낸다(FIFO).",
+  "explain": "채점 포인트: 되돌리기=스택/후입선출, 티켓=큐/선입선출. 단순히 구조 이름만 나열하지 않고 처리 순서까지 설명해야 한다."
+ },
+ {
+  "id": "jc-p-942",
+  "type": "서술",
+  "level": "하",
+  "q": "다운로드한 설치 파일이 원본과 같은지 검사해야 한다. 해시값 비교와 암호화·복호화가 수행하는 역할의 차이를 설명하시오.",
+  "answerText": "파일의 해시 다이제스트를 신뢰할 수 있는 기준 해시와 비교하면 변경 여부를 확인할 수 있다. 암호화는 비밀성을 위한 변환이며 적절한 키가 있으면 복호화하여 원문을 복원한다. 단순 해시 비교만으로 배포자 신원이 자동으로 확인되지는 않는다.",
+  "explain": "채점 포인트: 해시=무결성 검증, 암호화=기밀성, 복호화의 가역성, 해시만으로 신원 인증 불충분. 동의어: 다이제스트/해시값, 비밀성/기밀성."
+ },
+ {
+  "id": "jc-p-943",
+  "type": "서술",
+  "level": "하",
+  "q": "업무 시스템에서 사용자가 로그인에 성공했으나 결재 메뉴 접근을 거부당했다. 인증과 인가를 구분하여 이유를 설명하시오.",
+  "answerText": "인증은 사용자가 주장하는 신원을 확인하는 절차이므로 로그인이 성공했다. 인가는 인증된 사용자에게 어떤 자원·기능 접근 권한을 줄지 결정하므로 결재 권한이 없으면 접근은 거부된다.",
+  "explain": "채점 포인트: 인증(authentication)=신원 확인, 인가(authorization)=권한 판정, 로그인 성공과 기능 접근 허용은 별도. 동의어: 접근 제어/권한 검사."
+ },
+ {
+  "id": "jc-p-944",
+  "type": "서술",
+  "level": "하",
+  "q": "금액 계산 함수 하나와 주문·재고·결제 모듈 사이 연동을 검증하려 한다. 단위 테스트와 통합 테스트의 검증 범위를 구분해 설명하시오.",
+  "answerText": "단위 테스트는 금액 계산 함수 등 개별 최소 기능을 독립적으로 검증하고, 통합 테스트는 주문·재고·결제 모듈을 연결했을 때 인터페이스와 데이터 흐름이 정상 동작하는지 확인한다.",
+  "explain": "채점 포인트: 단위=개별 함수/모듈, 통합=모듈 간 연동/인터페이스. 동의어: 단위 시험/유닛 테스트, 통합 시험/연계 테스트."
+ },
+ {
+  "id": "jc-p-945",
+  "type": "서술",
+  "level": "중",
+  "q": "표준 SQL 테이블 Products(product_id, product_name), Orders(order_id, product_id)가 있다. 주문이 한 건도 없는 상품도 포함하여 상품별 주문 건수를 구하는 SELECT문과 핵심 이유를 작성하시오.",
+  "answerText": "SELECT p.product_id, p.product_name, COUNT(o.order_id) AS order_count FROM Products AS p LEFT OUTER JOIN Orders AS o ON p.product_id = o.product_id GROUP BY p.product_id, p.product_name; 주문이 없는 상품을 보존하는 LEFT OUTER JOIN과, 매칭되지 않은 NULL을 세지 않는 COUNT(o.order_id)를 사용한다.",
+  "explain": "채점 포인트: Products가 LEFT JOIN의 왼쪽, 조인 조건 키 일치, COUNT(o.order_id) 사용, 두 선택 비집계 컬럼 모두 GROUP BY. COUNT(*)는 미매칭 행도 1로 세므로 오답."
+ },
+ {
+  "id": "jc-p-946",
+  "type": "서술",
+  "level": "중",
+  "q": "공개 API의 응답 필드 이름을 바꾸려 한다. 기존 클라이언트가 깨지지 않도록 하위 호환성을 유지하는 버전 관리 방안을 설명하시오.",
+  "answerText": "기존 필드를 즉시 제거하거나 이름을 바꾸지 않고 새 필드를 추가해 일정 기간 병행 제공하며, 구 필드는 사용 중단 예정(deprecated)으로 표시하고 사용량을 모니터링한 뒤 공지 기간을 거쳐 제거한다. 호환되지 않는 변경이 불가피하면 새 메이저 버전을 병행 운영하고 기존 버전의 지원 종료 일정을 미리 공지한다.",
+  "explain": "채점 포인트: 필드 추가 방식의 하위 호환 유지, 병행 제공·사용 중단 표시·사용량 모니터링, 비호환 변경 시 메이저 버전 병행과 종료 일정 공지. 동의어: 하위 호환성/backward compatibility, 사용 중단 예정/deprecated."
+ },
+ {
+  "id": "jc-p-947",
+  "type": "서술",
+  "level": "중",
+  "q": "작업 D는 B와 C가 모두 끝나야 시작하고, B와 C는 A가 끝난 뒤 시작할 수 있다. 가능한 위상 정렬 순서를 하나 쓰고, 의존 관계에 순환이 생겼을 때의 문제를 설명하시오.",
+  "answerText": "가능한 순서는 A→B→C→D 또는 A→C→B→D이다. 위상 정렬은 유향 비순환 그래프에서만 모든 선행 조건을 만족하는 순서를 만들 수 있으며, 순환이 생기면 완전한 위상 정렬이 불가능하다.",
+  "explain": "채점 포인트: A가 B/C보다 먼저, D가 B/C보다 나중, 사이클이 있으면 위상 정렬 불가. 동의어: DAG/유향 비순환 그래프."
+ },
+ {
+  "id": "jc-p-948",
+  "type": "서술",
+  "level": "중",
+  "q": "두 프로세스가 서로 다른 자원 두 개를 반대 순서로 잠가 영원히 기다릴 수 있다. 교착상태의 네 필요조건 중 하나를 제거하도록 잠금 순서 규칙을 설계하고 원리를 설명하시오.",
+  "answerText": "모든 스레드가 자원 R1과 R2를 사용할 때 항상 R1을 먼저 잠근 뒤 R2를 잠그도록 전역 순서를 정한다. 이는 자원을 원형으로 기다리는 순환 대기 조건을 제거하므로 해당 형태의 교착상태를 방지한다.",
+  "explain": "채점 포인트: 전역 자원 획득 순서 고정, 순환 대기(circular wait) 제거, 교착상태 예방의 근거. 동의어: 잠금 순서/락 순서."
+ },
+ {
+  "id": "jc-p-949",
+  "type": "서술",
+  "level": "중",
+  "q": "Customer(customer_id, name)와 Purchase(purchase_id, customer_id, total_amount)의 고객:구매 관계가 1:N이다. 외래키의 위치와 참조 무결성 위반 사례를 설명하시오.",
+  "answerText": "외래키는 N쪽인 Purchase.customer_id에 두고 Customer.customer_id를 참조하게 한다. 존재하지 않는 고객 식별자를 Purchase.customer_id에 넣으려 하면 참조 무결성을 위반한다.",
+  "explain": "채점 포인트: 다(N)쪽 외래키, Customer 기본키 참조, 존재하지 않는 참조값 차단. 동의어: FK/외래키, 참조 제약."
+ },
+ {
+  "id": "jc-p-950",
+  "type": "서술",
+  "level": "중",
+  "q": "재고가 1개인 상품을 두 요청이 동시에 조회해 각각 재고 1을 확인한 뒤 모두 구매 처리하려 한다. 경쟁 상태와 원자적 방지책을 설명하시오.",
+  "answerText": "두 요청이 공유 재고를 검사·차감하는 사이 서로 끼어들어 재고 초과 판매가 발생할 수 있다. 동일 상품 행에 대해 트랜잭션 잠금 또는 조건부 원자적 UPDATE(재고가 1 이상일 때만 1 감소)를 사용하고 성공한 갱신만 구매 확정한다.",
+  "explain": "채점 포인트: 검사-갱신 간 경쟁, 원자적 조건부 갱신 또는 직렬화 잠금, 갱신 성공 건수 확인. 동의어: 레이스 컨디션/경쟁 상태."
+ },
+ {
+  "id": "jc-p-951",
+  "type": "서술",
+  "level": "중",
+  "q": "표준 SQL에서 Student(student_id) 중 Attendance(student_id)에 등장하지 않은 학생만 조회하려 한다. Attendance.student_id에는 NULL이 있을 수 있다. NOT IN의 함정을 피하는 쿼리를 작성하고 이유를 설명하시오.",
+  "answerText": "SELECT s.student_id FROM Student AS s WHERE NOT EXISTS (SELECT 1 FROM Attendance AS a WHERE a.student_id = s.student_id); NOT EXISTS는 상관 서브쿼리에 매칭 행이 없는지만 확인하며 Attendance의 NULL 때문에 전체 비교 결과가 UNKNOWN이 되는 NOT IN의 함정을 피한다.",
+  "explain": "채점 포인트: NOT EXISTS, 학생 키 상관 조건, NULL이 있는 NOT IN의 삼값 논리. 동의어: 상관 부질의/상관 서브쿼리."
+ },
+ {
+  "id": "jc-p-952",
+  "type": "서술",
+  "level": "중",
+  "q": "동일 비밀번호를 쓰는 두 사용자 계정이 있을 때 저장된 비밀번호 검증값이 같아지지 않게 하면서 오프라인 대입 공격 비용도 높이려 한다. 저장 방식을 설명하시오.",
+  "answerText": "계정마다 독립적으로 생성한 임의의 솔트를 비밀번호에 결합하고, Argon2id·scrypt·bcrypt·PBKDF2 같은 비밀번호 전용 비용 조절 해시 방식으로 검증값을 생성한다. 솔트와 검증값 및 필요한 파라미터를 저장하며, 로그인할 때 같은 절차로 대조한다.",
+  "explain": "채점 포인트: 계정별 고유 랜덤 솔트, 비용이 큰 비밀번호 해시/KDF, 평문 비밀번호 비저장, 로그인 시 검증. 단순 SHA-256만 한 번 적용하는 방식과 구별."
+ },
+ {
+  "id": "jc-p-953",
+  "type": "서술",
+  "level": "중",
+  "q": "주문 내역 화면의 레이아웃이 바뀌어도 주문 금액 계산 규칙은 수정하지 않게 설계하려 한다. MVC 관점에서 역할을 나누어 설명하시오.",
+  "answerText": "Model은 주문 데이터와 금액 계산 등 비즈니스 규칙을 담당하고, View는 결과를 화면에 표현하며, Controller는 입력 요청을 해석해 Model 작업을 호출하고 적절한 View로 연결한다.",
+  "explain": "채점 포인트: Model=데이터/규칙, View=표현, Controller=입력·흐름 조정, 표현 변경과 규칙의 관심사 분리. 동의어: 모델/뷰/컨트롤러."
+ },
+ {
+  "id": "jc-p-954",
+  "type": "서술",
+  "level": "중",
+  "q": "출력 기능만 필요한 영수증 프린터가 거대한 장치 인터페이스의 스캔·팩스 메서드까지 강제로 구현해야 한다. SOLID 원칙 중 해결 방향을 제시하고 이유를 설명하시오.",
+  "answerText": "인터페이스 분리 원칙(ISP)에 따라 출력·스캔·팩스 인터페이스를 작은 역할별 계약으로 나눈다. 영수증 프린터는 필요한 출력 인터페이스에만 의존하도록 하여 사용하지 않는 메서드 구현 부담과 불필요한 결합을 줄인다.",
+  "explain": "채점 포인트: ISP/인터페이스 분리 원칙, 작은 역할별 인터페이스, 미사용 메서드 의존 제거. 동의어: 인터페이스 세분화."
+ },
+ {
+  "id": "jc-p-955",
+  "type": "서술",
+  "level": "상",
+  "q": "당직자가 두 명 이상 있어야 한다는 규칙이 있다. 서로 다른 트랜잭션이 각각 다른 당직자의 상태를 읽고, 한 사람씩 당직 해제로 갱신해 결과적으로 0명이 남았다. 이상 현상과 격리 대책을 설명하시오.",
+  "answerText": "두 트랜잭션은 같은 제약에 관련된 데이터를 읽고 서로 다른 행을 갱신해 불변조건을 깨뜨리는 쓰기 스큐(write skew)를 일으켰다. 해당 조건 검사를 포함한 처리를 직렬화 가능(SERIALIZABLE) 격리에서 수행하고 충돌 시 재시도하거나 적절한 잠금/제약으로 불변조건을 보호한다.",
+  "explain": "채점 포인트: 쓰기 스큐, 각각의 변경만 보면 충돌이 없을 수 있음, 직렬화 가능 격리 또는 동등한 동시성 제어, 충돌 재시도. 동의어: write skew/쓰기 편향."
+ },
+ {
+  "id": "jc-p-956",
+  "type": "서술",
+  "level": "상",
+  "q": "배송 경로 그래프에 음수 가중치 간선이 있으나 음수 사이클은 없다. 다익스트라 알고리즘을 그대로 쓰는 위험과 대체 알고리즘을 설명하시오.",
+  "answerText": "다익스트라는 비음수 간선 가중치를 전제로 정점을 확정한다. 음수 간선이 있으면 이미 확정한 정점까지 더 저렴한 경로가 나중에 발견되어 결과가 틀릴 수 있다. 음수 간선을 처리하며 음수 사이클도 탐지할 수 있는 벨만-포드 알고리즘을 사용할 수 있다.",
+  "explain": "채점 포인트: 다익스트라의 비음수 가중치 전제, 음수 간선에서의 확정 오류 가능성, 벨만-포드 대안. 동의어: Bellman–Ford/벨만-포드."
+ },
+ {
+  "id": "jc-p-957",
+  "type": "서술",
+  "level": "상",
+  "q": "서로 다른 원소가 오름차순 정렬된 배열에 대해 닫힌 구간 [left,right]을 사용하는 반복 이진 탐색의 불변식과 종료 조건을 설명하시오.",
+  "answerText": "매 반복 시작 시 목표 값이 존재한다면 아직 검색 구간 [left,right] 안에 있다는 불변식을 유지한다. mid 값보다 목표가 크면 left=mid+1, 작으면 right=mid-1로 갱신한다. 일치하면 찾았다고 종료하고, left>right가 되면 목표가 없으므로 실패로 종료한다.",
+  "explain": "채점 포인트: 후보가 구간 내에 존재한다는 불변식, 한쪽 범위의 엄격한 축소, 일치 또는 left>right 종료. 동의어: 루프 불변식/반복 불변식."
+ },
+ {
+  "id": "jc-p-958",
+  "type": "서술",
+  "level": "상",
+  "q": "상품 가격은 데이터베이스와 캐시에 함께 존재한다. DB만 갱신하면 예전 캐시값이 남을 수 있다. 읽기·쓰기 일관성을 높이기 위한 전략과 실패 상황을 설명하시오.",
+  "answerText": "DB 트랜잭션을 성공적으로 커밋한 뒤 해당 상품 캐시 키를 무효화하고, 다음 조회가 DB 최신값으로 캐시를 다시 채우게 한다. 무효화 실패나 경쟁 갱신에 대비해 내구성 있는 이벤트·아웃박스 및 재시도, 버전 검사 또는 짧은 TTL 등 보완책을 사용한다. 캐시와 DB가 단일 원자적 트랜잭션이 아니라면 짧은 불일치 구간이 남을 수 있음을 인정한다.",
+  "explain": "채점 포인트: DB 선커밋과 캐시 무효화, 실패 재시도/아웃박스 등 보완, 경합·일시 불일치 인지. 동의어: 캐시 무효화/삭제, TTL/만료 시간."
+ },
+ {
+  "id": "jc-p-959",
+  "type": "서술",
+  "level": "상",
+  "q": "메시지 큐가 적어도 한 번(at-least-once) 전달을 보장해 주문 완료 이벤트가 중복 도착한다. 포인트 적립을 중복 실행하지 않도록 소비자를 설계하시오.",
+  "answerText": "이벤트별 고유 ID를 부여하고, 소비자는 같은 DB 트랜잭션 안에서 해당 ID를 유일 키로 기록하면서 포인트를 적립한다. 이미 기록된 ID를 재수신하면 적립하지 않고 성공 처리한다. 처리 결과와 중복 방지 기록은 원자적으로 커밋되어야 한다.",
+  "explain": "채점 포인트: 이벤트 식별자, 유일성 제약을 이용한 멱등 소비, 적립·중복 기록의 동일 트랜잭션, 재전송 안전. 동의어: 중복 제거/deduplication, 멱등 처리."
+ },
+ {
+  "id": "jc-p-960",
+  "type": "서술",
+  "level": "상",
+  "q": "표준 SQL의 Sales(store_id, order_id, category, amount)에는 한 주문의 여러 상품 행이 저장된다. 매장별로 서로 다른 주문이 3건 이상이고, category='A'의 금액 합계가 300 이상인 매장만 조회하는 SQL을 작성하시오.",
+  "answerText": "SELECT store_id FROM Sales GROUP BY store_id HAVING COUNT(DISTINCT order_id) >= 3 AND SUM(CASE WHEN category = 'A' THEN amount ELSE 0 END) >= 300;",
+  "explain": "채점 포인트: 매장별 GROUP BY, 주문 건수 중복 방지 COUNT(DISTINCT order_id), 조건부 합계 SUM(CASE WHEN ... THEN amount ELSE 0 END), 집계 조건 HAVING. 모두 표준 SQL이다."
  }
 ]

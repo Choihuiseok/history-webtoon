@@ -87,7 +87,7 @@ def main():
     print(f"정보처리기사 실기: {len(practical_qs)}문항 (별도 집계)")
 
     adsp_units = json.loads((SRC / "adsp.json").read_text(encoding="utf-8"))
-    for adsp_extra_name in ("extra7_adsp.json", "extra8_adsp.json", "extra24_adsp.json", "extra26_adsp.json"):
+    for adsp_extra_name in ("extra7_adsp.json", "extra8_adsp.json", "extra24_adsp.json", "extra26_adsp.json", "extra34_adsp.json"):
         adsp_extra = SRC / adsp_extra_name
         if adsp_extra.exists():
             by_unit = {u["unit"]: u for u in adsp_units}
