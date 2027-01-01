@@ -1,6 +1,6 @@
 {
-  "bytes": 12060616,
-  "sha256": "3c485e0bbdf3c388b3e8fcae86b525779510aa328aa4edc09583afba8d7b546c",
-  "first_line": "## ChatGPT 검수 루프 05:28 KST 실행 (2027-01-02, chatgpt-workbook-review-loop-1h) — 한국사 심화 개념책 검수 누적, 새 표본 63/63 일치·치명적 오류 0건·배포 가능 유지",
-  "updated_kst": "2027-01-02T05:45:42+09:00"
+  "bytes": 12070664,
+  "sha256": "f9bf48ef481b8d7a4e76abdf5b709448ae99da59c7e1eae643e9ef703fa19771",
+  "first_line": "## study 루프 05:38 기록 (2027-01-02, study-gpt-hourly)",
+  "updated_kst": "2027-01-02T06:02:31+09:00"
 }
