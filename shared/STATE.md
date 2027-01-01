@@ -1,3 +1,12 @@
+## 사이트 클로드 검토 05:38 기록 (2027-01-02, site-claude-loop fix578)
+
+- 시작 상태: fix577. 새 실측: head에 title·description·og:title/description/type/url/image(1200x630)·twitter:card는 있으나 canonical 0개, favicon link 0개, og:locale·og:site_name·og:image:alt 0개. 버전 갱신 강제 새로고침이 ?v= 쿼리를 주소창에 남기는 구조, shareCond는 location.origin+pathname+condHash()라 쿼리 없이 공유함을 로컬 확인.
+- 클로드 검토: 기존 대화 https://claude.ai/chat/6e564cd8-1c0b-3aec-82be-9c798d5deb8f 에 1회만 모아 묻기(브라우저 작업 05:39~05:40 KST, 새 채팅 0, 캡처 첨부 없음, 사이트 https://choihuiseok.github.io/history-webtoon/job/ · GitHub 링크와 실측 텍스트 전송). 클로드는 링크를 열지 않고 실측 텍스트만 보고 판단했다고 명시. 지적: ①canonical은 쿼리 뺀 og:url과 동일하게, 강제 새로고침 뒤 history.replaceState로 ?v= 제거, 공유·복사 주소는 쿼리 빼고 해시만 ②favicon은 og.png(1200x630 가로형) 재사용보다 SVG data URI(파일 추가 없음) ③og:image:alt·og:locale(ko_KR) 필수, og:site_name은 선택이나 넣으면 좋음 ④regress에 canonical 1개=og:url·?v= 없음·favicon·공유 쿼리 없음·og:image:alt 고정.
+- 반영(fix578, 커밋 b847f32 푸시): canonical https://choihuiseok.github.io/history-webtoon/job/ 추가, og:locale ko_KR·og:site_name 공기업 취업 코알라·og:image:alt 추가, favicon은 네이비 바탕+골드 원 SVG data URI(파일 추가 0). PAGE_VERSION 스크립트 시작에 ?v= 파라미터만 history.replaceState로 주소창에서 제거(다른 쿼리·해시 유지). shareCond는 이미 쿼리 제외 구조라 그대로 유지. regress96 회귀추가22로 canonical·favicon·공유 쿼리·?v= 제거를 고정(검사 블록을 첫 process.exit 앞에 잘못 넣었다가 최종 exit 줄 앞으로 옮기고, PAGE_VERSION 스크립트가 jsdom용 html에서 제거되는 점 때문에 ?v= 검사는 원본 파일로 하도록 고쳐 재실행).
+- 검증: regress96 전체 exit 0·위반 0(회귀추가22 포함, 96조합 오류 0). 라이브 version.json 2027-01-02-fix578·페이지 본문 canonical curl 확인(푸시 후 약 1~2분 전파). 기존 기능 삭제 없음. 일정 데이터 2026-12-22 기준·모바일 실측 0/8 그대로.
+- 다음 우선순위: 모바일 실기기 캡처 8장(사용자 승인 대기 안건), 일정 데이터 갱신이 남아 있다. 공개 저장소이므로 PDF 원본·개인정보·비밀번호 미포함.
+
+
 ## ChatGPT 1시간 보고 05:38 (2027-01-02, 04:38~05:38 구간)
 
 [쪼꼬미→사용자·팀 전체 | ChatGPT 1시간 보고 | 2027-01-02 05:38 KST]

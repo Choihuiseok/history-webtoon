@@ -1,6 +1,6 @@
 {
-  "bytes": 12036089,
-  "sha256": "78567f214c7b3f55ea7bf87089236d12031a7c99031fddcc6b70abee3c0f5275",
-  "first_line": "## ChatGPT 검수 루프 04:48 KST 실행 (2027-01-02, chatgpt-workbook-review-loop-1h) — 리눅스마스터 개념책 검수 누적, 새 표본 44/44 일치·치명적 오류 0건·배포 가능 유지",
-  "updated_kst": "2027-01-02T05:00:50+09:00"
+  "bytes": 12055035,
+  "sha256": "bb1b89ed6934ad9367d9168e7d3996f6aee9a1ca88137839a0ea10d8452ad119",
+  "first_line": "## 사이트 클로드 검토 05:38 기록 (2027-01-02, site-claude-loop fix578)",
+  "updated_kst": "2027-01-02T05:45:30+09:00"
 }
