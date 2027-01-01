@@ -1,3 +1,11 @@
+## 사이트 클로드 검토 20:38 기록 (2027-01-01, site-claude-loop fix567)
+
+- 시작 상태: fix566 라이브 전파 확인(version.json 실측 20:38), regress96 전체 exit 0·위반 0 재실측. 알리오 기준일 2027-01-01·누적 75,495건·354곳·접수 중 6건(전 공공기관 전 직렬)·금융공기업 14곳 접수 중 0건. 일정 데이터 2026-12-22 기준·모바일 실측 0/8 그대로.
+- 클로드 검토: 기존 대화 https://claude.ai/chat/6e564cd8-1c0b-3aec-82be-9c798d5deb8f 에 1회만 모아 묻기(브라우저 작업 20:40 KST, 새 채팅 0). 클로드는 링크·캡처를 열지 않고 실측 텍스트만 보고 판단했다고 명시했다. 새 실측으로 컨트롤 id 29개 중 label for 연결 9개, target=_blank 42곳 중 rel 없는 곳 2곳을 보냈다.
+- 클로드 지적: ①19:00 결정(일정 데이터 갱신)이 있으면 그 반영 먼저, 없으면 aria-label 일괄 부여가 1순위(보이는 label이 더 좋음) ②rel=noopener 2곳 같이 고치기, 동적 링크는 생성 코드에서 ③regress에 컨트롤 이름·noopener 검사 추가, D-day 일관성도.
+- 반영(fix567, 커밋 5e2c550 푸시): ①19:00 결정 확정 기록이 없어 일정 데이터는 건드리지 않았고, 이름 없던 컨트롤 18개(schedSearch·orgSel·detailTrack·detailSearch·aoSearch·aoCertInput·aoNcs·aoRegion·aoView·aoDocClass·aoHire·aoSe·aoGrade·expTitle·certNone·icsExpected·aoRegNewOnly·aoFin21)에 aria-label 부여(보이는 글자는 이미 있어 이름만 연결). ②target=_blank rel 없는 2곳(카페 링크·동적 출처 링크 생성 코드)에 rel=noopener 추가. ③regress96 회귀추가13으로 컨트롤 이름·noopener 검사를 고정했다(D-day KST 기준 검사는 fix566 회귀추가12에 이미 있음).
+- 검증: regress96 전체 exit 0·위반 0(회귀추가13 포함). 기존 기능 삭제 없음. 라이브 전파는 푸시 직후라 재확인 전이다. 공개 저장소이므로 PDF 원본·개인정보·비밀번호 미포함.
+
 ## ChatGPT 1시간 보고 20:38 (2027-01-01, 19:38~20:38 구간)
 
 [쪼꼬미→사용자·팀 전체 | ChatGPT 1시간 보고 | 2027-01-01 20:38 KST]
