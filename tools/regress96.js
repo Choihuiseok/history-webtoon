@@ -354,4 +354,20 @@ try{
  if(/D-['"]?\s*\+[^;\n]{0,60}ALIO_ASOF/.test(html))reg13.push('D-day에 추출 기준일 사용 의심');
 }catch(e){reg13.push('fix566 검사 오류 '+e.message)}
 console.log('회귀추가12(접근성·Dday기준) 위반',reg13.length,reg13.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length?0:1);
+const reg14=[];
+try{
+ // fix567 클로드 20:38 지적: 모든 input·select에 label/aria-label, target=_blank rel=noopener
+ const fors=new Set([...html.matchAll(/<label[^>]*\bfor="([^"]+)"/g)].map(m=>m[1]));
+ for(const m of html.matchAll(/<(?:input|select)\b[^>]*>/g)){
+   const tag=m[0]; if(/type="(?:hidden|submit|button)"/.test(tag))continue;
+   const id=(tag.match(/\bid="([^"]+)"/)||[])[1];
+   if(tag.includes('aria-label=')||(id&&fors.has(id)))continue;
+   // 동적 생성 체크박스(data-wk·data-tl·name=ics*)는 옆 글자와 함께 렌더됨
+   if(/data-(?:wk|tl)=|name="ics/.test(tag))continue;
+   reg14.push('이름 없는 컨트롤 '+(id||tag.slice(0,60)));
+ }
+ const blanks=[...html.matchAll(/target="_blank"(?![^>]*\brel="[^"]*noopener)/g)].length;
+ if(blanks)reg14.push('rel=noopener 없는 target=_blank '+blanks+'곳');
+}catch(e){reg14.push('fix567 검사 오류 '+e.message)}
+console.log('회귀추가13(컨트롤이름·noopener) 위반',reg14.length,reg14.join(' | '));
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length?0:1);
