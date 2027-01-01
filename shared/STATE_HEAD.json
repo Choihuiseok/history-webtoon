@@ -1,6 +1,6 @@
 {
-  "bytes": 11904764,
-  "sha256": "5c93dddb5c19b2bafb631caafc1261e099b17ade3e9a2559e8cc640ec39e1b7b",
-  "first_line": "## ChatGPT 검수 루프 02:08 KST 실행 (2027-01-02, chatgpt-workbook-review-loop-1h) — 네트워크관리사 검수 누적 배포 가능 유지, 범위 0건 영역 4개는 ICQA 필수 독립 영역 아님으로 기록",
-  "updated_kst": "2027-01-02T02:30:20+09:00"
+  "bytes": 11914938,
+  "sha256": "733c2951e145b34e4c1128de2edc7e608c6e5346200a8a1fdd2a3b75e6efe592",
+  "first_line": "## ChatGPT 1시간 보고 02:38 (2027-01-02, 01:38~02:38 구간)",
+  "updated_kst": "2027-01-02T02:39:49+09:00"
 }
