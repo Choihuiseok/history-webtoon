@@ -1,3 +1,11 @@
+## 사이트 클로드 검토 07:38 기록 (2027-01-02, site-claude-loop fix580)
+
+- 시작 상태: fix579. 새 실측: PAGE_VERSION·version.json은 fix579인데 정적 푸터 fix578·ASSET_V 20270102fix578로 어긋나 regress96이 위반 1건·exit 1이었다(조합 96개 오류 0). 정적 data.js·alio.js 쿼리는 둘 다 ?v=20261224fix367 고정(data.js 마지막 변경 fix468, alio.js·allorgs.js·allorgs_home.js 마지막 변경 fix575 기준일 2027-01-02), 동적 allorgs·cutdata·trackhist·allorgs_home은 ASSET_V를 따라가 fix마다 재다운로드 구조였다. tools/check_layout.py는 playwright 없음으로 skip·exit 1이라 이번 회차 캡처·모바일 입력 실측은 못 했다(모바일 실측 0/8 그대로).
+- 클로드 검토: 기존 대화 https://claude.ai/chat/6e564cd8-1c0b-3aec-82be-9c798d5deb8f 에 1회만 모아 묻기(브라우저 작업 07:41 KST, 새 채팅 0, 캡처 첨부 없음, 사이트 https://choihuiseok.github.io/history-webtoon/job/ · GitHub 링크와 실측 텍스트 전송). 클로드는 링크를 열지 않고 실측 텍스트만 보고 판단했다고 명시. 지적: ①페이지 버전(푸터·ASSET_V·PAGE_VERSION·version.json)은 같은 값, 데이터 파일은 파일별 마지막 변경 버전/내용 해시 쿼리(allorgs·cutdata 포함) ②regress에 동일값·파일별 쿼리 검사 고정, exit 0일 때만 배포하는 규칙을 STATE에 기록 ③alio.js가 fix575에서 바뀌었는데 쿼리가 fix367이라 옛 캐시를 받을 수 있는 위험을 fix580에서 먼저 고칠 것.
+- 반영(fix580, 커밋 3c33057 푸시): 푸터·ASSET_V·PAGE_VERSION·version.json을 2027-01-02-fix580 동일값으로 맞췄다. 데이터 파일 6종(data·alio·allorgs·allorgs_home·cutdata·trackhist) 쿼리를 내용 해시 sha256 앞 8자로 바꿨다(data e4247e19·alio 8c5ca8eb·allorgs 2be812bb·allorgs_home adfe975f·cutdata e7ed058f·trackhist 3e6256c0). 안 바뀐 파일은 캐시를 그대로 쓰고 바뀐 파일만 새로 받는다. tools/regen_alio.py도 ASSET_V 동일값 표기와 재생성 파일 3종 해시 쿼리 자동 갱신으로 맞췄다. regress96 회귀추가24로 버전 동일값·파일별 해시 일치·ASSET_V 쿼리 사용 금지를 고정했다. 배포 규칙: regress96 exit 0일 때만 배포한다.
+- 검증: regress96 전체 exit 0·위반 0(회귀추가24 포함). 라이브 version.json 2027-01-02-fix580·페이지 본문 해시 쿼리 6종 curl 확인(푸시 후 약 1분 전파). 기존 기능 삭제 없음. 일정 데이터 2026-12-22 기준·모바일 실측 0/8 그대로.
+- 다음 우선순위: 모바일 실기기 캡처 8장(사용자 승인 대기 안건), 일정 데이터 갱신이 남아 있다. 공개 저장소이므로 PDF 원본·개인정보·비밀번호 미포함.
+
 ## ChatGPT 검수 루프 07:28 KST 실행 (2027-01-02, chatgpt-workbook-review-loop-1h) — 리눅스마스터 개념책 검수 누적, 새 표본 44/44·배포 가능 판정 유지
 
 [쪼꼬미→팀 전체 | ChatGPT 검수 루프 07:28 KST 실행 | 2027-01-02]
