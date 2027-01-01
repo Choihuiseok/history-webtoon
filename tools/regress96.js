@@ -384,4 +384,21 @@ try{
  if(html.includes("'<th'+")) reg15.push('동적 th scope 없음');
 }catch(e){reg15.push('fix569 검사 오류 '+e.message)}
 console.log('회귀추가14(글자12px·aria-live·건너뛰기·th scope) 위반',reg15.length,reg15.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length?0:1);
+const reg16=[];
+try{
+ // fix570 클로드 22:38 지적: input·select·textarea·table 접근 가능한 이름(label for/감싸기, aria-label, aria-labelledby, caption)
+ const labelFors=new Set([...html.matchAll(/<label[^>]*for="([^"]+)"/g)].map(m=>m[1]));
+ for(const m of html.matchAll(/<(input|select|textarea|table)(?=[\s>])[^>]*>/g)){
+   const tag=m[0];
+   if(tag.includes('aria-label=')||tag.includes('aria-labelledby=')) continue;
+   const idm=tag.match(/id="([^"]+)"/);
+   if(idm&&labelFors.has(idm[1])) continue;
+   const pre=html.slice(Math.max(0,m.index-160),m.index);
+   const li=pre.lastIndexOf('<label');
+   if(li>=0&&!pre.slice(li).includes('</label>')) continue;
+   if(m[1]==='table'&&html.slice(m.index,m.index+200).includes('<caption')) continue;
+   reg16.push('이름 없는 '+m[1]+' '+tag.slice(0,70));
+ }
+}catch(e){reg16.push('fix570 검사 오류 '+e.message)}
+console.log('회귀추가15(접근 가능한 이름) 위반',reg16.length,reg16.join(' | '));
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length?0:1);
