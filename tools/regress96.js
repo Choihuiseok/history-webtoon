@@ -343,4 +343,15 @@ try{
  if(/DTSTART(?!;VALUE=DATE)/.test(html))reg12.push('ics 종일 아닌 DTSTART 잔존');
 }catch(e){reg12.push('fix565 검사 오류 '+e.message)}
 console.log('회귀추가11(ics날짜) 위반',reg12.length,reg12.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length?0:1);
+const reg13=[];
+try{
+ // fix566 클로드 19:38 지적: 기호 버튼 aria-label·토글 칩 aria-pressed·D-day 기준 통일(KST 오늘)
+ if(!html.includes("aria-pressed"))reg13.push('aria-pressed 동기화 없음');
+ if(!html.includes("'↗':'새 창에서 열기'"))reg13.push('기호 버튼 aria-label 매핑 없음');
+ if(!/function alioDday\(x\)\{[^}]*kstToday\(\)/.test(html))reg13.push('alioDday KST 기준 아님');
+ if(!/function aoDday\(end\)\{const t=kstToday\(\)/.test(html))reg13.push('aoDday KST 기준 아님');
+ // D-day 계산에 추출 기준일(ALIO_ASOF)을 쓰는 곳이 없어야 한다
+ if(/D-['"]?\s*\+[^;\n]{0,60}ALIO_ASOF/.test(html))reg13.push('D-day에 추출 기준일 사용 의심');
+}catch(e){reg13.push('fix566 검사 오류 '+e.message)}
+console.log('회귀추가12(접근성·Dday기준) 위반',reg13.length,reg13.join(' | '));
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length?0:1);
