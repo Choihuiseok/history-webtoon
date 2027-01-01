@@ -1,0 +1,842 @@
+[
+  {
+    "subject": "TCP/IP",
+    "unit": "TCP/IP",
+    "level": "하",
+    "q": "IPv6 내부 전용 주소를 외부 인터넷에 라우팅하지 않고 조직 내에서 사용하려 한다. 표준 ULA(Unique Local Address) 대역은?",
+    "options": [
+      "fc00::/7",
+      "2000::/3",
+      "ff00::/8",
+      "fe80::/10"
+    ],
+    "answer": 0,
+    "explain": "ULA에는 fc00::/7이 예약되어 있다. fe80::/10은 링크 로컬, ff00::/8은 멀티캐스트, 2000::/3은 글로벌 유니캐스트 대역이다."
+  },
+  {
+    "subject": "TCP/IP",
+    "unit": "TCP/IP",
+    "level": "하",
+    "q": "HTTP 요청에서 서버의 응답 본문은 받지 않고 해당 자원의 헤더 정보만 확인하는 표준 메서드는?",
+    "options": [
+      "POST",
+      "PATCH",
+      "GET",
+      "HEAD"
+    ],
+    "answer": 3,
+    "explain": "HEAD 응답에는 메시지 본문이 없다. GET은 표현을 가져오고, POST는 요청 데이터를 처리하며, PATCH는 자원을 부분 수정한다."
+  },
+  {
+    "subject": "TCP/IP",
+    "unit": "TCP/IP",
+    "level": "하",
+    "q": "DHCPv4 서버가 단말의 기본 DNS 검색 도메인 이름을 전달할 때 사용하는 표준 옵션 번호는?",
+    "options": [
+      "3",
+      "51",
+      "15",
+      "6"
+    ],
+    "answer": 2,
+    "explain": "DHCP 옵션 15는 Domain Name이다. 3은 라우터, 6은 DNS 서버 주소, 51은 IP 주소 임대 시간이다."
+  },
+  {
+    "subject": "TCP/IP",
+    "unit": "TCP/IP",
+    "level": "하",
+    "q": "하위 도메인 zone.lab.example을 별도 권한 DNS 서버에 위임하려 한다. 상위 영역에 핵심적으로 추가할 레코드 유형은?",
+    "options": [
+      "PTR",
+      "NS",
+      "MX",
+      "SRV"
+    ],
+    "answer": 1,
+    "explain": "NS 레코드는 해당 영역의 권한 있는 이름 서버를 나타낸다. MX는 메일 교환, PTR은 역방향 이름, SRV는 서비스 위치를 지정한다."
+  },
+  {
+    "subject": "TCP/IP",
+    "unit": "TCP/IP",
+    "level": "중",
+    "q": "PC 주소가 10.33.46.210/21이다. 이 PC가 속한 IPv4 네트워크 주소는?",
+    "options": [
+      "10.33.40.0",
+      "10.33.46.0",
+      "10.33.32.0",
+      "10.33.48.0"
+    ],
+    "answer": 0,
+    "explain": "/21은 셋째 옥텟이 8씩 증가하는 경계다. 46은 40~47에 포함되므로 10.33.40.0이다. 다른 값은 /21 경계에 맞지 않거나 다른 블록이다."
+  },
+  {
+    "subject": "TCP/IP",
+    "unit": "TCP/IP",
+    "level": "중",
+    "q": "172.28.16.0/21 주소 블록 전체를 크기가 같은 /27 서브넷으로 남김없이 분할한다. 생성되는 서브넷은 몇 개인가?",
+    "options": [
+      "16개",
+      "64개",
+      "128개",
+      "32개"
+    ],
+    "answer": 1,
+    "explain": "접두사의 차이가 27-21=6비트이므로 2^6=64개다. 32·128·16개는 분할 비트 수 계산이 잘못된 값이다."
+  },
+  {
+    "subject": "TCP/IP",
+    "unit": "TCP/IP",
+    "level": "중",
+    "q": "응용 프로그램이 TCP 소켓에 1바이트씩 빈번하게 전송 요청을 한다. 확인되지 않은 작은 세그먼트가 있을 때 소량 데이터를 모아 작은 패킷의 남발을 줄이려는 대표 알고리즘은?",
+    "options": [
+      "DNS 라운드로빈",
+      "OSPF SPF 알고리즘",
+      "Nagle 알고리즘",
+      "ARP Gratuitous"
+    ],
+    "answer": 2,
+    "explain": "Nagle 알고리즘은 미확인 소량 전송이 있을 때 작은 데이터를 묶어 전송량을 최적화한다. OSPF SPF는 경로 탐색, DNS 라운드로빈은 주소 응답 분산, Gratuitous ARP는 주소 알림과 관련된다."
+  },
+  {
+    "subject": "TCP/IP",
+    "unit": "TCP/IP",
+    "level": "중",
+    "q": "전통적인 비암호화 Syslog 장비에서 UDP 전송으로 중앙 로그 수집 서버에 메시지를 보낸다. 별도의 포트 변경이 없다면 표준 목적지 포트 번호는?",
+    "options": [
+      "520",
+      "1812",
+      "161",
+      "514"
+    ],
+    "answer": 3,
+    "explain": "전통적 UDP Syslog는 514번 포트를 사용한다. UDP 161은 SNMP 에이전트, 1812는 RADIUS 인증, 520은 RIP용으로 널리 쓰인다."
+  },
+  {
+    "subject": "TCP/IP",
+    "unit": "TCP/IP",
+    "level": "중",
+    "q": "IPv4 주소가 이미 수동으로 설정된 장비가 DHCP 서버에서 DNS 서버 등 부가 설정만 받고 싶다. 주소 임대를 요청하지 않는 메시지는?",
+    "options": [
+      "DHCPDECLINE",
+      "DHCPDISCOVER",
+      "DHCPINFORM",
+      "DHCPREQUEST"
+    ],
+    "answer": 2,
+    "explain": "DHCPINFORM은 주소가 있는 클라이언트의 추가 설정 요청이다. DISCOVER는 서버 탐색, REQUEST는 임대 요청·갱신, DECLINE은 제안 주소 충돌 통보다."
+  },
+  {
+    "subject": "TCP/IP",
+    "unit": "TCP/IP",
+    "level": "중",
+    "q": "IPv6 링크 로컬 주소 fe80::12%7처럼 주소 뒤에 %7을 붙여 접속한다. %7이 표시하는 정보는?",
+    "options": [
+      "TCP 목적지 포트 번호",
+      "사용할 로컬 인터페이스의 영역 식별자",
+      "IPv6 접두사 길이",
+      "홉 제한(Hop Limit)"
+    ],
+    "answer": 1,
+    "explain": "% 뒤 숫자는 링크 로컬 주소의 범위를 구별하는 zone/interface index다. 포트는 별도, 접두사는 /로 표기하며 홉 제한과도 무관하다."
+  },
+  {
+    "subject": "TCP/IP",
+    "unit": "TCP/IP",
+    "level": "중",
+    "q": "TCP 수신자가 특정 세그먼트의 손실을 암시하는 중복 ACK를 연속해서 보낸다. 일반적인 빠른 재전송(Fast Retransmit)의 대표적 발동 조건은?",
+    "options": [
+      "IP TTL이 3이 됨",
+      "수신 창 크기가 정확히 3바이트가 됨",
+      "TCP FIN을 3회 전송",
+      "동일 ACK 번호의 중복 ACK를 3개 수신"
+    ],
+    "answer": 3,
+    "explain": "전통적 TCP의 빠른 재전송은 동일 ACK에 대한 중복 ACK 3개를 계기로 한다. 수신창·TTL·FIN 횟수는 발동 조건이 아니다."
+  },
+  {
+    "subject": "TCP/IP",
+    "unit": "TCP/IP",
+    "level": "상",
+    "q": "IPv4 패킷 헤더의 IHL 값이 7로 기록되어 있다. 이 패킷의 IP 헤더 총길이는?",
+    "options": [
+      "28바이트",
+      "20바이트",
+      "56바이트",
+      "7바이트"
+    ],
+    "answer": 0,
+    "explain": "IHL은 32비트(4바이트) 워드 수이므로 7×4=28바이트다. 7은 워드 수이고, 20은 IHL=5일 때, 56은 배수를 잘못 적용한 값이다."
+  },
+  {
+    "subject": "TCP/IP",
+    "unit": "TCP/IP",
+    "level": "상",
+    "q": "경로 MTU는 1,280바이트이고 IPv4 헤더에 옵션이 있어 24바이트, TCP 헤더도 옵션으로 32바이트다. 단편화 없이 하나의 IPv4 데이터그램에 실을 수 있는 최대 TCP 응용 데이터는?",
+    "options": [
+      "1,256바이트",
+      "1,224바이트",
+      "1,240바이트",
+      "1,280바이트"
+    ],
+    "answer": 1,
+    "explain": "1,280-24(IP 헤더)-32(TCP 헤더)=1,224바이트다. 다른 선택지는 하나 또는 두 헤더를 덜 빼거나 전혀 빼지 않았다."
+  },
+  {
+    "subject": "TCP/IP",
+    "unit": "TCP/IP",
+    "level": "상",
+    "q": "목적지 10.52.19.77에 대해 라우터에 정적 10.52.0.0/16(AD 1)과 RIP 10.52.16.0/20(AD 120)이 모두 설치되어 있다. 어떤 항목을 선택하는가?",
+    "options": [
+      "RIP의 10.52.16.0/20 경로",
+      "두 접두사 길이가 달라 경로를 선택할 수 없음",
+      "정적 10.52.0.0/16 경로",
+      "AD가 작은 항목이 항상 우선이므로 두 경로 모두 사용"
+    ],
+    "answer": 0,
+    "explain": "두 경로가 라우팅 테이블에 이미 설치되어 있다면 목적지와 일치하는 더 긴 접두사 /20이 선택된다. AD는 동일 접두사의 경로 정보 선택에 주로 관여한다."
+  },
+  {
+    "subject": "TCP/IP",
+    "unit": "TCP/IP",
+    "level": "상",
+    "q": "192.168.164.0/24를 낮은 주소부터 순서대로 A 110대, B 45대, C 22대, D 12대에 최소 크기로 VLSM 배정한다. 네트워크·브로드캐스트 주소를 예약할 때 D 서브넷의 브로드캐스트 주소는?",
+    "options": [
+      "192.168.164.240",
+      "192.168.164.255",
+      "192.168.164.223",
+      "192.168.164.239"
+    ],
+    "answer": 3,
+    "explain": "A는 .0/25, B는 .128/26, C는 .192/27, D는 .224/28이므로 D의 마지막 주소는 .239다. .223은 C 끝, .240은 다음 블록 시작, .255는 /24 끝이다."
+  },
+  {
+    "subject": "네트워크 일반",
+    "unit": "네트워크 일반",
+    "level": "하",
+    "q": "100BASE-TX 이더넷이 표준 배선에서 송신·수신에 사용하는 꼬임쌍의 수는?",
+    "options": [
+      "4쌍",
+      "8쌍",
+      "2쌍",
+      "1쌍"
+    ],
+    "answer": 2,
+    "explain": "100BASE-TX는 일반적으로 두 쌍을 사용한다. 4쌍은 1000BASE-T의 일반 구성이고 1쌍·8쌍은 해당 규격의 답이 아니다."
+  },
+  {
+    "subject": "네트워크 일반",
+    "unit": "네트워크 일반",
+    "level": "하",
+    "q": "T568A 방식으로 8P8C 이더넷 플러그를 정면의 1번 핀부터 결선한다. 1·2번 핀의 도체 색은 순서대로?",
+    "options": [
+      "흰색/녹색 줄무늬, 녹색",
+      "흰색/주황색 줄무늬, 주황색",
+      "파란색, 흰색/파란색 줄무늬",
+      "갈색, 흰색/갈색 줄무늬"
+    ],
+    "answer": 0,
+    "explain": "T568A 1·2번은 흰/녹, 녹이다. 흰/주황·주황은 T568B의 1·2번이고, 파랑·갈색 쌍은 다른 핀 위치다."
+  },
+  {
+    "subject": "네트워크 일반",
+    "unit": "네트워크 일반",
+    "level": "하",
+    "q": "광섬유 케이블을 허용 굽힘 반경보다 지나치게 꺾어 설치할 때 직접 증가하기 쉬운 전송 손실은?",
+    "options": [
+      "TCP 포트 개수",
+      "굽힘에 의한 광 손실",
+      "IP 체크섬 길이",
+      "광섬유의 코어 수"
+    ],
+    "answer": 1,
+    "explain": "과도한 굽힘은 광 누설로 감쇠를 키운다. IP 체크섬·TCP 포트·광섬유 코어 수는 케이블 굽힘으로 바뀌는 값이 아니다."
+  },
+  {
+    "subject": "네트워크 일반",
+    "unit": "네트워크 일반",
+    "level": "하",
+    "q": "무선 LAN 진단 목록에 BSSID 02:11:22:33:44:55가 표시됐다. 같은 SSID와 구별되는 BSSID의 일반적 의미는?",
+    "options": [
+      "인터넷 회선의 DNS 서버 이름",
+      "WPA 암호의 해시값",
+      "무선 기본 서비스 집합을 식별하는 MAC 형태 주소",
+      "AP의 DHCP 임대 기간"
+    ],
+    "answer": 2,
+    "explain": "인프라 BSS의 BSSID는 통상 AP 무선 인터페이스의 MAC 형식 식별자다. DNS 이름·암호 해시·임대 기간이 아니다."
+  },
+  {
+    "subject": "네트워크 일반",
+    "unit": "네트워크 일반",
+    "level": "중",
+    "q": "VLAN 태그 없는 일반 이더넷 II 프레임에서 헤더가 14바이트, FCS가 4바이트이고 최소 프레임 크기가 64바이트다. 최소 데이터/패딩 영역 크기는?",
+    "options": [
+      "64바이트",
+      "60바이트",
+      "42바이트",
+      "46바이트"
+    ],
+    "answer": 3,
+    "explain": "프레임 전체 64에서 헤더 14와 FCS 4를 빼면 46바이트다. 42는 VLAN 태그까지 잘못 뺀 값이며 60과 64는 헤더·FCS를 무시했다."
+  },
+  {
+    "subject": "네트워크 일반",
+    "unit": "네트워크 일반",
+    "level": "중",
+    "q": "서버실의 짧은 거리 10GbE 광 링크에 다중모드 광섬유를 활용하는 표준 물리 규격의 예는?",
+    "options": [
+      "10GBASE-SR",
+      "10GBASE-LR",
+      "100BASE-TX",
+      "1000BASE-T"
+    ],
+    "answer": 0,
+    "explain": "10GBASE-SR은 주로 다중모드 광섬유를 쓰는 단거리 10GbE 규격이다. LR은 일반적으로 단일모드, 나머지 둘은 구리 배선 규격이다."
+  },
+  {
+    "subject": "네트워크 일반",
+    "unit": "네트워크 일반",
+    "level": "중",
+    "q": "수신자가 오류 정정을 위해 송신자에게 원본 프레임을 다시 요구하지 않고, 미리 추가된 중복 비트로 정정하려는 방식은?",
+    "options": [
+      "정지-대기 ARQ",
+      "선택적 반복 ARQ",
+      "전방 오류 정정(FEC)",
+      "Go-Back-N ARQ"
+    ],
+    "answer": 2,
+    "explain": "FEC는 부가된 정정 부호로 수신 측에서 오류 복구를 시도한다. 나머지 ARQ 방식은 오류·손실 시 재전송에 의존한다."
+  },
+  {
+    "subject": "네트워크 일반",
+    "unit": "네트워크 일반",
+    "level": "중",
+    "q": "가까운 위치의 두 DTE 장비가 RS-232 송신·수신 선을 직접 연결한다. 중간 모뎀 없이 두 장치의 Tx/Rx를 교차하는 케이블 방식은?",
+    "options": [
+      "STP 루트 포트 결선",
+      "PoE 인젝터 결선",
+      "광 분배기 결선",
+      "널 모뎀(Null-modem) 결선"
+    ],
+    "answer": 3,
+    "explain": "널 모뎀은 DTE 간의 송수신 배선을 교차한다. 광 분배기·PoE·STP는 RS-232 DTE 직접 연결 방식이 아니다."
+  },
+  {
+    "subject": "네트워크 일반",
+    "unit": "네트워크 일반",
+    "level": "중",
+    "q": "비동기 직렬 통신에서 8N1 형식(데이터 8비트, 패리티 없음, 시작 1비트, 정지 1비트)으로 초당 9,600비트를 전송한다. 유효 데이터의 최대 비트율은?",
+    "options": [
+      "6,400bit/s",
+      "7,680bit/s",
+      "9,600bit/s",
+      "8,640bit/s"
+    ],
+    "answer": 1,
+    "explain": "한 문자는 총 10비트 중 데이터 8비트이므로 9,600×8/10=7,680bit/s다. 다른 값은 시작·정지 오버헤드를 누락하거나 잘못 계산했다."
+  },
+  {
+    "subject": "네트워크 일반",
+    "unit": "네트워크 일반",
+    "level": "중",
+    "q": "어느 링크의 비트 오류 확률이 10^-6이고 20,000,000비트를 전송했다. 각 비트의 오류 확률이 같을 때 기대되는 오류 비트 수는?",
+    "options": [
+      "2비트",
+      "200비트",
+      "20비트",
+      "2,000비트"
+    ],
+    "answer": 2,
+    "explain": "기대 오류 개수는 20,000,000×10^-6=20이다. 나머지 값은 10의 지수 곱셈을 잘못했다."
+  },
+  {
+    "subject": "네트워크 일반",
+    "unit": "네트워크 일반",
+    "level": "중",
+    "q": "Wi-Fi 단말이 여러 AP 사이를 이동할 때 인증 핸드오프 지연을 줄이도록 정의된 IEEE 802.11 개정 규격은?",
+    "options": [
+      "802.11d",
+      "802.11h",
+      "802.11p",
+      "802.11r"
+    ],
+    "answer": 3,
+    "explain": "802.11r은 Fast BSS Transition을 다룬다. 802.11p는 차량 통신, 802.11d는 국가 정보, 802.11h는 스펙트럼 관리 기능과 관련된다."
+  },
+  {
+    "subject": "네트워크 일반",
+    "unit": "네트워크 일반",
+    "level": "상",
+    "q": "64b/66b 선로 부호를 사용하는 물리 링크의 부호화 후 전송 속도가 10.3125Gbit/s다. 부호화 오버헤드만 빼고 계산한 원 데이터 비트율은?",
+    "options": [
+      "10.0Gbit/s",
+      "10.3125Gbit/s",
+      "9.6969Gbit/s",
+      "9.375Gbit/s"
+    ],
+    "answer": 0,
+    "explain": "64비트 데이터에 2비트 동기 헤더가 붙으므로 10.3125×64/66=10Gbit/s다. 나머지는 부호화 비율을 적용하지 않았거나 다른 원시 속도를 가정했다."
+  },
+  {
+    "subject": "네트워크 일반",
+    "unit": "네트워크 일반",
+    "level": "상",
+    "q": "라우터/스위치 두 대가 중간에 있어 총 3개 링크를 지나는 저장 후 전달 경로다. 각 링크는 25Mbit/s, 프레임은 1,000바이트다. 전파·큐·처리 지연과 프레이밍 오버헤드를 무시하면 마지막 수신 완료 시각은 송신 시작 몇 ms 후인가?",
+    "options": [
+      "0.32ms",
+      "0.96ms",
+      "0.64ms",
+      "1.28ms"
+    ],
+    "answer": 1,
+    "explain": "한 링크의 직렬화 시간은 8000/25,000,000초=0.32ms다. 저장 후 전달 3링크이므로 0.96ms이며 다른 값은 링크 수 계산이 틀렸다."
+  },
+  {
+    "subject": "네트워크 일반",
+    "unit": "네트워크 일반",
+    "level": "상",
+    "q": "샤논 공식 C=B×log2(1+S/N)을 적용한다. B=3,000Hz, 전력 기준 SNR=20dB(선형 S/N=100)일 때 채널 용량은 대략?",
+    "options": [
+      "60.0kbit/s",
+      "30.0kbit/s",
+      "20.0kbit/s",
+      "6.0kbit/s"
+    ],
+    "answer": 2,
+    "explain": "C=3000×log2(101)≈19,975bit/s≈20.0kbit/s다. 6·30·60kbit/s는 dB→선형비 또는 로그 계산이 맞지 않는다."
+  },
+  {
+    "subject": "네트워크 일반",
+    "unit": "네트워크 일반",
+    "level": "상",
+    "q": "VLAN 태그가 1개 붙은 일반 이더넷 II 프레임에 페이로드 1,500바이트를 담는다. 기본 헤더 14바이트, 802.1Q 태그 4바이트, FCS 4바이트를 포함하고 프리앰블·IFG는 제외하면 프레임 길이는?",
+    "options": [
+      "1,518바이트",
+      "1,522바이트",
+      "1,504바이트",
+      "1,500바이트"
+    ],
+    "answer": 1,
+    "explain": "1,500+14+4+4=1,522바이트다. 1,518은 VLAN 태그 누락, 1,504는 기본 헤더 누락, 1,500은 오버헤드 미반영이다."
+  },
+  {
+    "subject": "NOS",
+    "unit": "NOS",
+    "level": "하",
+    "q": "systemd를 사용하는 Linux에서 운영체제가 인식한 정적 호스트 이름만 출력하려 한다. 알맞은 명령은?",
+    "options": [
+      "hostnamectl --static",
+      "whoami",
+      "hostnamectl set-hostname newhost",
+      "uname -r"
+    ],
+    "answer": 0,
+    "explain": "hostnamectl --static은 정적 호스트 이름을 보여준다. set-hostname은 값을 변경하며, uname -r은 커널 릴리스, whoami는 사용자 이름을 출력한다."
+  },
+  {
+    "subject": "NOS",
+    "unit": "NOS",
+    "level": "하",
+    "q": "Linux 셸에서 현재 프로세스의 실효 사용자 ID(EUID) 숫자만 한 줄로 확인하려 한다. 알맞은 명령은?",
+    "options": [
+      "id -g",
+      "groups",
+      "who",
+      "id -u"
+    ],
+    "answer": 3,
+    "explain": "id -u는 실효 UID를 출력한다. id -g는 실효 GID, groups는 그룹 목록, who는 로그인 세션을 표시한다."
+  },
+  {
+    "subject": "NOS",
+    "unit": "NOS",
+    "level": "하",
+    "q": "Windows 명령 프롬프트에서 로컬 컴퓨터의 모든 로컬 그룹 이름을 나열하는 명령은?",
+    "options": [
+      "net localgroup",
+      "netstat -r",
+      "net use",
+      "net share"
+    ],
+    "answer": 0,
+    "explain": "net localgroup은 로컬 그룹 목록을 표시한다. net use는 네트워크 연결, net share는 공유 리소스, netstat -r은 라우팅 정보를 다룬다."
+  },
+  {
+    "subject": "NOS",
+    "unit": "NOS",
+    "level": "하",
+    "q": "Linux에서 부팅 시 또는 mount -a 실행 시 참조하는 파일 시스템 마운트 정의 파일은?",
+    "options": [
+      "/etc/hostname",
+      "/etc/passwd",
+      "/etc/fstab",
+      "/etc/hosts"
+    ],
+    "answer": 2,
+    "explain": "/etc/fstab은 파일 시스템의 마운트 대상·옵션을 정의한다. passwd는 계정, hostname은 호스트 이름, hosts는 정적 이름 해석 파일이다."
+  },
+  {
+    "subject": "NOS",
+    "unit": "NOS",
+    "level": "중",
+    "q": "GNU find에서 /srv/export 아래의 일반 파일 가운데 마지막 수정 시각이 현재부터 24시간 이내인 것만 찾는다. 알맞은 명령은?",
+    "options": [
+      "find /srv/export -type f -size -1M",
+      "find /srv/export -type d -mtime -1",
+      "find /srv/export -type f -mtime +1",
+      "find /srv/export -type f -mtime -1"
+    ],
+    "answer": 3,
+    "explain": "-type f는 일반 파일, -mtime -1은 지난 24시간 이내 수정을 뜻한다. -type d는 디렉터리, +1은 오래된 수정, -size는 크기 조건이다."
+  },
+  {
+    "subject": "NOS",
+    "unit": "NOS",
+    "level": "중",
+    "q": "Linux에서 이미 포맷된 /dev/sdb1을 /mnt/archive에 읽기 전용으로 마운트하려 한다. 경로와 파일 시스템은 정상이고 자동 인식 가능할 때 적절한 명령은?",
+    "options": [
+      "mkfs.ext4 /dev/sdb1",
+      "mount -o ro /dev/sdb1 /mnt/archive",
+      "mount -o rw /dev/sdb1 /mnt/archive",
+      "umount /dev/sdb1 /mnt/archive"
+    ],
+    "answer": 1,
+    "explain": "mount -o ro는 읽기 전용 마운트다. rw는 쓰기 가능, umount는 해제, mkfs.ext4는 파일 시스템 생성으로 기존 데이터를 손상시킬 수 있다."
+  },
+  {
+    "subject": "NOS",
+    "unit": "NOS",
+    "level": "중",
+    "q": "설정 파일을 수정한 뒤 실행 중인 Nginx를 재로드하기 전에 구문과 참조 파일을 검사하려 한다. 설치된 표준 Nginx 명령은?",
+    "options": [
+      "nginx -v",
+      "nginx -h",
+      "nginx -t",
+      "nginx -s stop"
+    ],
+    "answer": 2,
+    "explain": "nginx -t는 설정의 구문 및 파일 접근 가능 여부를 검사한다. -s stop은 종료 신호, -v는 버전, -h는 도움말을 표시한다."
+  },
+  {
+    "subject": "NOS",
+    "unit": "NOS",
+    "level": "중",
+    "q": "Linux의 enp1s0 인터페이스에서 수신·송신 패킷 및 오류 카운터를 확인할 때 사용할 수 있는 명령은?",
+    "options": [
+      "ip -s link show dev enp1s0",
+      "ip route flush table main",
+      "ip link set enp1s0 down",
+      "ip neigh flush all"
+    ],
+    "answer": 0,
+    "explain": "ip -s link show는 인터페이스 통계·오류 카운터를 출력한다. 나머지는 경로 삭제, 인터페이스 비활성화, 이웃 캐시 삭제 명령이다."
+  },
+  {
+    "subject": "NOS",
+    "unit": "NOS",
+    "level": "중",
+    "q": "BIND dig가 설치된 Linux에서 DNS 서버 192.0.2.53에 example.test의 MX 레코드를 직접 묻고 결과를 간결하게 출력하는 명령은?",
+    "options": [
+      "dig example.test A +short",
+      "dig @192.0.2.53 example.test PTR +short",
+      "ping 192.0.2.53",
+      "dig @192.0.2.53 example.test MX +short"
+    ],
+    "answer": 3,
+    "explain": "@주소는 지정 DNS 서버, MX는 메일 교환 레코드, +short는 짧은 출력을 뜻한다. A·PTR은 질의 유형이 다르고 ping은 DNS 레코드 질의가 아니다."
+  },
+  {
+    "subject": "NOS",
+    "unit": "NOS",
+    "level": "중",
+    "q": "Windows 파일 서버에서 현재 설정된 SMB 공유의 이름과 로컬 경로를 확인하려 한다. PowerShell에서 적절한 명령은?",
+    "options": [
+      "Get-Printer",
+      "Get-SmbShare",
+      "Get-DnsServerZone",
+      "Get-SmbSession"
+    ],
+    "answer": 1,
+    "explain": "Get-SmbShare는 SMB 공유의 이름과 경로를 나열한다. Get-SmbSession은 현재 SMB 연결 세션, Get-Printer는 프린터, Get-DnsServerZone은 DNS 영역을 조회한다."
+  },
+  {
+    "subject": "NOS",
+    "unit": "NOS",
+    "level": "중",
+    "q": "systemd 서버에서 어떤 서비스가 현재 동작 중인지는 묻지 않고 부팅 시 자동 시작하도록 설정되었는지만 확인하려 한다. 알맞은 명령은?",
+    "options": [
+      "systemctl is-enabled chronyd.service",
+      "systemctl restart chronyd.service",
+      "systemctl stop chronyd.service",
+      "systemctl is-active chronyd.service"
+    ],
+    "answer": 0,
+    "explain": "is-enabled는 유닛의 활성화 설정을 조회한다. is-active는 현재 상태를 조회하고 restart·stop은 실행 상태를 바꾼다."
+  },
+  {
+    "subject": "NOS",
+    "unit": "NOS",
+    "level": "중",
+    "q": "GNU du에서 /srv/data 바로 아래 하위 디렉터리별 점유량을 사람이 읽기 쉬운 단위로 한 단계까지만 요약하려 한다. 알맞은 명령은?",
+    "options": [
+      "ls -l /srv/data",
+      "df -i /srv/data",
+      "du -h --max-depth=1 /srv/data",
+      "du -sh /srv/data"
+    ],
+    "answer": 2,
+    "explain": "du -h --max-depth=1은 한 단계 아래 항목별 사용량을 표시한다. df -i는 inode, ls는 목록, du -sh는 경로 전체 요약값만 표시한다."
+  },
+  {
+    "subject": "NOS",
+    "unit": "NOS",
+    "level": "상",
+    "q": "Vixie cron 계열의 사용자 crontab에 `0 9 1 * 5 /srv/job.sh`를 설정했다. 서버 시간 기준 날짜와 요일 필드가 모두 제한된 경우 실행 시점은?",
+    "options": [
+      "매월 1일이 금요일일 때만 09:00",
+      "매주 1일 간격으로 금요일 05:00",
+      "매년 5월 1일 09:00",
+      "매월 1일과 매주 금요일의 09:00"
+    ],
+    "answer": 3,
+    "explain": "Vixie cron에서는 월일과 요일이 모두 특정값일 때 OR로 매칭되어 매월 1일 또는 금요일 09:00에 실행한다. AND 해석·필드 혼동·월 고정 해석은 틀리다."
+  },
+  {
+    "subject": "NOS",
+    "unit": "NOS",
+    "level": "상",
+    "q": "Linux에서 `/srv/source/`를 `/srv/target/`에 rsync로 복사하면서 어느 깊이의 디렉터리에 있든 파일명이 `.tmp`로 끝나는 항목을 전송 대상에서 제외하려 한다. 적절한 명령은?",
+    "options": [
+      "rsync -av --delete /srv/source/ /srv/target/",
+      "rsync -av --exclude='*.tmp' /srv/source/ /srv/target/",
+      "rsync -av --size-only /srv/source/ /srv/target/",
+      "rsync -av --include='*.tmp' /srv/source/ /srv/target/"
+    ],
+    "answer": 1,
+    "explain": "exclude 패턴은 일치하는 .tmp 항목을 제외한다. include는 포함, delete는 대상의 불필요 파일 삭제, size-only는 크기 기준 비교이므로 목적에 맞지 않는다."
+  },
+  {
+    "subject": "NOS",
+    "unit": "NOS",
+    "level": "상",
+    "q": "Windows IIS가 같은 공인 IP 주소의 TCP 443 포트로 서로 다른 두 HTTPS 사이트를 서비스하면서 사이트별로 다른 TLS 인증서를 선택하려 한다. TLS 연결 시작 단계에서 호스트 이름을 구분하는 기능은?",
+    "options": [
+      "SNI(Server Name Indication)",
+      "DNS PTR 역방향 조회",
+      "IPv4 헤더 TTL",
+      "TCP 긴급 포인터"
+    ],
+    "answer": 0,
+    "explain": "SNI는 TLS ClientHello에 서버 이름을 담아 같은 IP·포트에서 알맞은 인증서 선택을 돕는다. PTR·TCP 긴급 포인터·TTL은 TLS 인증서 선택 수단이 아니다."
+  },
+  {
+    "subject": "네트워크 운용기기",
+    "unit": "네트워크 운용기기",
+    "level": "하",
+    "q": "IEEE 802.3af(Type 1) PoE 급전 장치(PSE)가 규격상 한 포트에서 제공하도록 정한 최대 출력 전력은?",
+    "options": [
+      "30W",
+      "12.95W",
+      "15.4W",
+      "60W"
+    ],
+    "answer": 2,
+    "explain": "802.3af의 PSE 포트 출력 최대는 15.4W다. 12.95W는 PD 측 가용 전력의 대표 최대값, 30W는 802.3at Type 2 PSE 값, 60W는 Type 3 계열 수치다."
+  },
+  {
+    "subject": "네트워크 운용기기",
+    "unit": "네트워크 운용기기",
+    "level": "하",
+    "q": "SNMP 관리 시스템이 쓰기가 허용된 장비 설정 값을 원격 변경하려 한다. 통상 사용하는 요청 메시지 유형은?",
+    "options": [
+      "Trap",
+      "SetRequest",
+      "GetRequest",
+      "Response"
+    ],
+    "answer": 1,
+    "explain": "SetRequest는 쓰기 가능한 관리 객체를 변경한다. GetRequest는 조회, Trap은 에이전트의 자발적 알림, Response는 요청에 대한 응답이다."
+  },
+  {
+    "subject": "네트워크 운용기기",
+    "unit": "네트워크 운용기기",
+    "level": "하",
+    "q": "서로 다른 제조사의 스위치와 IP 전화기가 케이블로 직접 연결된 이웃 장비의 식별·포트 정보를 교환한다. 표준 기반 이웃 검색 프로토콜은?",
+    "options": [
+      "FTP",
+      "RIP",
+      "NTP",
+      "LLDP"
+    ],
+    "answer": 3,
+    "explain": "LLDP(IEEE 802.1AB)는 같은 링크의 이웃 장비와 포트 정보를 광고한다. RIP는 라우팅, FTP는 파일 전송, NTP는 시각 동기화다."
+  },
+  {
+    "subject": "네트워크 운용기기",
+    "unit": "네트워크 운용기기",
+    "level": "중",
+    "q": "일반적인 구내 구조화 배선의 구리 케이블 채널 100m 제한 안에서 고정 수평 배선(permanent link)에 허용되는 대표 최대 길이는?",
+    "options": [
+      "120m",
+      "90m",
+      "100m",
+      "70m"
+    ],
+    "answer": 1,
+    "explain": "구조화 배선에서는 일반적으로 고정 배선 90m와 양끝 패치 코드 등 합계 10m 이내를 기준으로 채널 100m를 구성한다. 100m는 채널 전체 길이이고 70·120m는 해당 기준이 아니다."
+  },
+  {
+    "subject": "네트워크 운용기기",
+    "unit": "네트워크 운용기기",
+    "level": "중",
+    "q": "라우터가 동일 목적지 접두사에 대해 동일한 라우팅 비용을 가진 두 개의 유효한 다음 홉을 운용한다. 두 경로를 함께 활용하는 기능은?",
+    "options": [
+      "DNS 캐시",
+      "포트 미러링",
+      "NAT64",
+      "ECMP(Equal-Cost Multi-Path)"
+    ],
+    "answer": 3,
+    "explain": "ECMP는 같은 비용의 복수 경로를 활용한다. NAT64는 주소 변환, 미러링은 패킷 복제, DNS 캐시는 이름 해석 결과 저장이다."
+  },
+  {
+    "subject": "네트워크 운용기기",
+    "unit": "네트워크 운용기기",
+    "level": "중",
+    "q": "Cisco 라우터에서 `show ip interface brief`의 한 인터페이스 Status가 `administratively down`으로 나온다. 물리 케이블 검사보다 먼저 확인할 설정은?",
+    "options": [
+      "인터페이스에 shutdown이 설정되었는지",
+      "OSPF 라우터 ID가 중복되었는지",
+      "NTP 서버 시각이 다른지",
+      "DNS MX 레코드가 만료되었는지"
+    ],
+    "answer": 0,
+    "explain": "administratively down은 관리자가 인터페이스를 shutdown으로 비활성화한 상태를 뜻한다. OSPF·DNS·NTP는 해당 상태 표시를 직접 만드는 원인이 아니다."
+  },
+  {
+    "subject": "네트워크 운용기기",
+    "unit": "네트워크 운용기기",
+    "level": "중",
+    "q": "스위치의 포트 보안 위반 시 비허용 출발지 MAC 프레임은 버리고 위반을 기록하되 해당 포트를 자동으로 err-disable시키지 않으려 한다. 적합한 Cisco violation 모드는?",
+    "options": [
+      "dynamic",
+      "shutdown",
+      "restrict",
+      "protect"
+    ],
+    "answer": 2,
+    "explain": "restrict는 위반 프레임을 폐기하고 위반 카운터·알림을 제공하면서 포트를 유지한다. shutdown은 포트를 비활성화하며, protect는 일반적으로 위반 알림을 제공하지 않고, dynamic은 violation 모드가 아니다."
+  },
+  {
+    "subject": "네트워크 운용기기",
+    "unit": "네트워크 운용기기",
+    "level": "중",
+    "q": "스위치 A의 802.1Q 트렁크 네이티브 VLAN은 10, 스위치 B의 네이티브 VLAN은 20이다. 일반적인 태그 없는 프레임 처리에서 예상할 문제는?",
+    "options": [
+      "동일한 비태그 프레임이 양쪽에서 다른 VLAN에 분류될 수 있다",
+      "네이티브 VLAN 값은 데이터 전달에 영향을 주지 않는다",
+      "양쪽이 항상 VLAN 10으로만 분류한다",
+      "모든 프레임에 자동으로 IPsec ESP를 붙인다"
+    ],
+    "answer": 0,
+    "explain": "비태그 트래픽은 수신측 네이티브 VLAN으로 분류되므로 양측의 값이 다르면 VLAN 혼선이 발생할 수 있다. 자동 통일·IPsec 강제·영향 없음은 틀리다."
+  },
+  {
+    "subject": "네트워크 운용기기",
+    "unit": "네트워크 운용기기",
+    "level": "중",
+    "q": "IPTV 멀티캐스트가 도달하지 않아도 되는 단말의 스위치 포트로 불필요하게 넘쳐 흐른다. 같은 VLAN 내 그룹 가입 정보를 참고해 전달 범위를 줄이는 스위치 기능은?",
+    "options": [
+      "NAT Overload",
+      "PortFast",
+      "IGMP Snooping",
+      "ARP Proxy"
+    ],
+    "answer": 2,
+    "explain": "IGMP Snooping은 멀티캐스트 그룹 가입 정보를 살펴 필요한 포트 위주로 전달한다. ARP Proxy는 주소 해석 대리, PortFast는 STP 포트 전환, NAT Overload는 주소·포트 변환이다."
+  },
+  {
+    "subject": "네트워크 운용기기",
+    "unit": "네트워크 운용기기",
+    "level": "중",
+    "q": "네트워크 관제에서 모든 패킷 내용을 복사하지 않고 장비가 관측한 출발지·목적지 주소, 포트, 바이트 수 등 흐름 요약을 전송하려 한다. 표준화된 흐름 정보 내보내기 프로토콜은?",
+    "options": [
+      "STP",
+      "LACP",
+      "TFTP",
+      "IPFIX"
+    ],
+    "answer": 3,
+    "explain": "IPFIX는 트래픽 흐름 메타데이터를 수집기로 내보낸다. STP는 루프 방지, LACP는 링크 집성, TFTP는 파일 전송 프로토콜이다."
+  },
+  {
+    "subject": "네트워크 운용기기",
+    "unit": "네트워크 운용기기",
+    "level": "중",
+    "q": "관리형 광 트랜시버가 Digital Optical Monitoring(DOM)을 지원한다. 광섬유 단방향 품질을 파악하는 데 직접 활용할 수 있는 측정값은?",
+    "options": [
+      "DNS 레코드의 TTL",
+      "수신 광전력(Rx optical power)",
+      "DHCP 임대 범위",
+      "TCP 수신 윈도"
+    ],
+    "answer": 1,
+    "explain": "DOM은 수신 광전력 등 광 모듈의 진단값을 제공한다. DNS TTL·TCP 윈도·DHCP 풀은 광수신 전력 측정값이 아니다."
+  },
+  {
+    "subject": "네트워크 운용기기",
+    "unit": "네트워크 운용기기",
+    "level": "상",
+    "q": "OSPF 방송형 다중접속 네트워크에서 라우터 A의 인터페이스 우선순위가 0, B는 50, C는 100이다. Router ID는 모두 다르고 다른 조건은 정상일 때 DR 선출 후보가 될 수 없는 라우터는?",
+    "options": [
+      "B와 C 모두",
+      "C",
+      "A",
+      "B"
+    ],
+    "answer": 2,
+    "explain": "OSPF 인터페이스 우선순위 0은 DR/BDR 선출 자격을 없앤다. B와 C는 0보다 크므로 후보가 될 수 있다."
+  },
+  {
+    "subject": "네트워크 운용기기",
+    "unit": "네트워크 운용기기",
+    "level": "상",
+    "q": "광 송신 모듈 출력이 -3dBm이고 광섬유 및 커넥터 전체 손실이 14dB다. 수신기의 최소 감도는 -16dBm(그 이상 강한 신호 필요)이다. 링크 예산 판정은?",
+    "options": [
+      "예상 수신 -14dBm으로 2dB 여유가 있다",
+      "예상 수신 -17dBm으로 최소 감도보다 1dB 부족하다",
+      "예상 수신 -16dBm으로 정확히 한계에 도달한다",
+      "예상 수신 +11dBm으로 충분하다"
+    ],
+    "answer": 1,
+    "explain": "예상 수신 전력은 -3-14=-17dBm이다. -16dBm보다 1dB 낮아 부족하다. 나머지는 송신 전력과 손실을 잘못 더하거나 뺐다."
+  },
+  {
+    "subject": "네트워크 운용기기",
+    "unit": "네트워크 운용기기",
+    "level": "상",
+    "q": "VRRP 그룹에서 현재 우선순위 100의 라우터가 Master로 동작하고 있다. 우선순위 120의 정상 라우터가 돌아왔으며 두 장비 모두 선점(preempt)이 활성화되어 있다. 안정화 이후 기대되는 Master는?",
+    "options": [
+      "우선순위 120 라우터",
+      "우선순위 100 라우터가 무조건 유지",
+      "두 라우터 모두 동시에 Master가 됨",
+      "우선순위가 낮은 라우터가 Master로 선출"
+    ],
+    "answer": 0,
+    "explain": "VRRP는 우선순위가 높은 선점 가능 라우터가 Master를 차지할 수 있으므로 120이 인계한다. 100 고정·낮은 우선순위 선출·동시 Master는 정상 동작이 아니다."
+  },
+  {
+    "subject": "네트워크 운용기기",
+    "unit": "네트워크 운용기기",
+    "level": "상",
+    "q": "새 방화벽 규칙 집합에서 허용 규칙은 `출발지 192.0.2.0/24에서 서버 TCP 80 허용` 하나뿐이고 마지막에는 명시되지 않은 모든 트래픽을 차단하는 기본 정책이 있다. 192.0.2.50에서 같은 서버 TCP 443 요청의 결과는?",
+    "options": [
+      "TCP 포트만 다르므로 자동으로 80으로 변환",
+      "출발지 서브넷이 같으므로 허용",
+      "기존 연결 여부와 무관하게 모든 포트가 허용",
+      "기본 정책에 의해 차단"
+    ],
+    "answer": 3,
+    "explain": "허용 규칙은 TCP 80에만 일치하므로 443 요청은 기본 차단 정책에 걸린다. 출발지 일치만으로 모든 목적지 포트를 허용하거나 포트를 자동 변환하지 않는다."
+  }
+]
