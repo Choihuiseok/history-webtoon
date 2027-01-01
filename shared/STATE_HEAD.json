@@ -1,6 +1,6 @@
 {
-  "bytes": 11930822,
-  "sha256": "50bc69f5557452b0a58bfb3932d3d7cbea1cbdbb61cab59ea939c55738f594aa",
-  "first_line": "## ChatGPT 검수 루프 02:28 KST 실행 (2027-01-02, chatgpt-workbook-review-loop-1h) — 한국사 검수 누적에서 범위 누락 2건·지도 라벨 겹침 발견, 보충편 제작·통합·재조판 후 배포 가능 판정",
-  "updated_kst": "2027-01-02T03:14:05+09:00"
+  "bytes": 11936317,
+  "sha256": "ad26693086ca39e10f20a9cc64c3c6272e3b30f6f11c08528037a89b1a868fdd",
+  "first_line": "## ChatGPT 검수 루프 03:08 KST 실행 (2027-01-02, chatgpt-workbook-review-loop-1h) — 정처기 문제책 검수 누적 배포 가능 유지, 치명적 오류 0건",
+  "updated_kst": "2027-01-02T03:30:49+09:00"
 }
