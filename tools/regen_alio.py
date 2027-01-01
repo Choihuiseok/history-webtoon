@@ -36,7 +36,13 @@ open(vp, 'w').write(json.dumps(v, ensure_ascii=False) + '\n')
 _ip = os.path.join(REPO, 'job/index.html'); _html = open(_ip, encoding='utf-8').read()
 _html = re.sub(r"PAGE_VERSION='[^']+'", "PAGE_VERSION='" + v['job'] + "'", _html)
 _html = re.sub(r'id="footVer">[^<]+', 'id="footVer">' + v['job'], _html)
-_html = re.sub(r"ASSET_V='[^']+'", "ASSET_V='" + v['job'].replace('-', '') + "'", _html)
+_html = re.sub(r"ASSET_V='[^']+'", "ASSET_V='" + v['job'] + "'", _html)
+# fix580: 데이터 파일 쿼리는 내용 해시(sha256 앞 8자). 재생성한 파일만 해시를 갱신해
+# 바뀐 파일은 새로 받고, 안 바뀐 파일은 캐시를 그대로 쓴다 (regress96 회귀추가24가 강제).
+import hashlib as _hl
+for _f in ('alio.js', 'allorgs.js', 'allorgs_home.js'):
+    _h = _hl.sha256(open(os.path.join(REPO, 'job', _f), 'rb').read()).hexdigest()[:8]
+    _html = re.sub(re.escape(_f) + r"\?v=[A-Za-z0-9_-]+", _f + '?v=' + _h, _html)
 open(_ip, 'w', encoding='utf-8').write(_html)
 print('version ->', v['job'], 'data diff:', diff or '(없음)')
 run(['git', 'add', 'job/allorgs.js', 'job/alio.js', 'job/allorgs_home.js', 'version.json',

@@ -22,6 +22,7 @@ try{
 }catch(e){reg10.push('연도 전환 검사 오류 '+e.message)}
 console.log('회귀추가9(연도전환) 위반',reg10.length,reg10.join(' | '));
 
+
 process.exit(2)}
 const repo=path.join(__dirname,'..');
 let html=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
@@ -531,4 +532,26 @@ try{
  if((raw.match(/data-toggle data-f=/g)||[]).length!==7) reg24.push('일정 필터 data-toggle 수 다름');
 }catch(e){reg24.push('fix579 검사 오류 '+e.message)}
 console.log('회귀추가23(토글칩 aria-pressed) 위반',reg24.length,reg24.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length?0:1);
+const reg25=[];
+try{
+ // fix580 클로드 07:38 지적: 푸터·PAGE_VERSION·ASSET_V·version.json 동일값,
+ // 데이터 파일 ?v=는 파일 내용 해시(sha256 앞 8자)와 일치해야 함.
+ // 파일만 바꾸고 쿼리를 안 바꾸면 옛 캐시가 나가므로 여기서 막는다. 배포는 exit 0일 때만.
+ const crypto=require('crypto');
+ const raw=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
+ const vj=JSON.parse(fs.readFileSync(path.join(repo,'version.json'),'utf8'));
+ const foot=(raw.match(/id="footVer">([^<]+)</)||[])[1];
+ const page=(raw.match(/PAGE_VERSION='([^']+)'/)||[])[1];
+ const asset=(raw.match(/const ASSET_V='([^']+)'/)||[])[1];
+ for(const [nm,val] of [['푸터',foot],['PAGE_VERSION',page],['ASSET_V',asset]])
+  if(val!==vj.job)reg25.push(nm+' '+val+' != version.json '+vj.job);
+ for(const f of ['data.js','alio.js','allorgs.js','allorgs_home.js','cutdata.js','trackhist.js']){
+  const h=crypto.createHash('sha256').update(fs.readFileSync(path.join(repo,'job',f))).digest('hex').slice(0,8);
+  const qs=[...raw.matchAll(new RegExp('(?<![A-Za-z0-9_])'+f.replace('.','\\.')+'\\?v=([A-Za-z0-9_-]+)','g'))].map(m=>m[1]);
+  if(!qs.length)reg25.push(f+' ?v= 없음');
+  for(const q of qs)if(q!==h)reg25.push(f+' ?v='+q+' != 내용해시 '+h);
+ }
+ if(/\.js\?v='\+(typeof )?ASSET_V/.test(raw))reg25.push('데이터 파일이 ASSET_V 쿼리 사용');
+}catch(e){reg25.push('fix580 검사 오류 '+e.message)}
+console.log('회귀추가24(버전동일·데이터해시) 위반',reg25.length,reg25.join(' | '));
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length?0:1);
