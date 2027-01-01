@@ -206,6 +206,7 @@ summary{min-height:48px;display:flex;align-items:center}
 select,input[type=search],input[type=number],input[type=date]{min-height:54px}
 @media(min-width:900px){main{max-width:1080px}.home-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){main{padding:16px 12px 28px}header{padding:14px 16px 12px}header p{font-size:15px}.btn{padding:17px;font-size:18px}h2{font-size:21px}}
+@media(max-width:480px){button.chip,.btn{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.45}details.fold>summary,details.org-fold>summary,summary{word-break:keep-all;overflow-wrap:anywhere}[data-icsbtn]{display:block;width:100%;text-align:center}}
 </style><meta name="google-site-verification" content="kHu-Pc_3JFGq7L74JTm15Y4w55R9gS_5ls3Ue9woiTE" />
 <meta name="naver-site-verification" content="e5085e0f28a27d0985a2aa402415fed13ee0e30d" />
 </head><body>
@@ -371,7 +372,7 @@ select,input[type=search],input[type=number],input[type=date]{min-height:54px}
 </main>
 <footer>수치는 수집 데이터 파일 값만 사용 · 출처 라벨 표기 · 미공개는 미공개로 표시<br>
 확률은 실측 서류합격률에 임의 가정한 보정 계수(기관별 서류 자격 점수 유무·비중에 따른 자격증 보정, 토익·학점)를 곱한 추정치이며 자소서·논술 등 정성 요소는 반영되지 않아요. 최종 확인은 공고 원문에서.<br>
-<span class="foot-links"><a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (별도 페이지 · 88개 기관 수록)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br></span><span class="src">버전 <span id="footVer">2027-01-01-fix563</span> · 일정 데이터 2026-12-22 (2026년 일정 · 2027 일정 수집 전) · 기관 분석(경쟁률·전형·가점) 2026-12-23 · 알리오 공고·총건수 <span id="alioAsofFoot">2026-12-23</span></span></footer>
+<span class="foot-links"><a href="https://cafe.naver.com/red9fpwu">카페</a> · <a href="../cert/">자격증 가점 계산기 (별도 페이지 · 88개 기관 수록)</a> · <a href="#schedule">채용·자격증 일정</a> · <a href="#doc">서류 분석</a><br></span><span class="src">버전 <span id="footVer">2027-01-01-fix564</span> · 일정 데이터 2026-12-22 (2026년 일정 · 2027 일정 수집 전) · 기관 분석(경쟁률·전형·가점) 2026-12-23 · 알리오 공고·총건수 <span id="alioAsofFoot">2026-12-23</span></span></footer>
 <script src="data.js?v=20261224fix367"></script><script src="alio.js?v=20261224fix367"></script>
 <script>
 try{document.getElementById('alioAsofFoot').textContent=ALIO_ASOF;const _ha0=document.getElementById('heroAsof');if(_ha0)_ha0.textContent=ALIO_ASOF}catch(e){}
@@ -819,13 +820,13 @@ function downloadTimelineICS(org,collect){try{const all=(window.__tlSteps||{})[o
  const ev=steps.map((st,i)=>{const d=new Date(st.date+'T00:00:00');const e=new Date(d);e.setDate(e.getDate()+1);
   const isExam=/^필기/.test(st.label);const _ov=isExam&&_ovOrgs.length;
   const alarms=isExam?['BEGIN:VALARM','TRIGGER:-P7D','ACTION:DISPLAY','DESCRIPTION:'+escI('필기 예상일 일주일 전 · 실제 공고로 날짜 확인'),'END:VALARM','BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+escI('필기 예상일 하루 전 · 실제 공고로 날짜 확인'),'END:VALARM']:['BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+escI(org+' 공부 단계 목표일 하루 전'),'END:VALARM'];
-  return ['BEGIN:VEVENT','UID:koala-tl-'+encodeURIComponent(org)+'-'+i+'-'+ymd(d)+'@choihuiseok.github.io','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+ymd(d),'DTEND;VALUE=DATE:'+ymd(e),'SUMMARY:'+escI(isExam?'[코알라] '+org+' 필기 예상일 (±1주 · 근거 C 추정 · 공고로 확인)'+(_ov?' ⚠겹침':''):'[코알라] '+org+' · '+st.label+' 목표일 (공부 계획 · 근거 C)'),'DESCRIPTION:'+escI('전년 패턴 추정(근거 B) · 단계 나누기는 임의 가정(근거 C) · 공고 뜨면 다시 계산'+(_ov?' · 같은 날 필기 예상: '+_ovOrgs.join('·')+' — 하나만 응시 가능 (전년 일정 기준)':'')),'URL:https://choihuiseok.github.io/history-webtoon/job/#doc',...alarms,'END:VEVENT'].join('\r\n')});
+  return ['BEGIN:VEVENT','UID:koala-tl-'+encodeURIComponent(org)+'-'+i+'-'+ymd(d)+'@choihuiseok.github.io','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+ymd(d),'DTEND;VALUE=DATE:'+ymd(e),'SUMMARY:'+escI(isExam?'[코알라] '+org+' 필기 예상일 (예상 · 전년 패턴 · 근거 B · ±1주 추정 근거 C · 공고로 확인)'+(_ov?' ⚠겹침':''):'[코알라] '+org+' · '+st.label+' 목표일 (공부 계획 · 근거 C)'),'DESCRIPTION:'+escI('전년 패턴 추정(근거 B) · 단계 나누기는 임의 가정(근거 C) · 공고 뜨면 다시 계산'+(_ov?' · 같은 날 필기 예상: '+_ovOrgs.join('·')+' — 하나만 응시 가능 (전년 일정 기준)':'')),'URL:https://choihuiseok.github.io/history-webtoon/job/#doc',...alarms,'END:VEVENT'].join('\r\n')});
  try{const _hist=(typeof ALIO_HIST!=='undefined'&&ALIO_HIST[org])||[];const _half=_examStep?(+_examStep.date.slice(5,7)<=6?'상':'하'):null;
   const _reg=_hist.filter(x=>x.kind!=='채용형 인턴'&&(!_half||x.h===_half)).sort((a,b)=>b.d.localeCompare(a.d))[0]||_hist.filter(x=>x.kind!=='채용형 인턴').sort((a,b)=>b.d.localeCompare(a.d))[0];
   if(_reg){let _pd=new Date(+_reg.d.slice(0,4),+_reg.d.slice(4,6)-1,+_reg.d.slice(6,8));const _today=kstToday();while(_pd<_today)_pd.setDate(_pd.getDate()+364);
    const _pe=new Date(_pd);_pe.setDate(_pe.getDate()+1);
    ev.unshift(['BEGIN:VEVENT','UID:koala-tl-posting-'+encodeURIComponent(org)+'-'+ymd(_pd)+'@choihuiseok.github.io','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+ymd(_pd),'DTEND;VALUE=DATE:'+ymd(_pe),
-    'SUMMARY:'+escI('[코알라] '+org+' 공고 확인 (전년 '+(+_reg.d.slice(4,6))+'/'+(+_reg.d.slice(6,8))+' 기준 · 근거 B)'),
+    'SUMMARY:'+escI('[코알라] '+org+' 공고 확인 (예상 · 전년 패턴 · 근거 B · 전년 '+(+_reg.d.slice(4,6))+'/'+(+_reg.d.slice(6,8))+' 기준)'),
     'DESCRIPTION:'+escI('전년 실제 공고 시작일 +364일 추정(근거 B) · 실제 공고 일정과 다를 수 있어 기관 채용 페이지·잡알리오에서 확인'),
     'URL:https://choihuiseok.github.io/history-webtoon/job/#schedule','BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+escI(org+' 공고 확인 하루 전'),'END:VALARM','END:VEVENT'].join('\r\n'))}}catch(e){}
  if(collect)return ev;
@@ -2071,7 +2072,7 @@ function downloadICS(){
    const em=String(d.exam||'').match(/(\d{4})-(\d{2})-(\d{2})/); // 시험일이 날짜로 있을 때만 (없으면 넣지 않음)
    if(em){if(add(new Date(+em[1],+em[2]-1,+em[3]),_pfx+d.n+' 시험일',d.exam+' '+(d.note||''),false,d.url))confirmedN++}
   }else if(includeExpected&&d.w&&d.w.length){
-   for(const [a,b] of d.w){if(add(new Date(2027,a-1,1),'[예상] '+d.n+' '+a+'월 초 공고 확인','예상 접수 시기: '+d.when+'. 정확한 날짜가 아니니 공고 원문을 확인하세요. '+(d.note||'')))expectedN++}
+   for(const [a,b] of d.w){if(add(new Date(2027,a-1,1),'[코알라] '+d.n+' '+a+'월 초 공고 확인 (예상 · 전년 패턴 · 근거 B)','예상 접수 시기: '+d.when+'. 정확한 날짜가 아니니 공고 원문을 확인하세요. '+(d.note||'')))expectedN++}
   }
  }
  for(const c of CERT_SCHEDULE){
@@ -2115,7 +2116,7 @@ markScrollableTables();
 
 </script>
 <script>
-const ASSET_V='20270101fix563';
+const ASSET_V='20270101fix564';
 // ===== 한눈에 (fix353): 내 조건 → 갈 만한 기업·자격증·적정선·빵꾸·컷·공고 한 번에 =====
 function goAo(preset){
  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};
@@ -2802,4 +2803,4 @@ function renderAllOrgs(){
  if(orgs.length>shownOrgs.length)more.textContent='기관 카드 더 보기 ('+shownOrgs.length+'/'+orgs.length+'곳)'}
 try{aoEnsureTodayData()}catch(e){}
 </script>
-<script>try{const _sa=Math.round((new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'})).setHours(0,0,0,0)-new Date(2026,11,22))/86400000);document.querySelectorAll('#schedAge,.schedAge').forEach(e=>e.textContent=_sa>0?' · 2027 일정 수집 전 — 지원 전 기관 공지 확인':'')}catch(e){}</script><script>const PAGE_VERSION='2027-01-01-fix563';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+<script>try{const _sa=Math.round((new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'})).setHours(0,0,0,0)-new Date(2026,11,22))/86400000);document.querySelectorAll('#schedAge,.schedAge').forEach(e=>e.textContent=_sa>0?' · 2027 일정 수집 전 — 지원 전 기관 공지 확인':'')}catch(e){}</script><script>const PAGE_VERSION='2027-01-01-fix564';fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>

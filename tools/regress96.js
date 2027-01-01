@@ -323,4 +323,13 @@ try{
  if(/일정 데이터[^<]*\d+일 전/.test(html))reg10.push('일정 데이터 N일 전 표기 잔존');
 }catch(e){reg10.push('연도 전환 검사 오류 '+e.message)}
 console.log('회귀추가9(연도전환) 위반',reg10.length,reg10.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length?0:1);
+const reg11=[];
+try{
+ // fix564 클로드 17:38 지적: .ics 예상 제목 표기·종일 일정·모바일 390px 잘림 방지 CSS
+ if(!html.includes('(예상 · 전년 패턴 · 근거 B)'))reg11.push('ics 예상 제목 표기 없음');
+ if(!html.includes('DTSTART;VALUE=DATE:'))reg11.push('ics 종일 일정 표기 없음');
+ if(!html.includes('@media(max-width:480px){button.chip'))reg11.push('모바일 480px 버튼 줄바꿈 CSS 없음');
+ if(!html.includes('[data-icsbtn]{display:block;width:100%'))reg11.push('캘린더 버튼 모바일 전폭 CSS 없음');
+}catch(e){reg11.push('fix564 검사 오류 '+e.message)}
+console.log('회귀추가10(ics·모바일) 위반',reg11.length,reg11.join(' | '));
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length?0:1);
