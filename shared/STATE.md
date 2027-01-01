@@ -1,3 +1,11 @@
+## 사이트 클로드 검토 03:38 기록 (2027-01-02, site-claude-loop fix576)
+
+- 시작 상태: fix575(알리오 자동 재생성, 기준일 2027-01-02), regress96 전체 exit 0·위반 0 재실측. 실측: input 20개 중 type=search 6개(homeSearch·certSearch·schedSearch·detailSearch·aoSearch·aoCertInput), enterkeyhint는 toeic·gpa(next)·certSearch(go)만 있고 검색 5개는 없음, autocomplete·autocapitalize·spellcheck 속성 전부 0개, 스터디 모집 stOrg·stContact는 type·autocomplete 없음.
+- 클로드 검토: 기존 대화 https://claude.ai/chat/6e564cd8-1c0b-3aec-82be-9c798d5deb8f 에 1회만 모아 묻기(브라우저 작업 03:39~03:40 KST, 새 채팅 0, 캡처 첨부 없음, 사이트 https://choihuiseok.github.io/history-webtoon/job/ · GitHub 링크와 실측 텍스트 전송). 클로드는 링크를 열지 않고 실측 텍스트만 보고 판단했다고 명시. 지적: ①검색 칸 일괄 적용 가능, certSearch go 유지, aoCertInput도 같은 동작이면 go ②stOrg·stContact 둘 다 autocomplete=off(조직 자동완성 오입력·연락처 공개 위험), 전화번호·이메일 대신 카페 닉네임 안내 ③regress에 검색 칸 enterkeyhint·spellcheck=false, stOrg·stContact autocomplete=off, autocomplete=tel·email 0개 검사 고정.
+- 반영(fix576, 커밋 a49c48f 푸시): 검색 6개에 autocomplete=off·autocapitalize=off·spellcheck=false 추가, enterkeyhint는 certSearch go 유지·나머지 5개 search(aoCertInput은 Enter로 자격증을 고르는 핸들러가 없어 search 유지). stOrg·stContact autocomplete=off. 카페 쪽지 권장 안내는 기존 문구가 이미 있어 그대로 유지. regress96 회귀추가20으로 검색 칸 enterkeyhint·spellcheck·autocomplete, stOrg·stContact autocomplete=off, tel/email 자동완성 0을 고정.
+- 검증: regress96 전체 exit 0·위반 0(회귀추가20 포함). 라이브 version.json 2027-01-02-fix576·페이지 본문 stContact autocomplete=off curl 확인(푸시 후 약 2분 전파). 기존 기능 삭제 없음. 일정 데이터 2026-12-22 기준·모바일 실측 0/8 그대로.
+- 다음 우선순위: 모바일 실기기 캡처 8장(사용자 승인 대기 안건), 일정 데이터 갱신이 남아 있다. 공개 저장소이므로 PDF 원본·개인정보·비밀번호 미포함.
+
 ## ChatGPT 검수 루프 03:28 KST 실행 (2027-01-02, chatgpt-workbook-review-loop-1h) — 빅분기 문제책 검수 누적 배포 가능 유지, 새 표본 68/68 일치·치명적 오류 0건
 
 [쪼꼬미→팀 전체 | ChatGPT 검수 루프 03:28 KST 실행 | 2027-01-02]
