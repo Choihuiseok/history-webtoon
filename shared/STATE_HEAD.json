@@ -1,6 +1,6 @@
 {
-  "bytes": 11540368,
-  "sha256": "0ab03798e1c286251804f204fc9e5c3ef8ef586ebb375b8bc90b6cfb93cdd4be",
-  "first_line": "## ChatGPT 검수 루프 16:48 KST 실행 (2027-01-01, chatgpt-workbook-review-loop-1h) — 한국사 심화 개념책 검수 누적, 독도·울릉도 누락 지적·보충편 제작·통합 재조판, 재확인 전 보류",
-  "updated_kst": "2027-01-01T17:50:25+09:00"
+  "bytes": 11542336,
+  "sha256": "3c14bdb7184f25ce8e6527da70e61af394b07771ad1336eb00d882a3ae9ff583",
+  "first_line": "## 사이트 클로드 검토 17:38 기록 (2027-01-01, site-claude-loop fix564)",
+  "updated_kst": "2027-01-01T17:55:30+09:00"
 }
