@@ -418,4 +418,14 @@ try{
  if(/outline\s*:\s*(none|0)/.test(html)) reg17.push('outline none 존재');
 }catch(e){reg17.push('fix571 검사 오류 '+e.message)}
 console.log('회귀추가16(대비·포커스) 위반',reg17.length,reg17.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length?0:1);
+const reg18=[];
+try{
+ // fix572 클로드 00:38 지적: reduced-motion에서 smooth 끄기, 공용 스크롤 함수 밖 behavior:'smooth' 0, 제목 단계 건너뜀 0
+ if(!html.includes('@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}'))reg18.push('reduced-motion CSS 없음');
+ if(!html.includes('function smoothScroll(el,opts)'))reg18.push('공용 smoothScroll 없음');
+ if(html.includes("behavior:'smooth'"))reg18.push("공용 함수 밖 behavior:'smooth' 잔존");
+ const heads=[...html.matchAll(/<h([1-6])(?=[\s>])/g)].map(m=>+m[1]);
+ for(let i=1;i<heads.length;i++) if(heads[i]-heads[i-1]>1) reg18.push('제목 단계 건너뜀 h'+heads[i-1]+'->h'+heads[i]);
+}catch(e){reg18.push('fix572 검사 오류 '+e.message)}
+console.log('회귀추가17(reduced-motion·제목단계) 위반',reg18.length,reg18.join(' | '));
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length?0:1);
