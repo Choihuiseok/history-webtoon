@@ -64,11 +64,12 @@ with open(_ap,'a') as f:
 for k,v in hist.items(): print(k,[(x['y'],x['h'],x['d'][4:]) for x in v])
 
 # --- ALIO_PIN / ALIO_COMP26 (fix365 복원): fix351 자동 재생성에서 수동 덧붙임이 덮어써져 사라졌던 상수 ---
-# PIN: 기준 연도(ASOF 연도) 공고 중 정규직(R1010)/채용형인턴(R1070)·신입·제한경쟁류 제외, 인원 최대 공고 고정.
+# PIN: 집계 연도 공고 중 정규직(R1010)/채용형인턴(R1070)·신입·제한경쟁류 제외, 인원 최대 공고 고정.
 # 주의: '전문직'을 제외 키워드에 넣지 마라 — 한국수출입은행 일반 신입 공채 이름이 '전문직행원(신입)'이다 (Claude 02:38 재검토).
-# COMP26: 기준 연도 공고(정정·재공고 중복 제거)의 kind별 구성 집계.
+# COMP26: 집계 연도 공고(정정·재공고 중복 제거)의 kind별 구성 집계. 집계 연도는 ASOF 연도에 공고가 있으면 그 해, 없으면(연초) 공고가 있는 가장 최근 해 — 연도 전환 시 0건 집계·PIN 소실 방지 (fix562).
 _pin_excl = re.compile(r'보훈|장애|제한경쟁|고졸|기간제|계약직|대체|개방형|준정규|단시간|별정|임원|업무지원직|상담직|사무직원|업무직원|특성화고|변호사|회계사|자활|체험형|수시|일반직원|경력')
-_year = ASOF[:4]
+_years = sorted({str(r.get('pbancBgngYmd'))[:4] for r in by.values() if r.get('instNm') in mapped.values() and str(r.get('pbancBgngYmd'))[:4] <= ASOF[:4]})
+_year = ASOF[:4] if ASOF[:4] in _years else (_years[-1] if _years else ASOF[:4])
 pin, comp = {}, {}
 for site, alio in mapped.items():
     rs = [r for r in by.values() if r.get('instNm') == alio and str(r.get('pbancBgngYmd'))[:4] == _year]
@@ -100,6 +101,7 @@ open(_ap, 'w').writelines(_lines)
 with open(_ap, 'a') as f:
     f.write('const ALIO_PIN=' + json.dumps(pin, ensure_ascii=False) + ';\n')
     f.write('const ALIO_COMP26=' + json.dumps(comp, ensure_ascii=False) + ';\n')
-print('ALIO_PIN', len(pin), 'ALIO_COMP26', len(comp))
+    f.write('const ALIO_COMP_YEAR=' + json.dumps(_year) + ';\n')
+print('ALIO_PIN', len(pin), 'ALIO_COMP26', len(comp), 'ALIO_COMP_YEAR', _year)
 for k, v in pin.items():
     print('PIN', k, v['nope'], v['title'][:40])

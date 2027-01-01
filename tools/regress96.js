@@ -163,7 +163,8 @@ try{
  const cur=[...d.querySelectorAll('#mainNav button[aria-current="page"]')];
  if(cur.length!==1||cur[0].dataset.tab!=='allorgs')reg4.push('aria-current allorgs 아님 ('+cur.length+')');
  const homeLoads=(html.match(/sc\.src='allorgs\.js/g)||[]).length;
- if(homeLoads!==1)reg4.push("allorgs.js 동적 로드 "+homeLoads+"곳 (!=1, 전 공공기관 탭만)");
+ if(homeLoads!==2)reg4.push("allorgs.js 동적 로드 "+homeLoads+"곳 (!=2, 전 공공기관 탭+다음공고 이동)");
+ if(!html.includes('__allorgsLoading'))reg4.push('allorgs 중복 로드 방지 플래그 없음');
  if(!html.includes("sc.src='allorgs_home.js"))reg4.push('홈 allorgs_home.js 로드 없음');
 }catch(e){reg4.push('데이터 계약 검사 오류 '+e.message)}
 console.log('회귀추가3 위반',reg4.length,reg4.join(' | '));
@@ -181,7 +182,7 @@ try{
  if(!post||post.endTime!=='1800')reg5.push('우체국 endTime 값 오류');
  for(const o of Object.keys(w.eval('ALIO'))){
   const t=w.eval('alioDetailHtml('+JSON.stringify(o)+')');
-  const m=t.match(/2026년 그 외 (\d+)건 중 최근 (\d+)건 표시/);
+  const m=t.match(/\d{4}년 그 외 (\d+)건 중 최근 (\d+)건 표시/);
   if(m&&+m[2]>+m[1])reg5.push(o+' 그 외 표시 건수 > 집계');
   if(/장애인|보훈|고졸/.test(t)&&t.includes('체험형')&&!t.includes('제한 전형'))reg5.push(o+' 제한 전형 칩 없음');
  }
@@ -234,12 +235,12 @@ try{
  const sc=d.getElementById('summaryCard');
  const firsts=[...sc.querySelectorAll('.sum-first')].map(e=>e.textContent);
  if(firsts.some(t=>/\d\.\s+(근거↓|…)/.test(t)||/최종 경쟁은 \d+\.\s/.test(t)))reg8.push('요약 첫 문장 소수점 절단: '+firsts.join(' / '));
- if(sc.querySelectorAll(':scope > details').length!==2)reg8.push('summaryCard 직계 details '+sc.querySelectorAll(':scope > details').length+'개 (2개 기대)');
+ if(sc.querySelectorAll(':scope > details').length!==3)reg8.push('summaryCard 직계 details '+sc.querySelectorAll(':scope > details').length+'개 (3개 기대: 1순위 기준·근거·링크에 담기는 것)');
  if(!d.getElementById('sumWhy'))reg8.push('sumWhy 없음');
  const t3=firsts[2]||'';
  if(t3.includes('ADP')&&!sc.innerHTML.includes('시행기관 원문에서 일정 확인'))reg8.push('ADP 시행기관 원문 링크 없음');
  const wk=sc.textContent;
- if(/예상(?!\s*(\d+\/\d+\s*)?C \+364일 추정)/.test([...sc.querySelectorAll('.sum-first')].map(e=>e.textContent).join(' ')))reg8.push('요약 예상 뒤 근거 배지 없음');
+ if(/예상(?!\s*(\d+\/\d+\s*)?C (전년)?\+364일 추정)/.test([...sc.querySelectorAll('.sum-first')].map(e=>e.textContent).join(' ')))reg8.push('요약 예상 뒤 근거 배지 없음');
  if(!html.includes('18시 지남, 이미 마감됐을 수 있어요'))reg8.push('오늘 마감 띠 18시 경고 없음');
  if(!html.includes('직렬 무관'))reg8.push('직렬 무관 칩 없음');
  if(!html.includes('시험일 원문 확인')||!html.includes("(시험 '"))reg8.push('자격증 띠 시험일 표기 없음');
