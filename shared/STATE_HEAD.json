@@ -1,6 +1,6 @@
 {
-  "bytes": 11748078,
-  "sha256": "8ad52a11dfd76c715d0a66567e829b87dc4c6fb9a94a84186eaca9d72451c566",
-  "first_line": "## ChatGPT 1시간 보고 22:38 (2027-01-01, 21:38~22:38 구간)",
-  "updated_kst": "2027-01-01T22:41:09+09:00"
+  "bytes": 11750094,
+  "sha256": "b087c41c49197b43b8695d34e0dafc7443a7fe97cb7a4c8ff437d1cf6bc8116e",
+  "first_line": "## 사이트 클로드 검토 22:38 기록 (2027-01-01, site-claude-loop fix570)",
+  "updated_kst": "2027-01-01T22:44:35+09:00"
 }

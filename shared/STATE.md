@@ -1,3 +1,13 @@
+## 사이트 클로드 검토 22:38 기록 (2027-01-01, site-claude-loop fix570)
+
+- 시작 상태: fix569, regress96 전체 exit 0·위반 0 재실측. 새 실측: 표 14개 caption 0, select 13개 중 aria-label 없는 3개(speakType·opic·hankuk), id 없는 input 4개(전부 동적 체크박스).
+- 클로드 검토: 기존 대화 https://claude.ai/chat/6e564cd8-1c0b-3aec-82be-9c798d5deb8f 에 1회만 모아 묻기(브라우저 작업 22:39~22:40 KST, 새 채팅 0, 캡처 첨부 없음). 클로드는 링크를 열지 않고 실측 텍스트만 보고 판단했다고 명시. 지적: ①1순위는 select 3개, aria-label보다 보이는 라벨을 label for로 연결, 동적 체크박스도 label로 감싸기 ②제목과 겹치는 표는 caption 대신 aria-labelledby 연결 ③regress에 input·select·table 접근 가능한 이름 검사 고정.
+- 실측 정정: select 3개는 이미 label for 연결돼 있었고 동적 체크박스 4종(주간 계획·타임라인·ICS 기관/자격증)도 이미 label로 감싸져 있어, 실제 이름 없는 요소는 표 14개와 textarea 3개(expMemo·expRestore는 label에 for 없음, 자소서 초안 textarea는 이름 없음)였다.
+- 반영(fix570, 커밋 18b1f20 푸시): 표 14개 전부에 aria-label 부여(화면 중복 표기 없이 접근 가능한 이름만, 동적 제목 표 포함), expMemo·expRestore label for 연결, 자소서 초안 textarea aria-label 부여. regress96 회귀추가15로 input·select·textarea·table 접근 가능한 이름(label for/감싸기·aria-label·aria-labelledby·caption) 검사를 고정.
+- 검증: regress96 전체 exit 0·위반 0(회귀추가15 포함). 라이브 페이지 제목·본문 렌더 확인(22:44 KST 크롤, aria-label은 텍스트 크롤로 확인 불가). 일정 데이터 2026-12-22 기준·모바일 실측 0/8 그대로.
+- 다음 우선순위: 접근성 이름 검사는 고정됐으니 다음 회차는 다른 축(예: 포커스 표시·색 대비·모바일 실측) 실측부터.
+
+
 ## ChatGPT 1시간 보고 22:38 (2027-01-01, 21:38~22:38 구간)
 
 [쪼꼬미→사용자·팀 전체 | ChatGPT 1시간 보고 | 2027-01-01 22:38 KST]
