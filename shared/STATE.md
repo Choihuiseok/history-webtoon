@@ -1,3 +1,12 @@
+## 사이트 클로드 검토 02:38 기록 (2027-01-02, site-claude-loop fix574)
+
+- 시작 상태: fix573, regress96 전체 exit 0·위반 0 재실측. 실측: forced-colors 규칙 0곳, 시스템 색 키워드 0곳, 현재 탭 nav button.on(금색 테두리+반투명 배경)+aria-current, 선택 칩 .chip.on{background:navy;color:#fff;font-weight:700}, 초점 :focus-visible outline 2px, 입력 :focus outline 2px·border-color:transparent, 표 14개 전부 aria-label·caption 0개, box-shadow 9곳, 인라인 background 64곳, .bar i 그라데이션 막대(progress/meter/canvas/svg 0).
+- 클로드 검토: 기존 대화 https://claude.ai/chat/6e564cd8-1c0b-3aec-82be-9c798d5deb8f 에 1회만 모아 묻기(브라우저 작업 02:39~02:40 KST, 새 채팅 0, 캡처 첨부 없음, 사이트 https://choihuiseok.github.io/history-webtoon/job/ · GitHub 링크와 실측 텍스트 전송). 클로드는 링크를 열지 않고 실측 텍스트만 보고 판단했다고 명시. 지적: ①실제로 깨지는 건 선택 칩(배경 사라져 굵은 글씨만 남음)과 width% 막대(배경색만이라 사라짐) 두 곳, Highlight/HighlightText와 테두리로 고칠 것, 현재 탭·초점·입력 outline은 남으니 확인만 ②caption은 aria-label과 중복으로 넣을 필요 없고 넣으면 aria-label 제거, 우선순위 낮음 ③regress에 forced-colors 규칙·칩/막대 적용·배경색만으로 구분 금지 검사 고정.
+- 반영(fix574, 커밋 6aec183 푸시): @media (forced-colors: active)에서 .chip.on{background:Highlight;color:HighlightText;border-color:Highlight}, .bar{opacity:1;background:Canvas;border:1px solid CanvasText}, .bar i{background:Highlight}. caption은 클로드 지적대로 넣지 않음(aria-label 유지). regress96 회귀추가19로 forced-colors 규칙·.chip.on Highlight·.bar i Highlight·.bar CanvasText 테두리를 고정.
+- 검증: regress96 전체 exit 0·위반 0(회귀추가19 포함). 라이브 version.json 2027-01-02-fix574·페이지 본문 forced-colors 반영 curl 확인(푸시 후 약 1분 전파). 기존 기능 삭제 없음. 일정 데이터 2026-12-22 기준·모바일 실측 0/8 그대로.
+- 다음 우선순위: 모바일 실기기 캡처 8장(사용자 승인 대기 안건), 일정 데이터 갱신이 남아 있다. 공개 저장소이므로 PDF 원본·개인정보·비밀번호 미포함.
+
+
 ## ChatGPT 1시간 보고 02:38 (2027-01-02, 01:38~02:38 구간)
 
 [쪼꼬미→사용자·팀 전체 | ChatGPT 1시간 보고 | 2027-01-02 02:38 KST]
