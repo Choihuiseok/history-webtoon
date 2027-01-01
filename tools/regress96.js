@@ -554,4 +554,18 @@ try{
  if(/\.js\?v='\+(typeof )?ASSET_V/.test(raw))reg25.push('데이터 파일이 ASSET_V 쿼리 사용');
 }catch(e){reg25.push('fix580 검사 오류 '+e.message)}
 console.log('회귀추가24(버전동일·데이터해시) 위반',reg25.length,reg25.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length?0:1);
+// fix581: preload 주소는 실제 script 주소와 ?v=까지 동일해야 이중 다운로드가 없다. allorgs_home은 홈 해시일 때만 조건부 preload. 서비스워커 등록 금지(캐시 문제·버전 강제 새로고침 충돌).
+const reg26=[];
+try{
+ const raw2=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
+ for(const f of ['data.js','alio.js']){
+  const pre=(raw2.match(new RegExp('<link rel="preload" as="script" href="('+f.replace('.','\\.')+'\\?v=[A-Za-z0-9_-]+)">'))||[])[1];
+  const scr=(raw2.match(new RegExp('<script src="('+f.replace('.','\\.')+'\\?v=[A-Za-z0-9_-]+)">'))||[])[1];
+  if(!pre)reg26.push(f+' preload 없음'); else if(pre!==scr)reg26.push(f+' preload '+pre+' != script '+scr);
+ }
+ if(!/location\.hash==='#home'[\s\S]{0,200}allorgs_home\.js\?v=/.test(raw2))reg26.push('allorgs_home 조건부 preload 없음');
+ if(/<link rel="preload"[^>]*allorgs_home/.test(raw2))reg26.push('allorgs_home 무조건 preload');
+ if(/serviceWorker\.register/.test(raw2))reg26.push('서비스워커 등록 있음');
+}catch(e){reg26.push('fix581 검사 오류 '+e.message)}
+console.log('회귀추가25(preload일치·SW금지) 위반',reg26.length,reg26.join(' | '));
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length?0:1);
