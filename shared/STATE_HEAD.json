@@ -1,6 +1,6 @@
 {
-  "bytes": 11890875,
-  "sha256": "ba6e4e859ea4a97dc930d793d51833f96cfdf442b3cbfb0301c290c3f08e270a",
-  "first_line": "## study 루프 01:38 기록 (2027-01-02, study-gpt-hourly)",
-  "updated_kst": "2027-01-02T01:53:07+09:00"
+  "bytes": 11899051,
+  "sha256": "3a3d19365246e05c56e62496ecc54761eaf2ad4c0699c128ad09a806e04b4464",
+  "first_line": "## ChatGPT 검수 루프 01:28 KST 실행 (2027-01-02, chatgpt-workbook-review-loop-1h) — 리눅스마스터 검수 누적에서 범위 누락 2건 발견, 보충편2 제작·통합·조판 교정 후 배포 가능 판정",
+  "updated_kst": "2027-01-02T02:16:20+09:00"
 }
