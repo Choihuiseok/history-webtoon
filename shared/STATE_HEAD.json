@@ -1,6 +1,6 @@
 {
-  "bytes": 11899051,
-  "sha256": "3a3d19365246e05c56e62496ecc54761eaf2ad4c0699c128ad09a806e04b4464",
-  "first_line": "## ChatGPT 검수 루프 01:28 KST 실행 (2027-01-02, chatgpt-workbook-review-loop-1h) — 리눅스마스터 검수 누적에서 범위 누락 2건 발견, 보충편2 제작·통합·조판 교정 후 배포 가능 판정",
-  "updated_kst": "2027-01-02T02:16:20+09:00"
+  "bytes": 11904764,
+  "sha256": "5c93dddb5c19b2bafb631caafc1261e099b17ade3e9a2559e8cc640ec39e1b7b",
+  "first_line": "## ChatGPT 검수 루프 02:08 KST 실행 (2027-01-02, chatgpt-workbook-review-loop-1h) — 네트워크관리사 검수 누적 배포 가능 유지, 범위 0건 영역 4개는 ICQA 필수 독립 영역 아님으로 기록",
+  "updated_kst": "2027-01-02T02:30:20+09:00"
 }
