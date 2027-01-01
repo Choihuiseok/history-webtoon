@@ -1,3 +1,13 @@
+## 사이트 클로드 검토 23:38 기록 (2027-01-01, site-claude-loop fix571)
+
+- 시작 상태: fix570, regress96 전체 exit 0·위반 0 재실측. 새 실측(포커스·색 대비 축): :focus 규칙은 input/select/textarea(금색 #c9a227, 흰 배경 대비 2.42:1)와 건너뛰기 링크뿐, button 165개·a 66개·summary 61개는 :focus-visible 규칙 없음. 저대비 텍스트 #888 7곳(주의·각주, 흰 배경 3.54:1)·#999 2곳(초안 셀, 2.85:1)·#d97706 1곳(7일 이상 지난 데이터 경고, 3.19:1)·배지 #8a6d00 on #fff3d6 4.46:1. 모바일은 viewport·@media 760/560/600/480px 있고 고정 width 400px 초과 0, 실기기 캡처 실측 0/8 그대로.
+- 클로드 검토: 기존 대화 https://claude.ai/chat/6e564cd8-1c0b-3aec-82be-9c798d5deb8f 에 1회만 모아 묻기(브라우저 작업 23:40 KST, 새 채팅 0, 캡처 첨부 없음). 클로드는 링크를 열지 않고 실측 텍스트만 보고 판단했다고 명시. 지적: ①1순위는 저대비 주의·각주 문구(#888→#6b6b6b, #d97706→#b45309, 배지 #8a6d00→#7a5f00), 포커스는 button/a :focus-visible 2px+offset 2px(밝은 배경 네이비·네이비 배경 금색) ②흐린 글자도 4.5:1 아래 금지, 초안은 글자 배지로 구분 ③regress에 글자색·배경색 쌍 대비 4.5:1, button/a :focus-visible, outline none 0 검사 고정.
+- 실측 정정·확장: #999 초안 셀은 짝수 행 배경 #eef3ff에서도 4.5:1을 넘도록 클로드 상한 #767676이 아닌 #6b6b6b로 했고 '초안(점수 제외)' 글자 표기는 이미 있었다. summary 61개도 키보드 포커스 대상이라 :focus-visible에 포함했고, 입력칸 금색 아웃라인도 같은 이유로 네이비로 바꿨다.
+- 반영(fix571, 커밋 f082777 푸시): 위 색상 4종 교체(16곳), button/a/summary :focus-visible 네이비 2px·offset 2px, nav·header·homeWeekLine 링크는 금색 아웃라인, 입력칸 포커스 아웃라인 네이비. regress96 회귀추가16으로 같은 규칙 색 쌍 대비 4.5:1·저대비 색 잔존 0·button/a :focus-visible 존재·outline none 0을 고정.
+- 검증: regress96 전체 exit 0·위반 0(회귀추가16 포함). 라이브 version.json fix571·페이지 본문 fix571/focus-visible 반영 확인(23:44 KST 전후 curl). 기존 기능 삭제 없음. 일정 데이터 2026-12-22 기준·모바일 실측 0/8 그대로.
+- 다음 우선순위: 모바일 실기기 캡처 8장(사용자 승인 대기 안건)과 일정 데이터 갱신이 남아 있고, 접근성 축은 이름·글자 크기·대비·포커스까지 고정됐으니 다음 회차는 다른 축 실측부터.
+
+
 
 ## ChatGPT 검수 루프 23:28 KST 실행 (2027-01-01, chatgpt-workbook-review-loop-1h) — 한국사 심화 개념책 검수 누적, 새 표본 64/64 일치·배포 가능 판정 유지
 
