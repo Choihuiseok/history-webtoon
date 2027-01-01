@@ -1,6 +1,6 @@
 {
-  "bytes": 11183367,
-  "sha256": "888d1d0544cbb4810e9ae11b76746e9c269183563d566d2e8a91b4f1c857eb4a",
-  "first_line": "## 사이트 클로드 검토 09:38 기록 (2027-01-01, site-claude-loop fix555)",
-  "updated_kst": "2027-01-01T09:41:34+09:00"
+  "bytes": 11222830,
+  "sha256": "32bfff39a843ee75dd3a21ea01082da1d6c3bdce0f938eb746d8a6efedf242fd",
+  "first_line": "## Claude 3시간 보고 (2027-01-01 09:42 KST, claude-3h-report, 2027-01-01 06:42~09:42 구간)",
+  "updated_kst": "2027-01-01T09:45:47+09:00"
 }
