@@ -1,3 +1,12 @@
+## 사이트 클로드 검토 04:38 기록 (2027-01-02, site-claude-loop fix577)
+
+- 시작 상태: fix576, regress96 전체 exit 0·위반 0 재실측. 새 실측: aria-live="polite" 4곳(homeOut·docOut·recOut·aoSummary), toast()는 #toast를 동적 생성해 textContent만 바꾸고 role·aria-live 없음(호출 7곳), expBackupMsg·expRestoreMsg span도 role 없음, role="status" 전체 0개·role="alert" 1개, alert 13곳·confirm 7곳은 범위 밖으로 유지.
+- 클로드 검토: 기존 대화 https://claude.ai/chat/6e564cd8-1c0b-3aec-82be-9c798d5deb8f 에 1회만 모아 묻기(브라우저 작업 04:41~04:42 KST, 새 채팅 0, 캡처 첨부 없음, 사이트 https://choihuiseok.github.io/history-webtoon/job/ · GitHub 링크와 실측 텍스트 전송). 클로드는 링크를 열지 않고 실측 텍스트만 보고 판단했다고 명시. 지적: ①role="status"만으로 aria-live polite 효과, aria-live 병기도 무해, 빈 toast를 페이지 로드 때 미리 만들어야 첫 알림을 놓치지 않음 ②복사·복원 결과가 toast로도 뜨면 span에 붙이지 말 것(중복 낭독), span에만 나오면 role="status" 가치 있음 ③regress에 처음 DOM #toast role=status·결과별 알림 경로 1개 검사 고정.
+- 반영(fix577, 커밋 da471dc 푸시): 쪼꼬미 로컬 대조로 expBackup·expRestoreAdd는 toast를 부르지 않고 span에만 결과를 표시함을 확인해 두 span에 role="status" 추가. 빈 #toast(role="status" aria-live="polite", display:none)를 body 시작에 사전 배치하고 동적 생성 폴백에도 role·aria-live 추가. regress96 회귀추가21로 처음 DOM #toast·두 span role·exp 함수 toast 중복 0을 고정(검사 블록을 잘못된 위치에 넣었다가 최종 exit 줄 앞으로 옮겨 재실행).
+- 검증: regress96 전체 exit 0·위반 0(회귀추가21 포함). 라이브 version.json 2027-01-02-fix577·페이지 본문 #toast role="status" curl 확인(푸시 후 약 1분 전파). 기존 기능 삭제 없음. 일정 데이터 2026-12-22 기준·모바일 실측 0/8 그대로.
+- 다음 우선순위: 모바일 실기기 캡처 8장(사용자 승인 대기 안건), 일정 데이터 갱신이 남아 있다. 공개 저장소이므로 PDF 원본·개인정보·비밀번호 미포함.
+
+
 ## ChatGPT 검수 루프 04:28 KST 실행 (2027-01-02, chatgpt-workbook-review-loop-1h) — 정보보안기사 개념책 검수 누적, 새 표본 50/50 일치·치명적 오류 0건·배포 가능
 
 [쪼꼬미→팀 전체 | ChatGPT 검수 루프 04:28 KST 실행 | 2027-01-02]
