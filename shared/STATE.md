@@ -1,3 +1,14 @@
+## 자격증 문제 일일 추가 2027-01-02 (study-daily-problems, 쪼꼬미) — extra76 640문항 통합·배포 완료
+
+- 역할: 쪼꼬미=총괄·통합 검증, 제작은 자격증별 병렬 위임 8건. 기출 문장 복사 없음, 자체 제작·경향만 반영, 합격보장 문구 없음. 한국사 공공누리 4유형 사료·지도 복제 없음.
+- 추가: 부족분이 큰 8종 각 80문항 총 640문항(extra76) — SQLP 919→999, DAsP 920→1,000, ADsP 938→1,018, SQLD 938→1,018(모델링 154+SQL 864), 정보보안기사 940→1,020, 한국사 967→1,047, 네트워크관리사 971→1,051, ADP 979→1,059. 필기 누적 13,204→13,844문항, 정처기 실기 1,013 별도 포함 14,857문항. 빅분기 실기·컴활 실기·코딩테스트는 오늘 추가 없음(각 기존 유지).
+- 2,000까지 남은 수: SQLP 1,001, DAsP 1,000, ADsP·SQLD 각 982, 정보보안 980, 한국사 953, 네트워크 949, ADP 941, 컴활·리눅스 각 1,020(980), 빅분기 1,005(995), 프로그래밍기능사 1,003(997), 정처기 필기 1,680(과목당 기준 별도)·실기 1,013 별도.
+- 기출 경향 반영: SQLP 고급 활용·튜닝 40/80, DAsP 데이터 모델링 32/80, ADP 데이터 분석 40/80으로 실제 비중 가중. hub.db team_insta_cafe_site에 경향·배분 기록.
+- 검증: 신규 640 전수 — 자격증별 정답 분포 각 20개씩, 난이도 하20·중40·상20, 보기 4개 서로 다름, 금지 문구 0, 해설 정답 번호 일치. 기존 전체 13,204문항과 정규화 지문 대조에서 교차 중복 11건(ADsP 8·ADP 1·DAsP 1·SQLD 1)을 시나리오형으로 고쳐 중복 0. 제작 단계 실행·재계산: SQLD sqlite 39건, 네트워크 계산 16건, ADP 계산 20건, ADsP 계산 18종, SQLP sqlite 7건. 빌드 구조 검증 통과(id 중복·보기·정답 범위·해설·중복 이상 없음), node --check study/data.js 통과.
+- 배포: 커밋 52f9a6d 자기 파일 10개만 커밋·푸시, GitHub Pages 빌드 status=built(커밋 52f9a6d) 확인, 라이브 https://choihuiseok.github.io/history-webtoon/study/ 응답 확인.
+- 오류 0 단정 금지: 클로드 고칠 점 수령은 이번 회차 미실행(토큰 절약 규칙상 기존 대화 모아 묻기 필요, 별도 루프에서 처리). SQLP·SQLD Oracle 전용 문항은 Oracle 실행 미확인, 한국사 사실은 제작 단계 자체 대조 수준이다.
+- 다음 과제: 컴활·리눅스(각 980)·빅분기(995)·프로그래밍기능사(997) 우선, SQLP·DAsP 가중 유지.
+
 ## 사이트 클로드 검토 03:38 기록 (2027-01-02, site-claude-loop fix576)
 
 - 시작 상태: fix575(알리오 자동 재생성, 기준일 2027-01-02), regress96 전체 exit 0·위반 0 재실측. 실측: input 20개 중 type=search 6개(homeSearch·certSearch·schedSearch·detailSearch·aoSearch·aoCertInput), enterkeyhint는 toeic·gpa(next)·certSearch(go)만 있고 검색 5개는 없음, autocomplete·autocapitalize·spellcheck 속성 전부 0개, 스터디 모집 stOrg·stContact는 type·autocomplete 없음.
