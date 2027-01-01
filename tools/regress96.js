@@ -401,4 +401,21 @@ try{
  }
 }catch(e){reg16.push('fix570 검사 오류 '+e.message)}
 console.log('회귀추가15(접근 가능한 이름) 위반',reg16.length,reg16.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length?0:1);
+const reg17=[];
+try{
+ // fix571 클로드 23:38 지적: 같은 규칙 글자색·배경색 쌍 대비 4.5:1 이상, button/a :focus-visible, outline none 0
+ const lum=hx=>{hx=hx.slice(1);if(hx.length===3)hx=[...hx].map(c=>c+c).join('');
+   const [r,g,b]=[0,2,4].map(i=>parseInt(hx.slice(i,i+2),16)/255).map(c=>c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4));
+   return .2126*r+.7152*g+.0722*b};
+ const cr=(a,b)=>{const [x,y]=[lum(a),lum(b)].sort((m,n)=>n-m);return (x+.05)/(y+.05)};
+ for(const m of html.matchAll(/\{([^}]*)\}/g)){
+   const c=m[1].match(/(?:^|;)color:\s*(#[0-9a-fA-F]{3,6})/), bg=m[1].match(/background(?:-color)?:\s*(#[0-9a-fA-F]{3,6})/);
+   if(c&&bg&&cr(c[1],bg[1])<4.5) reg17.push('대비 미달 '+c[1]+' on '+bg[1]+' '+cr(c[1],bg[1]).toFixed(2));
+ }
+ for(const bad of ['color:#888','color:#999','color:#d97706','color:#8a6d00'])
+   if(html.includes(bad)) reg17.push('저대비 색 잔존 '+bad);
+ if(!html.includes('button:focus-visible')||!html.includes('a:focus-visible')) reg17.push('button/a focus-visible 없음');
+ if(/outline\s*:\s*(none|0)/.test(html)) reg17.push('outline none 존재');
+}catch(e){reg17.push('fix571 검사 오류 '+e.message)}
+console.log('회귀추가16(대비·포커스) 위반',reg17.length,reg17.join(' | '));
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length?0:1);
