@@ -1,0 +1,902 @@
+[
+ {
+  "id": "sqld-x60-001",
+  "unit": "데이터 모델의 이해",
+  "level": "하",
+  "q": "여러 팀이 같은 업무 용어를 쓰지만 DBMS 제품은 아직 정하지 않았다. 먼저 합의할 논리 데이터 모델의 주요 산출물은?",
+  "options": [
+   "운영체제별 데이터 파일 경로",
+   "업무 엔터티·속성·관계와 식별자",
+   "특정 서버의 메모리 캐시 크기",
+   "DBMS별 물리 인덱스 저장 블록 주소"
+  ],
+  "answer": 1,
+  "explain": "논리 모델은 업무 데이터의 구조와 규칙을 표현한다. 물리 저장 주소나 장비 설정은 논리 모델의 중심 산출물이 아니다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-002",
+  "unit": "데이터 모델의 이해",
+  "level": "중",
+  "q": "상품의 현재 판매가가 매월 바뀐다. 3개월 전 주문의 실제 결제 단가를 재현할 수 있도록 주문상세에 두어야 할 속성은?",
+  "options": [
+   "주문 시점에 확정된 판매단가",
+   "고객 이름의 첫 글자",
+   "조회 시점의 상품 마스터 현재 단가만 참조하는 속성",
+   "판매단가와 무관한 상품 이미지 크기"
+  ],
+  "answer": 0,
+  "explain": "주문 당시 단가는 거래의 과거 사실이므로 주문상세에 보존해야 한다. 현재 상품 단가만 참조하면 가격 변경 뒤 과거 거래 금액이 달라진다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-003",
+  "unit": "엔터티",
+  "level": "하",
+  "q": "도서관의 대출번호가 있고 대출일·반납예정일 등의 속성을 가지며 대출마다 서로 다른 발생 사례가 생긴다. 이 모델링 대상은?",
+  "options": [
+   "모든 회원을 합한 단일 데이터 값",
+   "대출 엔터티",
+   "화면 메뉴 이름만으로 이루어진 코드 값",
+   "대출일이라는 속성 하나"
+  ],
+  "answer": 1,
+  "explain": "대출은 식별 가능한 여러 인스턴스와 속성을 가진 업무 객체이므로 엔터티다. 대출일은 그 엔터티의 속성이다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-004",
+  "unit": "엔터티",
+  "level": "중",
+  "q": "예약번호·예약일시·예약상태가 있고 독립적으로 조회·변경되는 예약 기록이 존재한다. 예약을 엔터티로 보아야 하는 핵심 근거는?",
+  "options": [
+   "식별 가능한 예약 인스턴스들이 지속적으로 관리되기 때문이다",
+   "예약이라는 단어가 화면 제목에 한 번 등장하기 때문이다",
+   "예약 정보에는 속성이 절대 있어서는 안 되기 때문이다",
+   "모든 예약은 한 행으로만 존재해야 하기 때문이다"
+  ],
+  "answer": 0,
+  "explain": "개별 사례를 식별하고 속성과 업무상 변경을 관리할 수 있으면 엔터티로 모델링할 근거가 된다. 화면 제목만으로는 엔터티 여부를 정할 수 없다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-005",
+  "unit": "속성",
+  "level": "하",
+  "q": "고객마다 연락처 번호를 0개부터 여러 개까지 저장한다. 관계형 모델의 반복 속성 문제를 줄이는 방법은?",
+  "options": [
+   "한 필드에 번호를 쉼표로 무제한 나열한다",
+   "첫 번째 번호만 남기고 나머지는 지운다",
+   "연락처를 별도 자식 엔터티로 두고 고객과 연결한다",
+   "연락처 개수에 따라 테이블의 열을 매번 추가한다"
+  ],
+  "answer": 2,
+  "explain": "반복되는 다중값은 별도 엔터티로 분리하면 조회·무결성 관리가 쉽다. 구분자 나열과 열의 무한 증가는 정규화에 맞지 않는다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-006",
+  "unit": "속성",
+  "level": "중",
+  "q": "매일 바뀌는 고객 나이를 저장한 값과 생년월일이 불일치하기 시작했다. 가장 합리적인 모델 개선은?",
+  "options": [
+   "불일치를 해결하기 위해 고객 식별자를 삭제한다",
+   "나이를 임의의 상수로 일괄 고정한다",
+   "나이만 저장하고 생년월일을 매일 다시 추정한다",
+   "생년월일을 저장하고 기준일에 맞춰 나이를 계산한다"
+  ],
+  "answer": 3,
+  "explain": "나이는 기준일에 따라 달라지는 파생 속성이다. 생년월일로 계산하면 중복 저장에 따른 불일치를 줄일 수 있다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-007",
+  "unit": "관계",
+  "level": "하",
+  "q": "회원은 주문을 한 번도 하지 않을 수 있고 여러 번 할 수도 있으며, 모든 주문에는 회원이 정확히 한 명 존재한다. 올바른 관계는?",
+  "options": [
+   "회원 1명당 주문 정확히 2건, 주문은 회원 없이도 필수 생성",
+   "회원과 주문은 무조건 1:1",
+   "회원 1명당 주문 0..N건, 주문 1건당 회원 정확히 1명",
+   "회원 1명당 주문 반드시 1건, 주문 1건당 회원 0..N명"
+  ],
+  "answer": 2,
+  "explain": "회원 쪽 주문 참여는 선택적 다수이고 주문은 반드시 한 회원을 참조한다. 주문하지 않은 회원도 존재할 수 있어 1:1이 아니다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-008",
+  "unit": "관계",
+  "level": "중",
+  "q": "부서 1곳에는 직원 0명 이상이 속할 수 있고 직원은 정확히 한 부서에 속한다. 직원 쪽의 부서 관계 참여 제약으로 옳은 것은?",
+  "options": [
+   "선택 참여이며 부서는 최대 N개",
+   "필수 참여이며 최대 1개 부서에 연결된다",
+   "선택 참여이며 최대 0개 부서",
+   "필수 참여이며 부서는 정확히 3개"
+  ],
+  "answer": 1,
+  "explain": "모든 직원에게 부서가 정확히 하나 있으므로 직원의 참여는 필수이자 최대 1이다. 부서에 직원이 없을 수 있다는 조건과 혼동하면 안 된다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-009",
+  "unit": "식별자",
+  "level": "하",
+  "q": "기본키로 지정할 주문번호 속성이 만족해야 하는 조건은?",
+  "options": [
+   "중복을 허용하되 값만 길면 된다",
+   "조회할 때마다 값이 임의 변경되어야 한다",
+   "각 행에서 유일하고 NULL일 수 없어야 한다",
+   "여러 행에 NULL이 있어도 기본키로 인정한다"
+  ],
+  "answer": 2,
+  "explain": "기본키는 유일성과 NOT NULL을 동시에 만족한다. NULL이나 중복을 허용하면 행을 안정적으로 식별할 수 없다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-010",
+  "unit": "식별자",
+  "level": "중",
+  "q": "주문상세를 주문번호와 상세순번의 조합으로 식별한다. 두 속성의 역할을 가장 잘 설명한 것은?",
+  "options": [
+   "두 속성이 결합해 주문상세의 복합 식별자가 된다",
+   "복합 식별자는 여러 속성을 함께 사용할 수 없다",
+   "주문번호만 같으면 상세순번이 달라도 동일한 행이다",
+   "상세순번만 전 주문에서 항상 유일해야 복합키가 성립한다"
+  ],
+  "answer": 0,
+  "explain": "주문번호와 상세순번의 조합이 행을 유일하게 만든다. 상세순번 자체는 주문마다 1부터 다시 시작해도 된다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-011",
+  "unit": "SQLD SELECT 기초와 SQL 실행순서",
+  "level": "하",
+  "q": "T의 컬럼 x 값이 순서대로 `A, A, B, NULL, NULL`이다. `SELECT DISTINCT x FROM T`의 결과 행 수는? (다른 조건 없음)",
+  "options": [
+   "4행",
+   "5행",
+   "2행",
+   "3행"
+  ],
+  "answer": 3,
+  "explain": "DISTINCT는 중복 A를 하나로, 중복 NULL을 하나의 구별된 결과로 처리해 A·B·NULL 총 3행을 반환한다. COUNT(DISTINCT x)는 NULL을 세지 않는 별개 연산이다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-012",
+  "unit": "SQLD SELECT 기초와 SQL 실행순서",
+  "level": "중",
+  "q": "테이블 T에 `price`, `qty`가 있다. `SELECT price*qty AS amount FROM T WHERE amount > 100`의 문제와 바른 설명은?",
+  "options": [
+   "AS로 정의한 이름은 WHERE보다 앞서 자동 치환되므로 오류가 없다",
+   "ORDER BY절에서도 어떤 SELECT 별칭도 사용할 수 없다",
+   "같은 질의 블록의 WHERE에서 SELECT 별칭 amount를 참조할 수 없으므로 원식을 쓰거나 인라인 뷰를 사용한다",
+   "SELECT 별칭은 항상 WHERE에서 먼저 평가된다"
+  ],
+  "answer": 2,
+  "explain": "일반적인 논리 처리에서 WHERE는 SELECT 별칭 정의보다 먼저 적용되므로 amount가 유효한 원본 컬럼이 아닌 한 오류다. ORDER BY에서는 SELECT 별칭을 사용할 수 있다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-013",
+  "unit": "SQLD SELECT 기초와 SQL 실행순서",
+  "level": "중",
+  "q": "집계와 정렬이 있는 일반 SELECT의 논리 처리 순서로 가장 적절한 것은? (JOIN·윈도우함수 제외)",
+  "options": [
+   "WHERE → HAVING → FROM → SELECT → GROUP BY → ORDER BY",
+   "FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY",
+   "FROM → SELECT → WHERE → ORDER BY → HAVING → GROUP BY",
+   "SELECT → FROM → ORDER BY → WHERE → GROUP BY → HAVING"
+  ],
+  "answer": 1,
+  "explain": "행을 가져온 후 WHERE로 거르고, 그룹·그룹 조건을 처리한 다음 SELECT와 최종 정렬을 수행한다. SELECT를 처음에 수행하는 순서는 아니다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-014",
+  "unit": "SQLD SELECT 기초와 SQL 실행순서",
+  "level": "상",
+  "q": "SCORE(id,score)에서 점수가 높은 2행을 정확히 뽑으려 한다. score가 같으면 id 오름차순으로 순위를 확정한다. 적절한 Oracle SQL은?",
+  "options": [
+   "`SELECT id,score FROM SCORE WHERE ROWNUM > 2 ORDER BY score DESC,id ASC`",
+   "`SELECT id,score FROM SCORE WHERE ROWNUM <= 2 ORDER BY score DESC,id ASC`",
+   "`SELECT id,score FROM SCORE ORDER BY score ASC,id ASC FETCH FIRST 2 ROWS ONLY`",
+   "`SELECT * FROM (SELECT id,score FROM SCORE ORDER BY score DESC,id ASC) WHERE ROWNUM <= 2`"
+  ],
+  "answer": 3,
+  "explain": "안쪽에서 동점 기준까지 정렬하고 바깥에서 ROWNUM 상위 2행을 제한해야 원하는 상위 2건을 얻는다. 같은 블록에서 먼저 ROWNUM으로 잘라 정렬하면 상위 점수가 보장되지 않는다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-015",
+  "unit": "SQLD SELECT 기초와 SQL 실행순서",
+  "level": "상",
+  "q": "DEPT 컬럼 값이 `영업, 영업, 개발, NULL`인 4행 테이블에서 `SELECT COUNT(DISTINCT dept), COUNT(*) FROM T`의 결과는?",
+  "options": [
+   "(2, 4)",
+   "(3, 4)",
+   "(4, 4)",
+   "(2, 3)"
+  ],
+  "answer": 0,
+  "explain": "COUNT(DISTINCT dept)는 중복 없는 비NULL 값 영업·개발 2개만 센다. COUNT(*)는 NULL이 있는 행을 포함해 4행 모두 센다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-016",
+  "unit": "SQLD WHERE 조건과 연산자",
+  "level": "하",
+  "q": "T.x가 `9,12,18,21`일 때 `WHERE x BETWEEN 12 AND 18`이 선택하는 행 수는?",
+  "options": [
+   "1행",
+   "4행",
+   "2행",
+   "3행"
+  ],
+  "answer": 2,
+  "explain": "BETWEEN은 양끝값을 포함하므로 12와 18이 선택된다. 9와 21은 범위를 벗어난다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-017",
+  "unit": "SQLD WHERE 조건과 연산자",
+  "level": "중",
+  "q": "T.x가 `5,8,NULL,8`일 때 `WHERE x <> 5`가 반환하는 행 수는?",
+  "options": [
+   "4행",
+   "2행",
+   "1행",
+   "3행"
+  ],
+  "answer": 1,
+  "explain": "8이 두 건이므로 2행을 반환한다. NULL과 5를 비교하면 TRUE가 아닌 UNKNOWN이라 WHERE에서 제외된다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-018",
+  "unit": "SQLD WHERE 조건과 연산자",
+  "level": "중",
+  "q": "T.name 값이 `ALFA, BETA, NULL, ACCT, ZETA`이다. `WHERE name NOT LIKE 'A%'`의 결과 행 수는?",
+  "options": [
+   "2행",
+   "1행",
+   "3행",
+   "4행"
+  ],
+  "answer": 0,
+  "explain": "BETA와 ZETA만 A로 시작하지 않아 TRUE다. NULL은 NOT LIKE 비교가 UNKNOWN이므로 결과에 포함되지 않는다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-019",
+  "unit": "SQLD WHERE 조건과 연산자",
+  "level": "상",
+  "q": "T.x가 `10,20,30`이고 `SELECT x FROM T WHERE x NOT IN (10,NULL)`을 실행했다. 결과 행 수는?",
+  "options": [
+   "1행",
+   "0행",
+   "2행",
+   "3행"
+  ],
+  "answer": 1,
+  "explain": "10은 제외되고 20·30은 NULL과의 부등 비교가 UNKNOWN이므로 NOT IN 전체가 TRUE가 되지 않는다. NULL이 포함된 NOT IN 함정이다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-020",
+  "unit": "SQLD WHERE 조건과 연산자",
+  "level": "상",
+  "q": "T의 (a,b,c) 값이 `(1,0,0), (0,1,1), (0,1,0), (0,0,1)`이다. `WHERE a=1 OR b=1 AND c=1`의 결과 행 수는?",
+  "options": [
+   "2행",
+   "1행",
+   "4행",
+   "3행"
+  ],
+  "answer": 0,
+  "explain": "AND가 OR보다 우선한다. 따라서 첫째 행은 a=1로, 둘째 행은 b=1 AND c=1로 선택되어 2행이다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-021",
+  "unit": "SQLD 단일행 함수 문자 숫자 날짜 변환",
+  "level": "하",
+  "q": "Oracle에서 `SELECT LENGTH('데이터') FROM dual`의 값은?",
+  "options": [
+   "9",
+   "3",
+   "6",
+   "NULL"
+  ],
+  "answer": 1,
+  "explain": "LENGTH는 문자 수를 반환하므로 한글 세 글자인 데이터는 3이다. 바이트 수를 구하는 LENGTHB와 구분한다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-022",
+  "unit": "SQLD 단일행 함수 문자 숫자 날짜 변환",
+  "level": "중",
+  "q": "Oracle에서 `SUBSTR('DATABASE',3,4)`의 결과는?",
+  "options": [
+   "`TABAS`",
+   "`BASE`",
+   "`TABA`",
+   "`ATAB`"
+  ],
+  "answer": 2,
+  "explain": "문자 위치는 D=1, A=2, T=3이므로 3번째부터 4글자는 TABA다. 시작 위치를 0부터 세면 안 된다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-023",
+  "unit": "SQLD 단일행 함수 문자 숫자 날짜 변환",
+  "level": "중",
+  "q": "Oracle 숫자 17.86에 대해 `(TRUNC(17.86,1), ROUND(17.86,1))`의 결과 쌍은?",
+  "options": [
+   "(17.9, 17.9)",
+   "(17.8, 17.8)",
+   "(18.0, 18.0)",
+   "(17.8, 17.9)"
+  ],
+  "answer": 3,
+  "explain": "TRUNC는 지정 자리 아래를 버려 17.8, ROUND는 소수 둘째 자리 6을 반올림해 17.9다. 절사와 반올림을 동일하게 처리하면 오답이다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-024",
+  "unit": "SQLD 단일행 함수 문자 숫자 날짜 변환",
+  "level": "상",
+  "q": "세션의 NLS_CALENDAR가 GREGORIAN일 때 `TO_CHAR(ADD_MONTHS(DATE '2024-01-31',1),'YYYY-MM-DD')`의 결과는?",
+  "options": [
+   "`2024-02-29`",
+   "`2024-03-02`",
+   "`2024-02-28`",
+   "`2024-03-01`"
+  ],
+  "answer": 0,
+  "explain": "2024년 2월은 윤년으로 29일까지 있다. ADD_MONTHS는 원래 날짜가 월말이면 결과 월의 마지막 날을 반환하므로 2월 29일이다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-025",
+  "unit": "SQLD 단일행 함수 문자 숫자 날짜 변환",
+  "level": "상",
+  "q": "Oracle에서 `INSTR('BANANA','AN',1,2)`의 결과는?",
+  "options": [
+   "5",
+   "3",
+   "2",
+   "4"
+  ],
+  "answer": 3,
+  "explain": "BANANA에서 AN의 시작 위치는 2와 4다. 시작점 1에서 두 번째 등장 위치를 구하므로 4가 반환된다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-026",
+  "unit": "SQLD CASE NULL 관련 함수와 조건식",
+  "level": "하",
+  "q": "Oracle의 `NVL(CAST(NULL AS NUMBER),9)`의 결과는?",
+  "options": [
+   "NULL",
+   "9",
+   "오류",
+   "0"
+  ],
+  "answer": 1,
+  "explain": "NVL은 첫 번째 인수가 NULL이면 두 번째 인수 9를 반환한다. NULL을 자동으로 0으로 바꾸지 않는다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-027",
+  "unit": "SQLD CASE NULL 관련 함수와 조건식",
+  "level": "중",
+  "q": "`CASE WHEN score>=90 THEN 'A' WHEN score>=70 THEN 'B' ELSE 'C' END`에서 score=70이면?",
+  "options": [
+   "`A`",
+   "`A`와 `B`가 동시에 반환됨",
+   "`B`",
+   "`C`"
+  ],
+  "answer": 2,
+  "explain": "CASE는 위에서부터 처음 TRUE가 된 분기의 결과만 반환한다. 70은 첫 조건을 만족하지 않고 두 번째 조건을 만족하므로 B다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-028",
+  "unit": "SQLD CASE NULL 관련 함수와 조건식",
+  "level": "중",
+  "q": "Oracle에서 `NULLIF(7,3)`의 결과는?",
+  "options": [
+   "`0`",
+   "`3`",
+   "`10`",
+   "`7`"
+  ],
+  "answer": 3,
+  "explain": "NULLIF(a,b)는 두 값이 같으면 NULL, 다르면 첫 번째 값을 반환한다. 7과 3은 다르므로 7이다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-029",
+  "unit": "SQLD CASE NULL 관련 함수와 조건식",
+  "level": "상",
+  "q": "Oracle에서 `CASE WHEN CAST(NULL AS NUMBER)=0 THEN 1 WHEN CAST(NULL AS NUMBER) IS NULL THEN 2 ELSE 3 END`의 값은?",
+  "options": [
+   "NULL",
+   "1",
+   "2",
+   "3"
+  ],
+  "answer": 2,
+  "explain": "NULL=0은 UNKNOWN이라 첫 분기가 실행되지 않는다. IS NULL은 TRUE이므로 2가 반환되며 ELSE 3으로 가지 않는다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-030",
+  "unit": "SQLD CASE NULL 관련 함수와 조건식",
+  "level": "상",
+  "q": "Oracle에서 `DECODE(NULL,NULL,'같음','다름')`의 값은?",
+  "options": [
+   "`NULL`",
+   "`다름`",
+   "비교 연산이 UNKNOWN이므로 오류",
+   "`같음`"
+  ],
+  "answer": 3,
+  "explain": "Oracle DECODE는 두 NULL을 일치하는 값으로 취급하여 첫 결과인 같음을 반환한다. 일반적인 NULL= NULL 비교와 다르다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-031",
+  "unit": "SQLD GROUP BY HAVING 집계",
+  "level": "하",
+  "q": "T.x에 `4,NULL,8,NULL,8`이 있다. `(COUNT(*), COUNT(x))`의 결과는?",
+  "options": [
+   "(3, 3)",
+   "(3, 5)",
+   "(5, 3)",
+   "(5, 5)"
+  ],
+  "answer": 2,
+  "explain": "COUNT(*)는 전체 5행을 세고 COUNT(x)는 비NULL 값 4·8·8의 3행만 센다. NULL은 COUNT(x)에서 제외된다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-032",
+  "unit": "SQLD GROUP BY HAVING 집계",
+  "level": "중",
+  "q": "T.x가 `6,NULL,12,18`일 때 `SELECT AVG(x) FROM T`의 결과는?",
+  "options": [
+   "36",
+   "NULL",
+   "9",
+   "12"
+  ],
+  "answer": 3,
+  "explain": "AVG는 NULL을 제외하므로 (6+12+18)/3=12다. 전체 행 수 4로 나누는 것은 잘못이다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-033",
+  "unit": "SQLD GROUP BY HAVING 집계",
+  "level": "중",
+  "q": "T의 dept 값이 `A,A,A,B,NULL,NULL`이다. `GROUP BY dept HAVING COUNT(*)>=2`의 결과 행 수는?",
+  "options": [
+   "4행",
+   "2행",
+   "1행",
+   "3행"
+  ],
+  "answer": 1,
+  "explain": "A 그룹 3행, NULL 그룹 2행만 남는다. B는 1행이라 제외되고 NULL도 GROUP BY에서는 하나의 그룹을 형성한다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-034",
+  "unit": "SQLD GROUP BY HAVING 집계",
+  "level": "상",
+  "q": "T의 (dept,amt)가 `(A,40),(A,50),(A,15),(B,25),(B,35),(C,70)`이다. `WHERE amt>=30 GROUP BY dept HAVING COUNT(*)>=2`로 남는 그룹 수는?",
+  "options": [
+   "3개",
+   "0개",
+   "2개",
+   "1개"
+  ],
+  "answer": 3,
+  "explain": "WHERE 적용 후 A에는 40·50 두 행, B에는 35 한 행, C에는 70 한 행만 남는다. HAVING COUNT(*)>=2를 만족하는 그룹은 A 하나다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-035",
+  "unit": "SQLD GROUP BY HAVING 집계",
+  "level": "상",
+  "q": "T에 데이터가 존재하지만 `WHERE 1=0`으로 모두 제외하고 `SELECT COUNT(*), SUM(amt) FROM T WHERE 1=0`을 실행했다. 결과는?",
+  "options": [
+   "1행에 (0, NULL)",
+   "1행에 (NULL, 0)",
+   "결과 행 자체가 0행",
+   "1행에 (0, 0)"
+  ],
+  "answer": 0,
+  "explain": "GROUP BY 없는 전체 집계는 입력 행이 없어도 1행을 반환한다. COUNT는 0, SUM은 집계할 값이 없어 NULL을 반환한다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-036",
+  "unit": "SQLD JOIN 내부 외부 셀프 크로스",
+  "level": "하",
+  "q": "고객 테이블에 고객 1·2·3이 있고 주문 테이블에 고객 1의 주문 2건, 고객 3의 주문 2건이 있다. 고객과 주문을 고객번호로 INNER JOIN한 행 수는?",
+  "options": [
+   "3행",
+   "6행",
+   "4행",
+   "2행"
+  ],
+  "answer": 2,
+  "explain": "고객 1과 3의 네 주문만 각각 대응하는 고객과 결합하므로 4행이다. 주문이 없는 고객 2는 INNER JOIN 결과에 없다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-037",
+  "unit": "SQLD JOIN 내부 외부 셀프 크로스",
+  "level": "중",
+  "q": "직원 3명 중 2명만 부서 테이블의 부서번호와 연결된다. 직원 LEFT JOIN 부서 결과에서 `(COUNT(*), COUNT(부서.부서번호))`는? (부서번호는 기본키)",
+  "options": [
+   "(3, 3)",
+   "(3, 2)",
+   "(2, 3)",
+   "(2, 2)"
+  ],
+  "answer": 1,
+  "explain": "LEFT JOIN은 부서가 없는 직원도 보존하므로 전체 3행이다. 일치하지 않는 부서 컬럼은 NULL이어서 COUNT(부서.부서번호)는 2다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-038",
+  "unit": "SQLD JOIN 내부 외부 셀프 크로스",
+  "level": "중",
+  "q": "A.key 값은 `1,1,1,2`, B.key 값은 `1,1,3`이다. `A INNER JOIN B ON A.key=B.key`의 행 수는?",
+  "options": [
+   "2행",
+   "3행",
+   "6행",
+   "7행"
+  ],
+  "answer": 2,
+  "explain": "key=1이 A에 3행, B에 2행이므로 3×2=6쌍이다. A의 2와 B의 3은 일치하지 않는다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-039",
+  "unit": "SQLD JOIN 내부 외부 셀프 크로스",
+  "level": "상",
+  "q": "A.id가 `1,2,3`이고 B(id,flag)가 `(1,Y),(1,N),(2,N)`이다. 아래 두 쿼리의 행 수 (가,나)는?\n(가) `A LEFT JOIN B ON A.id=B.id AND B.flag='Y'`\n(나) `A LEFT JOIN B ON A.id=B.id WHERE B.flag='Y'`",
+  "options": [
+   "(2, 1)",
+   "(3, 3)",
+   "(1, 3)",
+   "(3, 1)"
+  ],
+  "answer": 3,
+  "explain": "가에서는 ON에서 Y만 매칭하므로 A1의 Y행과 A2·A3의 NULL 확장 행으로 3행이다. 나는 결합 후 WHERE가 N·NULL 행을 제거하여 Y인 A1 한 행만 남는다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-040",
+  "unit": "SQLD JOIN 내부 외부 셀프 크로스",
+  "level": "중",
+  "q": "EMP(id,manager_id)가 `(1,NULL),(2,1),(3,2),(4,2),(5,3),(6,77)`이다. `EMP e JOIN EMP m ON e.manager_id=m.id`의 행 수는?",
+  "options": [
+   "4행",
+   "2행",
+   "6행",
+   "5행"
+  ],
+  "answer": 0,
+  "explain": "직원 2는 관리자 1, 직원 3·4는 관리자 2, 직원 5는 관리자 3과 연결된다. 1은 관리자 NULL이고 6의 관리자 77은 없으므로 4행이다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-041",
+  "unit": "SQLD 서브쿼리 단일행 다중행 상관 스칼라 인라인뷰",
+  "level": "하",
+  "q": "T.salary가 `20,40,60`이다. `SELECT salary FROM T WHERE salary>(SELECT AVG(salary) FROM T)`가 반환하는 행 수는?",
+  "options": [
+   "2행",
+   "1행",
+   "3행",
+   "0행"
+  ],
+  "answer": 1,
+  "explain": "평균은 (20+40+60)/3=40이므로 40보다 큰 60만 반환한다. 40은 초과 조건에 포함되지 않는다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-042",
+  "unit": "SQLD 서브쿼리 단일행 다중행 상관 스칼라 인라인뷰",
+  "level": "중",
+  "q": "T.x 값이 `1,2,3,NULL`이고 서브쿼리가 `2,2,NULL`을 반환한다. `WHERE x IN (서브쿼리)` 결과 행 수는?",
+  "options": [
+   "3행",
+   "0행",
+   "2행",
+   "1행"
+  ],
+  "answer": 3,
+  "explain": "IN은 2와 일치하는 T의 행 1개를 반환한다. 서브쿼리 중복값은 동일 T행을 복제하지 않으며 NULL은 일치를 만들지 않는다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-043",
+  "unit": "SQLD 서브쿼리 단일행 다중행 상관 스칼라 인라인뷰",
+  "level": "중",
+  "q": "고객 id가 10·20·30·40이고 주문의 고객 id가 `20,20,40`이다. 고객별로 `WHERE EXISTS (SELECT 1 FROM 주문 o WHERE o.고객id=c.id)`를 적용하면?",
+  "options": [
+   "고객 20·40의 2행",
+   "모든 고객 4행",
+   "고객 20의 주문 수만큼 총 3행",
+   "고객 10만 1행"
+  ],
+  "answer": 0,
+  "explain": "EXISTS는 연관 서브쿼리 결과가 하나라도 있으면 고객 행을 한 번 반환한다. 고객 20에 주문이 2건이어도 고객 행을 중복 생성하지 않는다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-044",
+  "unit": "SQLD 서브쿼리 단일행 다중행 상관 스칼라 인라인뷰",
+  "level": "중",
+  "q": "직원번호 99가 존재하지 않는 직원 테이블에서 `NVL((SELECT salary FROM 직원 WHERE id=99),0)`을 조회했다. (id는 기본키) 결과는?",
+  "options": [
+   "NULL",
+   "0",
+   "오류: 서브쿼리가 0행이므로 항상 실패",
+   "99"
+  ],
+  "answer": 1,
+  "explain": "스칼라 서브쿼리가 0행을 반환하면 스칼라 값은 NULL이다. NVL이 이를 0으로 바꾸며, 2행 이상 반환할 때와 다르다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-045",
+  "unit": "SQLD 서브쿼리 단일행 다중행 상관 스칼라 인라인뷰",
+  "level": "상",
+  "q": "서브쿼리 결과가 `10,30,NULL`일 때, `40 > ALL (서브쿼리)`와 `40 > ANY (서브쿼리)`에 관한 설명으로 맞는 것은?",
+  "options": [
+   "ALL은 TRUE이고 ANY는 FALSE다",
+   "ALL과 ANY 모두 FALSE로 확정된다",
+   "ALL과 ANY 모두 TRUE다",
+   "ALL은 TRUE가 아니고(UNKNOWN), ANY는 TRUE다"
+  ],
+  "answer": 3,
+  "explain": "40은 10·30보다 크지만 NULL과의 비교는 UNKNOWN이어서 ALL 전체는 UNKNOWN이다. ANY는 10보다 크다는 TRUE가 하나 있으므로 TRUE다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-046",
+  "unit": "SQLD 집합연산자와 그룹함수 ROLLUP CUBE GROUPING SETS",
+  "level": "하",
+  "q": "`SELECT 'A' AS n FROM dual UNION SELECT 'A' AS n FROM dual UNION SELECT 'B' AS n FROM dual`의 결과 행 수는?",
+  "options": [
+   "4행",
+   "0행",
+   "2행",
+   "3행"
+  ],
+  "answer": 2,
+  "explain": "UNION은 중복 행을 제거하므로 A 두 건이 한 행이 되고 B 한 행이 더해져 2행이다. UNION ALL이면 3행이다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-047",
+  "unit": "SQLD 집합연산자와 그룹함수 ROLLUP CUBE GROUPING SETS",
+  "level": "중",
+  "q": "A의 x 값은 `1,2,2,3`, B의 x 값은 `3,4`이다. `SELECT x FROM A UNION ALL SELECT x FROM B`의 결과 행 수는?",
+  "options": [
+   "2행",
+   "6행",
+   "5행",
+   "4행"
+  ],
+  "answer": 1,
+  "explain": "UNION ALL은 양쪽 행 4+2=6개를 중복 제거 없이 합친다. UNION과 혼동하면 안 된다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-048",
+  "unit": "SQLD 집합연산자와 그룹함수 ROLLUP CUBE GROUPING SETS",
+  "level": "중",
+  "q": "매출 테이블에 지역 2개, 상품 2개의 모든 조합이 각각 1행씩 있다. `GROUP BY ROLLUP(지역,상품)`의 결과 행 수는?",
+  "options": [
+   "9행",
+   "8행",
+   "7행",
+   "4행"
+  ],
+  "answer": 2,
+  "explain": "상세 2×2=4행, 지역별 소계 2행, 전체 총계 1행으로 7행이다. ROLLUP은 상품별 소계를 별도로 생성하지 않는다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-049",
+  "unit": "SQLD 집합연산자와 그룹함수 ROLLUP CUBE GROUPING SETS",
+  "level": "상",
+  "q": "지역 2개와 상품군 3개의 조합이 모두 1건 이상 있는 표에서 `GROUP BY CUBE(지역,상품군)`의 결과 행 수는?",
+  "options": [
+   "9행",
+   "14행",
+   "6행",
+   "12행"
+  ],
+  "answer": 3,
+  "explain": "상세 2×3=6행, 지역별 소계 2행, 상품군별 소계 3행, 총계 1행이므로 12행이다. CUBE는 두 축의 모든 소계 조합을 낸다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-050",
+  "unit": "SQLD 집합연산자와 그룹함수 ROLLUP CUBE GROUPING SETS",
+  "level": "중",
+  "q": "부서 컬럼에 `A,B,NULL`이 각각 1행 존재한다. `GROUP BY GROUPING SETS ((부서),())` 후 `GROUPING(부서)`를 표시한다면?",
+  "options": [
+   "총 4행이고 부서가 NULL인 두 결과의 GROUPING 값은 0과 1이다",
+   "총 6행이고 GROUPING 값은 언제나 2이다",
+   "총 4행이고 NULL 결과의 GROUPING 값은 모두 0이다",
+   "총 3행이고 NULL 결과의 GROUPING 값은 모두 1이다"
+  ],
+  "answer": 0,
+  "explain": "부서별 A·B·실제 NULL의 3개 그룹과 총계 1개로 4행이다. 실제 NULL 그룹의 GROUPING은 0, 총계의 가상 NULL은 1이다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-051",
+  "unit": "SQLD 윈도우함수 순위 집계 행순서",
+  "level": "하",
+  "q": "점수 `90,80,70`을 내림차순으로 정렬한 `ROW_NUMBER() OVER(ORDER BY score DESC)`에서 점수 80의 번호는?",
+  "options": [
+   "1",
+   "0",
+   "3",
+   "2"
+  ],
+  "answer": 3,
+  "explain": "고유한 점수의 내림차순 순서는 90→1, 80→2, 70→3이다. ROW_NUMBER는 1부터 시작한다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-052",
+  "unit": "SQLD 윈도우함수 순위 집계 행순서",
+  "level": "중",
+  "q": "점수 `90,90,80`에 내림차순 `RANK()`와 `DENSE_RANK()`를 적용했다. 점수 80의 (RANK,DENSE_RANK)는?",
+  "options": [
+   "(3, 2)",
+   "(2, 2)",
+   "(3, 3)",
+   "(2, 3)"
+  ],
+  "answer": 0,
+  "explain": "동점 90 두 건은 둘 다 1등이다. RANK는 다음 등수를 3으로 건너뛰고 DENSE_RANK는 2를 부여한다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-053",
+  "unit": "SQLD 윈도우함수 순위 집계 행순서",
+  "level": "중",
+  "q": "T(dept,amt)가 `(A,10),(A,20),(B,7)`일 때 `SUM(amt) OVER(PARTITION BY dept)`를 SELECT한다. (A,10)행의 윈도우 합과 전체 결과 행 수는?",
+  "options": [
+   "(30, 2행)",
+   "(30, 3행)",
+   "(37, 1행)",
+   "(10, 3행)"
+  ],
+  "answer": 1,
+  "explain": "A 파티션 합계는 10+20=30이지만 윈도우 집계는 원래 행 3개를 축약하지 않는다. GROUP BY 집계와 다르다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-054",
+  "unit": "SQLD 윈도우함수 순위 집계 행순서",
+  "level": "상",
+  "q": "T(seq,amt)가 `(1,6),(2,3),(3,9)`이다. `SUM(amt) OVER(ORDER BY seq ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)`의 seq 순 결과는?",
+  "options": [
+   "(6, 3, 9)",
+   "(18, 18, 18)",
+   "(6, 9, 18)",
+   "(6, 12, 18)"
+  ],
+  "answer": 2,
+  "explain": "누적합은 첫 행 6, 둘째까지 6+3=9, 셋째까지 6+3+9=18이다. PARTITION 없이 순서에 따라 이전 행을 포함한다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-055",
+  "unit": "SQLD 윈도우함수 순위 집계 행순서",
+  "level": "중",
+  "q": "T(day,score)가 `(1,8),(2,3),(3,5)`이다. `LAG(score,1,0) OVER(ORDER BY day)`의 day 1과 day 3 결과는?",
+  "options": [
+   "(8, 5)",
+   "(0, 8)",
+   "(NULL, 3)",
+   "(0, 3)"
+  ],
+  "answer": 3,
+  "explain": "day 1에는 이전 행이 없어 기본값 0, day 3에는 직전 day 2의 점수 3을 반환한다. LAG는 현재 행의 점수를 반환하지 않는다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-056",
+  "unit": "SQLD DML DDL TCL과 제약조건",
+  "level": "하",
+  "q": "아직 COMMIT하지 않은 테이블 T의 모든 행 삭제를 수행하되 필요하면 ROLLBACK으로 복구하려 한다. 적절한 명령은?",
+  "options": [
+   "`DELETE FROM T`",
+   "`CREATE TABLE T (...)`",
+   "`DROP TABLE T`",
+   "`TRUNCATE TABLE T`"
+  ],
+  "answer": 0,
+  "explain": "DELETE는 DML이므로 아직 커밋하지 않았다면 ROLLBACK으로 취소할 수 있다. TRUNCATE와 DROP은 DDL로 트랜잭션 처리 방식이 다르다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-057",
+  "unit": "SQLD DML DDL TCL과 제약조건",
+  "level": "중",
+  "q": "Oracle 테이블의 단일 컬럼 email에 UNIQUE 제약조건만 있고 NOT NULL은 없다. 올바른 설명은?",
+  "options": [
+   "email에 NULL이 한 번이라도 있으면 UNIQUE 제약조건이 실패한다",
+   "같은 비NULL email을 여러 행에 자유롭게 넣을 수 있다",
+   "서로 다른 여러 행의 email이 NULL일 수 있다",
+   "UNIQUE를 선언하면 자동으로 반드시 기본키가 된다"
+  ],
+  "answer": 2,
+  "explain": "단일 컬럼 UNIQUE는 같은 비NULL 값의 중복을 금지하지만 NULL을 허용하며 여러 NULL 행도 허용한다. 기본키는 NOT NULL도 요구한다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-058",
+  "unit": "SQLD DML DDL TCL과 제약조건",
+  "level": "중",
+  "q": "트랜잭션에서 `INSERT A; SAVEPOINT s; INSERT B; ROLLBACK TO s;`를 순서대로 실행하고 아직 COMMIT하지 않았다. 변화 상태는?",
+  "options": [
+   "A 삽입은 남아 있고 B 삽입만 취소된다",
+   "A와 B 삽입이 모두 자동 커밋된다",
+   "B 삽입만 남고 A 삽입이 취소된다",
+   "A와 B 삽입이 모두 취소된다"
+  ],
+  "answer": 0,
+  "explain": "SAVEPOINT s 이전의 A 삽입은 유지되며 이후의 B 삽입만 롤백된다. 아직 COMMIT하지 않았으므로 A도 최종 커밋된 것은 아니다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-059",
+  "unit": "SQLD DML DDL TCL과 제약조건",
+  "level": "상",
+  "q": "T.required_col에 NOT NULL 제약조건이 있고 3행이 들어 있다. `UPDATE T SET required_col=NULL`을 수행하면? (제약조건은 ENABLE 상태)",
+  "options": [
+   "3행이 모두 NULL로 정상 변경된다",
+   "제약조건 위반 오류가 발생하고 해당 UPDATE 문의 변경은 적용되지 않는다",
+   "NOT NULL은 INSERT에서만 검사하므로 UPDATE는 성공한다",
+   "첫 행만 NULL로 바뀌고 나머지는 원래 값이다"
+  ],
+  "answer": 1,
+  "explain": "NOT NULL 제약조건은 UPDATE에도 적용된다. Oracle에서는 문장 수준 원자성에 따라 실패한 UPDATE 문의 변경은 반영되지 않는다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ },
+ {
+  "id": "sqld-x60-060",
+  "unit": "SQLD DML DDL TCL과 제약조건",
+  "level": "중",
+  "q": "Oracle에서 트랜잭션 T에 미커밋 INSERT를 실행한 뒤, 다른 일반(임시가 아닌) 테이블 U에 대한 `TRUNCATE TABLE U`를 정상 실행하고 `ROLLBACK`했다. 처음 INSERT의 상태는?",
+  "options": [
+   "TRUNCATE 실행 전 암묵적 COMMIT으로 INSERT가 이미 커밋되어 남는다",
+   "ROLLBACK을 실행하면 T와 U 테이블이 모두 삭제된다",
+   "TRUNCATE는 DELETE와 완전히 동일한 트랜잭션 동작을 한다",
+   "ROLLBACK으로 처음 INSERT까지 반드시 취소된다"
+  ],
+  "answer": 0,
+  "explain": "TRUNCATE는 DDL로서 실행 전 암묵적 COMMIT이 발생해 기존 미커밋 INSERT가 확정된다. 뒤의 ROLLBACK으로 그 INSERT를 되돌릴 수 없다.",
+  "src": "자체 창작 연습문제 (2027-01-01)"
+ }
+]
