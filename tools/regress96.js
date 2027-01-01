@@ -332,4 +332,15 @@ try{
  if(!html.includes('[data-icsbtn]{display:block;width:100%'))reg11.push('캘린더 버튼 모바일 전폭 CSS 없음');
 }catch(e){reg11.push('fix564 검사 오류 '+e.message)}
 console.log('회귀추가10(ics·모바일) 위반',reg11.length,reg11.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length?0:1);
+const reg12=[];
+try{
+ // fix565 클로드 18:38 지적: .ics DTSTART가 2027년·종일인지, 접수 중 6건/0건 범위 라벨 구분
+ if(!html.includes('new Date(2027,a-1,1)'))reg12.push('ics 예상 일정 2027 고정 없음');
+ if(!html.includes('while(_pd<_today)_pd.setDate(_pd.getDate()+364)'))reg12.push('ics 공고 확인 +364일 롤포워드 없음');
+ if(!html.includes('if(start<today)return false'))reg12.push('ics 지난 날짜 제외 없음');
+ const dt=(html.match(/DTSTART;VALUE=DATE:/g)||[]).length;
+ if(dt<4)reg12.push('ics 종일 DTSTART '+dt+'곳 (<4)');
+ if(/DTSTART(?!;VALUE=DATE)/.test(html))reg12.push('ics 종일 아닌 DTSTART 잔존');
+}catch(e){reg12.push('fix565 검사 오류 '+e.message)}
+console.log('회귀추가11(ics날짜) 위반',reg12.length,reg12.join(' | '));
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length?0:1);

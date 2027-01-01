@@ -28,7 +28,11 @@ try:
         except Exception:
             try:
                 browser = pw.chromium.launch()
-            except Exception as e:
+            except Exception:
+              try:
+                # fix565: 시스템 크롬이 없는 환경에서는 번들 크로미엄으로 실측
+                browser = pw.chromium.launch(executable_path="/opt/meta-chromium/chrome", args=["--no-sandbox"])
+              except Exception as e:
                 print(f"skip: 크롬 실행 불가 ({e})")
                 sys.exit(1)
         page = browser.new_page(viewport={"width": 390, "height": 844})
