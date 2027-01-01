@@ -21,6 +21,7 @@ try{
  if(/일정 데이터[^<]*\d+일 전/.test(html))reg10.push('일정 데이터 N일 전 표기 잔존');
 }catch(e){reg10.push('연도 전환 검사 오류 '+e.message)}
 console.log('회귀추가9(연도전환) 위반',reg10.length,reg10.join(' | '));
+
 process.exit(2)}
 const repo=path.join(__dirname,'..');
 let html=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
@@ -428,4 +429,27 @@ try{
  for(let i=1;i<heads.length;i++) if(heads[i]-heads[i-1]>1) reg18.push('제목 단계 건너뜀 h'+heads[i-1]+'->h'+heads[i]);
 }catch(e){reg18.push('fix572 검사 오류 '+e.message)}
 console.log('회귀추가17(reduced-motion·제목단계) 위반',reg18.length,reg18.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length?0:1);
+
+const reg19=[];
+try{
+ // fix573 클로드 01:38 지적: 탭 section 이름, aria-controls 실재, aria-current 1개
+ const secs=[...html.matchAll(/<section id="tab-(\w+)"([^>]*)>/g)];
+ if(secs.length!==9) reg19.push('탭 section 수 '+secs.length);
+ const navBtns={};
+ for(const m of html.matchAll(/<button data-tab="(\w+)"([^>]*)>([^<]*)<\/button>/g)) navBtns[m[1]]={attrs:m[2],text:m[3].trim()};
+ for(const m of secs){
+  const tab=m[1], attrs=m[2];
+  const lab=attrs.match(/aria-labelledby="([^"]+)"/), al=attrs.match(/aria-label="([^"]+)"/);
+  if(!lab&&!al) reg19.push('section 이름 없음 tab-'+tab);
+  if(lab&&!html.includes('id="'+lab[1]+'"')) reg19.push('aria-labelledby 대상 없음 '+lab[1]);
+  if(al&&navBtns[tab]&&al[1]!==navBtns[tab].text) reg19.push('aria-label≠내비 글자 tab-'+tab);
+  const btn=navBtns[tab];
+  if(!btn) reg19.push('내비 버튼 없음 '+tab);
+  else if(!btn.attrs.includes('aria-controls="tab-'+tab+'"')) reg19.push('aria-controls 없음/불일치 '+tab);
+ }
+ const cur=(html.match(/<button data-tab="\w+"[^>]*aria-current="page"/g)||[]).length;
+ if(cur!==1) reg19.push('정적 aria-current 수 '+cur);
+ if(/role="tab(list)?"/.test(html)) reg19.push('role=tab 잔존');
+}catch(e){reg19.push('fix573 검사 오류 '+e.message)}
+console.log('회귀추가18(section이름·aria-controls) 위반',reg19.length,reg19.join(' | '));
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length?0:1);
