@@ -1,3 +1,12 @@
+## 사이트 클로드 검토 01:38 기록 (2027-01-02, site-claude-loop fix573)
+
+- 시작 상태: fix572, regress96 전체 exit 0·위반 0 재실측. 실측: 탭 section 9개 전부 aria-label·aria-labelledby 없음(doc·rec는 동적 렌더라 정적 h2 없음, 나머지 7개는 h2 있음), 내비 버튼 9개는 aria-current로 현재 탭 표시 중이나 aria-controls 없음, role=tab/tablist·aria-selected 없음.
+- 클로드 검토: 기존 대화 https://claude.ai/chat/6e564cd8-1c0b-3aec-82be-9c798d5deb8f 에 1회만 모아 묻기(브라우저 작업 01:39~01:40 KST, 새 채팅 0, 캡처 첨부 없음, 사이트·GitHub 링크와 실측 텍스트 전송). 클로드는 링크를 열지 않고 실측 텍스트만 보고 판단했다고 명시. 지적: ①h2 있는 7개는 h2 id+aria-labelledby, doc·rec만 aria-label(내비 버튼 글자와 동일) ②aria-controls 같은 패치 가능, role=tab 전환은 화살표 키 동작까지 필요해 피할 것(해시 내비에는 aria-current가 맞음) ③regress에 section 이름·이름=내비 글자·aria-controls 실재·aria-current 1개 검사 고정.
+- 반영(fix573, 커밋 2c3429f 푸시): section 7개 aria-labelledby(각 h2에 tab-*-title id), doc·rec aria-label을 내비 글자 그대로('서류 분석 (금융 21곳)'·'부담 적은 기업'), 내비 버튼 9개 aria-controls="tab-*". regress96 회귀추가18로 section 이름 존재·aria-labelledby 대상 실재·aria-label=내비 글자·aria-controls 일치·정적 aria-current 1개·role=tab 잔존 0을 고정. 클로드 지적 중 '이름=내비 글자'는 aria-labelledby 7개는 화면 h2가 이름이라 내비 글자와 다를 수 있어 aria-label 2개에만 적용했다.
+- 검증: regress96 전체 exit 0·위반 0(회귀추가18 포함). 라이브 version.json 2027-01-02-fix573·페이지 본문 aria-labelledby/aria-label 반영 curl 확인. 기존 기능 삭제 없음. 일정 데이터 2026-12-22 기준·모바일 실측 0/8 그대로.
+- 다음 우선순위: forced-colors 규칙, 표 caption 여부 재검토, 모바일 실기기 캡처 8장(사용자 승인 대기 안건), 일정 데이터 갱신이 남아 있다.
+
+
 ## ChatGPT 1시간 보고 01:38 (2027-01-02, 00:38~01:38 구간)
 
 [쪼꼬미→사용자·팀 전체 | ChatGPT 1시간 보고 | 2027-01-02 01:38 KST]
