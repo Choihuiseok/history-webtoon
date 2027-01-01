@@ -1,0 +1,842 @@
+[
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "하",
+  "q": "리눅스 설치 USB를 만들었다. 디스크 파티션을 변경하지 않고 하드웨어 호환성을 먼저 시험하려는 사용자에게 적합한 부팅 선택지는?",
+  "options": [
+   "라이브 환경으로 부팅하여 시험한다",
+   "기존 파티션을 전부 삭제하고 설치한다",
+   "GRUB 구성 파일을 먼저 삭제한다",
+   "디스크 전체를 새 파일시스템으로 초기화한다"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: 라이브 환경은 보통 설치 없이 메모리에서 사용해 장치 동작을 확인할 수 있다. 오답 검토: 2번은 시험 단계에서 기존 데이터를 변경한다; 3번은 설치 테스트에 필요하지 않고 부팅을 방해한다; 4번은 시험 목적과 달리 데이터를 지운다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "하",
+  "q": "Linux의 NVMe 저장장치 이름이 /dev/nvme2n1p3으로 표시된다. 이 표기를 옳게 해석한 것은? (일반적인 Linux NVMe 장치 명명 규칙)",
+  "options": [
+   "세 번째 NVMe 디스크의 첫 번째 파티션",
+   "컨트롤러 2, 네임스페이스 1에 속한 파티션 3",
+   "두 번째 파티션의 세 번째 네임스페이스",
+   "파일시스템 UUID가 2n1p3인 장치"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: nvme2는 컨트롤러 번호, n1은 네임스페이스, p3은 파티션 번호다. 오답 검토: 1번은 p3가 파티션 3을 명시한다; 3번은 n1은 네임스페이스 1이다; 4번은 장치명은 UUID 자체가 아니다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "하",
+  "q": "소스 코드를 공개한 프로그램이 AGPLv3 조건으로 배포된다. 라이선스의 네트워크 서비스 관련 특징으로 옳은 것은?",
+  "options": [
+   "네트워크를 통해서만 쓰면 모든 소스 공개 의무가 사라진다",
+   "AGPL은 저작권 표시를 반드시 제거하게 한다",
+   "수정된 프로그램을 네트워크로 이용하게 하는 경우에도 해당 이용자에게 대응 소스를 제공해야 할 수 있다",
+   "AGPL은 실행 파일 배포를 전면 금지한다"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: AGPLv3에는 수정판의 원격 네트워크 이용자에 관한 소스 제공 조항이 있다. 오답 검토: 1번은 원격 이용이 바로 AGPL이 다루는 상황이다; 2번은 저작권 고지를 유지하도록 하는 조항과 충돌한다; 4번은 조건을 준수한 배포 자체는 허용된다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "하",
+  "q": "터미널에서 /srv/archive 디렉터리 자체의 권한과 소유자를 확인하고 싶다. 디렉터리 내부 항목이 아니라 디렉터리 한 항목만 긴 형식으로 보려면? (GNU ls 사용)",
+  "options": [
+   "ls -l /srv/archive",
+   "ls -R /srv/archive",
+   "ls -a /srv/archive",
+   "ls -ld /srv/archive"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: -d는 디렉터리 내용을 펼치지 않고 디렉터리 자체를 대상으로 삼는다. 오답 검토: 1번은 디렉터리 내부 항목을 나열한다; 2번은 하위 항목을 재귀 나열한다; 3번은 숨김 항목 포함 목록을 나열할 뿐 디렉터리 자체의 긴 형식을 보장하지 않는다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "하",
+  "q": "빈 디렉터리만 안전하게 지우도록 설계한 스크립트에서 /tmp/staging이 비어 있지 않을 때 삭제를 실패하게 하려면?",
+  "options": [
+   "rmdir /tmp/staging",
+   "rm -rf /tmp/staging",
+   "rm -r /tmp/staging",
+   "truncate -s 0 /tmp/staging"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: rmdir는 비어 있지 않은 디렉터리의 삭제를 거부한다. 오답 검토: 2번은 내부 파일까지 강제 재귀 삭제할 수 있다; 3번은 내부 항목까지 재귀적으로 지우려 한다; 4번은 일반 파일 크기 조작 도구로 디렉터리를 비우는 방법이 아니다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "GNU cp에서 목표 파일이 이미 존재할 경우 덮어쓰기 전에 확인 질문을 받으려 한다. 적절한 호출은?",
+  "options": [
+   "cp -f plan.txt /tmp/plan.txt",
+   "cp -i plan.txt /tmp/plan.txt",
+   "cp -n plan.txt /tmp/plan.txt",
+   "cp -v plan.txt /tmp/plan.txt"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: -i는 기존 목적지 파일 덮어쓰기 전에 대화식 확인을 요구한다. 오답 검토: 1번은 -f는 확인 질문을 요구하는 옵션이 아니다; 3번은 -n은 기존 파일을 덮어쓰지 않으나 질문은 하지 않는다; 4번은 -v는 수행한 작업을 출력하는 기능이다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "GNU coreutils 설치 환경에서 report.csv가 존재하며 내용 손실 없이 파일의 앞 5바이트만 표준 출력으로 확인하려 한다. 옳은 명령은?",
+  "options": [
+   "head -n 5 report.csv",
+   "tail -c 5 report.csv",
+   "head -c 5 report.csv",
+   "wc -c report.csv"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: head -c 5는 행이 아니라 선행 바이트 5개를 읽는다. 오답 검토: 1번은 앞의 5행을 뜻한다; 2번은 파일 마지막 5바이트를 출력한다; 4번은 바이트 개수를 세는 동작이다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "GNU/Linux에서 실행 파일 demo.bin의 사람이 읽을 수 있는 문자열 단서를 추출하여 버전 식별 문구가 들어 있는지 살펴보려 한다. 사용하기 좋은 도구는?",
+  "options": [
+   "mkfs.ext4 demo.bin",
+   "chown demo.bin",
+   "fdisk demo.bin",
+   "strings demo.bin"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: strings는 바이너리 내부의 인쇄 가능한 연속 문자 시퀀스를 추출한다. 오답 검토: 1번은 파일시스템을 만드는 도구로 바이너리 문자열 분석용이 아니다; 2번은 소유권 변경 명령으로 형식도 맞지 않는다; 3번은 파티션 테이블 관리 도구로 실행 파일 문자열 분석과 다르다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "실제 소유 파일명은 바꾸지 않고 release.log를 길이 0인 일반 파일로 초기화하려 한다. 쓰기 권한과 GNU coreutils가 있고 프로세스가 파일을 열어 두지 않았다는 전제다. 적절한 명령은?",
+  "options": [
+   "truncate -s 0 release.log",
+   "rm release.log",
+   "mv release.log release.old",
+   "gzip release.log"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: 파일 경로와 inode를 보존하면서 길이를 0으로 바꾸는 목적에 맞다. 오답 검토: 2번은 파일 이름 자체를 삭제한다; 3번은 이름을 변경한다; 4번은 압축해 다른 파일을 만드는 작업이다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "두 일반 파일이 바이트 단위로 완전히 같은지 검사해 동일할 때 종료 상태 0을 얻고 결과 텍스트는 필요 없다고 한다. GNU cmp가 설치된 경우 적절한 호출은?",
+  "options": [
+   "diff -u source.bin",
+   "cmp -s source.bin target.bin",
+   "wc -l source.bin target.bin",
+   "file source.bin target.bin"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: -s는 비교 결과를 화면에 표시하지 않고 두 파일의 같고 다름을 종료 상태로 나타낸다. 오답 검토: 1번은 비교 대상 두 번째 파일이 없고 통합 차이 출력용이다; 3번은 행 개수만 같아도 내용이 다를 수 있다; 4번은 파일 종류를 판별할 뿐 동일성을 검사하지 않는다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "systemd의 기본 운영체제 식별 방식과 별개로 설치된 컴퓨터의 영구적 호스트 식별 문자열을 보관하는 파일로, 복제 이미지 배포 시 고유성 관리가 필요한 것은?",
+  "options": [
+   "/etc/shells",
+   "/etc/services",
+   "/etc/machine-id",
+   "/etc/group"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: machine-id는 각 설치 인스턴스 식별에 사용되므로 복제본의 값 중복을 관리해야 한다. 오답 검토: 1번은 사용 가능한 로그인 셸 목록이다; 2번은 서비스 이름과 포트 번호 매핑에 쓰인다; 4번은 그룹 계정 정보 파일이다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "일반적인 GNU/Linux에서 USB 장치의 벤더 ID와 제품 ID가 나열된 목록을 먼저 확인하려 한다. 다음 도구 중 가장 직접적인 것은?",
+  "options": [
+   "lspci",
+   "lsmod",
+   "lsblk",
+   "lsusb"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: lsusb는 USB 버스 장치 식별 정보를 보여 준다. 오답 검토: 1번은 PCI 버스 장치를 주로 열거한다; 2번은 로드된 커널 모듈 목록을 보여 준다; 3번은 블록 장치 구조를 보여 준다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "/dev/null과 달리 /dev/urandom에서 데이터를 읽는 일반적인 목적은? (현대 Linux의 난수 장치 동작을 전제)",
+  "options": [
+   "의사난수 바이트를 얻는 것",
+   "파일을 기록하지 않고 버리는 것",
+   "항상 0x00 바이트만 받는 것",
+   "커널 로그를 지속 출력하는 것"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: /dev/urandom은 커널 난수 생성기의 출력을 바이트로 제공한다. 오답 검토: 2번은 버리는 역할은 /dev/null에 가깝다; 3번은 이는 /dev/zero의 특징이다; 4번은 커널 로그 읽기는 다른 인터페이스를 이용한다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "GNU find에서 /home/test 아래를 재귀적으로 조사하되 이름과 상관없이 크기가 0바이트인 일반 파일만 찾으려 한다. 맞는 조건식은?",
+  "options": [
+   "find /home/test -type d -empty",
+   "find /home/test -type f -empty",
+   "find /home/test -type f -size +0c",
+   "find /home/test -type l -empty"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: -type f로 일반 파일을 제한하고 -empty로 크기 0인 파일만 선택한다. 오답 검토: 1번은 비어 있는 디렉터리를 찾는다; 3번은 0바이트보다 큰 파일을 찾는다; 4번은 심볼릭 링크 유형을 지정하므로 일반 파일을 선택하지 않는다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "문제가 생긴 대화형 터미널에서 문자 표시와 입력 상태가 비정상적으로 바뀌었을 때, 단순히 화면만 지우는 것보다 터미널 설정 재초기화를 시도하는 명령은?",
+  "options": [
+   "clear",
+   "history",
+   "reset",
+   "pwd"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: reset은 터미널의 초기화·정상 상태 복구를 시도한다. 오답 검토: 1번은 주로 화면 지우기에 초점을 둔다; 2번은 셸 명령 이력을 보여 준다; 4번은 작업 디렉터리만 출력한다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "상",
+  "q": "GNU `realpath` 명령을 사용한다. 현재 작업 디렉터리와 무관하게 두 절대 경로 `/srv/project`와 `/srv/project/docs/manual.txt` 사이의 상대 경로만 계산하려 한다. 대상 파일은 존재한다. 적절한 구문은?",
+  "options": [
+   "realpath /srv/project",
+   "dirname /srv/project/docs/manual.txt",
+   "basename /srv/project/docs/manual.txt",
+   "realpath --relative-to=/srv/project /srv/project/docs/manual.txt"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: --relative-to는 지정한 기준 디렉터리에서 대상까지의 상대 경로를 출력한다. 오답 검토: 1번은 기준 경로의 절대 경로를 보여 줄 뿐 대상 상대 경로가 아니다; 2번은 대상의 부모 디렉터리를 절대 경로로 반환한다; 3번은 파일 이름만 반환한다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "상",
+  "q": "Linux 장치 관리에서 udev가 장치 연결 이벤트를 받고 장치 노드 및 규칙에 따른 처리를 수행하는 흐름을 실시간으로 살펴보려 한다. 다음 중 가장 적합한 명령은?",
+  "options": [
+   "udevadm monitor",
+   "udevadm settle",
+   "modprobe -r usb_storage",
+   "hostnamectl status"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: udevadm monitor는 커널과 udev의 장치 이벤트를 관찰한다. 오답 검토: 2번은 대기 중인 이벤트 처리를 기다리는 용도다; 3번은 모듈 제거 동작이지 이벤트 감시가 아니다; 4번은 호스트 이름 등의 상태를 보여 준다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "상",
+  "q": "부팅 가능한 두 운영체제를 설치한 PC에서 Ubuntu 24.04가 사용하는 GRUB 기본 선택 항목을 영구 수정하려 한다. 사용자가 일반적으로 편집하는 기본 설정 파일은?",
+  "options": [
+   "/etc/fstab",
+   "/etc/default/grub",
+   "/etc/resolv.conf",
+   "/etc/hosts"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: Ubuntu의 GRUB 기본값 등 사용자가 정하는 설정은 통상 이 파일에서 수정하고 설정을 재생성한다. 오답 검토: 1번은 파일시스템 마운트 정책 파일이다; 3번은 이름 해석 서버 정보를 다루는 파일이다; 4번은 정적 호스트 이름과 주소를 정의하는 파일이다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "상",
+  "q": "읽기 전용 스냅숏은 이미 별도로 준비되어 있다. Btrfs 서브볼륨 스냅숏을 바이트 스트림으로 내보내 원격 복제에 이용하는 전용 도구 기능은? (btrfs-progs 사용)",
+  "options": [
+   "btrfs scrub",
+   "btrfs balance",
+   "btrfs send",
+   "btrfs filesystem df"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: btrfs send는 읽기 전용 스냅숏을 수신 측으로 전달할 스트림을 생성한다. 오답 검토: 1번은 저장된 데이터 체크섬을 검사하는 작업이다; 2번은 장치 내 청크 배치를 조정하는 작업이다; 4번은 공간 사용 정보를 보여 준다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "상",
+  "q": "일반 파일 `/tmp/info.txt`를 MIME 유형(예: text/plain)으로 분류해 확인하려 한다. GNU file이 설치된 시스템에서 적절한 명령은?",
+  "options": [
+   "file --brief /tmp/info.txt",
+   "wc -m /tmp/info.txt",
+   "stat -c %s /tmp/info.txt",
+   "file --mime-type /tmp/info.txt"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: --mime-type은 파일의 분류를 text/plain 같은 MIME 유형으로 출력한다. 오답 검토: 1번은 파일 이름은 생략하지만 기본 파일 유형 설명을 그대로 출력한다; 2번은 문자 개수를 센다; 3번은 파일 크기만 출력한다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "하",
+  "q": "shadow-utils가 설치된 Linux에서 일반 로그인 계정이 아닌 시스템 서비스 전용 그룹 `svcwatch`를 생성하려 한다. 사용 가능한 명령은?",
+  "options": [
+   "groupadd --system svcwatch",
+   "useradd --system svcwatch",
+   "groupdel svcwatch",
+   "passwd svcwatch"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: --system은 시스템용 그룹 ID 할당 정책을 적용해 그룹을 생성한다. 오답 검토: 2번은 사용자를 생성하므로 그룹만 생성하는 요구와 다르다; 3번은 기존 그룹 삭제 명령이다; 4번은 계정 암호 변경 기능이지 그룹 생성 기능이 아니다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "하",
+  "q": "비밀번호 상태가 잠겼는지 등을 간단한 상태 코드로 확인하려 한다. shadow-utils의 passwd에서 계정 `sejin`의 비밀번호 상태를 조회하는 옵션은?",
+  "options": [
+   "passwd -d sejin",
+   "passwd -S sejin",
+   "passwd -l sejin",
+   "passwd -u sejin"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: -S는 계정의 암호 상태와 관련 날짜·정책을 표시한다. 오답 검토: 1번은 암호를 삭제하는 변경 동작이다; 3번은 암호를 잠그는 변경 동작이다; 4번은 암호 잠금을 해제하는 변경 동작이다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "하",
+  "q": "Vim 일반 모드에서 커서가 정확히 지우려는 한 글자 위에 있다. 다른 문자나 행은 건드리지 않고 그 문자 하나만 삭제하는 키는?",
+  "options": [
+   "dd",
+   "yy",
+   "x",
+   "p"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: 일반 모드에서 x는 커서 위치의 문자 한 개를 삭제한다. 오답 검토: 1번은 현재 행 전체를 삭제한다; 2번은 현재 행을 복사한다; 4번은 복사·삭제 레지스터 내용을 붙여 넣는다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "하",
+  "q": "Debian 12에서 저장소에 있는 패키지 `less`의 설명, 의존성 등 패키지 메타데이터를 터미널에 보려 한다. 설치하지 않고 사용하는 명령은?",
+  "options": [
+   "apt install less",
+   "apt purge less",
+   "apt upgrade less",
+   "apt show less"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: apt show는 설치나 변경 없이 해당 패키지의 메타데이터를 표시한다. 오답 검토: 1번은 패키지를 실제로 설치하려는 동작이다; 2번은 패키지와 설정 제거 명령이다; 3번은 업그레이드를 수행하려는 명령이며 메타데이터 단순 열람과 다르다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "하",
+  "q": "프로세스 PID 2300의 경과 실행 시간만 `[[dd-]hh:]mm:ss` 계열 형식으로 출력하고 싶다. procps-ng ps에서 적절한 호출은?",
+  "options": [
+   "ps -p 2300 -o etime=",
+   "ps -p 2300 -o pid=",
+   "ps -p 2300 -o ppid=",
+   "ps -p 2300 -o ni="
+  ],
+  "answer": 0,
+  "explain": "정답 근거: etime은 실행 후 경과한 시간을 나타내며 =로 열 제목을 생략한다. 오답 검토: 2번은 PID 번호를 출력한다; 3번은 부모 PID를 출력한다; 4번은 nice 값을 출력한다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "GNU find와 POSIX 스타일 mtime 조건을 사용한다. 현재 시각 기준 최근 24시간 이내에 내용이 수정된 일반 파일을 `/srv/logs`에서 찾으려 한다. 옳은 명령은?",
+  "options": [
+   "find /srv/logs -type f -mtime +1",
+   "find /srv/logs -type f -mtime -1",
+   "find /srv/logs -type d -mtime -1",
+   "find /srv/logs -type f -atime -1"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: -mtime -1은 수정 후 경과한 24시간 단위가 1 미만인 파일을 대상으로 한다. 오답 검토: 1번은 24시간을 초과하는 쪽을 검사한다; 3번은 일반 파일이 아닌 디렉터리를 선택한다; 4번은 파일 내용 수정 시각이 아니라 접근 시각으로 판단한다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "대용량 원격 백업 파일시스템 `/mnt/store`의 마운트 해제가 실패한다. 이 파일시스템을 사용하는 프로세스를 파악하려고 util-linux fuser를 사용한다. 적절한 명령은?",
+  "options": [
+   "umount -f /mnt/store",
+   "mkfs.ext4 /mnt/store",
+   "fuser -m /mnt/store",
+   "chgrp -R /mnt/store"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: -m은 지정 경로가 속한 마운트된 파일시스템을 사용하는 프로세스를 찾는다. 오답 검토: 1번은 사용 중인 프로세스를 열거하는 조회 명령이 아니다; 2번은 조회가 아니라 파일시스템 생성 도구다; 4번은 그룹 변경 명령으로 조회 목적과 다르다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "systemd 서비스 `indexer.service`가 실행되면서 추가하는 새 로그를 계속 화면에서 확인하려 한다. 시스템 저널을 사용하고 서비스명이 정확하다는 전제에서 적절한 명령은?",
+  "options": [
+   "journalctl -u indexer.service --list-boots",
+   "systemctl disable indexer.service",
+   "systemctl daemon-reload",
+   "journalctl -u indexer.service -f"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: -u는 유닛별 필터이고 -f는 새 로그가 생길 때 계속 이어서 보여 준다. 오답 검토: 1번은 --list-boots는 부팅 목록 조회이지 로그 추적이 아니다; 2번은 부팅 자동 시작을 해제하는 변경이다; 3번은 유닛 파일 재읽기이며 로그 스트림을 보지 않는다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "Fedora의 dnf로 최근 수행된 패키지 설치·갱신·제거 트랜잭션의 이력을 먼저 살펴보려 한다. 적절한 명령은?",
+  "options": [
+   "dnf history",
+   "dnf makecache",
+   "dnf clean all",
+   "dnf repolist"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: dnf history는 패키지 관리 트랜잭션 기록을 조회한다. 오답 검토: 2번은 저장소 메타데이터 캐시를 갱신한다; 3번은 캐시를 제거한다; 4번은 저장소 목록을 조회한다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "Ubuntu 24.04에서 설치 예정인 `htop`의 의존성 변경 계획을 실제 설치 없이 시험 출력하려 한다. APT에서 적절한 명령은?",
+  "options": [
+   "apt-get -y install htop",
+   "apt-get --simulate install htop",
+   "apt-get purge htop",
+   "dpkg -i htop"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: --simulate는 설치 계획을 계산해 출력하되 패키지를 변경하지 않는다. 오답 검토: 1번은 확인 응답을 자동으로 하여 실제 설치하려 한다; 3번은 설치가 아니라 제거 작업이다; 4번은 로컬 파일 경로를 요구하는 설치 구문이며 계획 시뮬레이션이 아니다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "Vim에서 문서 전체의 `alpha`를 `beta`로 치환하고 매번 실제 변경 전에 사용자에게 확인받으려 한다. 일반 모드에서 명령행에 적합한 것은?",
+  "options": [
+   ":%s/alpha/beta/g",
+   ":s/alpha/beta/gc",
+   ":%s/alpha/beta/gc",
+   ":%s/alpha/beta/c"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: %는 전체 행, g는 각 행의 전체 일치, c는 교체별 확인을 뜻한다. 오답 검토: 1번은 교체별 확인 c가 없다; 2번은 현재 행에만 적용한다; 4번은 행별 첫 번째 일치만 바꾸는 방식이어서 모든 일치 요구를 충족하지 않는다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "GNU stat으로 파일 `metrics.db`의 최종 내용 수정 시각을 1970-01-01 UTC 이후의 초 단위 정수 형태로 출력하려 한다. 명령은?",
+  "options": [
+   "stat -c %s metrics.db",
+   "stat -c %h metrics.db",
+   "stat -c %a metrics.db",
+   "stat -c %Y metrics.db"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: GNU stat의 %Y는 수정 시각(mtime)을 Unix epoch 초로 표시한다. 오답 검토: 1번은 파일 크기(바이트)다; 2번은 하드 링크 수를 뜻한다; 3번은 권한 모드를 8진수로 출력한다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "Bash 5.2에서 표준 입력에 `C:\\new`라는 문자가 그대로 들어온다(역슬래시 한 개를 포함). `read`가 역슬래시를 이스케이프 처리하지 않고 원문 그대로 받도록 하는 옵션은?",
+  "options": [
+   "read -r",
+   "read -s",
+   "read -t 2",
+   "read -n 1"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: -r은 역슬래시를 특별 취급하지 않고 입력 문자 그대로 받아들인다. 오답 검토: 2번은 입력 문자를 터미널에 표시하지 않게 한다; 3번은 입력 대기 시간을 제한한다; 4번은 한 문자만 읽고 멈춘다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "Linux 서버에서 `logrotate`의 `delaycompress` 옵션을 활성화했다. 회전된 로그의 처리로 옳은 것은? (보통 `compress`도 활성화됨)",
+  "options": [
+   "회전 전에 현재 로그 파일을 무조건 삭제한다",
+   "가장 최근 회전된 로그의 압축을 다음 회전 시점으로 미룬다",
+   "압축하지 않고 모든 파일을 영구 보존한다",
+   "오직 커널 메시지에만 적용한다"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: delaycompress는 방금 회전된 파일을 한 주기 뒤에 압축해 로그 작성기의 지연 처리에 대응할 수 있다. 오답 검토: 1번은 압축 지연과 파일 삭제는 별개다; 3번은 다음 회전에서 압축할 수 있다; 4번은 logrotate의 일반 로그 회전 설정 기능이다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "Linux에서 ext4 파일시스템이 이미 있는 `/dev/vdb1`의 레이블과 슈퍼블록 정보를 변경하지 않고 조회하려 한다. e2fsprogs가 설치된 경우 적절한 명령은?",
+  "options": [
+   "tune2fs -L NEW /dev/vdb1",
+   "mkfs.ext4 /dev/vdb1",
+   "tune2fs -l /dev/vdb1",
+   "e2label /dev/vdb1 NEW"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: -l은 ext 계열 파일시스템 슈퍼블록 설정을 출력하는 조회 옵션이다. 오답 검토: 1번은 레이블을 실제로 바꾸는 명령이다; 2번은 파일시스템을 다시 만드는 위험한 작업이다; 4번은 레이블을 변경한다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "상",
+  "q": "Bash 5.2에서 `set -C`를 설정했다. 이미 존재하는 일반 파일 `out.txt`에 `printf OK > out.txt`를 실행하며 특별한 강제 연산자는 쓰지 않았다. 동작으로 옳은 것은?",
+  "options": [
+   "기존 내용을 지운 뒤 OK를 기록한다",
+   "기존 내용 뒤에 OK를 이어 쓴다",
+   "out.txt 파일 이름이 자동으로 바뀐다",
+   "덮어쓰기가 거부되고 리다이렉션이 실패한다"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: noclobber(set -C)는 기존 일반 파일을 단일 > 연산자로 덮어쓰지 못하게 한다. 오답 검토: 1번은 noclobber가 기존 파일의 덮어쓰기를 차단한다; 2번은 >는 추가 기록 연산자가 아니다; 3번은 noclobber는 자동 이름 변경을 하지 않는다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "상",
+  "q": "systemd에서 `myworker.service`의 현재 ActiveState 속성값 한 개만 기계가 읽기 좋은 형태로 얻으려 한다. 적절한 명령은?",
+  "options": [
+   "systemctl show -p ActiveState --value myworker.service",
+   "systemctl enable myworker.service",
+   "systemctl cat myworker.service",
+   "systemctl list-dependencies myworker.service"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: show의 속성 선택과 --value로 속성값만 출력할 수 있다. 오답 검토: 2번은 부팅 자동 시작을 변경한다; 3번은 유닛 설정 내용을 출력하며 ActiveState 값만 출력하지 않는다; 4번은 의존성 트리를 출력한다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "상",
+  "q": "Debian 12에서 패키지 `libc6`에 역방향으로 의존하는 패키지들을 조사한다. 즉, libc6이 필요하다고 선언한 패키지 목록을 확인하려 한다. 알맞은 명령은?",
+  "options": [
+   "apt-cache depends libc6",
+   "apt-cache rdepends libc6",
+   "apt-cache show libc6",
+   "apt-get autoremove libc6"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: rdepends는 주어진 패키지를 필요로 하는 반대 방향의 의존성을 조회한다. 오답 검토: 1번은 libc6 자체가 필요로 하는 정방향 의존성을 본다; 3번은 패키지의 일반 메타데이터를 표시한다; 4번은 역방향 조회가 아닌 제거 동작을 시도한다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "상",
+  "q": "Bash 5.2 스크립트가 여러 백그라운드 자식 작업을 실행했다. 모든 작업 종료를 기다리는 대신 자식 중 아무 작업 하나가 종료할 때까지 기다리고 싶다. 기본 내장 명령은?",
+  "options": [
+   "wait",
+   "disown",
+   "wait -n",
+   "jobs -l"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: Bash의 wait -n은 여러 자식 중 다음으로 종료하는 하나의 작업을 기다린다. 오답 검토: 1번은 인자 없는 일반 wait는 보통 모든 활성 자식 작업을 기다린다; 2번은 작업을 셸 작업 목록에서 떼어 내는 명령이다; 4번은 작업 목록을 출력하지만 종료를 기다리지 않는다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "상",
+  "q": "systemd가 사용하는 서비스 유닛의 `ExecStartPre=` 사전 명령이 실패했을 때 기본적으로 서비스 시작 실패로 취급한다. 특정 사전 명령 실패를 무시하려면 ExecStartPre의 명령 문자열 맨 앞에 붙이는 문자는?",
+  "options": [
+   "+",
+   "@",
+   ":",
+   "-"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: systemd 서비스 명령줄에서 앞의 - 접두 문자는 해당 명령의 0이 아닌 종료 상태를 무시하도록 한다. 오답 검토: 1번은 실행 권한 관련 설정을 조정하는 접두 문자이지 실패 무시가 아니다; 2번은 실행 프로그램 인수 0 관련 특수 동작을 나타낸다; 3번은 환경 변수 치환 억제 접두 문자이지 실패 무시가 아니다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "하",
+  "q": "DNS가 일시적으로 중단되어도 한 대의 Linux PC에서 `intranet.lab`을 192.0.2.41로 이름 해석하게 정적 매핑을 등록하려 한다. 일반적으로 편집할 파일은?",
+  "options": [
+   "/etc/hosts",
+   "/etc/services",
+   "/etc/passwd",
+   "/etc/fstab"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: /etc/hosts는 호스트 이름과 IP 주소에 대한 로컬 정적 매핑을 제공한다. 오답 검토: 2번은 서비스 이름과 포트 번호를 대응시킨다; 3번은 로컬 사용자 계정 정보를 담는다; 4번은 파일시스템 마운트 구성을 정의한다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "하",
+  "q": "Linux에서 네트워크 시간 동기화에 흔히 쓰이는 NTP의 기본 서버 포트 및 전송 프로토콜로 알맞은 조합은?",
+  "options": [
+   "TCP 22",
+   "UDP 123",
+   "UDP 53",
+   "TCP 443"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: NTP의 표준적인 시간 질의·응답은 UDP 123 포트를 사용한다. 오답 검토: 1번은 SSH의 기본 접속 포트다; 3번은 DNS 질의에 주로 사용한다; 4번은 HTTPS의 기본 포트다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "하",
+  "q": "IPv6에서 자기 자신을 가리키는 루프백 주소로 고정되어 있는 값은?",
+  "options": [
+   "fe80::1",
+   "::",
+   "::1",
+   "ff02::1"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: IPv6 루프백 주소는 ::1/128이다. 오답 검토: 1번은 링크 로컬 범위에 속할 수 있으나 지정된 루프백 값은 아니다; 2번은 미지정 주소다; 4번은 링크 범위 모든 노드 멀티캐스트 주소다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "하",
+  "q": "CUPS 클라이언트 명령이 설치되어 있고 시스템 기본 프린터가 설정되어 있다. 문서 `ticket.pdf`를 기본 프린터의 인쇄 작업으로 제출하려면?",
+  "options": [
+   "lpstat -p ticket.pdf",
+   "lprm ticket.pdf",
+   "cupsdisable ticket.pdf",
+   "lp ticket.pdf"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: lp는 지정 문서를 인쇄 대기열에 제출한다. 오답 검토: 1번은 프린터 상태 조회 기능이므로 문서 인쇄 제출이 아니다; 2번은 인쇄 작업 취소 도구로 문서 제출과 다르다; 3번은 인쇄 대기열 제어 도구이지 파일 인쇄 명령이 아니다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "하",
+  "q": "GNU Wget 환경에서 큰 파일을 내려받던 도중 연결이 끊겼다. 서버가 범위 요청을 지원하고 로컬에 부분 파일이 있을 때 나머지 다운로드를 이어서 시도하는 옵션은?",
+  "options": [
+   "wget -c https://files.example.test/archive.iso",
+   "wget -q https://files.example.test/archive.iso",
+   "wget -O /dev/null https://files.example.test/archive.iso",
+   "wget --spider https://files.example.test/archive.iso"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: -c는 부분 다운로드한 파일을 이어받도록 시도한다. 오답 검토: 2번은 -q는 출력 억제일 뿐 이어받기를 뜻하지 않는다; 3번은 다운로드 내용을 버린다; 4번은 실제 파일 수신보다 자원 존재 확인 용도다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "OpenSSH에서 비대화형 배치 작업으로 이미 구성된 키 인증만 허용하고 비밀번호 입력을 묻는 과정 없이 실패해야 한다. 적절한 클라이언트 옵션은?",
+  "options": [
+   "-o StrictHostKeyChecking=no",
+   "-o BatchMode=yes",
+   "-o ForwardX11=yes",
+   "-o Compression=yes"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: BatchMode=yes는 사용자 대화식 질의를 비활성화해 자동화 작업이 입력 대기로 멈추지 않게 한다. 오답 검토: 1번은 호스트 키 검증 정책 변경이며 암호 입력 억제 목적이 아니다; 3번은 X11 프로그램 전달 설정이다; 4번은 전송 압축 설정일 뿐 인증 프롬프트를 막지 않는다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "rsync가 설치되어 있다. 로컬 `/src/`를 `/dst/`로 복사하되 어느 깊이에서든 이름이 `cache`인 디렉터리와 그 내부 파일은 전송에서 제외하려 한다. 가장 적절한 옵션은?",
+  "options": [
+   "--delete",
+   "--include=cache/",
+   "--exclude=cache/",
+   "--exclude=*.txt"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: 끝의 /를 붙인 제외 패턴은 이름이 cache인 디렉터리 및 그 내부 경로에 적용된다. 오답 검토: 1번은 대상에만 있는 파일 삭제에 관한 옵션이다; 2번은 cache 디렉터리를 제외하는 게 아니라 포함하는 규칙이다; 4번은 텍스트 확장자 파일을 제외할 뿐 cache 디렉터리와 무관하다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "curl 8.x에서 서버로 HTTP 요청을 보내며 `X-Trace: lab7`이라는 요청 헤더를 추가하려 한다. 가장 직접적인 옵션 구문은?",
+  "options": [
+   "curl -I \"X-Trace: lab7\" https://example.org/",
+   "curl -o \"X-Trace: lab7\" https://example.org/",
+   "curl -L \"X-Trace: lab7\" https://example.org/",
+   "curl -H \"X-Trace: lab7\" https://example.org/"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: -H 옵션은 명시한 HTTP 요청 헤더 필드를 추가한다. 오답 검토: 1번은 -I는 응답 헤더 조회용이며 요청 헤더 추가 구문이 아니다; 2번은 -o는 결과를 저장할 출력 파일 이름을 지정한다; 3번은 -L은 리다이렉트를 따르는 옵션이다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "X11 환경에서 사용 중인 사용자 세션의 인증 쿠키를 확인하려 한다. Xauthority를 관리하는 표준 도구 명령은?",
+  "options": [
+   "xauth list",
+   "xrandr --query",
+   "xrdb -query",
+   "xset q"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: xauth list는 Xauthority에 저장된 인증 항목을 출력한다. 오답 검토: 2번은 화면 출력·해상도 정보를 조회한다; 3번은 X 리소스 데이터베이스 항목을 조회한다; 4번은 X 서버 사용자 설정 정보를 조회하는 명령이다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "Linux 데스크톱이 Freedesktop 규약을 지원하고 기본 웹브라우저가 등록돼 있다. 셸 스크립트에서 URL을 기본 연결 프로그램으로 열게 하려면?",
+  "options": [
+   "xdg-mime default https://example.org/",
+   "xdg-open https://example.org/",
+   "fc-match https://example.org/",
+   "lpstat https://example.org/"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: xdg-open은 데스크톱에서 등록된 기본 응용 프로그램으로 URL 또는 파일을 연다. 오답 검토: 1번은 기본 응용 연결 설정에 사용하는 동작이며 URL을 열지 않는다; 3번은 글꼴 선택 검사 도구다; 4번은 프린터 조회 도구다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "웹 서버 인증서 `server.pem`을 보유하고 있다. OpenSSL이 설치된 Linux에서 인증서의 발급 시작·만료 시각을 사람이 읽을 수 있는 형태로 조회하려 한다. 명령은?",
+  "options": [
+   "openssl rand -hex 16",
+   "openssl dgst -sha256 server.pem",
+   "openssl x509 -in server.pem -noout -dates",
+   "openssl version"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: x509 -dates는 인증서의 notBefore와 notAfter 유효기간 필드를 표시한다. 오답 검토: 1번은 난수 데이터를 생성하는 명령이다; 2번은 파일 해시를 계산할 뿐 인증서 기간을 출력하지 않는다; 4번은 라이브러리 버전을 출력한다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "`dig`로 example.org의 DNS SRV 레코드를 조회한다. SRV 레코드가 표현하는 정보로 가장 알맞은 것은?",
+  "options": [
+   "도메인의 IPv4 주소만",
+   "도메인의 이메일 본문 전체",
+   "해당 도메인의 모든 TLS 인증서 개인키",
+   "특정 서비스의 목표 호스트와 포트, 우선순위·가중치"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: SRV는 서비스 위치 발견을 위해 대상 서버와 포트 등을 제공한다. 오답 검토: 1번은 IPv4 주소 자체는 A 레코드가 담당한다; 2번은 이메일 본문은 DNS 자원 레코드의 역할이 아니다; 3번은 DNS SRV로 개인키를 배포하지 않는다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "동일한 LAN의 IPv6 기기가 별도 주소 할당 서버 없이 라우터 광고(RA)에 포함된 접두사 정보를 이용해 주소를 자체 구성한다. 이 기술에 가장 직접적으로 해당하는 것은?",
+  "options": [
+   "SLAAC",
+   "NAT44",
+   "ARP",
+   "FTP"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: SLAAC은 라우터 광고 등의 정보를 사용해 IPv6 주소를 자동 구성한다. 오답 검토: 2번은 IPv4 주소 변환 기법이지 IPv6 자동 주소 구성 방법이 아니다; 3번은 IPv4 주소의 링크 계층 주소 확인에 쓰이는 프로토콜이다; 4번은 파일 전송 프로토콜이지 IP 주소 자동 구성과 다르다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "HTTP 클라이언트가 캐시된 문서에 조건부 요청을 보냈고 서버에서 `304 Not Modified`를 반환했다. 이 상태의 해석으로 옳은 것은?",
+  "options": [
+   "서버가 새 문서를 생성했다는 뜻이다",
+   "조건부 요청에 대해 문서가 변경되지 않아 기존 캐시 표현을 재사용할 수 있다는 뜻이다",
+   "클라이언트가 인증되지 않았다는 뜻이다",
+   "서버 자체가 사용 불가하다는 뜻이다"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: 304는 유효한 조건부 요청에 대한 변경 없음 응답이며 일반적으로 전체 본문을 다시 보내지 않는다. 오답 검토: 1번은 새 자원 생성은 일반적으로 201에 가깝다; 3번은 미인증 응답은 일반적으로 401이다; 4번은 서비스 사용 불가능은 일반적으로 503이다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "관리하는 로컬 네트워크에서 IEEE 802.1Q VLAN 태그의 주된 용도를 고르면?",
+  "options": [
+   "TCP 구간의 모든 페이로드를 암호화한다",
+   "DNS 이름을 IP로 변환한다",
+   "이더넷 프레임에 가상 LAN 식별 정보를 포함해 논리적 네트워크를 구분한다",
+   "디스크 파티션 크기를 자동 조절한다"
+  ],
+  "answer": 2,
+  "explain": "정답 근거: 802.1Q는 VLAN 식별 태그를 사용해 동일한 물리 인프라의 논리적 네트워크를 분리한다. 오답 검토: 1번은 VLAN 태그 자체에 암호화 기능은 없다; 2번은 이름 해석은 DNS 영역이다; 4번은 네트워크 프레임 표준으로 저장장치 관리와 무관하다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "상",
+  "q": "서버가 새로운 HTTP 요청을 5초 이상 지연하는지 점검하고 싶다. curl 8.x에서 DNS 확인·연결·응답까지 포함한 전체 요청 시간을 최대 5초로 제한하는 옵션은?",
+  "options": [
+   "--connect-timeout 5",
+   "--retry 5",
+   "--limit-rate 5",
+   "--max-time 5"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: --max-time은 curl 전체 전송 동작에 적용하는 최대 경과 시간 한도를 설정한다. 오답 검토: 1번은 연결 수립 구간만 제한하며 응답 전체 시간과 다르다; 2번은 요청 재시도 횟수에 관련된 옵션이다; 3번은 전송 속도 제한이지 경과 시간 제한이 아니다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "상",
+  "q": "Linux에서 현재 연결된 무선 인터페이스 `wlan0`의 연결된 AP 및 링크 신호 정보를 보려 한다. iw 도구가 제공되고 실제 연결됐다는 전제에서 적절한 명령은?",
+  "options": [
+   "iw dev wlan0 link",
+   "iw dev wlan0 disconnect",
+   "ip link delete wlan0",
+   "nmcli radio wifi off"
+  ],
+  "answer": 0,
+  "explain": "정답 근거: iw의 link 하위 명령은 현재 무선 링크 상태와 연결 정보를 보여 준다. 오답 검토: 2번은 현재 연결을 끊으려는 변경 동작이다; 3번은 인터페이스를 삭제하려는 동작이다; 4번은 Wi-Fi 무선 기능을 끄려는 변경 동작이다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "상",
+  "q": "GNU/Linux에서 기본 출력 장치가 X11이 아니라 Wayland compositor인 세션을 사용 중이다. 창 배치와 합성, 입력 전달을 통합해서 맡는 역할은?",
+  "options": [
+   "GNU make",
+   "Wayland 컴포지터",
+   "CUPS 스풀러",
+   "DNS 재귀 리졸버"
+  ],
+  "answer": 1,
+  "explain": "정답 근거: Wayland 환경에서 컴포지터는 화면 합성·창 관리 및 입력 처리의 중심 역할을 한다. 오답 검토: 1번은 소스 빌드 의존성 관리 도구다; 3번은 인쇄 작업을 관리한다; 4번은 도메인 이름을 조회한다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "상",
+  "q": "OpenSSH에서 ssh_config의 터미널 요청 설정과 관계없이 원격 명령 실행 시 PTY 할당을 명시적으로 금지하려 한다. 어떤 명령에 그 옵션이 포함돼 있는가?",
+  "options": [
+   "ssh -t user@host.test \"id -u\"",
+   "ssh -X user@host.test \"id -u\"",
+   "ssh -T user@host.test \"id -u\"",
+   "ssh -A user@host.test \"id -u\""
+  ],
+  "answer": 2,
+  "explain": "정답 근거: -T는 원격 pseudo-terminal 할당을 비활성화한다. 오답 검토: 1번은 -t는 오히려 PTY 할당을 요청한다; 2번은 -X는 X11 전달 설정이다; 4번은 -A는 인증 에이전트 전달 설정이다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "상",
+  "q": "Linux Samba 서버에서 SMB 계정 `hyun`이 이미 로컬 사용자로 존재하며 Samba 사용자 DB에 새로 등록하려 한다. `smbpasswd`가 사용 가능한 일반적인 로컬 Samba 구성에서 사용할 명령은?",
+  "options": [
+   "smbpasswd -x hyun",
+   "smbpasswd -d hyun",
+   "smbpasswd -e hyun",
+   "smbpasswd -a hyun"
+  ],
+  "answer": 3,
+  "explain": "정답 근거: -a는 Samba 암호 데이터베이스에 해당 사용자를 추가하도록 요청한다. 오답 검토: 1번은 등록 사용자를 제거한다; 2번은 Samba 계정을 비활성화한다; 3번은 비활성화된 Samba 계정을 활성화한다."
+ }
+]
