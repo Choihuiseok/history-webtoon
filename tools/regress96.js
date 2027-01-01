@@ -452,4 +452,17 @@ try{
  if(/role="tab(list)?"/.test(html)) reg19.push('role=tab 잔존');
 }catch(e){reg19.push('fix573 검사 오류 '+e.message)}
 console.log('회귀추가18(section이름·aria-controls) 위반',reg19.length,reg19.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length?0:1);
+const reg20=[];
+try{
+ // fix574 클로드 02:38 지적: forced-colors에서 선택 칩·막대가 배경색만으로 구분되지 않게
+ const fm=html.match(/@media \(forced-colors: active\)\{([^}]*)\}/);
+ if(!fm) reg20.push('forced-colors 규칙 없음');
+ else{
+  const blk=html.slice(fm.index,fm.index+400);
+  if(!/\.chip\.on\{background:Highlight;color:HighlightText;border-color:Highlight\}/.test(blk)) reg20.push('.chip.on Highlight 규칙 없음');
+  if(!/\.bar i\{background:Highlight\}/.test(blk)) reg20.push('.bar i Highlight 규칙 없음');
+  if(!/\.bar\{[^}]*border:1px solid CanvasText/.test(blk)) reg20.push('.bar CanvasText 테두리 없음');
+ }
+}catch(e){reg20.push('fix574 검사 오류 '+e.message)}
+console.log('회귀추가19(forced-colors) 위반',reg20.length,reg20.join(' | '));
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length?0:1);
