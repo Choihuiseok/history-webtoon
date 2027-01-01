@@ -501,4 +501,21 @@ try{
  }
 }catch(e){reg22.push('fix577 검사 오류 '+e.message)}
 console.log('회귀추가21(toast라이브영역) 위반',reg22.length,reg22.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length?0:1);
+const reg23=[];
+try{
+ // fix578 클로드 05:38 지적: canonical 1개=og:url·쿼리 없음, favicon, og:image:alt, 공유 링크 쿼리 없음, ?v= 주소창 제거
+ const can=[...html.matchAll(/<link rel="canonical" href="([^"]+)">/g)];
+ if(can.length!==1) reg23.push('canonical 수 '+can.length);
+ const ogu=html.match(/<meta property="og:url" content="([^"]+)">/);
+ if(!ogu||(can[0]&&can[0][1]!==ogu[1])) reg23.push('canonical≠og:url');
+ if(can[0]&&can[0][1].includes('?')) reg23.push('canonical 쿼리 포함');
+ if(ogu&&ogu[1].includes('?v=')) reg23.push('og:url ?v= 포함');
+ if(!/<link rel="icon" href="data:image\/svg\+xml,/.test(html)) reg23.push('favicon SVG data URI 없음');
+ if(!html.includes('<meta property="og:image:alt"')) reg23.push('og:image:alt 없음');
+ if(!html.includes('<meta property="og:locale" content="ko_KR">')) reg23.push('og:locale 없음');
+ if(!html.includes("const url=location.origin+location.pathname+condHash()")) reg23.push('shareCond 쿼리 제외 구조 없음');
+ const raw=fs.readFileSync(path.join(repo,'job/index.html'),'utf8'); // PAGE_VERSION 스크립트는 jsdom용 html에서 제거되므로 원본으로 검사
+ if(!raw.includes("searchParams.delete('v')")||!raw.includes('history.replaceState')) reg23.push('?v= 주소창 제거 없음');
+}catch(e){reg23.push('fix578 검사 오류 '+e.message)}
+console.log('회귀추가22(canonical·favicon·공유쿼리) 위반',reg23.length,reg23.join(' | '));
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length?0:1);
