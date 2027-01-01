@@ -148,7 +148,7 @@ def main():
         return subs
 
     bigdata_subjects = load_subjects("bigdata.json", "빅데이터분석기사",
-                                     ["extra7_bigdata.json", "extra8_bigdata.json", "extra9_bigdata.json", "extra19_bigdata.json", "extra20_bigdata.json", "extra25_bigdata.json", "extra29_bigdata.json", "extra36_bigdata.json", "extra42_bigdata.json", "extra48_bigdata.json", "extra53_bigdata.json", "extra59_bigdata.json", "extra65_bigdata.json", "extra71_bigdata.json", "extra75_bigdata.json"])
+                                     ["extra7_bigdata.json", "extra8_bigdata.json", "extra9_bigdata.json", "extra19_bigdata.json", "extra20_bigdata.json", "extra25_bigdata.json", "extra29_bigdata.json", "extra36_bigdata.json", "extra42_bigdata.json", "extra48_bigdata.json", "extra53_bigdata.json", "extra59_bigdata.json", "extra65_bigdata.json", "extra71_bigdata.json", "extra75_bigdata.json", "extra79_bigdata.json"])
     infosec_subjects = load_subjects("infosec.json", "정보보안기사",
                                      ["extra7_infosec.json", "extra8_infosec.json", "extra9_infosec.json", "extra19_infosec.json", "extra20_infosec.json", "extra26_infosec.json", "extra27_infosec.json", "extra38_infosec.json", "extra43_infosec.json", "extra50_infosec.json", "extra57_infosec.json", "extra63_infosec.json", "extra68_infosec.json", "extra72_infosec.json", "extra76_infosec.json"])
     history_subjects = load_subjects("history.json", "한국사능력검정",
@@ -157,7 +157,7 @@ def main():
     # 문항 보유 확장 자격증: data-src/<id>_new.json (subject 필드로 과목 구분, id는 순서대로 부여)
     def load_flat(cid, name, subs, note=None):
         raw = json.loads((SRC / f"{cid}_new.json").read_text(encoding="utf-8"))
-        for batch in ("extra7", "extra8", "extra9", "extra10", "extra11", "extra12", "extra13", "extra14", "extra15", "extra16", "extra17", "extra18", "extra19", "extra20", "extra21", "extra22", "extra23", "extra24", "extra26", "extra28", "extra30", "extra31", "extra32", "extra35", "extra36", "extra37", "extra38", "extra39", "extra40", "extra42", "extra43", "extra44", "extra45", "extra46", "extra47", "extra48", "extra49", "extra50", "extra51", "extra52", "extra53", "extra54", "extra55", "extra56", "extra57", "extra58", "extra61", "extra62", "extra64", "extra65", "extra67", "extra68", "extra69", "extra70", "extra71", "extra73", "extra74", "extra75", "extra76", "extra77", "extra78"):
+        for batch in ("extra7", "extra8", "extra9", "extra10", "extra11", "extra12", "extra13", "extra14", "extra15", "extra16", "extra17", "extra18", "extra19", "extra20", "extra21", "extra22", "extra23", "extra24", "extra26", "extra28", "extra30", "extra31", "extra32", "extra35", "extra36", "extra37", "extra38", "extra39", "extra40", "extra42", "extra43", "extra44", "extra45", "extra46", "extra47", "extra48", "extra49", "extra50", "extra51", "extra52", "extra53", "extra54", "extra55", "extra56", "extra57", "extra58", "extra61", "extra62", "extra64", "extra65", "extra67", "extra68", "extra69", "extra70", "extra71", "extra73", "extra74", "extra75", "extra76", "extra77", "extra78", "extra79"):
             extra_flat = SRC / f"{batch}_{cid}.json"
             if extra_flat.exists():
                 raw += json.loads(extra_flat.read_text(encoding="utf-8"))
