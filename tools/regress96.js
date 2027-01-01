@@ -480,4 +480,25 @@ try{
  if(/autocomplete="(tel|email)"/.test(html)) reg21.push('tel/email 자동완성 존재');
 }catch(e){reg21.push('fix576 검사 오류 '+e.message)}
 console.log('회귀추가20(검색입력·자동완성) 위반',reg21.length,reg21.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length?0:1);
+const reg22=[];
+try{
+ // fix577 클로드 04:38 지적: 빈 #toast 라이브 영역을 처음 DOM에 두고, 결과 알림 경로는 하나만
+ const tm=html.match(/<div id="toast"[^>]*><\/div>/);
+ if(!tm) reg22.push('처음 DOM에 빈 #toast 없음');
+ else{
+  if(!tm[0].includes('role="status"')) reg22.push('#toast role=status 없음');
+  if(!tm[0].includes('aria-live="polite"')) reg22.push('#toast aria-live 없음');
+ }
+ for(const id of ['expBackupMsg','expRestoreMsg']){
+  const m=html.match(new RegExp('<span[^>]*id="'+id+'"[^>]*>'));
+  if(!m||!m[0].includes('role="status"')) reg22.push(id+' role=status 없음');
+ }
+ // expBackup/expRestoreAdd는 toast를 같이 부르지 않는다(같은 결과 두 번 알림 금지)
+ for(const fn of ['expBackup','expRestoreAdd']){
+  const i=html.indexOf('function '+fn);
+  const seg=i>=0?html.slice(i,i+2500):'';
+  if(seg.includes('toast(')) reg22.push(fn+' toast 중복 알림');
+ }
+}catch(e){reg22.push('fix577 검사 오류 '+e.message)}
+console.log('회귀추가21(toast라이브영역) 위반',reg22.length,reg22.join(' | '));
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length?0:1);
