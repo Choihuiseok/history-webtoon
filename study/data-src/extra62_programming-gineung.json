@@ -1,0 +1,842 @@
+[
+ {
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "하",
+  "q": "다음 C11 프로그램의 표준 실행 결과는?\n```c\n#include <stdio.h>\nint main(void) {\n    char label[] = \"go\";\n    printf(\"%zu\", sizeof label);\n    return 0;\n}\n```",
+  "options": [
+   "2",
+   "3",
+   "4",
+   "구현마다 2 또는 3"
+  ],
+  "answer": 1,
+  "explain": "문자 배열은 g, o와 종료 널 문자까지 3바이트로 초기화되므로 sizeof는 3이다. strlen에 해당하는 2와 달리 종료 문자를 포함한다."
+ },
+ {
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "하",
+  "q": "다음 C11 프로그램의 표준 실행 결과는?\n```c\n#include <stdio.h>\nint main(void) {\n    int seats[4] = {7, 1};\n    printf(\"%d,%d\", seats[2], seats[3]);\n    return 0;\n}\n```",
+  "options": [
+   "7,1",
+   "1,0",
+   "초기화되지 않은 임의의 값",
+   "0,0"
+  ],
+  "answer": 3,
+  "explain": "배열의 나머지 원소는 0으로 초기화된다. 일부 원소만 명시했다고 나머지가 미정 값이 되는 것은 아니다."
+ },
+ {
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "중",
+  "q": "다음 C11 프로그램의 표준 실행 결과는?\n```c\n#include <stdio.h>\nint main(void) {\n    int ticket = 63;\n    printf(\"%04d\", ticket);\n    return 0;\n}\n```",
+  "options": [
+   "63",
+   "00063",
+   "0063",
+   "6300"
+  ],
+  "answer": 2,
+  "explain": "%04d는 부호를 포함한 최소 폭 4칸을 0으로 채운다. 63은 두 자리이므로 앞에 0 두 개가 붙는다."
+ },
+ {
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "중",
+  "q": "다음 C11 프로그램의 표준 실행 결과는?\n```c\n#include <stdio.h>\nint main(void) {\n    const char *places[] = {\"Oslo\", \"Lima\", \"Kyoto\"};\n    printf(\"%s\", places[2] + 2);\n    return 0;\n}\n```",
+  "options": [
+   "Kyoto",
+   "yoto",
+   "oto",
+   "to"
+  ],
+  "answer": 2,
+  "explain": "Kyoto의 0부터 시작한 두 번째 위치 인덱스는 o이며 문자열 출력은 그 위치에서 끝까지 읽어 oto가 된다. 전체 문자열이나 다른 시작 위치가 아니다."
+ },
+ {
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "상",
+  "q": "다음 C11 프로그램의 표준 실행 결과는?\n```c\n#include <stdio.h>\nint main(void) {\n    unsigned int flags = 29u;\n    flags ^= 11u;\n    printf(\"%u\", flags);\n    return 0;\n}\n```",
+  "options": [
+   "22",
+   "18",
+   "30",
+   "40"
+  ],
+  "answer": 0,
+  "explain": "29는 11101₂, 11은 01011₂로 XOR 결과는 10110₂=22다. unsigned 연산이므로 부호나 오버플로 추정에 의존하지 않는다."
+ },
+ {
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "하",
+  "q": "다음 Java 17 프로그램의 표준 실행 결과는?\n```java\npublic class Main {\n    public static void main(String[] args) {\n        int[] counts = new int[3];\n        System.out.print(counts[0] + \":\" + counts.length);\n    }\n}\n```",
+  "options": [
+   "3:0",
+   "0:3",
+   "null:3",
+   "0:2"
+  ],
+  "answer": 1,
+  "explain": "Java의 새 int 배열 원소는 0으로 초기화되고 배열 길이는 3이다. null은 참조형 기본값이지 int 원소의 기본값이 아니다."
+ },
+ {
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "하",
+  "q": "다음 Java 17 프로그램의 표준 실행 결과는?\n```java\npublic class Main {\n    public static void main(String[] args) {\n        String word = \"gala\";\n        System.out.print(word.replace('a', 'o'));\n    }\n}\n```",
+  "options": [
+   "golo",
+   "gala",
+   "gool",
+   "gollo"
+  ],
+  "answer": 0,
+  "explain": "replace는 일치하는 모든 a를 o로 바꾼 새 문자열을 반환하므로 golo다. 원래 문자열이나 일부 치환 결과가 아니다."
+ },
+ {
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "중",
+  "q": "다음 Java 17 프로그램의 표준 실행 결과는?\n```java\npublic class Main {\n    public static void main(String[] args) {\n        StringBuilder b = new StringBuilder(\"MN\");\n        b.insert(1, \"-\");\n        System.out.print(b.reverse());\n    }\n}\n```",
+  "options": [
+   "M-N",
+   "N-M",
+   "NM-",
+   "-NM"
+  ],
+  "answer": 1,
+  "explain": "MN의 인덱스 1에 하이픈을 삽입하면 M-N이며 reverse 이후 N-M이 된다. 삽입만 하거나 마지막에 붙이는 방식이 아니다."
+ },
+ {
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "중",
+  "q": "다음 Java 17 프로그램의 표준 실행 결과는?\n```java\npublic class Main {\n    public static void main(String[] args) {\n        int n = -14;\n        System.out.print(Math.floorDiv(n, 4) + \":\" + Math.floorMod(n, 4));\n    }\n}\n```",
+  "options": [
+   "-3:-2",
+   "-3:2",
+   "-4:-2",
+   "-4:2"
+  ],
+  "answer": 3,
+  "explain": "-14=4×(-4)+2이고 floorMod의 결과는 0 이상 4 미만이다. 정수 나눗셈의 0 방향 절단(-3)과 혼동하면 안 된다."
+ },
+ {
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "상",
+  "q": "다음 Java 17 프로그램의 표준 실행 결과는?\n```java\npublic class Main {\n    static int score() {\n        try { return 8; }\n        finally { System.out.print(\"F\"); }\n    }\n    public static void main(String[] args) {\n        System.out.print(score());\n    }\n}\n```",
+  "options": [
+   "8F",
+   "8",
+   "F8",
+   "F"
+  ],
+  "answer": 2,
+  "explain": "return 값 8을 정한 뒤 메서드를 끝내기 전에 finally가 먼저 F를 출력하고 호출자가 반환값 8을 출력한다. 따라서 F8이다."
+ },
+ {
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "중",
+  "q": "다음 Python 3 프로그램의 표준 실행 결과는?\n```python\nfirst, *middle, last = (6, 8, 10, 12, 14)\nprint(len(middle), last - first)\n```",
+  "options": [
+   "2 8",
+   "3 14",
+   "4 8",
+   "3 8"
+  ],
+  "answer": 3,
+  "explain": "별표 대상 middle은 8,10,12의 3개를 받고 마지막 14에서 첫 값 6을 빼면 8이다. 나머지 선택지는 분해 또는 뺄셈이 잘못됐다."
+ },
+ {
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "중",
+  "q": "다음 Python 3 프로그램의 표준 실행 결과는?\n```python\nd = {k: k + 10 for k in (5, 2, 5, 8)}\nprint(len(d), d[5])\n```",
+  "options": [
+   "4 15",
+   "3 5",
+   "3 15",
+   "4 25"
+  ],
+  "answer": 2,
+  "explain": "중복된 키 5는 딕셔너리에서 하나로 합쳐져 키가 세 종류다. 키 5에 대응하는 값은 5+10=15다."
+ },
+ {
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "중",
+  "q": "다음 Python 3 프로그램의 표준 실행 결과는?\n```python\nnames = [\"ant\", \"goat\", \"bee\"]\nprint(\":\".join(x.upper() for x in names if len(x) == 3))\n```",
+  "options": [
+   "ANT:GOAT:BEE",
+   "ant:bee",
+   "GOAT",
+   "ANT:BEE"
+  ],
+  "answer": 3,
+  "explain": "문자 길이가 3인 ant와 bee만 골라 대문자로 바꾼 다음 콜론으로 연결한다. goat는 네 글자라 제외된다."
+ },
+ {
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "상",
+  "q": "다음 Python 3 프로그램의 표준 실행 결과는?\n```python\nstream = iter([13, 17, 19])\nprint(next(stream) * next(stream), next(stream))\n```",
+  "options": [
+   "221 19",
+   "13 17",
+   "247 19",
+   "221 17"
+  ],
+  "answer": 0,
+  "explain": "next가 차례로 13, 17, 19를 소비한다. 앞의 곱은 13×17=221이고 두 번째 출력 인수는 19다."
+ },
+ {
+  "subject": "프로그래밍 언어",
+  "unit": "프로그래밍 언어",
+  "level": "상",
+  "q": "다음 Python 3 프로그램의 표준 실행 결과는?\n```python\nmatrix = [[4], [6]]\nclone = matrix.copy()\nclone[0].extend([9])\nprint(matrix[0], len(clone))\n```",
+  "options": [
+   "[4] 2",
+   "[4, 9] 3",
+   "[4, 9] 2",
+   "[9] 2"
+  ],
+  "answer": 2,
+  "explain": "list.copy()는 바깥 리스트만 복사하므로 내부 리스트는 공유한다. clone[0]에 9를 더하면 matrix[0]도 [4,9]가 되고 바깥 길이는 2다."
+ },
+ {
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "하",
+  "q": "최소 힙(min-heap)에 서로 다른 우선순위 31, 14, 26, 9가 저장됐다. 우선순위가 작은 원소부터 삭제할 때 처음 반환되는 값은?",
+  "options": [
+   "31",
+   "9",
+   "26",
+   "14"
+  ],
+  "answer": 1,
+  "explain": "최소 힙의 루트에는 최솟값 9가 있다. 31이나 26은 최댓값에 가깝고 14도 첫 번째 최솟값이 아니다."
+ },
+ {
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "하",
+  "q": "공유 Git 저장소에서 이미 배포된 잘못된 커밋을 다른 개발자의 이력을 지우지 않고 되돌리고 싶다. 적합한 명령은?",
+  "options": [
+   "git clean -fd",
+   "git branch -D",
+   "git init",
+   "git revert"
+  ],
+  "answer": 3,
+  "explain": "git revert는 지정한 커밋의 변경을 역으로 적용하는 새 커밋을 만든다. clean은 미추적 파일 정리, branch -D는 브랜치 삭제, init은 저장소 초기화다."
+ },
+ {
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "하",
+  "q": "클라이언트가 짧은 시간에 API 요청을 너무 많이 보내 서버가 `HTTP 429`와 `Retry-After` 헤더를 반환했다. 올바른 대응은?",
+  "options": [
+   "자원이 영구 삭제됐다고 간주한다",
+   "서버가 요청 본문을 정상 처리했다는 성공 신호로 처리한다",
+   "제시된 재시도 지연을 고려해 요청량을 조절한다",
+   "즉시 무한 반복 재전송한다"
+  ],
+  "answer": 2,
+  "explain": "429는 요청 빈도 제한을 의미하고 Retry-After는 대기 지침을 제공한다. 404·성공 응답처럼 해석하거나 무한 재시도하면 안 된다."
+ },
+ {
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "하",
+  "q": "리눅스 셸에서 명령의 일반 출력과 오류 메시지를 서로 다른 파일로 보관하려 한다. 표준 출력과 표준 오류의 번호 조합은?",
+  "options": [
+   "0과 1",
+   "2와 3",
+   "1과 2",
+   "3과 4"
+  ],
+  "answer": 2,
+  "explain": "기본 파일 디스크립터 1은 stdout, 2는 stderr이며 0은 stdin이다. 다른 조합은 표준 번호가 아니다."
+ },
+ {
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "중",
+  "q": "REST 서버가 자원의 ETag를 `\"v8\"`로 발급했다. 클라이언트는 이전 버전 `\"v6\"`으로 `If-Match` 조건부 갱신을 요청한다. 서버가 조건을 검사해 불일치를 확인했다면 일반적인 응답은?",
+  "options": [
+   "412 Precondition Failed",
+   "200 OK로 강제 덮어쓰기",
+   "201 Created로 항상 새 자원 생성",
+   "304 Not Modified"
+  ],
+  "answer": 0,
+  "explain": "If-Match가 현재 ETag와 불일치하면 전제조건 실패 412를 반환할 수 있다. 304는 조건부 조회 맥락이므로 갱신 실패와 다르다."
+ },
+ {
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "중",
+  "q": "양의 가중치 유향 그래프에서 간선은 A→B(6), A→C(2), C→B(1), B→D(4), C→D(9)이다. A에서 D까지 최소 비용 경로와 비용은?",
+  "options": [
+   "A→B→D, 10",
+   "A→C→D, 11",
+   "A→C→B→D, 7",
+   "A→B→C→D, 8"
+  ],
+  "answer": 2,
+  "explain": "A→C→B→D의 비용은 2+1+4=7이다. 다른 유효 경로 A→B→D는 10, A→C→D는 11이며 B→C 간선은 존재하지 않는다."
+ },
+ {
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "중",
+  "q": "입력 순서가 [(라, 4), (마, 2), (바, 4), (사, 2)]이다. 두 번째 숫자 기준 오름차순으로 **안정 정렬**하면 이름 순서는?",
+  "options": [
+   "사, 마, 바, 라",
+   "라, 바, 마, 사",
+   "마, 사, 라, 바",
+   "마, 라, 사, 바"
+  ],
+  "answer": 2,
+  "explain": "숫자 2인 마·사가 먼저 오고, 숫자 4인 라·바가 뒤따른다. 안정 정렬은 같은 값끼리 원래 순서를 유지한다."
+ },
+ {
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "중",
+  "q": "서로소 집합(Union-Find)의 초기 원소는 {A},{B},{C},{D},{E}다. union(A,B), union(D,E), union(B,D) 후 연결요소의 개수는?",
+  "options": [
+   "1개",
+   "2개",
+   "3개",
+   "5개"
+  ],
+  "answer": 1,
+  "explain": "A·B와 D·E가 합쳐진 뒤 B·D가 두 집합을 연결해 {A,B,D,E} 하나와 {C} 하나만 남는다. 따라서 2개다."
+ },
+ {
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "중",
+  "q": "`.gitignore`에 `secret.env`를 추가했지만 이전 커밋에서 이미 추적 중인 파일이라 계속 Git 변경 목록에 보인다. 로컬 파일은 남기고 추적만 해제하는 명령은?",
+  "options": [
+   "git rm --cached secret.env",
+   "git rm -f secret.env",
+   "git add secret.env",
+   "git tag secret.env"
+  ],
+  "answer": 0,
+  "explain": "git rm --cached는 작업 디렉터리의 파일을 지우지 않고 인덱스에서 제거한다. 강제 삭제·추가·태그 명령은 목적이 다르다."
+ },
+ {
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "중",
+  "q": "TCP 연결 종료 뒤 한쪽 끝점이 일정 기간 TIME_WAIT 상태를 유지한다. 대표적인 목적은?",
+  "options": [
+   "IP 주소를 새롭게 자동 할당한다",
+   "지연된 이전 연결 세그먼트의 혼입을 줄이고 마지막 ACK 재전송에 대비한다",
+   "이미 종료한 연결을 영원히 유지해 데이터를 전송한다",
+   "모든 패킷을 UDP로 강제 전환한다"
+  ],
+  "answer": 1,
+  "explain": "TIME_WAIT는 이전 연결의 지연 패킷과 종료 절차를 다루기 위한 상태다. 주소 할당이나 프로토콜 전환 기능은 아니다."
+ },
+ {
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "중",
+  "q": "서버는 주문 생성용 POST 요청을 네트워크 장애 때문에 중복 수신할 수 있다. 동일 요청이 중복 생성되지 않도록 할 대표적인 애플리케이션 설계는?",
+  "options": [
+   "재시도할 때마다 주문을 무조건 새로 생성",
+   "HTTP 메서드를 POST라고 쓰기만 하면 자동으로 멱등성을 보장",
+   "요청의 전송 시간을 바꿔 무조건 새로운 거래로 취급",
+   "클라이언트가 유지하는 멱등키를 저장해 동일 키의 재시도에 기존 결과를 반환"
+  ],
+  "answer": 3,
+  "explain": "멱등키를 서버에서 중복 식별에 사용하면 재시도의 중복 처리를 막을 수 있다. POST 자체는 일반적으로 멱등성을 보장하지 않는다."
+ },
+ {
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "상",
+  "q": "재고의 행에는 수량 18과 버전 6이 저장됐다. 두 사용자가 동시에 버전 6을 읽고 각각 조건 `WHERE 버전=6`으로 갱신한다. 첫 사용자의 갱신이 성공해 버전이 7이 된 뒤 두 번째 갱신이 실행되면?",
+  "options": [
+   "두 번째 갱신이 버전과 무관하게 반드시 성공한다",
+   "두 번째 갱신이 이전 버전으로 자동 복원된다",
+   "두 요청은 순서와 무관하게 동일 행을 각각 한 번씩 무조건 수정한다",
+   "두 번째 갱신은 0행에 적용되어 충돌을 감지할 수 있다"
+  ],
+  "answer": 3,
+  "explain": "낙관적 잠금은 읽은 버전과 갱신 시점 버전의 일치를 확인한다. 첫 갱신 후 버전이 7이므로 두 번째 WHERE 버전=6은 일치하지 않는다."
+ },
+ {
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "상",
+  "q": "0부터 인덱스를 붙인 이진 최대 힙 배열에서 인덱스 13인 노드의 부모 노드 인덱스는? 완전 이진 트리의 일반 배열 표현이다.",
+  "options": [
+   "7",
+   "12",
+   "27",
+   "6"
+  ],
+  "answer": 3,
+  "explain": "0 기반 이진 힙의 부모 인덱스는 floor((i−1)/2)다. i=13이면 floor(12/2)=6이다."
+ },
+ {
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "상",
+  "q": "선행 작업 그래프의 간선은 A→B, B→C, C→A, C→D이다. 모든 노드를 포함하는 위상 정렬을 시도할 때 맞는 판정은?",
+  "options": [
+   "A,B,C,D 순서가 유효하다",
+   "A→B→C→A 순환이 있으므로 위상 정렬은 존재하지 않는다",
+   "D,C,B,A 순서가 유효하다",
+   "순환과 무관하게 위상 정렬은 항상 존재한다"
+  ],
+  "answer": 1,
+  "explain": "A,B,C가 방향 순환을 이루므로 모든 선행 조건을 만족하는 선형 순서는 없다. DAG일 때만 위상 정렬이 가능하다."
+ },
+ {
+  "subject": "응용SW 기초기술",
+  "unit": "응용SW 기초기술",
+  "level": "상",
+  "q": "배포 시스템에서 체크포인트 없는 작업이 6시간마다 한 번 실패하고, 실패 시 진행한 작업을 처음부터 재실행해야 한다고 가정한다. 각 작업의 실행시간은 2시간이고 실패 시각은 매일 06:00·12:00·18:00·24:00으로 고정됐다. 05:00에 시작한 2시간짜리 작업은 최초 몇 시에 완료되는가?",
+  "options": [
+   "07:00",
+   "08:00",
+   "09:00",
+   "12:00"
+  ],
+  "answer": 1,
+  "explain": "05:00에 시작하면 06:00 장애로 1시간 작업이 무효가 된다. 즉시 재시작해 06:00~08:00에 2시간을 수행하므로 08:00에 완료한다."
+ },
+ {
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "하",
+  "q": "Tag(id, label)에는 (17, '  atlas  '), (18, 'nova')가 저장되어 있다.\n다음 SQL을 실행한 결과는?\n```sql\nSELECT TRIM(label) FROM Tag WHERE id = 17;\n```",
+  "options": [
+   "  atlas  ",
+   " atlas",
+   "atlas  ",
+   "atlas"
+  ],
+  "answer": 3,
+  "explain": "TRIM은 문자열 양쪽의 공백을 제거해 atlas를 반환한다. 왼쪽이나 오른쪽에 공백이 남는 결과는 아니다."
+ },
+ {
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "하",
+  "q": "Review(id, state)에는 (72, NULL), (73, '확정')이 있다.\n다음 SQL을 실행한 결과는?\n```sql\nSELECT COALESCE(state, '검토중') FROM Review WHERE id = 72;\n```",
+  "options": [
+   "NULL",
+   "확정",
+   "검토중",
+   "72"
+  ],
+  "answer": 2,
+  "explain": "COALESCE는 앞의 인수가 NULL이면 다음 인수를 반환하므로 검토중이 나온다. id나 다른 행의 값을 반환하지 않는다."
+ },
+ {
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "하",
+  "q": "Label(id, code)에는 (41, 'drift'), (42, 'pulse')가 저장되어 있다.\n다음 SQL을 실행한 결과는?\n```sql\nSELECT UPPER(code) FROM Label WHERE id = 41;\n```",
+  "options": [
+   "drift",
+   "Drift",
+   "PULSE",
+   "DRIFT"
+  ],
+  "answer": 3,
+  "explain": "UPPER는 선택된 문자열 drift의 소문자를 대문자로 변환한다. 다른 행이나 일부만 변환된 문자열이 아니다."
+ },
+ {
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "하",
+  "q": "Offset(id, shift)에는 (91, -42), (92, 18)이 있다.\n다음 SQL을 실행한 결과는?\n```sql\nSELECT ABS(shift) FROM Offset WHERE id = 91;\n```",
+  "options": [
+   "42",
+   "-42",
+   "18",
+   "-18"
+  ],
+  "answer": 0,
+  "explain": "ABS는 절댓값을 반환하므로 -42의 결과는 42다. 부호를 그대로 두거나 다른 행의 값을 선택하지 않는다."
+ },
+ {
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "중",
+  "q": "Code(code) 행은 ('B_9'), ('B9'), ('AX_Q'), ('B-9'), ('N_E')이다. `ESCAPE '!'`에서 `!_`는 밑줄 문자 그 자체를 뜻한다.\n다음 SQL을 실행한 결과는?\n```sql\nSELECT COUNT(*) FROM Code WHERE code LIKE '%!_%' ESCAPE '!';\n```",
+  "options": [
+   "3",
+   "1",
+   "2",
+   "5"
+  ],
+  "answer": 0,
+  "explain": "밑줄을 문자 자체로 포함하는 B_9, AX_Q, N_E의 3행만 일치한다. ESCAPE 없이 `_`를 한 글자 와일드카드로 해석하면 결과가 달라진다."
+ },
+ {
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "중",
+  "q": "Shelf(section, kind, qty) 행은 (동,책,6), (동,도구,4), (서,책,9), (동,책,8)이다.\n다음 SQL을 실행한 결과는?\n```sql\nSELECT SUM(CASE WHEN section = '동' AND kind = '책' THEN qty ELSE 0 END) FROM Shelf;\n```",
+  "options": [
+   "10",
+   "18",
+   "23",
+   "14"
+  ],
+  "answer": 3,
+  "explain": "동 구역의 책에 해당하는 수량은 6과 8이므로 합계 14다. 도구 수량 4나 서 구역 수량 9는 합계에 포함되지 않는다."
+ },
+ {
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "중",
+  "q": "FleetA(code) 행은 ('M4'), ('N7'), ('Q2')이고 FleetB(code) 행은 ('N7'), ('Q2'), ('R6')이다.\n다음 SQL을 실행한 결과는?\n```sql\nSELECT code FROM FleetA INTERSECT SELECT code FROM FleetB ORDER BY code;\n```",
+  "options": [
+   "M4, N7, Q2",
+   "M4, R6",
+   "N7, Q2",
+   "N7, Q2, R6"
+  ],
+  "answer": 2,
+  "explain": "INTERSECT는 두 결과에 공통으로 나타나는 행만 반환한다. 교집합은 N7과 Q2이고 ORDER BY는 이를 N7, Q2 순서로 정렬한다."
+ },
+ {
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "중",
+  "q": "VenueA(name) 행은 ('극동'), ('중앙'), ('북문')이고 VenueB(name) 행은 ('중앙')이다.\n다음 SQL을 실행한 결과는?\n```sql\nSELECT name FROM VenueA EXCEPT SELECT name FROM VenueB ORDER BY name;\n```",
+  "options": [
+   "극동, 중앙, 북문",
+   "극동, 북문",
+   "중앙",
+   "북문, 중앙"
+  ],
+  "answer": 1,
+  "explain": "EXCEPT는 첫 결과에서 둘째 결과에 있는 값을 제외한다. 중앙만 빠지므로 극동과 북문이 이름순으로 반환된다."
+ },
+ {
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "중",
+  "q": "Reading(machine, t, qty) 행은 (Z,1,12), (Z,2,19), (Z,3,15), (Y,1,22)이다.\n다음 SQL을 실행한 결과는?\n```sql\nSELECT delta FROM (SELECT machine, t, qty - LAG(qty) OVER (PARTITION BY machine ORDER BY t) AS delta FROM Reading) x WHERE machine = 'Z' AND t = 3;\n```",
+  "options": [
+   "4",
+   "-4",
+   "3",
+   "NULL"
+  ],
+  "answer": 1,
+  "explain": "Z의 t=3에서 현재값 15에서 직전값 19를 빼면 -4다. 창 함수 계산 후 외부에서 t=3을 걸므로 직전 행이 필터로 사라지지 않는다."
+ },
+ {
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "중",
+  "q": "Match(id, point) 행은 (14,95), (15,95), (16,88), (17,73)이다.\n다음 SQL을 실행한 결과는?\n```sql\nSELECT r FROM (SELECT id, RANK() OVER (ORDER BY point DESC) AS r FROM Match) x WHERE id = 16;\n```",
+  "options": [
+   "3",
+   "1",
+   "2",
+   "4"
+  ],
+  "answer": 0,
+  "explain": "95점 두 명이 공동 1위이므로 다음 88점은 RANK 기준 3위다. DENSE_RANK와 달리 동순위 다음 번호가 건너뛰어진다."
+ },
+ {
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "중",
+  "q": "Researcher(id)에는 (61),(62),(63)이 있고 Paper(researcher_id, paper_id)에는 (61,201),(61,202),(62,203),(62,204)가 있다.\n다음 SQL을 실행한 결과는?\n```sql\nSELECT COUNT(DISTINCT r.id) FROM Researcher r JOIN Paper p ON r.id = p.researcher_id;\n```",
+  "options": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "answer": 0,
+  "explain": "INNER JOIN으로 연구자 61과 62가 각 두 행씩 결합되지만 DISTINCT r.id는 연구자 중복을 제거한다. 논문 행 수 4나 전체 연구자 3과 구별한다."
+ },
+ {
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "상",
+  "q": "Stock(sku, qty) 행은 (A,17), (B,9), (C,24)이다. UPDATE는 정상적으로 커밋되며 동시 변경은 없다.\n다음 SQL을 실행한 결과는?\n```sql\nUPDATE Stock SET qty = CASE WHEN qty < 10 THEN qty + 5 ELSE qty - 3 END;\nSELECT SUM(qty) FROM Stock;\n```",
+  "options": [
+   "45",
+   "50",
+   "54",
+   "49"
+  ],
+  "answer": 3,
+  "explain": "A는 17→14, B는 9→14, C는 24→21이므로 총합은 49다. CASE 조건은 각 행의 변경 전 수량으로 평가한다."
+ },
+ {
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "상",
+  "q": "ReqSkill(skill)에는 ('C'),('SQL'),('Linux')가 있다. Person(id)에는 ('A'),('B'),('C')가 있고 HasSkill(id,skill)은 (A,C),(A,SQL),(A,Linux),(B,C),(B,SQL),(C,C),(C,SQL),(C,Linux)이다.\n다음 SQL을 실행한 결과는?\n```sql\nSELECT COUNT(*) FROM Person p WHERE NOT EXISTS (SELECT 1 FROM ReqSkill r WHERE NOT EXISTS (SELECT 1 FROM HasSkill h WHERE h.id = p.id AND h.skill = r.skill));\n```",
+  "options": [
+   "2",
+   "1",
+   "3",
+   "8"
+  ],
+  "answer": 0,
+  "explain": "이중 NOT EXISTS는 필수 기술 중 하나라도 빠진 것이 없는 사람을 찾는다. A와 C는 세 기술을 모두 보유하고 B는 Linux가 없으므로 2명이다."
+ },
+ {
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "상",
+  "q": "Node(id,parent_id)에는 (1,NULL),(2,1),(3,1),(4,2),(5,4),(6,3)이 있다. 2번 노드를 포함한 그 하위 전체 노드의 개수를 구한다.\n다음 SQL을 실행한 결과는?\n```sql\nWITH RECURSIVE Subtree(id) AS (SELECT id FROM Node WHERE id = 2 UNION ALL SELECT n.id FROM Node n JOIN Subtree s ON n.parent_id = s.id) SELECT COUNT(*) FROM Subtree;\n```",
+  "options": [
+   "2",
+   "4",
+   "3",
+   "6"
+  ],
+  "answer": 2,
+  "explain": "재귀 시작은 2, 그 자식은 4, 다시 자식은 5이므로 총 3개다. 3과 6은 2번의 하위 노드가 아니다."
+ },
+ {
+  "subject": "SQL 활용",
+  "unit": "SQL 활용",
+  "level": "상",
+  "q": "RankInput(id)에는 (104),(112),(119),(126),(133),(141),(158),(162)가 있다. 모든 id는 서로 다르다.\n다음 SQL을 실행한 결과는?\n```sql\nSELECT g FROM (SELECT id, NTILE(3) OVER (ORDER BY id) AS g FROM RankInput) q WHERE id = 133;\n```",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "answer": 1,
+  "explain": "8행을 NTILE(3)으로 나누면 작은 id부터 크기 3·3·2의 그룹이 된다. 133은 다섯 번째 행이므로 두 번째 그룹이다."
+ },
+ {
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "하",
+  "q": "정전 직후 서버가 수 분 동안 정상 종료할 시간을 확보하도록 전력을 공급하려 한다. 가장 직접적인 장치는?",
+  "options": [
+   "무정전 전원장치(UPS)",
+   "RAID 컨트롤러",
+   "DNS 캐시 서버",
+   "네트워크 패킷 스니퍼"
+  ],
+  "answer": 0,
+  "explain": "UPS는 짧은 정전 동안 전력을 공급해 안전한 종료를 돕는다. RAID는 저장장치 중복, DNS 캐시는 이름 조회, 스니퍼는 패킷 관찰에 쓰인다."
+ },
+ {
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "하",
+  "q": "16비트 정수 0x1234를 **빅 엔디언** 형식으로 두 바이트에 순서대로 기록한다. 낮은 메모리 주소부터 기록되는 바이트는?",
+  "options": [
+   "0x12, 0x34",
+   "0x34, 0x12",
+   "0x12, 0x12",
+   "0x34, 0x34"
+  ],
+  "answer": 0,
+  "explain": "빅 엔디언은 가장 높은 자리 바이트를 낮은 주소에 먼저 저장한다. 바이트 순서를 반대로 저장하는 것은 리틀 엔디언이다."
+ },
+ {
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "하",
+  "q": "동일한 3TB 디스크 4개로 단일 패리티 기반의 일반적인 RAID 5를 구성한다. 오버헤드를 무시한 사용 가능 논리 용량은?",
+  "options": [
+   "12TB",
+   "9TB",
+   "6TB",
+   "3TB"
+  ],
+  "answer": 1,
+  "explain": "RAID 5는 디스크 1개 분량의 용량을 분산 패리티에 사용하므로 (4−1)×3=9TB다. 12TB는 패리티를 무시한 전체 원시 용량이다."
+ },
+ {
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "중",
+  "q": "데이터 비트열 `1100101`에 1비트 **홀수 패리티**를 추가한다. 전체 1의 개수가 홀수가 되게 하는 패리티 비트는?",
+  "options": [
+   "0",
+   "패리티를 추가할 수 없음",
+   "원래 데이터의 마지막 비트가 반드시 바뀜",
+   "1"
+  ],
+  "answer": 3,
+  "explain": "원래 비트열의 1은 네 개다. 1을 한 개 더해 다섯 개로 만들면 홀수 패리티가 된다."
+ },
+ {
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "중",
+  "q": "CPU 파이프라인에서 명령 I1이 레지스터 R5를 갱신하고 바로 다음 명령 I2가 R5를 읽어 계산한다. 가장 직접적으로 고려할 위험은?",
+  "options": [
+   "쓰기 후 읽기(RAW) 데이터 해저드",
+   "동일한 명령어의 철자 오류",
+   "디스크 용량 부족으로 인한 물리 파손",
+   "IP 라우팅 루프"
+  ],
+  "answer": 0,
+  "explain": "앞선 명령이 쓸 결과를 뒤 명령이 읽어야 하므로 RAW(Read After Write) 의존성이다. 디스크·네트워크 문제와는 별개다."
+ },
+ {
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "중",
+  "q": "블록 번호 mod 64로 캐시 라인을 고르는 **직접 사상 캐시**가 있다. 블록 번호 194는 몇 번째 라인(0부터 시작)에 대응하는가?",
+  "options": [
+   "0번",
+   "64번",
+   "2번",
+   "130번"
+  ],
+  "answer": 2,
+  "explain": "194=64×3+2이므로 나머지는 2다. 직접 사상 캐시는 주어진 블록 번호를 인덱스로 매핑한다."
+ },
+ {
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "중",
+  "q": "AES-GCM으로 암호화된 메시지의 인증 태그가 복호화 측에서 검증에 실패했다. 가장 적절한 처리는?",
+  "options": [
+   "태그를 무시해도 무결성이 보장된다고 본다",
+   "인증 실패로 간주하고 해당 평문을 사용하지 않는다",
+   "복호화된 바이트가 텍스트처럼 보이면 반드시 정상으로 인정한다",
+   "같은 태그를 임의로 새 메시지에 복사하면 복구된다고 본다"
+  ],
+  "answer": 1,
+  "explain": "GCM의 인증 태그 검증 실패는 무결성·인증을 신뢰할 수 없다는 뜻이다. 검증 실패한 평문을 정상 데이터처럼 사용하면 안 된다."
+ },
+ {
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "중",
+  "q": "데이터베이스가 로그를 데이터 페이지보다 먼저 안정 저장장치에 기록하는 WAL(Write-Ahead Logging)을 사용한다. 이 순서의 핵심 목적은?",
+  "options": [
+   "장애 후 기록된 로그를 이용해 변경 복구를 지원한다",
+   "데이터 페이지를 전혀 저장할 필요가 없게 만든다",
+   "모든 SELECT의 결과 행을 정렬한다",
+   "복구 없이 전원 장애를 무조건 예방한다"
+  ],
+  "answer": 0,
+  "explain": "WAL은 데이터 페이지 변경보다 로그를 먼저 기록해 충돌 복구의 근거를 남긴다. 로그가 데이터 페이지 저장 자체를 대체하거나 정전을 막는 것은 아니다."
+ },
+ {
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "중",
+  "q": "같은 파일 시스템에서 기존 파일의 **하드 링크**를 하나 추가했다. 원본 이름을 삭제하더라도 새 링크가 남아 있을 때 일반적으로 옳은 것은?",
+  "options": [
+   "하드 링크는 언제나 원본 경로 문자열만 보관한다",
+   "링크가 가리키는 파일 내용은 다른 하드 링크로 계속 접근할 수 있다",
+   "원본 이름이 없어지면 파일 내용이 무조건 즉시 소멸한다",
+   "하드 링크는 다른 파일 시스템의 임의 파일도 항상 같은 inode로 연결한다"
+  ],
+  "answer": 1,
+  "explain": "하드 링크는 같은 파일 시스템에서 inode를 공유한다. 한 이름을 삭제해도 다른 하드 링크가 남으면 파일에 접근할 수 있다."
+ },
+ {
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "중",
+  "q": "개발 제품에서 사용한 오픈소스 라이브러리의 이름·버전·의존 관계를 목록화해 취약점 대응에 활용하려 한다. 가장 관련 있는 산출물은?",
+  "options": [
+   "화면 배치용 와이어프레임",
+   "SBOM(소프트웨어 구성요소 명세서)",
+   "CPU 레지스터 덤프만",
+   "단일 사용자 비밀번호 목록"
+  ],
+  "answer": 1,
+  "explain": "SBOM은 사용 소프트웨어 구성요소와 버전·의존 관계를 추적하는 데 활용된다. 화면 설계나 비밀번호 목록은 공급망 구성 정보를 대신하지 못한다."
+ },
+ {
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "중",
+  "q": "저장장치가 재할당 섹터 수와 건강 상태의 진단 정보를 자체적으로 보고한다. 일반적으로 이 상태 진단 체계는?",
+  "options": [
+   "S.M.A.R.T.",
+   "RAID 0 스트라이핑",
+   "DNSSEC",
+   "HTTP 쿠키"
+  ],
+  "answer": 0,
+  "explain": "S.M.A.R.T.는 드라이브의 자기 진단 지표를 제공한다. RAID, DNSSEC, 쿠키는 저장장치 건강 상태 보고 기능과 목적이 다르다."
+ },
+ {
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "중",
+  "q": "장치 부팅 시 펌웨어가 부트로더의 전자서명을 확인하고 승인되지 않은 부트 코드를 차단한다. 가장 가까운 기술은?",
+  "options": [
+   "스왑 파티션",
+   "ARP 캐시",
+   "Secure Boot",
+   "패킷 단편화"
+  ],
+  "answer": 2,
+  "explain": "Secure Boot는 신뢰된 서명의 부트 구성요소만 실행하도록 검증한다. 스왑·ARP·패킷 단편화는 부팅 코드의 신뢰 검증과 무관하다."
+ },
+ {
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "상",
+  "q": "어떤 계산의 25%는 직렬로만 실행되고 75%는 완벽하게 병렬화할 수 있다. 코어 4개를 사용할 때 Amdahl 법칙에 따른 이론적 가속비를 소수 둘째 자리까지 반올림하면?",
+  "options": [
+   "4.00배",
+   "약 1.33배",
+   "약 3.25배",
+   "약 2.29배"
+  ],
+  "answer": 3,
+  "explain": "가속비는 1÷(0.25+0.75/4)=1÷0.4375≈2.2857이므로 2.29배다. 직렬 구간 때문에 4배에는 미치지 못한다."
+ },
+ {
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "상",
+  "q": "가로 163픽셀, 세로 91픽셀인 이미지를 픽셀마다 RGB 24비트로 저장한다. 압축·행 패딩·헤더가 없다면 필요한 바이트는?",
+  "options": [
+   "14,833바이트",
+   "39,093바이트",
+   "44,499바이트",
+   "355,992바이트"
+  ],
+  "answer": 2,
+  "explain": "픽셀은 163×91=14,833개이고 RGB 24비트는 픽셀당 3바이트다. 따라서 14,833×3=44,499바이트다."
+ },
+ {
+  "subject": "정보시스템 기초기술",
+  "unit": "정보시스템 기초기술",
+  "level": "상",
+  "q": "단일 CPU에서 선점형 최단 잔여 시간 우선(SRTF)을 사용한다. P1은 시각 0에 9ms, P2는 시각 2에 3ms, P3는 시각 4에 2ms가 필요하며 문맥 교환 비용은 0이다. 동일 잔여 시간에는 실행 중인 작업을 유지할 때 P2의 완료 시각은?",
+  "options": [
+   "4ms",
+   "6ms",
+   "7ms",
+   "5ms"
+  ],
+  "answer": 3,
+  "explain": "P1이 0~2ms 실행되고 P2가 2ms에 선점하여 실행된다. 시각 4에 P2의 잔여 1ms가 P3의 2ms보다 짧으므로 P2는 5ms에 완료된다."
+ }
+]
