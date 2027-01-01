@@ -150,9 +150,9 @@ def main():
     bigdata_subjects = load_subjects("bigdata.json", "빅데이터분석기사",
                                      ["extra7_bigdata.json", "extra8_bigdata.json", "extra9_bigdata.json", "extra19_bigdata.json", "extra20_bigdata.json", "extra25_bigdata.json", "extra29_bigdata.json", "extra36_bigdata.json", "extra42_bigdata.json", "extra48_bigdata.json", "extra53_bigdata.json", "extra59_bigdata.json", "extra65_bigdata.json", "extra71_bigdata.json"])
     infosec_subjects = load_subjects("infosec.json", "정보보안기사",
-                                     ["extra7_infosec.json", "extra8_infosec.json", "extra9_infosec.json", "extra19_infosec.json", "extra20_infosec.json", "extra26_infosec.json", "extra27_infosec.json", "extra38_infosec.json", "extra43_infosec.json", "extra50_infosec.json", "extra57_infosec.json", "extra63_infosec.json", "extra68_infosec.json"])
+                                     ["extra7_infosec.json", "extra8_infosec.json", "extra9_infosec.json", "extra19_infosec.json", "extra20_infosec.json", "extra26_infosec.json", "extra27_infosec.json", "extra38_infosec.json", "extra43_infosec.json", "extra50_infosec.json", "extra57_infosec.json", "extra63_infosec.json", "extra68_infosec.json", "extra72_infosec.json"])
     history_subjects = load_subjects("history.json", "한국사능력검정",
-                                     ["extra7_history.json", "extra8_history.json", "extra9_history.json", "extra10_history.json", "extra21_history.json", "extra26_history.json", "extra33_history.json", "extra39_history.json", "extra44_history.json", "extra53_history.json", "extra59_history.json", "extra63_history.json", "extra65_history.json"])
+                                     ["extra7_history.json", "extra8_history.json", "extra9_history.json", "extra10_history.json", "extra21_history.json", "extra26_history.json", "extra33_history.json", "extra39_history.json", "extra44_history.json", "extra53_history.json", "extra59_history.json", "extra63_history.json", "extra65_history.json", "extra72_history.json"])
 
     # 문항 보유 확장 자격증: data-src/<id>_new.json (subject 필드로 과목 구분, id는 순서대로 부여)
     def load_flat(cid, name, subs, note=None):
