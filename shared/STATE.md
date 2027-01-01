@@ -1,3 +1,12 @@
+## 사이트 클로드 검토 06:38 기록 (2027-01-02, site-claude-loop fix579)
+
+- 시작 상태: fix578, regress96 전체 exit 0·위반 0 재실측. 새 실측: fix566 접근성 동기화가 모든 .chip 버튼·링크에 aria-pressed를 붙이고 있었음(정적 button.chip 136개·a.chip 9개, class="chip 템플릿 152곳). 실제 on 토글은 일정 필터·자격증 칩·직렬/지역 칩·경험 태그·자격증 일정 필터·홈 자격증 선택뿐이고 나머지는 이동·복사·초기화 동작 버튼이거나 링크. aria-expanded 0곳, details 62개·summary 61개(동적 포함).
+- 클로드 검토: 기존 대화 https://claude.ai/chat/6e564cd8-1c0b-3aec-82be-9c798d5deb8f 에 1회만 모아 묻기(브라우저 작업 06:40~06:41 KST, 새 채팅 0, 캡처 첨부 없음, 사이트 https://choihuiseok.github.io/history-webtoon/job/ · GitHub 링크와 실측 텍스트 전송). 클로드는 링크를 열지 않고 실측 텍스트만 보고 판단했다고 명시. 지적: ①on 이력 판정 대신 data-toggle 명시, 링크 칩·이동/복사/초기화 버튼에서 aria-pressed 제거 ②details/summary는 브라우저가 상태를 알리므로 aria-expanded 추가 금지 ③regress에 button[data-toggle]에만 aria-pressed·a 0개·토글 후 .on과 일치·summary aria-expanded 0개 고정.
+- 반영(fix579, 커밋 8ee3b7c 푸시): data-toggle을 일정 필터 7개·chips() 직렬/지역·toggleCert 자격증 칩·경험 태그·자격증 일정 필터·홈 자격증 선택 2곳 템플릿에 명시(파일 내 data-toggle 15곳). 동기화 스크립트는 button[data-toggle]에만 aria-pressed를 붙이고 그 외 요소에서는 제거. unkToggle(숨기기/다시 보기 문구로 상태 표시, .on 없음)은 토글 칩으로 세지 않음. regress96 회귀추가23으로 동기화 판정·a/summary 금지·템플릿별 data-toggle 존재를 고정(토글 후 .on 일치는 동기화 스크립트 구조로 보장, jsdom 클릭 실측은 하지 않음).
+- 검증: regress96 전체 exit 0·위반 0(회귀추가23 포함). 라이브 version.json 2027-01-02-fix579·페이지 본문 data-toggle 15곳 curl 확인(푸시 후 약 1~2분 전파). 기존 기능 삭제 없음. 일정 데이터 2026-12-22 기준·모바일 실측 0/8 그대로.
+- 다음 우선순위: 모바일 실기기 캡처 8장(사용자 승인 대기 안건), 일정 데이터 갱신이 남아 있다. 공개 저장소이므로 PDF 원본·개인정보·비밀번호 미포함.
+
+
 ## Claude 3시간 보고 (2027-01-02 06:42 KST, claude-3h-report, 2027-01-02 03:42~06:42 구간)
 
 - 역할·방식: 클로드=인스타·카페·사이트 검토(2026-12-29 08:40 토큰 절약 지시로 고칠 점만 짧게, 1회 모아 묻기, 긴 원고·코드·초안 생성 없음), 쪼꼬미=총괄·실제 수정/배포·보고다. 실행 시작 시 shared/STATE.md raw 링크 https://raw.githubusercontent.com/Choihuiseok/history-webtoon/main/shared/STATE.md 를 먼저 읽었고(크롤 2027-01-01 21:38 UTC=2027-01-02 06:38 KST, 최상단 ChatGPT 검수 루프 06:08 절), 로컬 STATE 최상단·git 로그(최신 67906ad, 06:28 SQLD 검수 기록)까지 대조했다. 이 보고 자체의 새 Claude 채팅·전송·게시·결제는 0건이다.
