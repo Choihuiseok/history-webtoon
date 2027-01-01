@@ -370,4 +370,18 @@ try{
  if(blanks)reg14.push('rel=noopener 없는 target=_blank '+blanks+'곳');
 }catch(e){reg14.push('fix567 검사 오류 '+e.message)}
 console.log('회귀추가13(컨트롤이름·noopener) 위반',reg14.length,reg14.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length?0:1);
+const reg15=[];
+try{
+ // fix569 클로드 21:38 지적: 12px 미만 글자 0, 주요 결과 칸 aria-live, 건너뛰기 링크, th scope
+ for(const m of html.matchAll(/font-size:\s*([\d.]+)px/g)) if(parseFloat(m[1])<12) reg15.push('12px 미만 글자 '+m[1]+'px');
+ for(const id of ['homeOut','docOut','recOut','aoSummary']){
+   const m=html.match(new RegExp('<div id="'+id+'"[^>]*>'));
+   if(!m||!m[0].includes('aria-live=')) reg15.push(id+' aria-live 없음');
+ }
+ if(!html.includes('class="skip-link" href="#main"')) reg15.push('건너뛰기 링크 없음');
+ if(!html.includes('<main id="main"')) reg15.push('main id 없음');
+ for(const m of html.matchAll(/<th(?=[\s>])[^>]*>/g)) if(!m[0].includes('scope=')) reg15.push('scope 없는 th '+m[0].slice(0,50));
+ if(html.includes("'<th'+")) reg15.push('동적 th scope 없음');
+}catch(e){reg15.push('fix569 검사 오류 '+e.message)}
+console.log('회귀추가14(글자12px·aria-live·건너뛰기·th scope) 위반',reg15.length,reg15.join(' | '));
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length?0:1);
