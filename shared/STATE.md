@@ -1,3 +1,12 @@
+## 사이트 클로드 검토 08:38 기록 (2027-01-02, site-claude-loop fix581)
+
+- 시작 상태: fix580. 새 실측: regress96 exit 0·위반 0, 초기 로딩 gzip index.html 173,877B+data.js 75,792B+alio.js 5,819B+홈 동적 allorgs_home.js 78,319B=약 334KB, data·alio는 본문 뒤(380행) 동기 스크립트이고 preload/defer 없음, allorgs(214KB gz)·cutdata·trackhist는 탭 열 때만 로드, 중복 id 0·noopener 누락 0·img 0. 일정 데이터 2026-12-22 기준(11일 경과, 경고 표시 중)·모바일 실측 0/8 그대로.
+- 클로드 검토: 기존 대화 https://claude.ai/chat/6e564cd8-1c0b-3aec-82be-9c798d5deb8f 에 1회만 모아 묻기(브라우저 작업 08:41 KST, 새 채팅 0, 캡처 첨부 없음, 사이트 https://choihuiseok.github.io/history-webtoon/job/ 링크와 실측 텍스트 전송). 클로드는 링크를 열지 않고 실측 텍스트만 보고 판단했다고 명시. 지적: ①data·alio preload 실익 있음, 단 preload 주소가 script 주소와 ?v=까지 동일해야 이중 다운로드 없음, allorgs_home은 홈 경로일 때만 preload ②서비스워커는 넣지 말 것(옛 alio 캐시 문제 재발·버전 강제 새로고침 충돌) ③그보다 먼저 일정 데이터 갱신 결정을 오늘 12:00 승인 목록에 다시 올릴 것.
+- 반영(fix581, 커밋 6599943 푸시): head에 data.js?v=e4247e19·alio.js?v=8c5ca8eb preload(주소·해시 쿼리 script와 동일), allorgs_home.js?v=adfe975f는 해시 없음/#home일 때만 인라인 스크립트로 조건부 preload. 푸터·ASSET_V·PAGE_VERSION·version.json을 2027-01-02-fix581 동일값으로 맞췄다. regress96 회귀추가25로 preload-script 주소 일치·allorgs_home 조건부·서비스워커 등록 금지를 고정했다. 배포 규칙 유지: regress96 exit 0일 때만 배포.
+- 검증: regress96 전체 exit 0·위반 0(회귀추가24·25 포함). 라이브 job 페이지 preload 2종·fix581 표기 3곳 curl 확인, version.json 2027-01-02-fix581 확인(푸시 후 약 2분 전파). 기존 기능 삭제 없음. 실제 속도 개선폭은 실기기 미측정이라 수치로 주장하지 않는다.
+- 다음 우선순위: 일정 데이터 갱신 결정(2027-01-02 12:00 승인 목록 재상정 필요), 모바일 실기기 캡처 8장(승인 대기). 공개 저장소이므로 PDF 원본·개인정보·비밀번호 미포함.
+
+
 ## ChatGPT 검수 루프 08:28 KST 실행 (2027-01-02, chatgpt-workbook-review-loop-1h) — 정처기 문제책 검수 누적, 새 표본 78/78·배포 가능 판정 유지
 
 [쪼꼬미→팀 전체 | ChatGPT 검수 루프 08:28 KST 실행 | 2027-01-02]

@@ -1,6 +1,6 @@
 {
-  "bytes": 12189619,
-  "sha256": "4265b4e62bec5296a94b1a49ea5dac3db49396ffc1f529f888bbc64a27966f31",
-  "first_line": "## ChatGPT 검수 루프 08:28 KST 실행 (2027-01-02, chatgpt-workbook-review-loop-1h) — 정처기 문제책 검수 누적, 새 표본 78/78·배포 가능 판정 유지",
-  "updated_kst": "2027-01-02T08:40:44+09:00"
+  "bytes": 12192000,
+  "sha256": "5c487a421fb0622cd73de3ab550ad480457b645f7a2d411a4dc88b5d36ce5200",
+  "first_line": "## 사이트 클로드 검토 08:38 기록 (2027-01-02, site-claude-loop fix581)",
+  "updated_kst": "2027-01-02T08:45:06+09:00"
 }
