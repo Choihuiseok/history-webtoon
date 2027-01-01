@@ -87,7 +87,7 @@ def main():
     print(f"정보처리기사 실기: {len(practical_qs)}문항 (별도 집계)")
 
     adsp_units = json.loads((SRC / "adsp.json").read_text(encoding="utf-8"))
-    for adsp_extra_name in ("extra7_adsp.json", "extra8_adsp.json", "extra24_adsp.json", "extra26_adsp.json", "extra34_adsp.json", "extra41_adsp.json", "extra46_adsp.json", "extra54_adsp.json", "extra60_adsp.json", "extra65_adsp.json"):
+    for adsp_extra_name in ("extra7_adsp.json", "extra8_adsp.json", "extra24_adsp.json", "extra26_adsp.json", "extra34_adsp.json", "extra41_adsp.json", "extra46_adsp.json", "extra54_adsp.json", "extra60_adsp.json", "extra65_adsp.json", "extra66_adsp.json"):
         adsp_extra = SRC / adsp_extra_name
         if adsp_extra.exists():
             by_unit = {u["unit"]: u for u in adsp_units}
@@ -105,7 +105,7 @@ def main():
 
     sqld_units = json.loads((SRC / "sqld.json").read_text(encoding="utf-8"))
     sqld_modeling = json.loads((SRC / "sqld_modeling.json").read_text(encoding="utf-8"))
-    for sqld_extra_name in ("extra29_sqld.json", "extra37_sqld.json", "extra41_sqld.json", "extra47_sqld.json", "extra54_sqld.json", "extra60_sqld.json", "extra65_sqld.json"):
+    for sqld_extra_name in ("extra29_sqld.json", "extra37_sqld.json", "extra41_sqld.json", "extra47_sqld.json", "extra54_sqld.json", "extra60_sqld.json", "extra65_sqld.json", "extra66_sqld.json"):
         sqld_extra = SRC / sqld_extra_name
         if not sqld_extra.exists():
             continue
