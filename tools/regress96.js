@@ -2,14 +2,52 @@
 // 조합: 토익 700·800·900 × 한능검(없음·2급·1급·선택 안 함) × 자격증 4종 × 학점 3.3·3.8, IT 직렬 = 96
 // 출력 분리: 72(선택 안 함 제외) / 24(선택 안 함)
 const fs=require('fs'),path=require('path');
-let JSDOM; try{({JSDOM}=require('jsdom'))}catch(e){console.error('jsdom 없음: 저장소 루트에서 npm ci 먼저 실행하세요 (코드 실패 아님)');process.exit(2)}
+let JSDOM; try{({JSDOM}=require('jsdom'))}catch(e){console.error('jsdom 없음: 저장소 루트에서 npm ci 먼저 실행하세요 (코드 실패 아님)');
+const reg10=[];
+try{
+ // 연도 전환 회귀(fix563, 클로드 16:38 지적): 집계 연도 폴백이 해 넘김에서 0건이 되지 않아야 한다
+ const pickYear=(asof,years)=>{const y=asof.slice(0,4);const ys=years.filter(v=>v<=y).sort();return ys.includes(y)?y:(ys[ys.length-1]||y)};
+ const cases=[['2026-12-31',['2025','2026'],'2026'],['2027-01-01',['2025','2026'],'2026'],['2027-06-01',['2025','2026','2027'],'2027'],['2028-01-01',['2026','2027'],'2027']];
+ for(const [a,ys,want] of cases){const got=pickYear(a,ys);if(got!==want)reg10.push('연도 폴백 '+a+' -> '+got+' (기대 '+want+')')}
+ const py=fs.readFileSync(path.join(repo,'tools/build_alio.py'),'utf8');
+ if(!py.includes("_years[-1]"))reg10.push('build_alio.py 연도 폴백 코드 없음');
+ const alio=fs.readFileSync(path.join(repo,'job/alio.js'),'utf8');
+ const cy=(alio.match(/ALIO_COMP_YEAR="(\d{4})"/)||[])[1];
+ if(!cy)reg10.push('ALIO_COMP_YEAR 없음');
+ const pinM=alio.match(/const ALIO_PIN=(\{.*\});/); const compM=alio.match(/const ALIO_COMP26=(\{.*\});/);
+ if(pinM){const pin=JSON.parse(pinM[1]);if(Object.keys(pin).length<14)reg10.push('ALIO_PIN '+Object.keys(pin).length+'곳 (<14)')}
+ if(compM){const comp=JSON.parse(compM[1]);for(const [k,v] of Object.entries(comp)){if(!v.total)reg10.push(k+' 집계 0건 (연도 전환 의심)')}}
+ if(!html.includes('2027 일정 수집 전'))reg10.push('푸터 일정 수집 전 표기 없음');
+ if(/일정 데이터[^<]*\d+일 전/.test(html))reg10.push('일정 데이터 N일 전 표기 잔존');
+}catch(e){reg10.push('연도 전환 검사 오류 '+e.message)}
+console.log('회귀추가9(연도전환) 위반',reg10.length,reg10.join(' | '));
+process.exit(2)}
 const repo=path.join(__dirname,'..');
 let html=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
 // fix437: 인라인 스크립트 문법 검사 (문법 오류 시 탭 전체가 죽어도 회귀가 통과하던 문제 방지)
 {const vm=require('vm');const scripts=[...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]);let bad=0;
  scripts.forEach((code,i)=>{try{new vm.Script(code)}catch(e){bad++;console.log('인라인 스크립트 문법 오류 #'+i+': '+e.message)}});
  console.log('인라인 스크립트 문법 검사',scripts.length+'개 · 오류',bad+'개');
- if(bad){console.log('문법 오류로 회귀 검사 실패');process.exit(1)}}
+ if(bad){console.log('문법 오류로 회귀 검사 실패');
+const reg10=[];
+try{
+ // 연도 전환 회귀(fix563, 클로드 16:38 지적): 집계 연도 폴백이 해 넘김에서 0건이 되지 않아야 한다
+ const pickYear=(asof,years)=>{const y=asof.slice(0,4);const ys=years.filter(v=>v<=y).sort();return ys.includes(y)?y:(ys[ys.length-1]||y)};
+ const cases=[['2026-12-31',['2025','2026'],'2026'],['2027-01-01',['2025','2026'],'2026'],['2027-06-01',['2025','2026','2027'],'2027'],['2028-01-01',['2026','2027'],'2027']];
+ for(const [a,ys,want] of cases){const got=pickYear(a,ys);if(got!==want)reg10.push('연도 폴백 '+a+' -> '+got+' (기대 '+want+')')}
+ const py=fs.readFileSync(path.join(repo,'tools/build_alio.py'),'utf8');
+ if(!py.includes("_years[-1]"))reg10.push('build_alio.py 연도 폴백 코드 없음');
+ const alio=fs.readFileSync(path.join(repo,'job/alio.js'),'utf8');
+ const cy=(alio.match(/ALIO_COMP_YEAR="(\d{4})"/)||[])[1];
+ if(!cy)reg10.push('ALIO_COMP_YEAR 없음');
+ const pinM=alio.match(/const ALIO_PIN=(\{.*\});/); const compM=alio.match(/const ALIO_COMP26=(\{.*\});/);
+ if(pinM){const pin=JSON.parse(pinM[1]);if(Object.keys(pin).length<14)reg10.push('ALIO_PIN '+Object.keys(pin).length+'곳 (<14)')}
+ if(compM){const comp=JSON.parse(compM[1]);for(const [k,v] of Object.entries(comp)){if(!v.total)reg10.push(k+' 집계 0건 (연도 전환 의심)')}}
+ if(!html.includes('2027 일정 수집 전'))reg10.push('푸터 일정 수집 전 표기 없음');
+ if(/일정 데이터[^<]*\d+일 전/.test(html))reg10.push('일정 데이터 N일 전 표기 잔존');
+}catch(e){reg10.push('연도 전환 검사 오류 '+e.message)}
+console.log('회귀추가9(연도전환) 위반',reg10.length,reg10.join(' | '));
+process.exit(1)}}
 const data=fs.readFileSync(path.join(repo,'job/data.js'),'utf8');
 html=html.replace(/<script src="data\.js[^"]*"><\/script>/,'<script>'+data.replace(/<\/script>/g,'<\\/script>')+'</script>');
 const alio=fs.readFileSync(path.join(repo,'job/alio.js'),'utf8');
@@ -266,4 +304,23 @@ try{
 console.log('회귀추가8 위반',reg9.length,reg9.join(' | '));
 if(!html.includes('문항 원문 미확정'))evViol.push('evBadge 문항 원문 미확정 표기 코드 없음');
 console.log('근거 표기 위반',evViol.length,evViol.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length?0:1);
+
+const reg10=[];
+try{
+ // 연도 전환 회귀(fix563, 클로드 16:38 지적): 집계 연도 폴백이 해 넘김에서 0건이 되지 않아야 한다
+ const pickYear=(asof,years)=>{const y=asof.slice(0,4);const ys=years.filter(v=>v<=y).sort();return ys.includes(y)?y:(ys[ys.length-1]||y)};
+ const cases=[['2026-12-31',['2025','2026'],'2026'],['2027-01-01',['2025','2026'],'2026'],['2027-06-01',['2025','2026','2027'],'2027'],['2028-01-01',['2026','2027'],'2027']];
+ for(const [a,ys,want] of cases){const got=pickYear(a,ys);if(got!==want)reg10.push('연도 폴백 '+a+' -> '+got+' (기대 '+want+')')}
+ const py=fs.readFileSync(path.join(repo,'tools/build_alio.py'),'utf8');
+ if(!py.includes("_years[-1]"))reg10.push('build_alio.py 연도 폴백 코드 없음');
+ const alio=fs.readFileSync(path.join(repo,'job/alio.js'),'utf8');
+ const cy=(alio.match(/ALIO_COMP_YEAR="(\d{4})"/)||[])[1];
+ if(!cy)reg10.push('ALIO_COMP_YEAR 없음');
+ const pinM=alio.match(/const ALIO_PIN=(\{.*\});/); const compM=alio.match(/const ALIO_COMP26=(\{.*\});/);
+ if(pinM){const pin=JSON.parse(pinM[1]);if(Object.keys(pin).length<14)reg10.push('ALIO_PIN '+Object.keys(pin).length+'곳 (<14)')}
+ if(compM){const comp=JSON.parse(compM[1]);for(const [k,v] of Object.entries(comp)){if(!v.total)reg10.push(k+' 집계 0건 (연도 전환 의심)')}}
+ if(!html.includes('2027 일정 수집 전'))reg10.push('푸터 일정 수집 전 표기 없음');
+ if(/일정 데이터[^<]*\d+일 전/.test(html))reg10.push('일정 데이터 N일 전 표기 잔존');
+}catch(e){reg10.push('연도 전환 검사 오류 '+e.message)}
+console.log('회귀추가9(연도전환) 위반',reg10.length,reg10.join(' | '));
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length?0:1);
