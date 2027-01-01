@@ -1,0 +1,842 @@
+[
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "하",
+    "q": "리눅스 FHS에서 메일·인쇄 작업처럼 나중에 처리할 작업의 대기 데이터를 일반적으로 저장하는 디렉터리는?",
+    "options": [
+      "/var/spool",
+      "/boot",
+      "/proc",
+      "/sys"
+    ],
+    "answer": 0,
+    "explain": "/var/spool은 메일 대기열이나 인쇄 대기열 같은 스풀 자료를 두는 위치다. /proc은 프로세스와 커널 상태를 제공하는 가상 파일시스템이다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "하",
+    "q": "mkfifo queue 명령으로 명명된 파이프(FIFO)를 만든 뒤 ls -l로 파일 종류를 살폈다. 권한 문자열의 첫 글자로 일반적으로 표시되는 문자는?",
+    "options": [
+      "d",
+      "l",
+      "p",
+      "b"
+    ],
+    "answer": 2,
+    "explain": "명명된 파이프는 파일 종류 표시의 첫 글자가 p이다. b는 블록 장치 파일을 뜻한다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "하",
+    "q": "C 소스인 hello.c를 실행 파일로 링크하지 않고 오브젝트 파일로만 컴파일하려 한다. 적절한 명령은?",
+    "options": [
+      "gcc -E hello.c -o hello",
+      "bash hello.c",
+      "tar -xvf hello.c",
+      "gcc -c hello.c"
+    ],
+    "answer": 3,
+    "explain": "gcc -c는 컴파일과 어셈블을 수행해 기본적으로 hello.o 같은 오브젝트 파일을 만들며 링크는 하지 않는다. -E는 전처리 단계까지만 실행한다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "하",
+    "q": "Makefile에서 report.txt가 source.csv를 전제 조건으로 갖는다. report.txt보다 source.csv의 수정 시각이 더 최신이라면 일반적인 make 동작은?",
+    "options": [
+      "전제 조건 파일을 항상 압축한다",
+      "목표 이름을 무조건 source.csv로 변경한다",
+      "해당 목표의 생성 명령을 다시 실행할 대상으로 판단한다",
+      "수정 시각과 무관하게 목표를 무조건 삭제한다"
+    ],
+    "answer": 2,
+    "explain": "make는 기본적으로 목표 파일과 전제 조건의 수정 시각을 비교해 목표의 재생성이 필요한지 판단한다. 전제 조건이 새롭다는 이유만으로 삭제 작업을 수행하지 않는다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "하",
+    "q": "리눅스에서 `/dev/zero` 장치를 파일처럼 읽었을 때 일반적으로 얻는 데이터는?",
+    "options": [
+      "현재 로그인한 사용자의 비밀번호",
+      "설치된 패키지 목록",
+      "네트워크 인터페이스의 MAC 주소",
+      "0값 바이트(NUL)가 연속된 데이터"
+    ],
+    "answer": 3,
+    "explain": "/dev/zero는 읽기 요청에 0값 바이트를 공급하는 특수 장치다. 패키지 목록은 이 장치를 읽는다고 얻어지지 않는다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "중",
+    "q": "리눅스에서 여러 서비스 그룹의 CPU 사용량과 메모리 사용 상한을 그룹별로 제어하려 한다. 프로세스 식별자만 분리하는 namespace보다 직접 관련된 커널 기능은?",
+    "options": [
+      "ELF 헤더의 매직 번호",
+      "initramfs",
+      "cgroups",
+      "색인 노드(inode) 할당"
+    ],
+    "answer": 2,
+    "explain": "cgroups는 프로세스 그룹의 자원 사용량을 계측·제한하는 기능을 제공한다. namespace는 주로 시스템 자원의 보이는 범위를 격리한다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "중",
+    "q": "컨테이너 안의 프로세스가 PID 1로 보이지만 호스트에서는 다른 PID를 갖는다. 이 차이를 가능하게 하는 주요 커널 격리 기능은?",
+    "options": [
+      "PID namespace",
+      "디스크 저널링",
+      "SELinux 파일 유형만의 변경",
+      "tmpfs 스왑"
+    ],
+    "answer": 0,
+    "explain": "PID namespace를 사용하면 동일한 프로세스가 서로 다른 PID 공간에서 다른 번호로 보일 수 있다. 파일시스템 저널링은 프로세스 번호를 변환하지 않는다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "중",
+    "q": "systemd에서 웹 요청이 올 때까지 특정 서비스를 실행하지 않고, 소켓을 먼저 열어 두었다가 요청에 따라 서비스를 활성화하려 한다. 가장 관련 있는 유닛 유형은?",
+    "options": [
+      ".socket 유닛",
+      ".target 유닛만",
+      ".mount 유닛만",
+      ".swap 유닛만"
+    ],
+    "answer": 0,
+    "explain": "systemd의 .socket 유닛은 소켓을 감시하고 연결 등 지정된 사건이 발생하면 대응 서비스를 활성화할 수 있다. .swap 유닛은 이 기능과 무관하다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "중",
+    "q": "USB 저장장치 연결 순서에 따라 /dev/sdb와 /dev/sdc가 바뀔 수 있어 스크립트가 잘못된 장치를 선택한다. 안정적인 장치 식별을 위해 우선 고려할 경로는?",
+    "options": [
+      "/proc/uptime",
+      "/dev/disk/by-id 아래의 장치 식별 링크",
+      "/tmp의 임의 파일명",
+      "/etc/issue"
+    ],
+    "answer": 1,
+    "explain": "/dev/disk/by-id의 링크는 장치 식별 정보를 바탕으로 일관된 이름을 제공하는 데 이용할 수 있다. 연결 순서에 따른 /dev/sdX 이름을 고정된 것으로 가정하는 것은 위험하다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "중",
+    "q": "정적 링크 방식으로 빌드된 리눅스 실행 파일과 동적 링크 방식의 차이로 가장 적절한 것은?",
+    "options": [
+      "동적 링크는 항상 네트워크에서 라이브러리를 내려받아야만 실행된다",
+      "정적 링크로 생성된 파일은 디스크에 저장할 수 없다",
+      "정적 링크 파일은 필요한 라이브러리 코드가 실행 파일에 포함될 수 있어 실행 시 해당 공유 라이브러리에 대한 의존이 줄어든다",
+      "정적 링크는 반드시 모든 프로세스를 커널 공간에서 실행시킨다"
+    ],
+    "answer": 2,
+    "explain": "정적 링크는 사용한 라이브러리 코드를 바이너리에 포함시키는 방식이므로 일부 런타임 공유 라이브러리 의존을 줄일 수 있다. 동적 링크가 인터넷에서 라이브러리를 매번 받는다는 뜻은 아니다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "중",
+    "q": "아키텍처에 독립적인 공용 문서·아이콘·번역 파일과 같은 응용 프로그램 데이터를 FHS 관례에 따라 두는 대표적인 위치는?",
+    "options": [
+      "/proc",
+      "/usr/share",
+      "/dev",
+      "/run/lock"
+    ],
+    "answer": 1,
+    "explain": "/usr/share에는 아키텍처에 의존하지 않는 공용 응용 프로그램 데이터를 두는 것이 일반적이다. /dev는 장치 파일을 제공하는 위치다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "중",
+    "q": "한 프로그램에서 언어별 메시지 설정은 유지하면서 소수점 구분 기호 등 숫자 표기 관련 로캘만 바꾸려 한다. 해당 로캘 범주는?",
+    "options": [
+      "LC_PAPER",
+      "LC_MESSAGES",
+      "LC_TIME",
+      "LC_NUMERIC"
+    ],
+    "answer": 3,
+    "explain": "LC_NUMERIC은 숫자 표시 형식에 영향을 준다. LC_TIME은 날짜와 시간 표현을 다루므로 숫자 구분 기호 전용 설정이 아니다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "중",
+    "q": "리눅스에서 자주 읽기만 하는 파일들이 있는 파일시스템을 마운트할 때, 파일 접근 시각(atime) 갱신으로 인한 불필요한 쓰기를 줄이려 한다. 적절한 마운트 옵션은?",
+    "options": [
+      "remount",
+      "suid",
+      "exec",
+      "noatime"
+    ],
+    "answer": 3,
+    "explain": "noatime은 읽기 접근에 따른 접근 시각 갱신을 하지 않도록 한다. exec는 실행 파일 허용과 관련된 옵션으로 atime 갱신 억제용이 아니다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "중",
+    "q": "systemd-coredump를 사용하는 서버에서 비정상 종료한 프로세스의 저장된 코어 덤프 목록을 보고 싶다. 알맞은 명령은?",
+    "options": [
+      "systemctl mask --all",
+      "chmod -R 000 /var/log",
+      "coredumpctl list",
+      "ip addr flush dev lo"
+    ],
+    "answer": 2,
+    "explain": "coredumpctl list는 수집된 코어 덤프 항목을 나열한다. systemctl mask는 유닛 활성화를 막는 동작이지 코어 덤프를 조회하지 않는다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "중",
+    "q": "systemd를 사용하는 데스크톱에서 시스템 전체 서비스가 아니라 로그인한 개인 계정에 속한 서비스 유닛을 조회·관리하려 한다. 적절한 명령 형식은?",
+    "options": [
+      "journalctl --disk-usage myjob.service",
+      "systemctl --user status myjob.service",
+      "chroot --status myjob.service",
+      "systemctl --system --user-group myjob.service"
+    ],
+    "answer": 1,
+    "explain": "systemctl --user는 사용자별 서비스 관리자를 대상으로 명령을 실행한다. 시스템 전체 관리자로 실행하는 일반적인 systemctl 호출과 대상 범위가 다르다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "상",
+    "q": "Makefile 규칙 `output.o: source.c`의 레시피에서 `$@`와 `$<`를 사용한다. 이 규칙에서 두 자동 변수의 값은 각각?",
+    "options": [
+      "source.c와 source.c",
+      "output.o와 output.o",
+      "source.c와 output.o",
+      "output.o와 source.c"
+    ],
+    "answer": 3,
+    "explain": "make에서 $@는 현재 목표 파일, $<는 첫 번째 전제 조건을 뜻한다. 목표와 전제 조건의 순서를 뒤집으면 컴파일 명령의 입력·출력이 달라진다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "상",
+    "q": "서버에서 특정 애플리케이션 프로세스가 임의의 시스템 호출을 실행하지 못하도록, 허용된 호출만 통과시키는 필터를 적용하려 한다. 가장 직접적인 리눅스 커널 보안 기능은?",
+    "options": [
+      "VFS 마운트 목록 조회",
+      "seccomp-BPF",
+      "CPU 부하 평균(load average)",
+      "원격 X11 화면 공유"
+    ],
+    "answer": 1,
+    "explain": "seccomp-BPF는 프로세스가 실행하는 시스템 호출을 조건에 따라 제한할 수 있다. CPU 부하 평균은 시스템 호출의 허용 목록을 정의하지 않는다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "상",
+    "q": "백업 프로그램이 특정 디렉터리에 새 파일이 만들어질 때마다 이벤트를 받아 즉시 후속 처리를 하려 한다. 파일시스템 변화 알림에 맞는 리눅스 인터페이스는?",
+    "options": [
+      "DNS 재귀 조회",
+      "inotify",
+      "FTP 능동 모드",
+      "POSIX 시그널 SIGKILL만 사용"
+    ],
+    "answer": 1,
+    "explain": "inotify는 파일 생성·수정·삭제 같은 파일시스템 사건을 감시할 수 있는 인터페이스다. SIGKILL은 프로세스 강제 종료 신호이며 디렉터리 변화 통지 기능이 아니다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "상",
+    "q": "프로그램이 파일을 `mmap`의 MAP_PRIVATE 방식으로 쓰기 가능 매핑한 뒤 매핑된 메모리의 일부를 변경했다. 이 변경과 원본 파일의 관계에 대한 일반적인 설명은?",
+    "options": [
+      "변경은 해당 프로세스의 사적 매핑에 반영되며 원본 파일에 직접 기록되지 않는다",
+      "MAP_PRIVATE는 파일 내용을 읽을 수 없게 만든다",
+      "모든 변경이 즉시 원본 파일에 강제 저장된다",
+      "MAP_PRIVATE를 사용하면 매핑이 자동으로 시스템 전체에서 공유 쓰기 상태가 된다"
+    ],
+    "answer": 0,
+    "explain": "MAP_PRIVATE의 쓰기는 복사-온-라이트 사적 매핑에서 이루어지므로 변경이 원본 파일에 반영되지 않는다. 원본 파일까지 갱신하려는 MAP_SHARED와 구별해야 한다."
+  },
+  {
+    "subject": "리눅스 일반",
+    "unit": "리눅스 일반",
+    "level": "상",
+    "q": "일반 사용자 프로그램이 직접 구현한 파일시스템 기능을 커널 파일시스템 인터페이스와 연결하여 마운트하고 싶다. 이에 가장 관련 깊은 기술은?",
+    "options": [
+      "FUSE(Filesystem in Userspace)",
+      "SMTP 메일 큐",
+      "CPU 파이프라인 분기 예측",
+      "RAID 패리티 재구성"
+    ],
+    "answer": 0,
+    "explain": "FUSE는 사용자 공간 프로그램이 파일시스템 구현을 제공하도록 돕는 체계다. RAID 패리티는 디스크 장애 복구와 관련되며 파일시스템을 사용자 공간에 구현하는 인터페이스가 아니다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "하",
+    "q": "쉘 스크립트가 다른 프로세스와 이름이 충돌하지 않는 임시 디렉터리 하나를 안전하게 만들고 그 생성 경로를 받아야 한다. 적절한 명령은?",
+    "options": [
+      "chmod -x /tmp",
+      "echo /tmp",
+      "mkdir -v /tmp",
+      "mktemp -d"
+    ],
+    "answer": 3,
+    "explain": "mktemp -d는 고유한 이름의 임시 디렉터리를 만들고 경로를 출력한다. 단순히 /tmp 경로만 출력하면 새 임시 디렉터리가 만들어지지 않는다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "하",
+    "q": "5행의 텍스트 파일 records.txt를 2행씩 나누어 part_ 접두 이름의 여러 파일로 저장하려 한다. 알맞은 GNU 명령은?",
+    "options": [
+      "sort -n records.txt",
+      "wc -l records.txt",
+      "split -l 2 records.txt part_",
+      "head -n 2 records.txt > part_"
+    ],
+    "answer": 2,
+    "explain": "split -l 2는 입력 파일을 두 행 단위로 나눠 별도 파일로 저장하며 마지막에는 한 행만 남는다. head는 첫 두 행만 한 파일에 저장하므로 나머지 행이 빠진다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "하",
+    "q": "names.txt와 roles.txt가 각각 같은 수의 행을 가지고 있으며 같은 행 번호의 값을 쉼표로 이어 하나의 표를 만들려 한다. 올바른 명령은?",
+    "options": [
+      "chmod +x names.txt roles.txt",
+      "uniq names.txt roles.txt",
+      "paste -d, names.txt roles.txt",
+      "diff -q names.txt roles.txt"
+    ],
+    "answer": 2,
+    "explain": "paste는 여러 입력 파일의 대응하는 줄을 가로로 합치고 -d,로 구분자를 쉼표로 지정한다. diff는 두 파일의 차이를 검사하는 도구다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "하",
+    "q": "터미널에서 실행 결과를 새로 확인하기 위해 `df -h`를 5초 간격으로 반복 실행하고 화면을 갱신하려 한다. 적절한 호출은?",
+    "options": [
+      "at -n 5 df -h",
+      "watch -n 5 df -h",
+      "tee -n 5 df -h",
+      "du -a 5 df -h"
+    ],
+    "answer": 1,
+    "explain": "watch -n 5는 지정 명령의 결과를 약 5초 간격으로 반복 표시한다. du는 디스크 사용량을 계산하는 명령이지 화면 자동 갱신 도구가 아니다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "하",
+    "q": "리눅스에서 과거 로그인·로그아웃 기록을 시간 순서대로 확인하는 데 주로 사용하는 명령은?",
+    "options": [
+      "hostname",
+      "whoami",
+      "last",
+      "groups"
+    ],
+    "answer": 2,
+    "explain": "last는 로그인 기록 파일을 바탕으로 이전 로그인 세션을 보여 준다. whoami는 현재 실행 사용자의 이름을 표시할 뿐 로그인 이력을 나열하지 않는다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "중",
+    "q": "오래 멈추는 외부 프로그램 때문에 자동화가 지연된다. `./worker`가 지정 시간 안에 끝나지 않으면 종료 신호를 보내도록 제한하는 GNU coreutils 명령은?",
+    "options": [
+      "time 15s ./worker",
+      "sleep 15s ./worker",
+      "wait 15s ./worker",
+      "timeout 15s ./worker"
+    ],
+    "answer": 3,
+    "explain": "timeout은 제한 시간이 지나면 기본적으로 프로세스에 종료 신호를 보낸다. sleep은 지연을 수행할 뿐 뒤에 적힌 프로그램을 시간 제한으로 실행하지 않는다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "중",
+    "q": "디스크 I/O가 많은 배치 작업이 다른 작업의 응답을 방해하지 않도록, 일반적인 Linux I/O 스케줄링에서 유휴(Idle) 클래스로 실행하려 한다. 명령은?",
+    "options": [
+      "ionice -c 3 ./batch",
+      "nice -c 3 ./batch",
+      "df -c 3 ./batch",
+      "kill -c 3 ./batch"
+    ],
+    "answer": 0,
+    "explain": "ionice -c 3은 지원되는 스케줄러에서 Idle I/O 우선순위 클래스를 지정한다. nice는 CPU 스케줄링 우선순위에 관련된 명령이다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "중",
+    "q": "예외 처리 분기나 파이프라인이 없는 단순한 Bash 스크립트에서 `set -e`를 실행한 다음 `false`, `echo next`를 순서대로 작성했다. 일반적인 결과는?",
+    "options": [
+      "false 명령이 자동으로 true로 변한다",
+      "false 뒤에도 언제나 next가 출력된다",
+      "set -e가 표준 오류를 모두 지운다",
+      "false의 실패로 스크립트가 종료되어 next가 출력되지 않는다"
+    ],
+    "answer": 3,
+    "explain": "set -e는 예외에 해당하지 않는 단순 명령의 실패 시 셸을 종료하도록 한다. false의 비정상 종료를 자동으로 성공 상태로 고쳐 주지는 않는다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "중",
+    "q": "Bash 비대화형 스크립트에서 `set -u`를 실행한 뒤 정의되지 않은 변수 `$MISSING`을 확장하려 한다. 기대되는 일반적인 동작은?",
+    "options": [
+      "정의되지 않은 변수를 숫자 1로 설정한다",
+      "모든 환경 변수를 삭제한다",
+      "정의되지 않은 변수 사용을 오류로 처리한다",
+      "항상 빈 문자열로 조용히 대체한다"
+    ],
+    "answer": 2,
+    "explain": "set -u(nounset)는 정의되지 않은 변수를 확장할 때 오류를 발생시킨다. 별도 설정이 없을 때의 조용한 빈 문자열 확장과 다르다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "중",
+    "q": "한 행에 하나씩 적힌 독립 작업 인자를 읽어 외부 명령 `./process`를 최대 4개까지 동시에 실행하려고 한다. GNU xargs의 관련 옵션은?",
+    "options": [
+      "xargs -n -4",
+      "xargs -P 4",
+      "xargs -r -4",
+      "xargs -0 4"
+    ],
+    "answer": 1,
+    "explain": "xargs -P 4는 최대 네 개의 명령 실행 프로세스를 병렬로 운용하도록 한다. -0은 입력 구분자를 NUL로 해석하는 옵션이다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "중",
+    "q": "수정 전후 텍스트 파일의 차이를 패치로 배포할 수 있도록 앞뒤 문맥이 포함된 unified diff 형식으로 출력하려 한다. 알맞은 명령은?",
+    "options": [
+      "diff --brief before.txt after.txt",
+      "diff -q before.txt after.txt",
+      "diff -u before.txt after.txt",
+      "diff -s before.txt after.txt"
+    ],
+    "answer": 2,
+    "explain": "diff -u는 문맥이 포함된 통합(unified) diff 형식으로 차이를 표시한다. -q나 --brief는 파일이 다른지 정도만 간략히 보고한다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "중",
+    "q": "프로젝트 루트에 `app/config.ini`가 있고 패치에 `a/app/config.ini`, `b/app/config.ini` 경로가 적혀 있다. 패치 적용 시 맨 앞의 `a/`, `b/`를 벗겨 내는 GNU patch 옵션은?",
+    "options": [
+      "-p1",
+      "--dry-run",
+      "-R",
+      "-p0"
+    ],
+    "answer": 0,
+    "explain": "patch -p1은 파일 경로의 앞쪽 한 구성 요소를 제거해 app/config.ini에 대응시킨다. -p0은 선행 a/와 b/를 그대로 사용한다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "중",
+    "q": "배포받은 파일들의 SHA-256 해시와 이름이 표준 형식으로 들어 있는 SHA256SUMS 파일을 기준으로 실제 파일 내용을 검증하려 한다. 적절한 명령은?",
+    "options": [
+      "sha256sum -c SHA256SUMS",
+      "chmod -c SHA256SUMS",
+      "sort -c SHA256SUMS",
+      "sha256sum -r SHA256SUMS"
+    ],
+    "answer": 0,
+    "explain": "sha256sum -c는 목록에 기록된 파일별 다이제스트를 다시 계산해 일치 여부를 검사한다. sort -c는 정렬 상태를 확인할 뿐 해시값을 검증하지 않는다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "중",
+    "q": "실행 오류로 `failed` 상태에 남은 systemd 유닛 backup.service의 실패 상태 기록과 시작 횟수 제한 카운터를 초기화하려 한다. 사용할 명령은?",
+    "options": [
+      "systemctl isolate backup.service",
+      "systemctl reset-failed backup.service",
+      "systemctl enable --now backup.service",
+      "systemctl list-dependencies backup.service"
+    ],
+    "answer": 1,
+    "explain": "reset-failed는 유닛의 failed 상태와 시작 속도 제한 카운터 등을 초기화한다. enable --now는 자동 시작 설정과 현재 시작을 요청하지만 동일한 상태 초기화 명령은 아니다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "중",
+    "q": "systemd-timedated가 동작하는 Linux 컴퓨터의 시간대를 Asia/Seoul로 변경하려 한다. 가장 직접적인 명령은?",
+    "options": [
+      "timedatectl set-timezone Asia/Seoul",
+      "date --set-timezone=Asia/Seoul",
+      "hwclock --zone Asia/Seoul",
+      "locale -z Asia/Seoul"
+    ],
+    "answer": 0,
+    "explain": "timedatectl set-timezone은 시스템 시간대 설정을 변경한다. 일반적인 date 명령에는 동일한 --set-timezone 옵션이 없다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "상",
+    "q": "일반 권한 문자열만으로는 파일의 추가 ACL 사용자 항목과 mask 값을 확인하기 어렵다. report.txt의 접근 제어 목록을 출력할 도구는?",
+    "options": [
+      "hostnamectl report.txt",
+      "touch report.txt",
+      "groups report.txt",
+      "getfacl report.txt"
+    ],
+    "answer": 3,
+    "explain": "getfacl은 파일의 POSIX ACL 항목을 출력해 일반 권한뿐 아니라 추가 사용자·그룹 항목도 확인하게 한다. groups는 사용자 그룹을 보여 주며 파일 ACL 목록을 출력하지 않는다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "상",
+    "q": "SELinux를 사용하는 서버에서 `/srv/site`의 파일들을 정책에 정의된 경로 기반 기본 보안 레이블로 다시 지정하려 한다. 적절한 명령은?",
+    "options": [
+      "chown -Rv /srv/site",
+      "restorecon -Rv /srv/site",
+      "ssh-keygen -Rv /srv/site",
+      "chmod -Rv /srv/site"
+    ],
+    "answer": 1,
+    "explain": "restorecon은 SELinux 정책에 따라 파일의 보안 컨텍스트를 복원할 수 있다. chmod는 일반 POSIX 권한을 변경하는 도구로 SELinux 레이블을 복원하지 않는다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "상",
+    "q": "logrotate의 설정 파일을 적용하기 전에 실제 로그를 회전시키지 않고 설정 처리 과정을 디버그 출력으로 점검하고 싶다. 올바른 호출은?",
+    "options": [
+      "logrotate -f /etc/logrotate.conf",
+      "logrotate -v /etc/logrotate.conf",
+      "logrotate -s /etc/logrotate.conf",
+      "logrotate -d /etc/logrotate.conf"
+    ],
+    "answer": 3,
+    "explain": "logrotate -d는 디버그 모드로 실행하여 실제 로그 회전이나 상태 파일 변경을 수행하지 않는다. -f는 강제로 회전을 실행할 수 있어 시험 목적과 다르다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "상",
+    "q": "기존 사용자 alice가 다음 로그인 때 비밀번호를 새로 정하도록 비밀번호의 마지막 변경일을 즉시 만료 상태로 만들려 한다. shadow-utils의 적절한 명령은?",
+    "options": [
+      "chage -d 0 alice",
+      "chage -M 90 alice",
+      "usermod -u 0 alice",
+      "id -u alice"
+    ],
+    "answer": 0,
+    "explain": "chage -d 0은 마지막 암호 변경일을 0으로 설정해 다음 로그인에서 변경을 요구하도록 할 수 있다. -M 90은 최대 암호 사용 기간을 90일로 지정하므로 다음 로그인에서 즉시 변경을 강제하는 명령과 다르다."
+  },
+  {
+    "subject": "리눅스 운영 및 관리",
+    "unit": "리눅스 운영 및 관리",
+    "level": "상",
+    "q": "systemd가 동작하는 컴퓨터에서 영구 타이머 유닛 파일을 만들지 않고 90초 뒤 `/usr/local/bin/check`를 한 번 실행하도록 임시 타이머를 만들고 싶다. 적절한 명령은?",
+    "options": [
+      "systemd-run --now=90s /usr/local/bin/check",
+      "systemd-run --on-active=90s /usr/local/bin/check",
+      "systemctl reload --after=90s /usr/local/bin/check",
+      "systemd-run --repeat=-90s /usr/local/bin/check"
+    ],
+    "answer": 1,
+    "explain": "systemd-run의 --on-active는 상대 시간 기준으로 실행하는 임시 타이머를 생성할 수 있다. --now=90s는 이에 해당하는 타이머 옵션이 아니다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "하",
+    "q": "리눅스에서 로컬 링크의 IPv4 이웃 주소와 MAC 주소 대응 정보를 커널의 이웃 테이블에서 살펴보려 한다. iproute2 명령은?",
+    "options": [
+      "ip tunnel add",
+      "ip neigh show",
+      "ip link set down",
+      "ip rule flush"
+    ],
+    "answer": 1,
+    "explain": "ip neigh show는 ARP를 포함한 이웃 캐시의 주소 대응 상태를 보여 준다. ip link set down은 인터페이스 동작 상태를 바꾸는 명령이다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "하",
+    "q": "DNS의 역방향 조회를 통해 IP 주소 203.0.113.27에 대응하는 PTR 이름을 조회하려 한다. BIND dig의 간단한 명령은?",
+    "options": [
+      "dig -x 203.0.113.27",
+      "dig -a 203.0.113.27",
+      "dig -n 203.0.113.27",
+      "dig -r 203.0.113.27"
+    ],
+    "answer": 0,
+    "explain": "dig -x는 IP 주소를 받아 역방향 도메인 이름 조회를 수행한다. -a는 dig의 역방향 조회 옵션이 아니다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "하",
+    "q": "많은 네트워크 연결이 발생해 시스템 전체의 TCP·UDP 소켓 수를 요약 통계로 먼저 확인하려 한다. ss 명령의 올바른 옵션은?",
+    "options": [
+      "ss -c 10",
+      "ss -F /tmp",
+      "ss -v eth0",
+      "ss -s"
+    ],
+    "answer": 3,
+    "explain": "ss -s는 소켓 종류와 상태별 요약 통계를 출력한다. 수신 대기 소켓을 자세히 열람하는 -l 옵션과 목적이 다르다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "하",
+    "q": "NetworkManager의 네트워크 프로필은 보존하면서 무선 LAN 기능 자체를 일시적으로 꺼 두고 싶다. 적절한 명령은?",
+    "options": [
+      "nmcli radio wifi off",
+      "nmcli connection delete wifi",
+      "nmcli device add wifi",
+      "nmcli networking restart wifi"
+    ],
+    "answer": 0,
+    "explain": "nmcli radio wifi off는 Wi-Fi 라디오를 비활성화한다. 연결 프로필을 삭제하는 것은 설정을 보존한 채 일시 중지하려는 목적에 맞지 않는다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "하",
+    "q": "CUPS를 사용하는 Linux 데스크톱에서 등록된 프린터의 상태를 확인하려 한다. 가장 직접적인 명령은?",
+    "options": [
+      "lpadmin -x all",
+      "lpq --clear",
+      "lpstat -p",
+      "lprm -"
+    ],
+    "answer": 2,
+    "explain": "lpstat -p는 프린터 상태를 표시한다. lpadmin -x는 프린터 구성을 삭제하는 용도로 사용되므로 상태 조회와 다르다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "중",
+    "q": "이더넷 인터페이스 enp3s0의 패킷 수와 드롭 수 등 통계 정보를 함께 보고 싶다. iproute2의 적절한 호출은?",
+    "options": [
+      "ip route add dev enp3s0",
+      "ip -s link show dev enp3s0",
+      "ip neigh flush dev enp3s0",
+      "ip tunnel show dev enp3s0"
+    ],
+    "answer": 1,
+    "explain": "ip -s link show는 링크별 송수신 통계와 오류·드롭 지표를 표시한다. ip route add는 경로를 추가하는 작업이다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "중",
+    "q": "서버의 물리 이더넷 장치 enp2s0가 협상한 링크 속도, duplex 상태 등의 정보를 조사하려 한다. 일반적으로 적합한 도구는?",
+    "options": [
+      "unzip enp2s0",
+      "dig enp2s0",
+      "ethtool enp2s0",
+      "sed enp2s0"
+    ],
+    "answer": 2,
+    "explain": "ethtool은 네트워크 인터페이스의 링크 속도와 duplex 등 장치 설정·상태 정보를 조회할 수 있다. dig는 DNS 조회를 위한 도구다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "중",
+    "q": "새 HTTPS 서버의 IP만 203.0.113.8로 지정해 테스트하되 요청 URL의 호스트 이름 api.example.test와 TLS SNI는 그대로 유지하려 한다. 적절한 curl 호출은?",
+    "options": [
+      "curl -H 'Host: api.example.test' https://203.0.113.8/",
+      "curl --resolve api.example.test:443:203.0.113.8 https://api.example.test/",
+      "curl -L https://203.0.113.8/",
+      "curl --interface 203.0.113.8 https://api.example.test/"
+    ],
+    "answer": 1,
+    "explain": "--resolve는 지정한 호스트·포트의 연결 대상 IP를 덮어쓰되 URL의 호스트 이름은 유지하여 SNI와 인증서 이름 검증을 정상적으로 수행할 수 있게 한다. IP 주소를 URL에 쓰고 Host 헤더만 바꾸면 SNI까지 동일하게 유지되지는 않는다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "중",
+    "q": "curl로 느린 서버에 접속한다. 연결 수립에 최대 2초만 허용하되 연결 후 응답 본문 전체의 다운로드 시간에는 그 자체로 2초 상한을 두지 않으려 한다. 해당 옵션은?",
+    "options": [
+      "--max-time 2",
+      "--retry-delay 2",
+      "--speed-time 2",
+      "--connect-timeout 2"
+    ],
+    "answer": 3,
+    "explain": "--connect-timeout은 DNS·연결 수립 단계의 최대 시간을 제한한다. --max-time은 전송 전체 시간에 상한을 두므로 요구한 동작과 다르다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "중",
+    "q": "로컬 개발 PC의 127.0.0.1:3000 서비스를 SSH 서버 쪽의 localhost:9000에서 접근하도록 역방향 포트 전달을 구성하려 한다. 서버가 해당 전달을 허용할 때 접속 옵션은?",
+    "options": [
+      "ssh -D 9000:127.0.0.1:3000 user@server",
+      "ssh -L 9000:127.0.0.1:3000 user@server",
+      "ssh -R 9000:127.0.0.1:3000 user@server",
+      "ssh -p 9000:127.0.0.1:3000 user@server"
+    ],
+    "answer": 2,
+    "explain": "SSH -R은 원격 서버 쪽 포트에서 받은 연결을 로컬 측 지정 대상에 전달한다. -L은 반대로 클라이언트 쪽 포트를 여는 로컬 전달이다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "중",
+    "q": "SSH 접속을 실제로 시도하지 않고 ssh_config의 Host 및 Match 규칙까지 적용된 최종 클라이언트 설정을 출력하려 한다. 적절한 명령은?",
+    "options": [
+      "ssh -G app.example.test",
+      "ssh -L app.example.test",
+      "ssh -X app.example.test",
+      "ssh -R app.example.test"
+    ],
+    "answer": 0,
+    "explain": "ssh -G는 호스트별 설정을 평가해 출력한 후 종료한다. -X는 X11 포워딩을 요청하는 옵션이지 설정 덤프 기능이 아니다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "중",
+    "q": "현재 SSH 인증 에이전트에 이미 등록된 키들의 공개키 지문 목록을 확인하려 한다. 알맞은 명령은?",
+    "options": [
+      "ssh-add -D",
+      "ssh -N",
+      "ssh-add -l",
+      "ssh-keygen -R"
+    ],
+    "answer": 2,
+    "explain": "ssh-add -l은 실행 중인 ssh-agent에 등록된 키의 지문을 나열한다. -D는 등록된 키를 모두 제거하는 동작이다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "중",
+    "q": "Samba 서버 fileserver가 공개하는 SMB 공유 이름 목록을 사용자 hana의 자격 증명으로 조회하려 한다. 적절한 호출은?",
+    "options": [
+      "smbclient -L fileserver -U hana",
+      "nfsstat -L fileserver -U hana",
+      "smbstatus -L fileserver -U hana",
+      "mount -L fileserver -U hana"
+    ],
+    "answer": 0,
+    "explain": "smbclient -L은 서버가 제공하는 SMB 공유 목록을 조회할 때 사용한다. smbstatus는 주로 현재 Samba 연결과 사용 현황을 확인한다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "중",
+    "q": "NFS 서버 nfsbox가 mountd를 통해 내보내기 정보를 제공하는 환경이다. 이 서버가 내보내는 공유 디렉터리를 조회하는 명령은?",
+    "options": [
+      "mkfs.nfs nfsbox",
+      "showmount -e nfsbox",
+      "ssh-keyscan -e nfsbox",
+      "exportfs -u nfsbox"
+    ],
+    "answer": 1,
+    "explain": "showmount -e는 지원되는 NFS 서버가 제공하는 export 목록을 조회한다. exportfs는 서버 측의 내보내기 테이블 관리와 관련된 도구다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "중",
+    "q": "TLS를 사용하는 웹 서버 www.example.org의 443 포트에 직접 핸드셰이크를 시도하면서 SNI 호스트 이름을 명시하려 한다. OpenSSL 명령은?",
+    "options": [
+      "openssl rand -connect www.example.org:443",
+      "openssl dgst -servername www.example.org",
+      "openssl s_client -connect www.example.org:443 -servername www.example.org",
+      "openssl genrsa -connect www.example.org:443"
+    ],
+    "answer": 2,
+    "explain": "openssl s_client는 TLS 클라이언트 연결을 시험하고 -servername으로 SNI 호스트를 지정할 수 있다. genrsa는 키 생성 기능으로 서버 핸드셰이크를 수행하지 않는다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "상",
+    "q": "systemd-resolved가 DNS 캐시를 관리하는 환경에서 기존 캐시 레코드를 지우고 다음 조회가 새로 수행되도록 하려 한다. 명령은?",
+    "options": [
+      "resolvectl reset-routes",
+      "resolvectl set-domain --all",
+      "resolvectl list-filesystems",
+      "resolvectl flush-caches"
+    ],
+    "answer": 3,
+    "explain": "resolvectl flush-caches는 systemd-resolved의 캐시 내용을 비운다. 도메인 설정이나 라우팅을 변경하는 명령과 구분해야 한다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "상",
+    "q": "이전에 캡처해 저장한 traffic.pcap 파일이 있다. 라이브 인터페이스에서 다시 패킷을 수집하지 않고 이 파일의 패킷을 tcpdump로 읽으려면?",
+    "options": [
+      "tcpdump -r traffic.pcap",
+      "tcpdump -i traffic.pcap",
+      "tcpdump -c traffic.pcap",
+      "tcpdump -w traffic.pcap"
+    ],
+    "answer": 0,
+    "explain": "tcpdump -r은 저장된 캡처 파일을 입력으로 읽는다. -w는 패킷을 캡처 파일에 기록할 때 사용하는 옵션이다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "상",
+    "q": "NetworkManager 연결 프로필 office에 기존 IPv4 DNS 서버가 있다. 그 값을 지우지 않고 9.9.9.9를 DNS 서버 목록에 추가하도록 프로필 속성을 수정하려면?",
+    "options": [
+      "nmcli connection modify office ipv4.dns 9.9.9.9",
+      "nmcli connection modify office +ipv4.dns 9.9.9.9",
+      "nmcli connection modify office -ipv4.method 9.9.9.9",
+      "nmcli connection delete office ipv4.dns 9.9.9.9"
+    ],
+    "answer": 1,
+    "explain": "nmcli의 속성 앞 +는 기존 목록을 대체하지 않고 새 값을 추가하는 데 사용한다. + 없는 ipv4.dns 지정은 기존 목록을 바꿀 수 있다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "상",
+    "q": "Linux 그래픽 데스크톱에서 글꼴 요청 'Example Serif'를 실제로 어느 설치 글꼴에 연결할지 Fontconfig의 대체 규칙까지 적용해 확인하려 한다. 적절한 명령은?",
+    "options": [
+      "lsmod --font 'Example Serif'",
+      "xrandr --font 'Example Serif'",
+      "fc-cache --delete 'Example Serif'",
+      "fc-match 'Example Serif'"
+    ],
+    "answer": 3,
+    "explain": "fc-match는 Fontconfig가 해당 글꼴 패턴에 매칭할 글꼴을 보여 준다. fc-cache는 글꼴 캐시 구축 관련 명령이지 해당 패턴의 실제 매칭 결과를 출력하는 도구가 아니다."
+  },
+  {
+    "subject": "리눅스 활용",
+    "unit": "리눅스 활용",
+    "level": "상",
+    "q": "SFTP 접속 후 파일 전송 명령 여러 개를 매번 수동 입력하지 않고 commands.txt의 명령 목록을 배치 실행하려 한다. OpenSSH sftp의 적절한 명령은?",
+    "options": [
+      "sftp -R commands.txt hana@host",
+      "sftp -o commands.txt hana@host",
+      "sftp -p commands.txt hana@host",
+      "sftp -b commands.txt hana@host"
+    ],
+    "answer": 3,
+    "explain": "sftp -b는 배치 파일에서 SFTP 명령을 읽어 실행한다. -R은 동시 미처리 요청 수를 조절하는 옵션으로 배치 파일 지정 기능이 아니다."
+  }
+]
