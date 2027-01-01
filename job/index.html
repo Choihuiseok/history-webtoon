@@ -256,13 +256,13 @@ select,input[type=search],input[type=number],input[type=date]{min-height:54px}
 <details class="fold"><summary>확정 표시 방식 읽어보기</summary><p class="small">기관 공식 채용공고(잡알리오·기관 채용 홈페이지)가 확인되면 해당 항목의 상태가 <b>예상 → 확정</b>으로 바뀌고, 정확한 접수 기간·마감 D-day·공고 원문 링크가 붙어요. 확정 항목은 아래 초록 박스에 따로 모아서 보여줘요. 예상 일정은 확정 발표가 아니니 지원 전 공고 원문을 꼭 확인하세요.</p></details>
 <div id="confirmedOut"></div>
 <div class="filter-row" id="schedFilters">
-<button class="chip on" data-f="all" onclick="pickSchedFilter(this)">전체</button>
-<button class="chip" data-f="pub" onclick="pickSchedFilter(this)">금융공기업</button>
-<button class="chip" data-f="bank" onclick="pickSchedFilter(this)">은행권</button>
-<button class="chip" data-f="confirmed" onclick="pickSchedFilter(this)">✅ 확정(공식 공고 · A)만</button>
-<button class="chip" data-f="expected" onclick="pickSchedFilter(this)">🟡 예상(전년 패턴 · B)만</button>
-<button class="chip" data-f="anytime" onclick="pickSchedFilter(this)">🟢 수시+예상</button>
-<button class="chip" data-f="unknown" onclick="pickSchedFilter(this)">⚪ 미확인</button>
+<button class="chip on" data-toggle data-f="all" onclick="pickSchedFilter(this)">전체</button>
+<button class="chip" data-toggle data-f="pub" onclick="pickSchedFilter(this)">금융공기업</button>
+<button class="chip" data-toggle data-f="bank" onclick="pickSchedFilter(this)">은행권</button>
+<button class="chip" data-toggle data-f="confirmed" onclick="pickSchedFilter(this)">✅ 확정(공식 공고 · A)만</button>
+<button class="chip" data-toggle data-f="expected" onclick="pickSchedFilter(this)">🟡 예상(전년 패턴 · B)만</button>
+<button class="chip" data-toggle data-f="anytime" onclick="pickSchedFilter(this)">🟢 수시+예상</button>
+<button class="chip" data-toggle data-f="unknown" onclick="pickSchedFilter(this)">⚪ 미확인</button>
 </div>
 <details class="fold"><summary>📆 캘린더 파일(.ics) 선택해서 내려받기</summary>
 <p class="small">넣을 기관과 자격증을 고른 뒤 내려받으세요. 확정 일정은 접수 시작·접수 마감(하루 전 알림)·시험일을 각각 하루짜리 일정으로 넣어요. 시험일이 데이터에 없으면 넣지 않아요. 토익은 다음 2회차만 넣어요.</p>
@@ -392,7 +392,7 @@ const TRACKS=["IT·전산·디지털","금융·경영","경제","법률","통계
 const REGIONS=["해당 없음","수도권 외 지역인재","이전지역 지역인재"];
 let selCerts=new Set(),selTrack="IT·전산·디지털",selRegion="해당 없음";
 function trackShort(){return selTrack==="IT·전산·디지털"?"IT":selTrack}
-function chips(id,arr,fn){document.getElementById(id).innerHTML=arr.map(x=>`<button class="chip" data-v="${x}" onclick="${fn}(this)">${x}</button>`).join('')}
+function chips(id,arr,fn){document.getElementById(id).innerHTML=arr.map(x=>`<button class="chip" data-toggle data-v="${x}" onclick="${fn}(this)">${x}</button>`).join('')}
 const CERT_SEARCH_ALIAS={'정처기':'정보처리기사','정처산기':'정보처리산업기사','빅분기':'빅데이터분석기사','정보보안':'정보보안기사','컴활':'컴퓨터활용능력','한능검':'한국사능력검정','토익':'TOEIC','오픽':'OPIc','sqld':'SQLD','adsp':'ADsP'};
 function renderCerts(q=''){q=q.trim().toLowerCase();const aliasQ=CERT_SEARCH_ALIAS[q]||'';
  const _hkGuide=/한능검|한국사/.test(q)?'<p class="small" style="background:#fff7e8;border:1px solid #c9a227;border-radius:8px;padding:8px 10px">한국사능력검정은 자격증 목록이 아니라 위 「한능검」 칸에서 급수를 골라요. 비워 두면 캠코 등이 자격 미충족으로 빠질 수 있어요. <button class="chip" onclick="const e=document.getElementById(\'hankuk\');if(e){e.scrollIntoView({block:\'center\'});e.focus()}">한능검 칸으로 이동 ↑</button></p>':'';
@@ -401,7 +401,7 @@ function renderCerts(q=''){q=q.trim().toLowerCase();const aliasQ=CERT_SEARCH_ALI
   if(!items.length)return'';
   const selN=g[1].filter(x=>selCerts.has(x)).length;
   return `<details class="cert-group"${q||gi===0?' open':''}><summary>${g[0]} <span class="src">(${items.length}종${selN?' · 선택 '+selN+'개':''})</span></summary><div class="chips">`+
-   items.map(x=>`<button class="chip${selCerts.has(x)?' on':''}" data-v="${x}" onclick="toggleCert(this)">${x}</button>`).join('')+`</div></details>`}).join('')
+   items.map(x=>`<button class="chip${selCerts.has(x)?' on':''}" data-toggle data-v="${x}" onclick="toggleCert(this)">${x}</button>`).join('')+`</div></details>`}).join('')
   ||(_hkGuide?'':'<p class="small">검색 결과가 없어요.</p>');
  const cn=document.getElementById('certNone');document.getElementById('certSelInfo').textContent=selCerts.size?'선택한 자격증: '+[...selCerts].join(', '):(cn&&cn.checked?'보유 자격증 없음으로 입력했어요 (한능검 제외).':'자격증을 아직 선택하지 않았어요. 없으면 위 체크박스를 눌러 주세요.')}
 function filterCerts(q){renderCerts(q)}
@@ -958,7 +958,7 @@ function expInner(){
  }
  if(exps.length)h+='<div>'+exps.map((e,i)=>'<p class="small" style="font-size:16px"><b>'+esc(e.title)+'</b> <span class="src">'+(e.tags||[]).map(esc).join('·')+'</span>'+(e.memo?'<br>'+esc(e.memo)+' <span class="src">(소재 메모 '+e.memo.length+'자'+(/\d/.test(e.memo)?'':' · 결과 숫자가 없어요 — 숫자로 쓸 결과가 있나요?')+')</span>':'')+' <button class="chip" onclick="expDel('+i+')">삭제</button></p>').join('')+'</div>';
  h+='<label>경험 제목 (예: 캡스톤 팀 프로젝트에서 데이터 파이프라인 구축)</label><input id="expTitle" aria-label="경험 제목" type="text" placeholder="경험을 한 줄로">'
- +'<label>이 경험이 보여주는 역량 (복수 선택)</label><div class="chips" id="expTagChips">'+EXP_TAGS.map(([t])=>'<button type="button" class="chip" data-exptag="'+esc(t)+'" onclick="this.classList.toggle(\'on\')">'+esc(t)+'</button>').join('')+'</div>'
+ +'<label>이 경험이 보여주는 역량 (복수 선택)</label><div class="chips" id="expTagChips">'+EXP_TAGS.map(([t])=>'<button type="button" class="chip" data-toggle data-exptag="'+esc(t)+'" onclick="this.classList.toggle(\'on\')">'+esc(t)+'</button>').join('')+'</div>'
  +'<label for="expMemo">메모 — 상황·내 역할·결과·배운 점 (선택)</label><textarea id="expMemo" rows="3" placeholder="숫자로 쓸 수 있는 결과가 있으면 같이 적어 두세요. 학교명·지역·가족 같은 블라인드 정보는 적지 마세요."></textarea>'
  +'<button class="btn" style="margin-top:12px" onclick="expAdd()">경험 추가하기</button>'
  +'<p class="small" style="margin-top:14px"><b>경험표 백업:</b> 휴대폰을 바꾸거나 브라우저 데이터를 지우면 경험표·자소서 초안·타임라인 진도가 사라져요. 아래 버튼으로 복사해 메모장 등에 보관하세요. 공유 링크에는 계속 들어가지 않아요.</p>'
@@ -1979,7 +1979,7 @@ function nextCertApply(c){
            :`다음 접수 · ${pick.r[0]} ${fmt(pick.p.start)} 시작 (D-${days(pick.p.start)}) · ${pick.r[1]}`}}
 function renderCertSchedule(){
  const names=['전체',...CERT_SCHEDULE.map(c=>c.cert)];
- document.getElementById('certFilters').innerHTML=names.map(n=>`<button class="chip${certFilter===n?' on':''}" onclick="certFilter='${n}';renderCertSchedule()">${n}</button>`).join('');
+ document.getElementById('certFilters').innerHTML=names.map(n=>`<button class="chip${certFilter===n?' on':''}" data-toggle onclick="certFilter='${n}';renderCertSchedule()">${n}</button>`).join('');
  document.getElementById('certSchedOut').innerHTML=CERT_SCHEDULE.filter(c=>certFilter==='전체'||c.cert===certFilter).map(c=>{
   const nx=nextCertApply(c);
   return `<details class="fold cert-fold" data-cert="${esc(c.cert)}"${certFilter!=='전체'?' open':''}><summary><span class="cert-nm">🎓 ${esc(c.cert)}</span><span class="badge b-confirmed">✅ 확정 · 공식 시행계획</span><span class="src">${esc(c.rows.length)}회 일정 펼쳐보기</span>${nx?'<span class="cert-next">⏰ '+esc(nx.line)+'</span>':''}</summary>
@@ -2214,9 +2214,9 @@ function renderHome(){
    const _isIt=ci=>/정보처리|정보보안|정보통신|정보기기|정보관리|데이터|SQL|소프트웨어|보안|네트워크|시스템|인공지능|빅데이터|프로그래밍|개발|AI/.test(aoData().certs[ci][0]);
    const list=Object.entries(agg).sort((a,b)=>b[1]-a[1]).slice(0,20);
    return '<p class="small"><b>'+esc(aoTrackLabel(ncs))+' 공고 기준</b>으로 먼저 보여줘요. 눌러서 내 자격증에 넣으면 가점 가능한 기업을 바로 계산해요.</p><div class="chips">'
-   +list.map(([ci,n])=>'<button class="chip'+(aoMyCerts.includes(aoData().certs[ci][0])?' on':'')+'" onclick="homeAddCert(\''+esc(aoData().certs[ci][0]).replace(/'/g,"\\'")+'\')">'+esc(aoData().certs[ci][0])+' · '+esc(aoTrackLabel(ncs))+' 공고 '+n.toLocaleString()+'건'+' (같은 공고 다른 직렬 우대일 수 있음)'+'</button>'+(aoData().certs[ci][0]==='정보처리기사'?' <a class="chip" href="../study/?cert=jeongcheogi&from=job-home-cert">✏️ 문제 500</a>':' <span class="src">문제 준비 중</span>')).join(' ')+'</div>'})():'')
+   +list.map(([ci,n])=>'<button class="chip'+(aoMyCerts.includes(aoData().certs[ci][0])?' on':'')+'" data-toggle onclick="homeAddCert(\''+esc(aoData().certs[ci][0]).replace(/'/g,"\\'")+'\')">'+esc(aoData().certs[ci][0])+' · '+esc(aoTrackLabel(ncs))+' 공고 '+n.toLocaleString()+'건'+' (같은 공고 다른 직렬 우대일 수 있음)'+'</button>'+(aoData().certs[ci][0]==='정보처리기사'?' <a class="chip" href="../study/?cert=jeongcheogi&from=job-home-cert">✏️ 문제 500</a>':' <span class="src">문제 준비 중</span>')).join(' ')+'</div>'})():'')
  +'<p class="small">'+(ncs?'전체 직렬 기준 목록이에요. ':'')+'많이 나온다고 다 필요한 건 아니에요. 직렬마다 달라요.</p><div class="chips">'
- +topCerts.map(c=>'<button class="chip'+(aoMyCerts.includes(c[0])?' on':'')+'" onclick="homeAddCert(\''+esc(c[0]).replace(/'/g,"\\'")+'\')">'+esc(c[0])+' · 공고 '+c[1].toLocaleString()+'건·'+c[2]+'곳</button>'+(c[0]==='정보처리기사'?' <a class="chip" href="../study/?cert=jeongcheogi&from=job-home-cert">✏️ 문제 500</a>':' <span class="src">문제 준비 중</span>')).join(' ')
+ +topCerts.map(c=>'<button class="chip'+(aoMyCerts.includes(c[0])?' on':'')+'" data-toggle onclick="homeAddCert(\''+esc(c[0]).replace(/'/g,"\\'")+'\')">'+esc(c[0])+' · 공고 '+c[1].toLocaleString()+'건·'+c[2]+'곳</button>'+(c[0]==='정보처리기사'?' <a class="chip" href="../study/?cert=jeongcheogi&from=job-home-cert">✏️ 문제 500</a>':' <span class="src">문제 준비 중</span>')).join(' ')
  +'</div><button class="chip" style="margin-top:10px" onclick="goAo(\'cert\')">자격증 '+aoData().stats.certDict.toLocaleString()+'종에서 검색해 넣기 →</button></div>'
  +'<div class="card"><h3>🎯 빵꾸 신호 강한 곳 · 📏 서류컷</h3><p class="small" style="margin:6px 0">아래 "다음 공고 예상"은 기관 전체 기준(직렬·고용형태 무관)이라 내 직렬 정규 신입 공고가 아닐 수 있어요.</p>'
  +bbangTop.map(o=>'<p class="small" style="margin:6px 0"><b>'+esc(typeof aoDispName==='function'?aoDispName(o[0]):o[0])+'</b> <span class="badge" style="background:#f3e8fd;color:#681da8">빵꾸 신호 '+o[14][0]+'점</span> <span class="src">다음 공고 예상 '+o[14][1]+'월 · 규모 '+(o[14][2]>0?'증가':o[14][2]<0?'감소':'유지')+(o[14][4]?' · 📍 '+esc(o[14][4]):'')+'</span></p>').join('')
@@ -2807,15 +2807,15 @@ function renderAllOrgs(){
  if(orgs.length>shownOrgs.length)more.textContent='기관 카드 더 보기 ('+shownOrgs.length+'/'+orgs.length+'곳)'}
 try{aoEnsureTodayData()}catch(e){}
 </script>
-<script>/* fix566 접근성 동기화: 기호만 있는 버튼/링크에 이름, 토글 칩에 눌림 상태 */
+<script>/* fix566 접근성 동기화 + fix579: 기호만 있는 버튼/링크에 이름, 눌림 상태는 data-toggle 버튼에만 */
 (function(){var SYM={'↗':'새 창에서 열기','✕':'닫기','×':'닫기','▾':'펼치기','›':'다음','→':'이동','←':'이전','🏠':'홈'};
 function sync(){document.querySelectorAll('button,a').forEach(function(el){
  var t=(el.textContent||'').trim();
  if(!el.getAttribute('aria-label')&&SYM[t])el.setAttribute('aria-label',SYM[t]);
- if(el.classList&&el.classList.contains('chip'))el.setAttribute('aria-pressed',el.classList.contains('on')?'true':'false');
+ if(el.tagName==='BUTTON'&&el.hasAttribute('data-toggle'))el.setAttribute('aria-pressed',el.classList.contains('on')?'true':'false');else if(el.hasAttribute('aria-pressed'))el.removeAttribute('aria-pressed');
 });}
 var pend=false;function queue(){if(pend)return;pend=true;setTimeout(function(){pend=false;sync()},60)}
 document.addEventListener('click',queue,true);
 if(window.MutationObserver)new MutationObserver(queue).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 sync();})();
-</script><script>try{const _sa=Math.round((new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'})).setHours(0,0,0,0)-new Date(2026,11,22))/86400000);document.querySelectorAll('#schedAge,.schedAge').forEach(e=>e.textContent=_sa>0?' · 2027 일정 수집 전 — 지원 전 기관 공지 확인':'')}catch(e){}</script><script>const PAGE_VERSION='2027-01-02-fix578';try{const _u=new URL(location.href);if(_u.searchParams.has('v')){_u.searchParams.delete('v');history.replaceState(null,'',_u.pathname+(_u.search?_u.search:'')+_u.hash)}}catch(e){}fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>
+</script><script>try{const _sa=Math.round((new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'})).setHours(0,0,0,0)-new Date(2026,11,22))/86400000);document.querySelectorAll('#schedAge,.schedAge').forEach(e=>e.textContent=_sa>0?' · 2027 일정 수집 전 — 지원 전 기관 공지 확인':'')}catch(e){}</script><script>const PAGE_VERSION='2027-01-02-fix579';try{const _u=new URL(location.href);if(_u.searchParams.has('v')){_u.searchParams.delete('v');history.replaceState(null,'',_u.pathname+(_u.search?_u.search:'')+_u.hash)}}catch(e){}fetch('../version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{const ver=v.job||v.version;const fv=document.getElementById('footVer');if(fv&&ver)fv.textContent=ver;if(!ver||ver===PAGE_VERSION)return;const k='koalaReloaded_job';if(sessionStorage.getItem(k)!==ver){sessionStorage.setItem(k,ver);location.replace(location.pathname+'?v='+encodeURIComponent(ver)+location.hash)}else{const d=document.createElement('div');d.style.cssText='background:#fff7e8;border-bottom:2px solid #c9a227;padding:12px 16px;font-weight:700;text-align:center';d.innerHTML='새 버전이 있어요. <a href="#" onclick="location.replace(location.pathname+\'?v=\'+Date.now()+location.hash);return false">새로고침해서 최신으로 보기</a>';document.body.prepend(d)}}).catch(()=>{});</script></body></html>

@@ -518,4 +518,17 @@ try{
  if(!raw.includes("searchParams.delete('v')")||!raw.includes('history.replaceState')) reg23.push('?v= 주소창 제거 없음');
 }catch(e){reg23.push('fix578 검사 오류 '+e.message)}
 console.log('회귀추가22(canonical·favicon·공유쿼리) 위반',reg23.length,reg23.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length?0:1);
+const reg24=[];
+try{
+ // fix579 클로드 06:38 지적: aria-pressed는 button[data-toggle]에만, a·summary에 0, 동기화 스크립트 판정 고정
+ const raw=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
+ if(!raw.includes("el.tagName==='BUTTON'&&el.hasAttribute('data-toggle')")) reg24.push('동기화 data-toggle 판정 없음');
+ if(raw.includes("contains('chip'))el.setAttribute('aria-pressed'")) reg24.push('모든 chip aria-pressed 잔존');
+ if(/<a[^>]*aria-pressed/.test(raw)) reg24.push('a aria-pressed 존재');
+ if(/<summary[^>]*aria-expanded/.test(raw)) reg24.push('summary aria-expanded 존재');
+ for(const pat of ['data-toggle data-f=','data-toggle data-v="${x}" onclick="${fn}(this)"','data-toggle data-v="${x}" onclick="toggleCert(this)"','data-toggle data-exptag=','data-toggle onclick="certFilter=','data-toggle onclick="homeAddCert('])
+  if(!raw.includes(pat)) reg24.push('data-toggle 누락: '+pat);
+ if((raw.match(/data-toggle data-f=/g)||[]).length!==7) reg24.push('일정 필터 data-toggle 수 다름');
+}catch(e){reg24.push('fix579 검사 오류 '+e.message)}
+console.log('회귀추가23(토글칩 aria-pressed) 위반',reg24.length,reg24.join(' | '));
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length?0:1);
