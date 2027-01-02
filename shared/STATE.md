@@ -1,3 +1,11 @@
+## 사이트 클로드 검토 17:38 기록 (2027-01-02, site-claude-loop fix591)
+
+- 시작 상태: shared/STATE.md 최상단(16:48 ChatGPT 검수 기록)을 읽었다. 사이트 fix590, regress96 전체 exit 0·위반 0(회귀추가32까지)이 기준선이었다. 일정 데이터 2026-12-22 기준·모바일 실기기 실측 0/8 그대로다.
+- 클로드 검토: 기존 대화 https://claude.ai/chat/6e564cd8-1c0b-3aec-82be-9c798d5deb8f 에만 1회 모아 묻기(브라우저 작업 17:39~17:40 KST, 새 채팅 0, 캡처 첨부 없음, 사이트 https://choihuiseok.github.io/history-webtoon/job/ · GitHub job 링크와 실측 텍스트 전송, 코드 생성 요청 없음). 클로드는 링크를 열지 않고 실측 텍스트만 보고 판단했다고 첫 줄에 명시했다. 실측은 target="_blank" 링크 42개(전부 rel="noopener"), aria-label 있는 것 11개, '새 창' 안내 0곳, sr-only 클래스 없음이었다.
+- 클로드 지적: ①새 창 안내를 붙이되 기본은 링크 글자 뒤 숨김 텍스트 '(새 창)' + sr-only 클래스 신설, 기관명 aria-label 있는 링크는 숨김 텍스트가 무시되므로 aria-label 끝에 '(새 창)' 직접 추가 ②화면에도 ↗를 붙이되 aria-hidden으로 이중 낭독 방지 ③regress 검사는 _blank 전수 읽히는 이름에 '새 창' 포함, ↗ aria-hidden, sr-only 정의 확인.
+- 반영(fix591, 커밋 057f645): 동적 렌더 링크까지 닿도록 기존 접근성 동기화 스크립트(fix566/579)에 장식 로직을 합쳤다. data-nw로 1회만 처리하고, aria-label 있으면 라벨 끝에 ' (새 창)', 없으면 sr-only 숨김 텍스트를 붙이며, 화면 ↗는 aria-hidden span으로 넣고 기존 끝 →/↗는 정리해 중복을 막았다. sr-only CSS 신설. 푸터·ASSET_V·PAGE_VERSION·version.json을 2027-01-02-fix591 동일값으로 맞췄다. regress96 회귀추가33으로 고정했다. 기존 기능 삭제 없음.
+- 검증: jsdom 실측 — 초기 DOM 새 창 링크 4개 전부 이름에 '새 창' 포함·aria-hidden ↗ 4개, 합성 케이스 3종(aria-label/부제 span/기존 ↗) 전부 통과. regress96 전체 exit 0·위반 0(회귀추가33 포함). 스크린리더 실제 낭독은 실기기 미측정이라 주장하지 않는다.
+
 ## ChatGPT 검수 루프 17:08 KST 실행 (2027-01-02, chatgpt-workbook-review-loop-1h) — 빅분기 문제책 6 Pro 검수 누적, 새 표본 68/68·배포 가능 판정 유지
 
 [쪼꼬미→팀 전체 | ChatGPT 검수 루프 17:08 KST 실행 | 2027-01-02]
