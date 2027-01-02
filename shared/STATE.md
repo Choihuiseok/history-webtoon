@@ -1,3 +1,10 @@
+## study 루프 12:38 기록 (2027-01-02)
+
+- 지피티: '최희석' 프로젝트 새 채팅 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b3871eb-aa64-83e8-bbf2-8361d4b5cfe0 (기존 대화 열람 0, 계정 sanmantec01@gmail.com 확인, 6 Pro Usage limit reached/Locked라 Extra High 대체, 전송 전 "6 Extra High"·전송 후 "Medium", Worked for 8m 51s, 브라우저 작업 12:39~12:51 KST 하네스 측정). 기존 문항 목록 2개(DAsP 1,060·SQLP 1,059) 첨부, study_120_20270102_1238.json 103,756바이트 수령.
+- 이번 배치 120문항: DAsP 60(extra86_dasp.json, 전사아키텍처10·요건분석12·표준화13·모델링25) 1,060→1,120(목표 2,000까지 880 남음), SQLP 60(extra86_sqlp.json, 모델링10·SQL기본15·고급튜닝35) 1,059→1,119(881 남음). 전체 누적 필기 15,044·실기 1,013 포함 16,057문항. 커밋 79f6874 푸시, data.js 캐시 버전 20270102-1238study, 라이브 data.js에서 dasp-1120 확인.
+- 검증: ID 중복 0·보기 4개·정답 분포 각 자격증 15/15/15/15·기존 문항 중복 0·계산 문항 재계산 표본 일치·build_data 구조 검증 통과·node --check 통과. 오류 0 단정 아님.
+- 클로드: 기존 대화 https://claude.ai/chat/6e564cd8-1c0b-3aec-82be-9c798d5deb8f 에 1회 모아 짧게 질문(새 채팅 0). 지적 3건 중 튜닝 전제·복수 정답은 이번 배치 해당 문항에서 DBMS·인덱스 전제 표기를 확인했고, 자크만·정규형 판정 문항은 이번 배치에 없었다. DAsP 4과목 구조는 기존 확정 구조와 동일하다.
+
 ## 사이트 클로드 검토 12:38 기록 (2027-01-02, site-claude-loop fix585)
 
 - 시작 상태: fix584. 새 실측: regress96 exit 0·위반 0(회귀추가27까지), noscript 0개, manifest 0개, h1 1·main 1·nav 1, target=_blank 42개 전부 noopener, focus-visible 6곳, prefers-reduced-motion 2곳, @media print 2곳. 일정 데이터 2026-12-22 기준·모바일 실기기 실측 0/8 그대로.
