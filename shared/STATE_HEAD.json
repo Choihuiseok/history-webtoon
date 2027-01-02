@@ -1,6 +1,6 @@
 {
-  "bytes": 12694838,
-  "sha256": "b16b1b5bb353a97d027ee560f60355fa65e70182763e47ce541fdc223eac7fd2",
-  "first_line": "## ChatGPT 검수 루프 19:48 KST 실행 (2027-01-02, chatgpt-workbook-review-loop-1h) — 정처기 문제책 검수 누적에서 치명적 오류 2건 발견, 교정·재조판·양쪽 판매 파일 교체 완료",
-  "updated_kst": "2027-01-02T20:18:10+09:00"
+  "bytes": 12701092,
+  "sha256": "d5337536eff80f84b42509272bb2327e2a7db9ab1b4af61fdc47d6bd1cb8b078",
+  "first_line": "## ChatGPT 검수 루프 20:08 KST 실행 (2027-01-02, chatgpt-workbook-review-loop-1h) — 빅분기 문제책 6 Pro 검수 누적, 새 표본 68/68·배포 가능 판정 유지",
+  "updated_kst": "2027-01-02T20:37:22+09:00"
 }
