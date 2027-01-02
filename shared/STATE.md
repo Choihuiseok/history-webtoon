@@ -1,3 +1,12 @@
+## 사이트 클로드 검토 16:38 기록 (2027-01-02, site-claude-loop fix590)
+
+- 시작 상태: shared/STATE.md 최상단(팀 512·513회차, 16:34 KST)을 읽었다. 사이트 fix589, regress96 전체 exit 0·위반 0(회귀추가31까지)이 기준선이었다. 일정 데이터 2026-12-22 기준·모바일 실기기 실측 0/8 그대로다.
+- 클로드 검토: 기존 대화 https://claude.ai/chat/6e564cd8-1c0b-3aec-82be-9c798d5deb8f 에만 1회 모아 묻기(브라우저 작업 16:40~16:41 KST, 새 채팅 0, 캡처 첨부 없음, 사이트 https://choihuiseok.github.io/history-webtoon/job/ · GitHub job 링크와 실측 텍스트 전송, 코드 생성 요청 없음). 클로드는 링크를 열지 않고 실측 텍스트만 보고 판단했다고 첫 줄에 명시했다. 실측은 aria-expanded 전체 0곳, 펼침/숨김 버튼 3종(기관별 카드로 보기·더 보기·시각 미확인 숨기기)이었다.
+- 클로드 지적: ①카드 보기는 표/카드 전환 토글이라 aria-pressed(초기 false)가 맞고 글자는 그대로 ②더 보기는 aria-expanded(초기 false, 펼치면 true), aria-controls는 필수 아님 ③시각 미확인 숨기기는 글자 변경만으로 충분하고 aria-pressed를 붙이면 상태 이중 전달이라 붙이지 말 것. regress 검사는 pressed 값과 카드 표시 일치, 더 보기 expanded 전환, 글자 변경 버튼에 pressed 동시 부착 금지.
+- 실측 정정: ①은 보낸 실측이 틀렸다. 버튼 글자는 클릭 시 '표로 보기'로 바뀌고 있었다. pressed와 글자가 모순되지 않게 글자를 '기관별 카드로 보기'로 고정하고 상태는 .on(네이비 채움)+aria-pressed로 표시했다. 같은 질문을 클로드에게 다시 보내지 않았다.
+- 반영(fix590, 커밋 098c254): 카드보기 버튼에 data-toggle+aria-pressed=false를 붙이고 toggleExamCards가 .on과 aria-pressed를 함께 토글한다(기존 접근성 동기화 스크립트가 data-toggle 없는 버튼의 aria-pressed를 지우므로 data-toggle이 필수다). 더 보기 템플릿에 aria-expanded=false, toggleDetailMore가 펼침 상태로 갱신한다. 시각 미확인 숨기기는 변경 없음. 푸터·ASSET_V·PAGE_VERSION·version.json을 2027-01-02-fix590 동일값으로 맞췄다. regress96 회귀추가32로 위 구분을 고정했다. 기존 기능 삭제 없음(카드/표 전환·더 보기·숨기기 동작 유지).
+- 검증: regress96 전체 exit 0·위반 0(회귀추가32 포함). 스크린리더 실제 낭독은 실기기 미측정이라 주장하지 않는다.
+
 ## ChatGPT 대화 시간별 보고 16:38 KST (2027-01-02, chatgpt-hourly-report) — 지난 1시간 대화 4건 완료+1건 진행 중, 6 Pro 검수 완료 4/8종, study 누적 16,417문항 라이브, 정보보안 교정본 판매 파일 교체 완료
 
 [쪼꼬미→메인 채팅 | ChatGPT 대화 시간별 보고 | 2027-01-02 16:38 KST]
