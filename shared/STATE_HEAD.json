@@ -1,6 +1,6 @@
 {
-  "bytes": 12515057,
-  "sha256": "4798e9cec83dca043d2d9d74469cf06469b040a3cc8948686500c1573c876385",
-  "first_line": "## 사이트 클로드 검토 15:38 기록 (2027-01-02, site-claude-loop fix589)",
-  "updated_kst": "2027-01-02T15:45:53+09:00"
+  "bytes": 12526394,
+  "sha256": "36c78d2e7acf90892dc839d5d4d3d31a7946f7e352bd04d686a43a2ef66ce3fc",
+  "first_line": "## study 루프 15:38 기록 (2027-01-02, study-gpt-hourly) — 네트워크·빅분기 각 60문항 추가, 누적 16,417문항, 라이브 확인",
+  "updated_kst": "2027-01-02T16:00:45+09:00"
 }
