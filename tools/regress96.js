@@ -438,7 +438,7 @@ try{
  const secs=[...html.matchAll(/<section id="tab-(\w+)"([^>]*)>/g)];
  if(secs.length!==9) reg19.push('탭 section 수 '+secs.length);
  const navBtns={};
- for(const m of html.matchAll(/<button data-tab="(\w+)"([^>]*)>([^<]*)<\/button>/g)) navBtns[m[1]]={attrs:m[2],text:m[3].trim()};
+ for(const m of html.matchAll(/<button (?:type="button" )?data-tab="(\w+)"([^>]*)>([^<]*)<\/button>/g)) navBtns[m[1]]={attrs:m[2],text:m[3].trim()};
  for(const m of secs){
   const tab=m[1], attrs=m[2];
   const lab=attrs.match(/aria-labelledby="([^"]+)"/), al=attrs.match(/aria-label="([^"]+)"/);
@@ -449,7 +449,7 @@ try{
   if(!btn) reg19.push('내비 버튼 없음 '+tab);
   else if(!btn.attrs.includes('aria-controls="tab-'+tab+'"')) reg19.push('aria-controls 없음/불일치 '+tab);
  }
- const cur=(html.match(/<button data-tab="\w+"[^>]*aria-current="page"/g)||[]).length;
+ const cur=(html.match(/<button (?:type="button" )?data-tab="\w+"[^>]*aria-current="page"/g)||[]).length;
  if(cur!==1) reg19.push('정적 aria-current 수 '+cur);
  if(/role="tab(list)?"/.test(html)) reg19.push('role=tab 잔존');
 }catch(e){reg19.push('fix573 검사 오류 '+e.message)}
@@ -611,4 +611,18 @@ try{
  if(/rel="manifest"/.test(raw5))reg29.push('manifest는 모바일 실측 후 판단');
 }catch(e){reg29.push('fix585 검사 오류 '+e.message)}
 console.log('회귀추가28(noscript·manifest보류) 위반',reg29.length,reg29.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length?0:1);
+// fix586: form이 없어도 모든 button에 type 명시(나중에 form 안에 들어가면 기본값 submit으로 새로고침 방지).
+// 표 이름은 aria-label·caption 중 하나만(둘 다면 스크린리더 중복 낭독).
+const reg30=[];
+try{
+ const raw6=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
+ const btns6=raw6.match(/<button[^>]*>/gi)||[];
+ const noType6=btns6.filter(b=>!/\btype=/.test(b));
+ if(noType6.length)reg30.push('type 없는 button '+noType6.length+'개');
+ const tabs6=raw6.match(/<table[^>]*>/gi)||[];
+ const noName6=tabs6.filter(t=>!/aria-label=/.test(t));
+ if(noName6.length)reg30.push('aria-label 없는 table '+noName6.length+'개');
+ if(/<caption[\s>]/i.test(raw6))reg30.push('caption 있음 (aria-label과 중복 낭독 방지 위해 하나만)');
+}catch(e){reg30.push('fix586 검사 오류 '+e.message)}
+console.log('회귀추가29(button type·표 이름 하나) 위반',reg30.length,reg30.join(' | '));
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length?0:1);
