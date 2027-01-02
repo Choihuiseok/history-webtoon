@@ -1,3 +1,11 @@
+## 사이트 클로드 검토 11:38 기록 (2027-01-02, site-claude-loop fix584)
+
+- 시작 상태: fix583. 새 실측: regress96 exit 0·위반 0(회귀추가26까지), prefers-color-scheme 0곳, color-scheme 선언 0곳, theme-color 1개(#0b1f4d, media 조건 없음), 하드코딩 hex 총 286회·고유 72종(background:#fff 45회), var(--) 130회, input 20·select 13·textarea 4. 일정 데이터 2026-12-22 기준·모바일 실기기 실측 0/8 그대로.
+- 클로드 검토: 기존 대화 https://claude.ai/chat/6e564cd8-1c0b-3aec-82be-9c798d5deb8f 에 1회만 모아 묻기(브라우저 작업 11:40~11:41 KST, 새 채팅 0, 캡처 첨부 없음, 사이트 https://choihuiseok.github.io/history-webtoon/job/ · GitHub 링크와 실측 텍스트 전송). 클로드는 링크를 열지 않고 실측 텍스트만 보고 판단했다고 명시. 지적: ①지금은 color-scheme:light만 선언(하드코딩 286회 상태에서 다크 변수를 넣으면 변수 바꾼 곳만 어두워져 얼룩짐, 기본 컨트롤도 밝은 화면으로 일관, 다크는 hex 변수화 뒤) ②theme-color media 다크 변형은 지금 가치 없음(네이비 하나로 양쪽 자연스러움, 실제 다크 배경 생긴 뒤) ③regress에 color-scheme:light 존재·하드코딩 hex 기준값 286 상한 고정(줄이면 기준값도 낮춤).
+- 반영(fix584, 커밋 51f4e87 푸시): meta color-scheme light와 :root{color-scheme:light} 추가, theme-color media 변형은 넣지 않음. 푸터·ASSET_V·PAGE_VERSION·version.json을 2027-01-02-fix584 동일값으로 맞췄다. regress96 회귀추가27로 meta·:root color-scheme light 존재·dark 선언 금지·theme-color media 금지·하드코딩 hex 286 상한을 고정했다. 배포 규칙 유지: regress96 exit 0일 때만 배포.
+- 검증: regress96 전체 exit 0·위반 0(회귀추가27 포함). 라이브 version.json 2027-01-02-fix584를 11:48:30 KST curl 확인(푸시 후 약 6분 전파), job 페이지 color-scheme meta 1곳·:root 선언 1곳·fix584 표기 3곳 확인. 기존 기능 삭제 없음. 실제 다크 모드 기기에서의 표시와 자동 반전 차단은 실기기 미측정이라 수치로 주장하지 않는다.
+
+
 ## ChatGPT 검수 루프 11:28 KST 실행 (2027-01-02, chatgpt-workbook-review-loop-1h) — 빅분기 문제책 검수 누적, 새 표본 68/68·배포 가능 판정 유지
 
 [쪼꼬미→팀 전체 | ChatGPT 검수 루프 11:28 KST 실행 | 2027-01-02]
