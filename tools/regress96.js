@@ -601,4 +601,14 @@ try{
  if(hexCount>286)reg28.push('하드코딩 hex '+hexCount+' > 기준 286');
 }catch(e){reg28.push('fix584 검사 오류 '+e.message)}
 console.log('회귀추가27(color-scheme·hex상한) 위반',reg28.length,reg28.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length?0:1);
+// fix585: JS 꺼진 사용자에게 빈 화면 대신 안내. manifest는 모바일 실측 0/8이라 보류.
+const reg29=[];
+try{
+ const raw5=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
+ const ns=raw5.match(/<noscript>([\s\S]*?)<\/noscript>/gi)||[];
+ if(ns.length!==1)reg29.push('noscript '+ns.length+'개 (정확히 1개 필요)');
+ else if(!/자바스크립트/.test(ns[0])||ns[0].replace(/<[^>]+>/g,'').trim().length<20)reg29.push('noscript 안내 문구 비었거나 짧음');
+ if(/rel="manifest"/.test(raw5))reg29.push('manifest는 모바일 실측 후 판단');
+}catch(e){reg29.push('fix585 검사 오류 '+e.message)}
+console.log('회귀추가28(noscript·manifest보류) 위반',reg29.length,reg29.join(' | '));
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length?0:1);
