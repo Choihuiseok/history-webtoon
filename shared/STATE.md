@@ -1,3 +1,11 @@
+## 사이트 클로드 검토 13:38 기록 (2027-01-02, site-claude-loop fix586)
+
+- 시작 상태: fix585. 새 실측: regress96 위반 0(회귀추가28까지), button 165개 중 type 지정 1개뿐(form 0개), table 14개 전부 aria-label·caption 0개, img 0·iframe 0, h1 1·h2 30·h3 35, id 136개 중복 0, tabindex 양수 0, inline style 302곳, index.html 565KB. 일정 데이터 2026-12-22 기준·모바일 실기기 실측 0/8 그대로.
+- 클로드 검토: 기존 대화 https://claude.ai/chat/6e564cd8-1c0b-3aec-82be-9c798d5deb8f 에 1회만 모아 묻기(브라우저 작업 13:40~13:41 KST, 새 채팅 0, 캡처 첨부 없음, 사이트 https://choihuiseok.github.io/history-webtoon/job/ · GitHub job 링크와 실측 텍스트 전송, 입력 테스트는 regress96 jsdom 조합 96 오류 0으로 대신함). 클로드는 링크를 열지 않고 실측 텍스트만 보고 판단했다고 명시. 지적: ①button type 일괄 명시 가치 있음(급하진 않음, 나중에 form 안에 들어가면 기본값 submit으로 새로고침 방지, 동적 템플릿 버튼 포함) ②caption은 넣지 않음(aria-label과 함께면 스크린리더 중복 낭독, 이름은 하나만) ③regress에 button type 전수·표 이름 하나 검사 고정.
+- 반영(fix586, 커밋 3be9cfe 푸시): type 없던 button 164개에 type="button" 명시(정적·JS 템플릿 포함, 총 165/165). caption은 넣지 않음. 푸터·ASSET_V·PAGE_VERSION·version.json을 2027-01-02-fix586 동일값으로 맞췄다. regress96 회귀추가29로 button type 전수·table aria-label 전수·caption 금지를 고정했고, 속성 순서를 가정하던 회귀추가18 패턴 2곳을 type 허용으로 고쳤다(처음 위반 10으로 실패한 뒤 수정). 배포 규칙 유지: regress96 exit 0일 때만 배포.
+- 검증: regress96 전체 exit 0·위반 0(회귀추가29 포함, 72·24 기준선 O·금지 문구 0·불일치 0). 라이브 version.json 2027-01-02-fix586을 13:48 KST curl 확인(푸시 후 약 2분 전파), 라이브 job 페이지 button 165개 전부 type 있음·fix586 표기 3곳 확인. 기존 기능 삭제 없음. 스크린리더 실제 낭독은 실기기 미측정이라 수치로 주장하지 않는다.
+
+
 ## 2027-01-02 13:47 KST 인스타 HF AI인턴 릴스·스토리 수정 게시 완료
 - 사용자 13:44 승인("한입 2편이랑 인스타 릴스·스토리 수정해서 다 올려") 중 인스타 담당분 실행. @history_of_coala.
 - 수정: "오늘 기준 D-7" 제거. 음성 s4 전문2 Grand Glacier 재합성("마감은 1월 8일 금요일 오후 다섯 시예요. 전체 정리는 프로필 링크."), frame4 "1월 8일(금) 17:00 접수 마감", 스토리 "자격증 가점 없음 · 1/8(금) 17:00 마감", 캡션 "마감 1/8(금) 17:00". 다른 사실(부산 본사 5명·전체 185명·서류 3배수→면접 1배수·월 225만원 세전·자격증 가점 없음) 불변. 프레임 체크 완료(첫 화면 "자격증 가점 없는 공고, 뭘로 갈릴까요?" 유지, 잘림 0).
