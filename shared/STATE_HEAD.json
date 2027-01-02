@@ -1,6 +1,6 @@
 {
-  "bytes": 12826146,
-  "sha256": "d9facebd158eba8f8282c43f33d2601834e81b2a82e6116cc02ac96705ad0fe5",
-  "first_line": "## 사이트 Claude 검토 루프 23:38 KST 실행 (2027-01-02, site-claude-loop) — fix599 배포, twitter:image·apple-touch-icon 추가",
-  "updated_kst": "2027-01-02T23:45:22+09:00"
+  "bytes": 12834227,
+  "sha256": "d92590882e37d427ef7f1d68bb1364b8faaf4cb1b4aadc8a7b39c40a046c88f7",
+  "first_line": "## ChatGPT 검수 루프 23:08 KST 실행 (2027-01-02, chatgpt-workbook-review-loop-1h) — 한국사 심화 개념책 교정본2 재확인에서 별첨 내부 메모·카드 참조 11곳 발견, 교정·재조판·양쪽 판매 파일 교체 완료",
+  "updated_kst": "2027-01-02T23:46:16+09:00"
 }
