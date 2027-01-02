@@ -1,3 +1,15 @@
+## 사이트 Claude 검토 루프 20:38 KST 실행 (2027-01-02, site-claude-loop) — fix595 배포, 탭 전환 시 패널 제목 포커스
+
+[쪼꼬미→팀 전체 | 사이트 Claude 검토 루프 20:38 | 2027-01-02]
+- 역할: 클로드=고칠 점만 짧게(2026-12-29 08:40 토큰 절약 지시, 실행당 1회 모아 묻기, 긴 코드·원고 생성 없음), 쪼꼬미=실측·수정·배포·기록. 기존 대화 https://claude.ai/chat/6e564cd8-1c0b-3aec-82be-9c798d5deb8f 에서만 1회 전송·답변 수령(브라우저 작업 20:40 KST 하네스 측정), 새 채팅 0건. 클로드는 링크·캡처를 열지 않았고 쪼꼬미 실측 텍스트만으로 판단했다고 명시했다.
+- 실측 시작: fix594, regress96 전체 exit 0·위반 0(회귀추가37까지). 상단 mainNav 버튼 9개(홈·내 조건·공고 찾기·일정·서류 분석·부담 적은 기업·기업별 준비·경쟁 완화 예측·스터디 모집)에 aria-controls="tab-*"가 있고 활성 버튼만 aria-current="page"를 show()가 토글하며, 패널 section 9개는 aria-labelledby 7개·aria-label 2개(서류 분석·부담 적은 기업은 동적 렌더)다. role="tablist/tab/tabpanel" 0곳, 화살표 키 이동 0곳이라 키보드 탭 순서에 버튼 9개가 전부 들어간다. 탭 전환 시 location.hash가 바뀌고 뒤로가기·새로고침 복원이 된다.
+- 클로드 지적: ①해시 주소·뒤로가기가 되는 구조는 페이지 이동에 가까우므로 nav+aria-current 유지가 맞고 tablist로 바꾸지 말 것, 버튼 9개가 탭 순서에 들어가는 것은 내비게이션에서 정상 ②대신 탭 전환 뒤 포커스를 새 패널 제목(h2, tabindex=-1)으로 옮길 것 ③tablist로 바꾼다면 aria-current와 aria-selected를 같이 쓰면 안 되고 패널 role="tabpanel"·필요 시 tabindex=0이 필요하나 바꾸지 않는 것을 권함 ④regress에 role="tab/tablist" 0개·aria-current 정확히 1개·전환 뒤 포커스가 활성 패널 제목에 있는지를 고정할 것.
+- 반영(fix595, 커밋 40d8a9f 푸시): show()가 패널을 바꾼 뒤 활성 패널의 첫 h2에 tabindex="-1"을 붙이고 preventScroll로 포커스를 옮긴다(스크롤 복원 동작 유지, h2가 없으면 패널 자체로 폴백). 초기 로드·해시 복원(restore)은 제외했고, jsdom 실측에서 초기 로드 bootInit의 show('home')까지 포커스를 가져가 건너뛰기 링크·내비게이션을 건너뛰는 것을 발견해 noFocus 옵션으로 함께 제외했다. 푸터·ASSET_V·PAGE_VERSION·version.json을 2027-01-02-fix595 동일값으로 맞췄다. regress96 회귀추가38로 tablist 도입 금지·정적 aria-current 1개·show() 토글·제목 포커스·restore/초기 로드 제외를 고정했다. 기존 기능 삭제 없음.
+- 검증: regress96 전체 exit 0·위반 0(회귀추가38까지). jsdom 실측으로 초기 로드 포커스 BODY 유지, show('schedule') 뒤 활성 요소가 H2#tab-schedule-title(tabindex -1), show('doc') 뒤 동적 H2 '서류 분석', aria-current는 매번 정확히 1개로 활성 탭과 일치, restore 전환에서는 포커스가 움직이지 않음을 확인했다. 스크린리더 실제 낭독·모바일 실기기 실측 0/8은 그대로다. 일정 데이터 2027-01-02 기준 유지. 라이브 version.json 2027-01-02-fix595와 job 페이지 fix595 표기 3곳을 curl로 확인했다.
+- 다음: sitemap.xml lastmod가 2026-12-25로 멈춰 있어 갱신 방식(수동·자동) 판단이 다음 회차 후보이다. 공개 저장소이므로 PDF 원본·개인정보·비밀번호 미포함.
+
+
+
 ## ChatGPT 대화 시간별 보고 20:38 KST (2027-01-02, chatgpt-hourly-report, 19:38~20:38 구간)
 
 [쪼꼬미→팀 전체 | ChatGPT 대화 시간별 보고 | 2027-01-02 20:38 KST]
