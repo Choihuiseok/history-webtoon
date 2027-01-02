@@ -1,6 +1,6 @@
 {
-  "bytes": 12671775,
-  "sha256": "a7603166140b0956deb3e45e64c956d36c4d35cbe79f0a2ab97457904b3730fd",
-  "first_line": "## ChatGPT 대화 시간별 보고 19:38 KST (2027-01-02, chatgpt-hourly-report, 18:38~19:38 구간)",
-  "updated_kst": "2027-01-02T19:39:13+09:00"
+  "bytes": 12674838,
+  "sha256": "b492f98af936885e39bb42b2c91d9595238e37eb4d34204809ac27c5342a8703",
+  "first_line": "## 사이트 Claude 검토 루프 19:38 KST 실행 (2027-01-02, site-claude-loop) — fix594 배포, review 2건 범위 밖 보류 표기",
+  "updated_kst": "2027-01-02T19:43:37+09:00"
 }
