@@ -808,4 +808,26 @@ try{
 }catch(e){reg41.push('fix598 검사 오류 '+e.message)}
 console.log('회귀추가40(JSON-LD WebSite·허위정보 금지) 위반',reg41.length,reg41.join(' | '));
 
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length&&!reg31.length&&!reg32.length&&!reg33.length&&!reg34.length&&!reg35.length&&!reg36.length&&!reg37.length&&!reg38.length&&!reg39.length&&!reg40.length&&!reg41.length?0:1);
+// fix599 Claude 23:38 검토: twitter:image·alt는 og와 동일, apple-touch-icon 180x180 불투명 PNG·해시 쿼리
+const reg42=[];
+try{
+ const raw17=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
+ const og=(raw17.match(/<meta property="og:image" content="([^"]+)">/)||[])[1];
+ const tw=(raw17.match(/<meta name="twitter:image" content="([^"]+)">/)||[])[1];
+ if(!tw||tw!==og)reg42.push('twitter:image가 og:image와 다름 '+tw);
+ const ogAlt=(raw17.match(/<meta property="og:image:alt" content="([^"]+)">/)||[])[1];
+ const twAlt=(raw17.match(/<meta name="twitter:image:alt" content="([^"]+)">/)||[])[1];
+ if(!twAlt||twAlt!==ogAlt)reg42.push('twitter:image:alt가 og:image:alt와 다름');
+ const iconPath=path.join(repo,'job/apple-touch-icon.png');
+ if(!fs.existsSync(iconPath))reg42.push('apple-touch-icon.png 없음');
+ else{
+  const buf=fs.readFileSync(iconPath);
+  if(buf.readUInt32BE(16)!==180||buf.readUInt32BE(20)!==180)reg42.push('apple-touch-icon 크기 '+buf.readUInt32BE(16)+'x'+buf.readUInt32BE(20)+' (!=180x180)');
+  if(buf[25]!==2)reg42.push('apple-touch-icon color type '+buf[25]+' (2=RGB 불투명 아님, 투명 배경 금지)');
+  const crypto=require('crypto');
+  const hash=crypto.createHash('sha256').update(buf).digest('hex').slice(0,8);
+  if(!raw17.includes('rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v='+hash+'"'))reg42.push('apple-touch-icon link·해시 쿼리 불일치 (기대 ?v='+hash+')');
+ }
+}catch(e){reg42.push('fix599 검사 오류 '+e.message)}
+console.log('회귀추가41(twitter:image·apple-touch-icon) 위반',reg42.length,reg42.join(' | '));
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length&&!reg31.length&&!reg32.length&&!reg33.length&&!reg34.length&&!reg35.length&&!reg36.length&&!reg37.length&&!reg38.length&&!reg39.length&&!reg40.length&&!reg41.length&&!reg42.length?0:1);
