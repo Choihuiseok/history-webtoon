@@ -2423,10 +2423,10 @@ function aoDocClass(orgName){
  if(typeof CUTDATA==='undefined')return (typeof ALLORGS_HOME!=='undefined'&&ALLORGS_HOME.docClass&&ALLORGS_HOME.docClass[orgName])||'unknown';
  const es=CUTDATA.entries.filter(e=>e.org===orgName||e.org===fk);
  if(es.some(e=>e.type==='passfail'))return 'passfail';
- if(es.some(e=>!e.type&&e.cut!=null))return 'cut';
+ if(es.some(e=>!e.type&&e.cut!=null))return 'cut';if(es.some(e=>e.type==='notice'))return 'cut';
  if(es.length)return 'spec';
  return 'unknown'}
-const AO_CLASS_LABEL={none:'서류전형 없음 (공고 원문)',passfail:'서류 적부 판정 · 컷 없음',cut:'서류 점수컷 있음',spec:'합격 스펙 복원만',unknown:'서류 분류 데이터 없음'};
+const AO_CLASS_LABEL={none:'서류전형 없음 (공고 원문)',passfail:'서류 적부 판정 · 컷 없음',cut:'서류 점수순 선발(컷 수치 후기·공고 확인분만)',spec:'합격 스펙 복원만',unknown:'서류 분류 데이터 없음'};
 const AO_CLASS_STYLE={none:'background:#e6f4ea;color:#137333',passfail:'background:#e6f4ea;color:#137333',cut:'background:#e8f0fe;color:#174ea6',spec:'background:#fff4d6;color:#7a5f00',unknown:'background:#f1f3f4;color:#5f6368'};
 function aoClassBadge(orgName){const c=aoDocClass(orgName);
  return '<span class="badge" style="'+AO_CLASS_STYLE[c]+'">'+AO_CLASS_LABEL[c]+'</span>'}
@@ -2448,7 +2448,9 @@ function aoCutHtml(orgName,ncs){
  const _yr=c=>c.year+' '+String(c.round||'').replace(new RegExp('^'+c.year+'\\s*'),'');
  const _old=c=>(c.year&&2026-c.year>3)?' · '+(2026-c.year)+'년 전 · 배점 구조가 바뀌었을 수 있음':'';
  if(!cuts.length)return '<span class="src">서류합격컷: 컷 데이터 없음 (후기·공시에서 찾은 값만 표시)</span>';
- const _rank=c=>ncs?(c.track===ncs?0:!c.track?1:2):0;const _sorted=[...cuts].sort((a,b)=>((/체험형/.test((a.round||'')+(a.note||'')))-(/체험형/.test((b.round||'')+(b.note||''))))||(_rank(a)-_rank(b))||((b.year||0)-(a.year||0)));const _line=c=>_badge(c)+_exp(c)+' '+(c.type==='passfail'
+ const _rank=c=>ncs?(c.track===ncs?0:!c.track?1:2):0;const _sorted=[...cuts].sort((a,b)=>((/체험형/.test((a.round||'')+(a.note||'')))-(/체험형/.test((b.round||'')+(b.note||''))))||(_rank(a)-_rank(b))||((b.year||0)-(a.year||0)));const _line=c=>_badge(c)+_exp(c)+' '+(c.type==='notice'
+  ?'<span class="badge" style="background:#e8f0fe;color:#174ea6">공고 확인: '+esc(c.spec)+'</span> <span class="src">'+_yr(c)+' · '+esc(c.source)+(c.note?' · '+esc(c.note):'')+(c.sourceUrl?' <a href="'+c.sourceUrl+'" target="_blank" rel="noopener">공고 원문</a>':'')+'</span>'
+  :c.type==='passfail'
   ?'<span class="badge" style="background:#e6f4ea;color:#137333">'+esc(c.spec)+'</span> <span class="src">'+_yr(c)+' · '+esc(c.source)+(c.note?' · '+esc(c.note):'')+'</span>'
   :c.type==='average'
   ?'<span class="badge" style="background:#fff4d6;color:#7a5f00">합격자 평균 '+esc(c.spec)+' (컷 아님)</span> <span class="src">'+_yr(c)+' · '+esc(c.source)+_old(c)+'</span>'
