@@ -1,6 +1,6 @@
 {
-  "bytes": 12437219,
-  "sha256": "6f53d5c8e0656fd988641b4faeae6520c7a99f82fa3250755ec9c814c5397a91",
-  "first_line": "## ChatGPT 검수 루프 13:48 KST 실행 (2027-01-02, chatgpt-workbook-review-loop-1h) — 정처기 문제책 검수 누적에서 치명적 오류 1건(단원13 Q14 복수 정답) 발견, 교정·재조판·재확인 후 배포 가능 판정 복귀, 판매 중 파일 교체 필요",
-  "updated_kst": "2027-01-02T14:10:53+09:00"
+  "bytes": 12441692,
+  "sha256": "d9b18b31fffe15f1ec6f1fdfca8c7306ca513683b17ee2fe88148217bc599d98",
+  "first_line": "## ChatGPT 검수 루프 14:08 KST 실행 (2027-01-02, chatgpt-workbook-review-loop-1h) — 정처기 문제책 교정본 판매 파일 교체 확정(그로블·크티), 다음 순환 빅분기 검수 누적은 다음 회차",
+  "updated_kst": "2027-01-02T14:23:09+09:00"
 }
