@@ -625,4 +625,21 @@ try{
  if(/<caption[\s>]/i.test(raw6))reg30.push('caption 있음 (aria-label과 중복 낭독 방지 위해 하나만)');
 }catch(e){reg30.push('fix586 검사 오류 '+e.message)}
 console.log('회귀추가29(button type·표 이름 하나) 위반',reg30.length,reg30.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length?0:1);
+
+// fix587: 연결 없는 label 금지. 단일 컨트롤은 label for(aria-label 중복 금지), 그룹은 .grouplabel+role=group aria-labelledby.
+const reg31=[];
+try{
+ const raw7=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
+ const labels7=[...raw7.matchAll(/<label([^>]*)>([\s\S]*?)<\/label>/g)];
+ const un7=labels7.filter(m=>!/\bfor=/.test(m[1])&&!/<(input|select|textarea)/.test(m[2]));
+ if(un7.length)reg31.push('연결 없는 label '+un7.length+'개');
+ const fors7=new Set([...raw7.matchAll(/<label[^>]+for="([^"]+)"/g)].map(m=>m[1]));
+ const dup7=[...raw7.matchAll(/<(?:input|select|textarea)([^>]*)>/g)].filter(m=>{const id=(m[1].match(/id="([^"]+)"/)||[])[1];return id&&fors7.has(id)&&/aria-label=/.test(m[1])});
+ if(dup7.length)reg31.push('label for와 aria-label 중복 컨트롤 '+dup7.length+'개');
+ for(const g of ['tracks','certs','region','expTagChips']){
+   const re=new RegExp('id="'+g+'"[^>]*role="group"[^>]*aria-labelledby="[^"]+Label"');
+   if(!re.test(raw7))reg31.push(g+' role=group 연결 없음');
+ }
+}catch(e){reg31.push('fix587 검사 오류 '+e.message)}
+console.log('회귀추가30(label 연결·그룹 이름) 위반',reg31.length,reg31.join(' | '));
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length&&!reg31.length?0:1);
