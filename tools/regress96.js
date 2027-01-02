@@ -24,6 +24,7 @@ console.log('회귀추가9(연도전환) 위반',reg10.length,reg10.join(' | '))
 
 
 
+
 process.exit(2)}
 const repo=path.join(__dirname,'..');
 let html=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
@@ -642,4 +643,23 @@ try{
  }
 }catch(e){reg31.push('fix587 검사 오류 '+e.message)}
 console.log('회귀추가30(label 연결·그룹 이름) 위반',reg31.length,reg31.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length&&!reg31.length?0:1);
+// fix589: 반복 링크 문구는 기관명 aria-label 필수(화면 글자로 시작), type=search 6개 전부 입력 속성 고정 (클로드 15:38 지적)
+const reg32=[];
+try{
+ const raw8=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
+ const anchors8=[...raw8.matchAll(/<a\b([^>]*)>(공고 보기 →|잡알리오 공고 보기|공고 원문 보기)<\/a>/g)];
+ if(anchors8.length<11)reg32.push('반복 링크 템플릿 '+anchors8.length+'개 (<11, 검사 대상 축소 의심)');
+ for(const m of anchors8){
+   const base=m[2].replace(' →','');
+   if(!m[1].includes('aria-label="'+base+' — '))reg32.push('기관명 aria-label 없는 반복 링크: '+m[2]);
+ }
+ const searches8=[...raw8.matchAll(/<input\b[^>]*type="search"[^>]*>/g)].map(m=>m[0]);
+ if(searches8.length!==6)reg32.push('type=search '+searches8.length+'개 (!=6)');
+ for(const t of searches8){
+   for(const a of ['autocomplete="off"','autocapitalize="off"','spellcheck="false"','enterkeyhint='])
+     if(!t.includes(a))reg32.push('search 입력 속성 누락 '+a+': '+((t.match(/id="([^"]+)"/)||[])[1]||'?'));
+ }
+}catch(e){reg32.push('fix589 검사 오류 '+e.message)}
+console.log('회귀추가31(반복 링크 이름·search 속성) 위반',reg32.length,reg32.join(' | '));
+
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length&&!reg31.length&&!reg32.length?0:1);
