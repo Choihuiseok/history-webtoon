@@ -679,4 +679,17 @@ try{
 }catch(e){reg33.push('fix590 검사 오류 '+e.message)}
 console.log('회귀추가32(pressed/expanded 구분) 위반',reg33.length,reg33.join(' | '));
 
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length&&!reg31.length&&!reg32.length&&!reg33.length?0:1);
+
+// fix591 클로드 17:38 지적: 새 창 링크 안내 — sr-only 정의, ↗ aria-hidden, aria-label 끝에 '(새 창)', 숨김 텍스트
+const reg34=[];
+try{
+ const raw10=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
+ if(!/\.sr-only\{[^}]*clip:rect/.test(raw10))reg34.push('sr-only 클래스 정의 없음');
+ const blanks=(raw10.match(/target="\\?_blank\\?"/g)||[]).length;
+ if(blanks<40)reg34.push('target=_blank 템플릿 '+blanks+'개 (<40, 검사 대상 축소 의심)');
+ for(const need of ["el.getAttribute('target')==='_blank'","data-nw","ar.setAttribute('aria-hidden','true')","lab+' (새 창)'","sr.className='sr-only'","sr.textContent=' (새 창)'"])
+   if(!raw10.includes(need))reg34.push('새 창 장식 로직 누락: '+need);
+}catch(e){reg34.push('fix591 검사 오류 '+e.message)}
+console.log('회귀추가33(새 창 링크 안내) 위반',reg34.length,reg34.join(' | '));
+
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length&&!reg31.length&&!reg32.length&&!reg33.length&&!reg34.length?0:1);
