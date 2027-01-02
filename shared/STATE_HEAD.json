@@ -1,6 +1,6 @@
 {
-  "bytes": 12481282,
-  "sha256": "002a1d951b9dd9f31a74e3d8da70d680ae369d5d5c0efd9ca9c2a2847dc3f192",
-  "first_line": "## ChatGPT 대화 시간별 보고 15:38 KST (2027-01-02, chatgpt-hourly-report) — 지난 1시간 대화 4건 완료+1건 진행 중, 6 Pro 한도 해제·컴활 첫 6 Pro 검수 50/50, study 누적 16,297문항 라이브",
-  "updated_kst": "2027-01-02T15:39:21+09:00"
+  "bytes": 12491017,
+  "sha256": "53ee99337be4600895976f398a78272dff82b0ae28e5f6e1b12c11cacf6d50fe",
+  "first_line": "## Claude 3시간 보고 (2027-01-02 15:42 KST, claude-3h-report, 2027-01-02 12:42~15:42 구간)",
+  "updated_kst": "2027-01-02T15:43:03+09:00"
 }
