@@ -717,4 +717,23 @@ try{
 }catch(e){reg36.push('fix593 검사 오류 '+e.message)}
 console.log('회귀추가35(일정 갱신·검색 표시) 위반',reg36.length,reg36.join(' | '));
 
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length&&!reg31.length&&!reg32.length&&!reg33.length&&!reg34.length&&!reg35.length&&!reg36.length?0:1);
+
+// 미확인 해소 4차(후기 조사): review 유형 렌더·분류, checkedNoCut 188곳(미설립 67 포함), 후기 해소 기관이 checkedNoCut에 남지 않음
+const reg37=[];
+try{
+ const raw13=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
+ if(!raw13.includes("c.type==='review'"))reg37.push('review 렌더 분기 없음');
+ if(!raw13.includes('후기 확인(공고 미공개)'))reg37.push('후기 확인 구분 표기 없음');
+ if(!raw13.includes("e.type==='notice'||e.type==='review'"))reg37.push('review docClass 분류 없음');
+ const bh=fs.readFileSync(path.join(repo,'tools/build_home.py'),'utf8');
+ if(!bh.includes("('notice', 'review')"))reg37.push('build_home review 분류 없음');
+ let CUTDATA;eval(fs.readFileSync(path.join(repo,'job/cutdata.js'),'utf8').replace('const CUTDATA=','CUTDATA='));
+ if(CUTDATA.checkedNoCut.length!==188)reg37.push('checkedNoCut '+CUTDATA.checkedNoCut.length+'곳 (!=188)');
+ const checked=new Set(CUTDATA.checkedNoCut.map(x=>x.org));
+ for(const org of ['KB국민은행','신한은행','한국보험개발원','삼성화재','신한투자증권','부산도시공사'])
+   if(checked.has(org)||!CUTDATA.entries.some(e=>e.org===org))reg37.push('후기 해소 기관 미반영: '+org);
+ if(!CUTDATA.entries.some(e=>e.type==='review'))reg37.push('review 항목 0건');
+}catch(e){reg37.push('미확인 4차 검사 오류 '+e.message)}
+console.log('회귀추가36(미확인 후기 해소·review 구분) 위반',reg37.length,reg37.join(' | '));
+
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length&&!reg31.length&&!reg32.length&&!reg33.length&&!reg34.length&&!reg35.length&&!reg36.length&&!reg37.length?0:1);

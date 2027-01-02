@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1f4d"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache"><link rel="preload" as="script" href="data.js?v=e4247e19"><link rel="preload" as="script" href="alio.js?v=8c5ca8eb"><script>try{if(!location.hash||location.hash==='#home'){var _pl=document.createElement('link');_pl.rel='preload';_pl.as='script';_pl.href='allorgs_home.js?v=1c9d7e14';document.head.appendChild(_pl)}}catch(e){}</script>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1f4d"><meta name="color-scheme" content="light"><meta http-equiv="Cache-Control" content="no-cache"><link rel="preload" as="script" href="data.js?v=e4247e19"><link rel="preload" as="script" href="alio.js?v=8c5ca8eb"><script>try{if(!location.hash||location.hash==='#home'){var _pl=document.createElement('link');_pl.rel='preload';_pl.as='script';_pl.href='allorgs_home.js?v=e97d4e57';document.head.appendChild(_pl)}}catch(e){}</script>
 <title>공기업 취업 코알라 — 전 공공기관 354곳·전 직렬 공고 찾기</title><meta name="description" content="사무·토목·전기·기계·농업·보건·IT·금융 등 전 직렬, 전 공공기관 354곳의 접수 중 공고와 내 자격증으로 갈 수 있는 기관을 한눈에 확인하세요."><meta property="og:title" content="공기업 취업 코알라 — 전 공공기관·전 직렬"><meta property="og:description" content="내 직렬·자격증·지역을 고르면 접수 중 공고와 갈 만한 기관을 바로 보여줘요."><meta property="og:type" content="website"><meta property="og:url" content="https://choihuiseok.github.io/history-webtoon/job/"><meta property="og:image" content="https://choihuiseok.github.io/history-webtoon/job/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://choihuiseok.github.io/history-webtoon/job/"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="공기업 취업 코알라"><meta property="og:image:alt" content="공기업 취업 코알라 — 전 공공기관 354곳·전 직렬 공고 찾기"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f4d'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23c9a227' stroke-width='6'/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:light;--navy:#0b1f4d;--navy2:#14306e;--gold:#c9a227;--bg:#eef1f8;--card:#fff;--ink:#172033;--mut:#3d4759;--line:#d5ddef;--ok:#0a7a42;--warn:#b45309;--bad:#b91c1c}
@@ -1681,7 +1681,7 @@ window.aoLoadHomeData=function(){if(typeof ALLORGS!=='undefined'||typeof ALLORGS
  if(window.__aoHomePromise)return window.__aoHomePromise;
  window.__aoHomePromise=new Promise(res=>{const ex=document.querySelector('script[src^="allorgs_home.js"]');
   if(ex){let t=0;const iv=setInterval(()=>{if(typeof ALLORGS_HOME!=='undefined'||typeof ALLORGS!=='undefined'){clearInterval(iv);res(true)}else if(++t>40){clearInterval(iv);res(false)}},250);return}
-  const sc=document.createElement('script');sc.src='allorgs_home.js?v=1c9d7e14';
+  const sc=document.createElement('script');sc.src='allorgs_home.js?v=e97d4e57';
   sc.onload=()=>res(true);sc.onerror=()=>{window.__aoHomePromise=null;res(false)};document.head.appendChild(sc)});
  return window.__aoHomePromise};
 let __booted=false;function bootInit(){if(__booted)return;__booted=true;if(!openCondFromHash()){let __sh=null;try{__sh=JSON.parse(sessionStorage.getItem('koalaShared')||'null')}catch(e){}if(__sh){sharedMode=true;resetSharedBanner();applyCond(__sh);document.getElementById('sharedBanner')?.classList.remove('hidden');try{analyze(false);aoEnsureTodayData()}catch(e){}try{if(!openTabFromHash())openDetailFromHash()}catch(e){}return}document.getElementById('sharedBanner')?.classList.add('hidden');restoreCond();try{analyze(false)}catch(e){}try{if(!openTabFromHash()&&!openDetailFromHash())show('home')}catch(e){}}}
@@ -2423,7 +2423,7 @@ function aoDocClass(orgName){
  if(typeof CUTDATA==='undefined')return (typeof ALLORGS_HOME!=='undefined'&&ALLORGS_HOME.docClass&&ALLORGS_HOME.docClass[orgName])||'unknown';
  const es=CUTDATA.entries.filter(e=>e.org===orgName||e.org===fk);
  if(es.some(e=>e.type==='passfail'))return 'passfail';
- if(es.some(e=>!e.type&&e.cut!=null))return 'cut';if(es.some(e=>e.type==='notice'))return 'cut';
+ if(es.some(e=>!e.type&&e.cut!=null))return 'cut';if(es.some(e=>e.type==='notice'||e.type==='review'))return 'cut';
  if(es.length)return 'spec';
  return 'unknown'}
 const AO_CLASS_LABEL={none:'서류전형 없음 (공고 원문)',passfail:'서류 적부 판정 · 컷 없음',cut:'서류 점수순 선발(컷 수치 후기·공고 확인분만)',spec:'합격 스펙 복원만',unknown:'서류 분류 데이터 없음'};
@@ -2449,7 +2449,9 @@ function aoCutHtml(orgName,ncs){
  const _old=c=>(c.year&&2026-c.year>3)?' · '+(2026-c.year)+'년 전 · 배점 구조가 바뀌었을 수 있음':'';
  if(!cuts.length)return '<span class="src">서류합격컷: 컷 데이터 없음 (후기·공시에서 찾은 값만 표시)</span>';
  const _rank=c=>ncs?(c.track===ncs?0:!c.track?1:2):0;const _sorted=[...cuts].sort((a,b)=>((/체험형/.test((a.round||'')+(a.note||'')))-(/체험형/.test((b.round||'')+(b.note||''))))||(_rank(a)-_rank(b))||((b.year||0)-(a.year||0)));const _line=c=>_badge(c)+_exp(c)+' '+(c.type==='notice'
-  ?'<span class="badge" style="background:#e8f0fe;color:#174ea6">공고 확인: '+esc(c.spec)+'</span> <span class="src">'+_yr(c)+' · '+esc(c.source)+(c.note?' · '+esc(c.note):'')+(c.sourceUrl?' <a href="'+c.sourceUrl+'" target="_blank" rel="noopener">공고 원문</a>':'')+'</span>'
+  ?'<span class="badge b-gray">공고 확인: '+esc(c.spec)+'</span> <span class="src">'+_yr(c)+' · '+esc(c.source)+(c.note?' · '+esc(c.note):'')+(c.sourceUrl?' <a href="'+c.sourceUrl+'" target="_blank" rel="noopener">공고 원문</a>':'')+'</span>'
+  :c.type==='review'
+  ?'<span class="badge b-warn">후기 확인(공고 미공개): '+esc(c.spec)+'</span> <span class="src">'+_yr(c)+' · '+esc(c.source)+(c.note?' · '+esc(c.note):'')+(c.sourceUrl?' <a href="'+c.sourceUrl+'" target="_blank" rel="noopener">출처</a>':'')+'</span>'
   :c.type==='passfail'
   ?'<span class="badge" style="background:#e6f4ea;color:#137333">'+esc(c.spec)+'</span> <span class="src">'+_yr(c)+' · '+esc(c.source)+(c.note?' · '+esc(c.note):'')+'</span>'
   :c.type==='average'
@@ -2614,7 +2616,7 @@ function renderAllOrgs(){
   if(aoLoading||window.__allorgsLoading)return;aoLoading=true;window.__allorgsLoading=true;
   const sc=document.createElement('script');sc.src='allorgs.js?v=c171a198';
   sc.onload=()=>{
-   const sc2=document.createElement('script');sc2.src='cutdata.js?v=e7ed058f';
+   const sc2=document.createElement('script');sc2.src='cutdata.js?v=d0ab17ce';
    sc2.onload=()=>{aoLoading=false;window.__allorgsLoading=false;aoLoaded=true;aoLoadMyCerts();try{aoFillFilters()}catch(e){}renderAllOrgs()};
    sc2.onerror=sc2.onload;document.head.appendChild(sc2)};
   sc.onerror=()=>{aoLoading=false;window.__allorgsLoading=false;meta.textContent='전 공공기관 데이터를 불러오지 못했어요. 새로고침해 주세요.'};

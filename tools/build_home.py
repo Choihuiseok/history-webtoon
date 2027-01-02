@@ -26,7 +26,7 @@ def doc_class(name):
         return 'passfail'
     if any(not e.get('type') and e.get('cut') is not None for e in es):
         return 'cut'
-    if any(e.get('type') == 'notice' for e in es):
+    if any(e.get('type') in ('notice', 'review') for e in es):
         return 'cut'
     if es:
         return 'spec'
