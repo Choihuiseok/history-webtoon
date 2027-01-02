@@ -1,6 +1,6 @@
 {
-  "bytes": 12904614,
-  "sha256": "1fc2fed1743870a09a0e15713000d3a8b0a4216a68c4b707a1f40d83fc3707a1",
-  "first_line": "## 사이트 Claude 검토 루프 00:38 KST 실행 (2027-01-03, site-claude-loop) — 커스텀 404 페이지 추가, job 버전 fix599 유지",
-  "updated_kst": "2027-01-03T00:48:14+09:00"
+  "bytes": 12907611,
+  "sha256": "d62931367b928095ac244b87a60cf62598ace824cda61f9d450460d09277ca5f",
+  "first_line": "## study 루프 00:38 기록 (2027-01-03, study-gpt-hourly) — 리눅스·한국사 각 60문항 추가, 누적 17,497문항",
+  "updated_kst": "2027-01-03T00:57:55+09:00"
 }
