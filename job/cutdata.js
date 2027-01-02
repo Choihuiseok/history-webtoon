@@ -3,6 +3,8 @@
 // entry: {org, track(NCS 또는 직렬명), year, round, cut, unit, maxScore, sample(표본 수),
 //         source(출처 라벨), sourceUrl, note}
 // 컷 데이터가 없는 기관·직렬은 화면에서 "컷 데이터 없음"으로 표시하고 부담 등급으로 대체한다.
+// 범위 밖·미노출 보류(2027-01-02 Claude 검토): review 2건(삼성화재·신한투자증권)은 공공기관 354곳 밖이라
+// 카드에 뜨는 경로가 없다. 삭제하지도 354곳에 편입하지도 않는다. 범위 결정 전까지 보류로만 둔다.
 const CUTDATA={
  asof:"2027-01-02",
  entries:[

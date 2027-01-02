@@ -736,4 +736,20 @@ try{
 }catch(e){reg37.push('미확인 4차 검사 오류 '+e.message)}
 console.log('회귀추가36(미확인 후기 해소·review 구분) 위반',reg37.length,reg37.join(' | '));
 
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length&&!reg31.length&&!reg32.length&&!reg33.length&&!reg34.length&&!reg35.length&&!reg36.length&&!reg37.length?0:1);
+
+// fix594 Claude 19:38 검토: review 범위 밖 보류 표기, unknown 170 고정
+const reg38=[];
+try{
+ const raw14=fs.readFileSync(path.join(repo,'job/cutdata.js'),'utf8');
+ if(!raw14.includes('범위 밖·미노출 보류'))reg38.push('review 보류 표기 없음');
+ let CD2;eval(raw14.replace('const CUTDATA=','CD2='));
+ const rev=CD2.entries.filter(e=>e.type==='review').map(e=>e.org).sort();
+ if(JSON.stringify(rev)!==JSON.stringify(['삼성화재','신한투자증권']))reg38.push('review 기관 변동: '+rev.join(','));
+ let HOME2;eval(fs.readFileSync(path.join(repo,'job/allorgs_home.js'),'utf8').replace('const ALLORGS_HOME=','HOME2='));
+ for(const o of rev)if(o in HOME2.docClass)reg38.push('review 기관이 354곳에 편입됨: '+o);
+ const unk=Object.values(HOME2.docClass).filter(v=>v==='unknown').length;
+ if(unk!==170)reg38.push('unknown '+unk+'곳 (!=170, 사유 분리 시 합계 검사로 교체할 것)');
+}catch(e){reg38.push('fix594 검사 오류 '+e.message)}
+console.log('회귀추가37(review 보류·unknown 고정) 위반',reg38.length,reg38.join(' | '));
+
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length&&!reg31.length&&!reg32.length&&!reg33.length&&!reg34.length&&!reg35.length&&!reg36.length&&!reg37.length&&!reg38.length?0:1);
