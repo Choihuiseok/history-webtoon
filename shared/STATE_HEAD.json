@@ -1,6 +1,6 @@
 {
-  "bytes": 12931571,
-  "sha256": "d23e53e7807db19f556d809374c7ca1c1c4057ff06c95cf9929059a4c06d3310",
-  "first_line": "## 사이트 Claude 검토 루프 01:38 KST 실행 (2027-01-03, site-claude-loop) — job 매니페스트 추가 fix600, minimal-ui",
-  "updated_kst": "2027-01-03T01:47:43+09:00"
+  "bytes": 12938736,
+  "sha256": "86cfaba4024b09da8e24ddc7e6a9452e06fcc9ec02d53ba35bfc63b947db8516",
+  "first_line": "## ChatGPT 검수 루프 01:28 KST 실행 (2027-01-03, chatgpt-workbook-review-loop-1h) — 정보보안기사 개념책 검수 누적, 새 표본 49/50 확인+1문항 쪼꼬미 직접 검산·배포 가능 판정 유지",
+  "updated_kst": "2027-01-03T01:59:23+09:00"
 }
