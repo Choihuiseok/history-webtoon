@@ -23,6 +23,7 @@ try{
 console.log('회귀추가9(연도전환) 위반',reg10.length,reg10.join(' | '));
 
 
+
 process.exit(2)}
 const repo=path.join(__dirname,'..');
 let html=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
@@ -568,4 +569,23 @@ try{
  if(/serviceWorker\.register/.test(raw2))reg26.push('서비스워커 등록 있음');
 }catch(e){reg26.push('fix581 검사 오류 '+e.message)}
 console.log('회귀추가25(preload일치·SW금지) 위반',reg26.length,reg26.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length?0:1);
+// fix583: theme-color는 --navy와 동일, text-size-adjust는 100%(none이면 사용자 글자 크기 변경 불가),
+// viewport에 확대 금지(user-scalable=no·maximum-scale) 금지. viewport-fit=cover를 넣으면
+// 상단 sticky·하단 고정·가로 좌우에 env(safe-area-inset-*)가 함께 있어야 한다(모바일 실측 전에는 cover 금지).
+const reg27=[];
+try{
+ const raw3=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
+ const navy=(raw3.match(/--navy:(#[0-9a-fA-F]{6})/)||[])[1];
+ const tc=(raw3.match(/<meta name="theme-color" content="([^"]+)">/)||[])[1];
+ if(!tc)reg27.push('theme-color 없음'); else if(tc.toLowerCase()!==String(navy).toLowerCase())reg27.push('theme-color '+tc+' != --navy '+navy);
+ if(!/text-size-adjust:100%/.test(raw3))reg27.push('text-size-adjust:100% 없음');
+ if(/text-size-adjust:\s*none/.test(raw3))reg27.push('text-size-adjust none 금지');
+ const vp3=(raw3.match(/<meta name="viewport" content="([^"]+)">/)||[])[1]||'';
+ if(/user-scalable\s*=\s*no|maximum-scale/.test(vp3))reg27.push('viewport 확대 금지 있음');
+ if(/viewport-fit\s*=\s*cover/.test(vp3)){
+  for(const dir of ['top','bottom','left','right'])
+   if(!raw3.includes('env(safe-area-inset-'+dir))reg27.push('cover인데 safe-area-inset-'+dir+' 없음');
+ }
+}catch(e){reg27.push('fix583 검사 오류 '+e.message)}
+console.log('회귀추가26(theme-color·글자크기·확대금지) 위반',reg27.length,reg27.join(' | '));
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length?0:1);
