@@ -27,11 +27,13 @@ console.log('회귀추가9(연도전환) 위반',reg10.length,reg10.join(' | '))
 
 
 
+
+
 process.exit(2)}
 const repo=path.join(__dirname,'..');
 let html=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
 // fix437: 인라인 스크립트 문법 검사 (문법 오류 시 탭 전체가 죽어도 회귀가 통과하던 문제 방지)
-{const vm=require('vm');const scripts=[...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]);let bad=0;
+{const vm=require('vm');const scripts=[...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]);let bad=0;
  scripts.forEach((code,i)=>{try{new vm.Script(code)}catch(e){bad++;console.log('인라인 스크립트 문법 오류 #'+i+': '+e.message)}});
  console.log('인라인 스크립트 문법 검사',scripts.length+'개 · 오류',bad+'개');
  if(bad){console.log('문법 오류로 회귀 검사 실패');
@@ -789,4 +791,21 @@ try{
 console.log('회귀추가39(sitemap lastmod 실측 일치) 위반',reg40.length,reg40.join(' | '));
 
 
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length&&!reg31.length&&!reg32.length&&!reg33.length&&!reg34.length&&!reg35.length&&!reg36.length&&!reg37.length&&!reg38.length&&!reg39.length&&!reg40.length?0:1);
+// fix598 Claude 22:38 검토: JSON-LD는 WebSite 1개만, 허위 평점·JobPosting·개인정보 금지
+const reg41=[];
+try{
+ const raw16=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
+ const m=[...raw16.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+ if(m.length!==1)reg41.push('JSON-LD '+m.length+'개 (!=1)');
+ else{
+  const ld=JSON.parse(m[0][1]);
+  if(ld['@type']!=='WebSite')reg41.push('JSON-LD @type '+ld['@type']);
+  if(ld.url!=='https://choihuiseok.github.io/history-webtoon/job/')reg41.push('JSON-LD url 불일치 '+ld.url);
+  for(const bad of ['aggregateRating','review','offers','author','JobPosting'])
+   if(bad in ld||m[0][1].includes('"'+bad+'"'))reg41.push('JSON-LD 금지 필드 '+bad);
+ }
+ if(raw16.includes('"@type":"JobPosting"')||raw16.includes('"@type": "JobPosting"'))reg41.push('JobPosting 구조화 데이터 존재');
+}catch(e){reg41.push('fix598 검사 오류 '+e.message)}
+console.log('회귀추가40(JSON-LD WebSite·허위정보 금지) 위반',reg41.length,reg41.join(' | '));
+
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length&&!reg31.length&&!reg32.length&&!reg33.length&&!reg34.length&&!reg35.length&&!reg36.length&&!reg37.length&&!reg38.length&&!reg39.length&&!reg40.length&&!reg41.length?0:1);
