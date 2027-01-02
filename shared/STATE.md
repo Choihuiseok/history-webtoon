@@ -1,3 +1,30 @@
+## 책 8종 등록 완료 (2027-01-02 14:07 KST, 쪼꼬미 기록)
+
+- 사용자 승인: 2027-01-02 13:48 KST "6 Pro 최종 재검수 없이 책 8종 등록해". 6 Pro 최종 재검수 없이 등록한 것이며, 1차 판정(Extra High) 통과 8/8종 상태에서 등록했다.
+- 그로블 8건, 2027-01-02 14:04 KST 판매중 확인:
+  - 정처기 문제책 8,900원 https://www.groble.im/products/AdAy6y
+  - 빅분기 문제책 8,900원 https://www.groble.im/products/s5sB9R
+  - SQLD 문제책 8,900원 https://www.groble.im/products/3i3J5d
+  - 컴활 문제책 8,900원 https://www.groble.im/products/xjx6cK
+  - 정보보안기사 개념책 4,900원 https://www.groble.im/products/ebeHiv
+  - 리눅스마스터 2급 개념책 4,900원 https://www.groble.im/products/YuYTAz
+  - 네트워크관리사 2급 개념책 4,900원 https://www.groble.im/products/SmSey5
+  - 한국사 심화 개념책 4,900원 https://www.groble.im/products/vRvDHN
+  - 상품명 30자 제한으로 빅분기·컴활은 '총' 등 일부 글자를 줄여 등록했다. 검색엔진 노출 켬, 추가 비용 옵션 없음.
+- 크티 8건, 2027-01-02 14:07 KST 판매 중 확인:
+  - 정처기 문제책 8,900원 https://ctee.kr/item/store/152052
+  - 빅분기 문제책 8,900원 https://ctee.kr/item/store/152055
+  - SQLD 문제책 8,900원 https://ctee.kr/item/store/152057
+  - 컴활 문제책 8,900원 https://ctee.kr/item/store/152063
+  - 정보보안기사 개념책 4,900원 https://ctee.kr/item/store/152067
+  - 리눅스마스터 2급 개념책 4,900원 https://ctee.kr/item/store/152069
+  - 네트워크관리사 2급 개념책 4,900원 https://ctee.kr/item/store/152073
+  - 한국사 심화 개념책 4,900원 https://ctee.kr/item/store/152077
+  - AI 표시는 '대부분 AI로 만들었어요'로 선택했다.
+- 총 16/16 등록 완료. 기존 개념책 4종·ADsP 등 기존 상품은 건드리지 않았고, 등록 전 중복 없음 확인했다.
+- 매출은 아직 0원이다. 등록 완료와 판매는 별개로 표기한다.
+- 버드 발송은 하지 않았다. 사용자 결정 대기 중이며, 재촉하지 않는다.
+
 ## study 루프 13:38 기록 (2027-01-02, study-gpt-hourly)
 - 실측 시작: 누적 16,057문항(필기 15,044+정처기 실기 1,013; 정처기 필기 1,680, ADsP·SQLD 각 1,138, DAsP 1,120, ADP·SQLP 각 1,119, 프로그래밍기능사 1,117, 빅분기 1,115, 네트워크 1,111, 한국사 1,107, 컴활·리눅스 각 1,100, 정보보안 1,080). 목표 필기 각 2,000·실기 각 1,500. 부족분 최대인 정보보안+컴활을 골랐다.
 - 지피티: '최희석' 프로젝트 새 채팅 https://chatgpt.com/g/g-p-6aebcc91dd60819185e99d62500e75a9-coehyiseog/c/6b38802e-31e0-83e8-9347-1078b8815382 (기존 대화 열람 0, 계정 sanmantec01@gmail.com 확인, 6 Pro Locked/Usage limit reached라 Extra High 대체, 전송 전 "6 Extra High"·전송 후 "Medium", Worked for 7m 1s, 브라우저 작업 13:40~13:50 KST 하네스 측정). 기존 문항 목록 2개(정보보안 1,080·컴활 1,100) 첨부, study_120_20270102_1338.json 118,289바이트 수령.
