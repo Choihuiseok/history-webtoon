@@ -752,4 +752,18 @@ try{
 }catch(e){reg38.push('fix594 검사 오류 '+e.message)}
 console.log('회귀추가37(review 보류·unknown 고정) 위반',reg38.length,reg38.join(' | '));
 
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length&&!reg31.length&&!reg32.length&&!reg33.length&&!reg34.length&&!reg35.length&&!reg36.length&&!reg37.length&&!reg38.length?0:1);
+
+// fix595 Claude 20:38 검토: nav+aria-current 유지(tablist 금지), 탭 전환 시 패널 제목 포커스
+const reg39=[];
+try{
+ const raw15=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
+ if(/role="tab(list|panel)?"/.test(raw15))reg39.push('role=tab/tablist/tabpanel 도입됨 (nav 유지 결정 위반)');
+ if((raw15.match(/aria-current="page"/g)||[]).length!==1)reg39.push('정적 aria-current="page"가 1개가 아님');
+ if(!raw15.includes("b.setAttribute('aria-current','page')")||!raw15.includes("b.removeAttribute('aria-current')"))reg39.push('show() aria-current 토글 없음');
+ if(!raw15.includes("querySelector('h2')")||!raw15.includes("focus({preventScroll:true})"))reg39.push('패널 제목 포커스 이동 없음');
+ if(!raw15.includes("opts.restore||opts.noFocus"))reg39.push('restore·초기 로드 제외 조건 없음');
+ if(!raw15.includes("show('home',{noFocus:true})"))reg39.push('초기 로드 noFocus 없음');
+}catch(e){reg39.push('fix595 검사 오류 '+e.message)}
+console.log('회귀추가38(nav 유지·패널 제목 포커스) 위반',reg39.length,reg39.join(' | '));
+
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length&&!reg31.length&&!reg32.length&&!reg33.length&&!reg34.length&&!reg35.length&&!reg36.length&&!reg37.length&&!reg38.length&&!reg39.length?0:1);
