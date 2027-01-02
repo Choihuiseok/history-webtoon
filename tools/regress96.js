@@ -17,10 +17,11 @@ try{
  const pinM=alio.match(/const ALIO_PIN=(\{.*\});/); const compM=alio.match(/const ALIO_COMP26=(\{.*\});/);
  if(pinM){const pin=JSON.parse(pinM[1]);if(Object.keys(pin).length<14)reg10.push('ALIO_PIN '+Object.keys(pin).length+'곳 (<14)')}
  if(compM){const comp=JSON.parse(compM[1]);for(const [k,v] of Object.entries(comp)){if(!v.total)reg10.push(k+' 집계 0건 (연도 전환 의심)')}}
- if(!html.includes('2027 일정 수집 전'))reg10.push('푸터 일정 수집 전 표기 없음');
+ if(!html.includes('확정 공고 3건 반영'))reg10.push('푸터 일정 갱신 표기 없음');
  if(/일정 데이터[^<]*\d+일 전/.test(html))reg10.push('일정 데이터 N일 전 표기 잔존');
 }catch(e){reg10.push('연도 전환 검사 오류 '+e.message)}
 console.log('회귀추가9(연도전환) 위반',reg10.length,reg10.join(' | '));
+
 
 
 
@@ -47,7 +48,7 @@ try{
  const pinM=alio.match(/const ALIO_PIN=(\{.*\});/); const compM=alio.match(/const ALIO_COMP26=(\{.*\});/);
  if(pinM){const pin=JSON.parse(pinM[1]);if(Object.keys(pin).length<14)reg10.push('ALIO_PIN '+Object.keys(pin).length+'곳 (<14)')}
  if(compM){const comp=JSON.parse(compM[1]);for(const [k,v] of Object.entries(comp)){if(!v.total)reg10.push(k+' 집계 0건 (연도 전환 의심)')}}
- if(!html.includes('2027 일정 수집 전'))reg10.push('푸터 일정 수집 전 표기 없음');
+ if(!html.includes('확정 공고 3건 반영'))reg10.push('푸터 일정 갱신 표기 없음');
  if(/일정 데이터[^<]*\d+일 전/.test(html))reg10.push('일정 데이터 N일 전 표기 잔존');
 }catch(e){reg10.push('연도 전환 검사 오류 '+e.message)}
 console.log('회귀추가9(연도전환) 위반',reg10.length,reg10.join(' | '));
@@ -323,7 +324,7 @@ try{
  const pinM=alio.match(/const ALIO_PIN=(\{.*\});/); const compM=alio.match(/const ALIO_COMP26=(\{.*\});/);
  if(pinM){const pin=JSON.parse(pinM[1]);if(Object.keys(pin).length<14)reg10.push('ALIO_PIN '+Object.keys(pin).length+'곳 (<14)')}
  if(compM){const comp=JSON.parse(compM[1]);for(const [k,v] of Object.entries(comp)){if(!v.total)reg10.push(k+' 집계 0건 (연도 전환 의심)')}}
- if(!html.includes('2027 일정 수집 전'))reg10.push('푸터 일정 수집 전 표기 없음');
+ if(!html.includes('확정 공고 3건 반영'))reg10.push('푸터 일정 갱신 표기 없음');
  if(/일정 데이터[^<]*\d+일 전/.test(html))reg10.push('일정 데이터 N일 전 표기 잔존');
 }catch(e){reg10.push('연도 전환 검사 오류 '+e.message)}
 console.log('회귀추가9(연도전환) 위반',reg10.length,reg10.join(' | '));
@@ -692,4 +693,28 @@ try{
 }catch(e){reg34.push('fix591 검사 오류 '+e.message)}
 console.log('회귀추가33(새 창 링크 안내) 위반',reg34.length,reg34.join(' | '));
 
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length&&!reg31.length&&!reg32.length&&!reg33.length&&!reg34.length?0:1);
+// fix592 클로드 18:38 지적: href="#" 0개, 탭 이동은 실제 해시 링크(return false 없음), 동작은 linklike 버튼 type=button
+const reg35=[];
+try{
+ const raw11=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
+ if(/href="#"/.test(raw11))reg35.push('href="#" 잔존');
+ for(const h of ['href="#schedule"','href="#bbang"','href="#doc"'])
+   if(!raw11.includes(h))reg35.push('해시 탭 링크 없음: '+h);
+ if((raw11.match(/href="#schedule"/g)||[]).length<2)reg35.push('#schedule 링크 2개 미만');
+ const ll=raw11.match(/<button type="button" class="linklike" onclick="[^"]*">/g)||[];
+ if(ll.length!==3)reg35.push('linklike 버튼 '+ll.length+'개 (!=3)');
+ if(!/\.linklike\{[^}]*background:none[^}]*border:0[^}]*cursor:pointer/.test(raw11))reg35.push('linklike CSS 없음');
+}catch(e){reg35.push('fix592 검사 오류 '+e.message)}
+console.log('회귀추가34(href# 제거·해시 링크·linklike 버튼) 위반',reg35.length,reg35.join(' | '));
+
+// fix593 승인 7·12: 일정 데이터 2027-01-02 확정 공고 3건, 검색 표시 분모·기관 카드 해석 명시
+const reg36=[];
+try{
+ const raw12=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
+ for(const need of ['한국남동발전 ICT 신입','Sh수협은행 IT·정보보호','한국주택금융공사(HF) AI인턴','일정 데이터 2027-01-02','전체 접수 중 ','직렬로 해석 · 과거 공고 이력이 있는 기관이에요. 지금 접수 중이라는 뜻이 아니에요'])
+   if(!raw12.includes(need))reg36.push('fix593 문구 누락: '+need);
+ if(raw12.includes('일정 데이터 2026-12-22'))reg36.push('구 일정 기준일 2026-12-22 잔존');
+}catch(e){reg36.push('fix593 검사 오류 '+e.message)}
+console.log('회귀추가35(일정 갱신·검색 표시) 위반',reg36.length,reg36.join(' | '));
+
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length&&!reg31.length&&!reg32.length&&!reg33.length&&!reg34.length&&!reg35.length&&!reg36.length?0:1);
