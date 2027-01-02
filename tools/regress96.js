@@ -26,6 +26,7 @@ console.log('회귀추가9(연도전환) 위반',reg10.length,reg10.join(' | '))
 
 
 
+
 process.exit(2)}
 const repo=path.join(__dirname,'..');
 let html=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
@@ -766,4 +767,26 @@ try{
 }catch(e){reg39.push('fix595 검사 오류 '+e.message)}
 console.log('회귀추가38(nav 유지·패널 제목 포커스) 위반',reg39.length,reg39.join(' | '));
 
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length&&!reg31.length&&!reg32.length&&!reg33.length&&!reg34.length&&!reg35.length&&!reg36.length&&!reg37.length&&!reg38.length&&!reg39.length?0:1);
+// fix597 Claude 21:38 검토: sitemap lastmod는 실제 최종 커밋일과 일치, 미래 날짜 금지, URL 9개
+const reg40=[];
+try{
+ const {execFileSync}=require('child_process');
+ const sm=fs.readFileSync(path.join(repo,'sitemap.xml'),'utf8');
+ const entries=[...sm.matchAll(/<loc>([^<]+)<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)].map(m=>({url:m[1],lastmod:m[2]}));
+ if(entries.length!==9)reg40.push('sitemap URL '+entries.length+'개 (!=9)');
+ const pathOf={'https://choihuiseok.github.io/history-webtoon/':'index.html','https://choihuiseok.github.io/history-webtoon/job/':'job','https://choihuiseok.github.io/history-webtoon/study/':'study','https://choihuiseok.github.io/history-webtoon/study/bigdata-practical/':'study/bigdata-practical','https://choihuiseok.github.io/history-webtoon/study/comhwal-practical/':'study/comhwal-practical','https://choihuiseok.github.io/history-webtoon/study/coding-test/':'study/coding-test','https://choihuiseok.github.io/history-webtoon/calendar/':'calendar','https://choihuiseok.github.io/history-webtoon/cert/':'cert','https://choihuiseok.github.io/history-webtoon/docpass/':'docpass'};
+ const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Seoul'});
+ for(const e of entries){
+  if(e.lastmod>today)reg40.push(e.url+' lastmod 미래 '+e.lastmod);
+  const gp=pathOf[e.url];
+  if(!gp){reg40.push('sitemap 미등록 URL '+e.url);continue}
+  const gd=execFileSync('git',['-C',repo,'log','-1','--format=%cs','--',gp],{encoding:'utf8'}).trim();
+  // 작업트리에 미커밋 변경이 있으면 오늘 날짜도 허용 (커밋 전 regress 실행 대비)
+  const dirty=execFileSync('git',['-C',repo,'status','--porcelain','--',gp],{encoding:'utf8'}).trim();
+  if(e.lastmod!==gd&&!(dirty&&e.lastmod===today))reg40.push(e.url+' lastmod '+e.lastmod+' != git 최종 커밋일 '+gd+' (sitemap.xml 갱신 필요)');
+ }
+}catch(e){reg40.push('fix597 검사 오류 '+e.message)}
+console.log('회귀추가39(sitemap lastmod 실측 일치) 위반',reg40.length,reg40.join(' | '));
+
+
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length&&!reg31.length&&!reg32.length&&!reg33.length&&!reg34.length&&!reg35.length&&!reg36.length&&!reg37.length&&!reg38.length&&!reg39.length&&!reg40.length?0:1);
