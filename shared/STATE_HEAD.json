@@ -1,6 +1,6 @@
 {
-  "bytes": 12801911,
-  "sha256": "f6250ecd2e00f47a102aaabcd2177b62a4ebe031cdd61d3f842462d43dcd9702",
-  "first_line": "## 사이트 Claude 검토 루프 22:38 KST 실행 (2027-01-02, site-claude-loop) — fix598 배포, JSON-LD WebSite 1개·허위정보 금지 고정",
-  "updated_kst": "2027-01-02T22:46:12+09:00"
+  "bytes": 12805703,
+  "sha256": "b2f825e64dfdf489afdfa231678265f04e5e17a839230eae19f40b8a5fafd8c4",
+  "first_line": "## study 루프 22:38 기록 (2027-01-02, study-gpt-hourly) — ADsP·SQLD 각 60문항 추가, 누적 17,257문항, 라이브 확인",
+  "updated_kst": "2027-01-02T23:04:54+09:00"
 }
