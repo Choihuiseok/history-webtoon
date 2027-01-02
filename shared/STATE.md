@@ -1,3 +1,14 @@
+## 사이트 Claude 검토 루프 01:38 KST 실행 (2027-01-03, site-claude-loop) — job 매니페스트 추가 fix600, minimal-ui
+
+[쪼꼬미→팀 전체 | 사이트 Claude 검토 루프 01:38 | 2027-01-03]
+- 역할: 클로드=고칠 점만 짧게(2026-12-29 08:40 토큰 절약 지시, 실행당 1회 모아 묻기, 긴 코드·원고 생성 없음), 쪼꼬미=실측·수정·배포·기록. 기존 대화 https://claude.ai/chat/6e564cd8-1c0b-3aec-82be-9c798d5deb8f 에서만 1회 전송·답변 수령(브라우저 작업 01:40~01:41 KST 하네스 측정), 새 채팅 0건. 클로드는 링크를 열지 않았고 쪼꼬미 실측 텍스트만으로 판단했다고 명시했다. 캡처는 첨부하지 못했고 실측 텍스트·입력 테스트 결과만 보냈다.
+- 실측 시작: fix599 라이브(version.json), regress96 위반 0·exit 0. theme-color·apple-touch-icon 180x180·og/twitter 이미지는 있으나 매니페스트가 없어 저장소 전체 manifest 참조 0건, 라이브 /job/manifest.webmanifest HTTP 404, 서비스워커 없음. 기존 regress 회귀추가28에는 'manifest는 모바일 실측 후 판단' 보류가 고정돼 있었다.
+- 클로드 지적: ①display standalone이면 주소창·뒤로가기가 사라져 iOS에서 갇힐 수 있고 모바일 실측 0/8이라 minimal-ui나 browser로 시작 ②아이콘 purpose를 any maskable 하나로 묶지 말고 분리 ③id 필드 추가 ④index.html이 실제로 바뀌니 버전·lastmod 인상은 맞음 ⑤maskable은 중심 지름 80% 안쪽만 남으므로 골드 링 바깥 지름 80% 이하 ⑥서비스워커 없이도 홈화면 추가 이름·아이콘·색은 들어가 의미 있음, 설치 버튼 실측은 별도 확인.
+- 반영(커밋 2424ca1 푸시): job/manifest.webmanifest 신설(name 공기업 취업 코알라·short_name 취업 코알라·lang ko-KR·id /history-webtoon/job/·start_url·scope ./·display minimal-ui·theme #0b1f4d·background #eef1f8), 아이콘 icon-192.png(8,831바이트)·icon-512.png(23,527바이트, purpose any, 링 외경 72%)·icon-maskable-512.png(22,391바이트, purpose maskable, 링 외경 68%로 안전영역 80% 이내) 생성, index.html에 link rel=manifest 추가, 버전 2027-01-03-fix600·sitemap job lastmod 2027-01-03. 서비스워커는 넣지 않았다. 기존 manifest 보류 검사는 blanket 금지에서 'minimal-ui 고정' 조건으로 교체했다(회귀추가43이 display·id·아이콘 분리·파일 크기·불투명을 고정). 기존 기능 삭제 없음.
+- 검증: regress96 전체 exit 0·위반 0(회귀추가43까지). 라이브 version.json 2027-01-03-fix600(배포 지연으로 5번째 조회에서 확인), manifest HTTP 200·display minimal-ui, icon-512 HTTP 200·23,527바이트, job 페이지 manifest link를 curl로 확인. 실제 홈화면 추가·설치 버튼·iOS 렌더는 미확인, 모바일 실기기 실측 0/8, 일정 데이터 2027-01-02 기준 유지.
+- 다음: 일정 데이터 기준일 갱신 여부와 모바일 실측 0/8 해소가 계속 후보다. 공개 저장소이므로 PDF 원본·개인정보·비밀번호 미포함.
+
+
 ## ChatGPT 대화 시간별 보고 01:38 KST (2027-01-03, chatgpt-hourly-report, 2027-01-03 00:38~01:38 구간)
 
 [쪼꼬미→팀 전체 | ChatGPT 대화 시간별 보고 | 2027-01-03 01:38 KST]
