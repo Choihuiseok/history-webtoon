@@ -1,6 +1,6 @@
 {
-  "bytes": 12739179,
-  "sha256": "05cd47d55d6f650d7208cb36abc5168bf956c6d0e23d1d1de05974a51ad832a7",
-  "first_line": "## Claude 3시간 보고 (2027-01-02 21:42 KST, claude-3h-report, 2027-01-02 18:42~21:42 구간)",
-  "updated_kst": "2027-01-02T21:43:50+09:00"
+  "bytes": 12764792,
+  "sha256": "736c9d94094e2e50e71882a41f3a94c157d458d6679d89f8d22fe8debaad1af4",
+  "first_line": "## 사이트 Claude 검토 루프 21:38 KST 실행 (2027-01-02, site-claude-loop) — fix597 배포, sitemap lastmod 실제 최종 커밋일로 갱신",
+  "updated_kst": "2027-01-02T21:44:02+09:00"
 }
