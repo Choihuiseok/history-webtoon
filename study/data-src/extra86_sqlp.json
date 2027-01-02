@@ -1,0 +1,842 @@
+[
+ {
+  "subject": "데이터 모델링의 이해",
+  "unit": "데이터 모델링의 이해",
+  "level": "상",
+  "q": "다국어 법령 사전은 개념(개념ID)과 번역문을 분리한다. 한 개념은 같은 언어에서도 검수 버전별 번역문을 여러 개 보관하며, 같은 버전에서 번역문은 하나만 허용한다. 번역문 엔터티의 적절한 자연키는?",
+  "options": [
+   "(개념ID, 언어코드, 검수버전)",
+   "(개념ID, 번역문길이)",
+   "(개념ID, 언어코드)",
+   "(언어코드, 검수버전)"
+  ],
+  "answer": 0,
+  "explain": "동일 개념·언어에 버전별 여러 행을 보존하므로 버전까지 식별자에 필요하다. 개념ID나 언어코드를 제거하면 다른 업무 대상을 합쳐 버린다."
+ },
+ {
+  "subject": "데이터 모델링의 이해",
+  "unit": "데이터 모델링의 이해",
+  "level": "상",
+  "q": "관계 R(M,N,O,P,Q)에 M→N, NO→P, P→Q 및 유도되는 종속만 있다고 한다. 다른 비자명 함수 종속이 없을 때 후보키는?",
+  "options": [
+   "{M,P}",
+   "{M,O}",
+   "{N,O}",
+   "{M}"
+  ],
+  "answer": 1,
+  "explain": "우변에 없는 M과 O는 모두 필요하다. MO에서 N, NO에서 P, P에서 Q를 순차적으로 얻으므로 MO의 폐포는 모든 속성이고 부분집합으로는 부족하다."
+ },
+ {
+  "subject": "데이터 모델링의 이해",
+  "unit": "데이터 모델링의 이해",
+  "level": "중",
+  "q": "대학 전산은 “학생이 인증서를 취득했다”는 사실과 “인증서가 취소됐다”는 사건을 모두 남긴다. 취소 후에도 취득 사실을 지우지 않고 감사할 수 있도록 할 모델은?",
+  "options": [
+   "취소 시 취득 행을 물리 삭제하고 과거 취득 기록도 잃는다.",
+   "취득 사실과 취소 사건을 별도 행으로 관리하고 유효 상태는 사건을 반영해 산출한다.",
+   "취득시간을 취소시간으로 덮어써 두 시점을 구별하지 않는다.",
+   "한 학생은 일생에 인증서 하나만 가질 수 있다고 강제한다."
+  ],
+  "answer": 1,
+  "explain": "상태 변경과 그 원인이 되는 사건을 구분하면 취소 이후에도 취득 이력을 추적할 수 있다."
+ },
+ {
+  "subject": "데이터 모델링의 이해",
+  "unit": "데이터 모델링의 이해",
+  "level": "중",
+  "q": "멤버십 포인트에는 “적립 예정”, “적립 확정”, “소멸” 상태가 있다. 확정 포인트만 잔액에 포함하기로 할 때, 포인트 내역을 단순 합산하는 모델의 문제는?",
+  "options": [
+   "포인트를 정수로 저장하면 상태를 구별하지 않아도 정확하다.",
+   "적립 예정인 항목은 항상 데이터베이스 제약 오류다.",
+   "소멸 사건은 포인트 내역과 무관하므로 저장할 필요가 없다.",
+   "거래 종류와 상태의 유효성 규칙을 반영하지 않으면 아직 확정되지 않은 포인트가 잔액에 포함될 수 있다."
+  ],
+  "answer": 3,
+  "explain": "잔액은 개별 포인트 사건의 업무상 효력 상태를 고려하는 파생 측정값이다. 모든 행을 무조건 더하는 것은 그레인·상태를 무시한다."
+ },
+ {
+  "subject": "데이터 모델링의 이해",
+  "unit": "데이터 모델링의 이해",
+  "level": "상",
+  "q": "다국적 물류 시스템에서 물류거점은 국가와 현지 거점코드의 조합으로만 유일하다. 내부 대리키를 추가하더라도 같은 국가·거점코드가 두 번 들어오지 못하게 하려면?",
+  "options": [
+   "국가 이름의 길이만 확인하면 모든 업무 중복이 예방된다.",
+   "(국가코드, 현지거점코드)에 별도 유일성 제약을 유지한다.",
+   "현지거점코드 하나에만 유일성 제약을 둔다.",
+   "대리키 PK가 있으므로 업무키의 유일성 검사는 제거한다."
+  ],
+  "answer": 1,
+  "explain": "대리키의 기술적 유일성과 업무키 유일성은 별개다. 현지 코드는 다른 국가에서 반복될 수 있으므로 두 열의 조합을 제약한다."
+ },
+ {
+  "subject": "데이터 모델링의 이해",
+  "unit": "데이터 모델링의 이해",
+  "level": "상",
+  "q": "데이터 마트에서 캠페인 단위 성과 테이블의 한 행은 “주차×캠페인×매체”다. 사용자는 이를 일자별 성과로 드릴다운하려 하지만 원천에는 주간 합계만 보존됐다. 가장 정확한 판단은?",
+  "options": [
+   "주차를 날짜 자료형으로 변환하면 원래 일별 사건이 만들어진다.",
+   "주간 합계만으로는 일자별 분포를 유일하게 복원할 수 없으므로 일별 원천 그레인을 확보해야 한다.",
+   "매체 코드가 있으면 일자별 매출은 자동으로 결정된다.",
+   "주간 금액을 7로 나누면 실제 일별 금액이 정확히 복원된다."
+  ],
+  "answer": 1,
+  "explain": "상위 그레인의 집계에서 더 미세한 그레인으로의 복원은 원래 자료 없이 불가능하다. 균등 분할은 가정에 불과하다."
+ },
+ {
+  "subject": "데이터 모델링의 이해",
+  "unit": "데이터 모델링의 이해",
+  "level": "하",
+  "q": "하나의 수리 요청에는 작업자가 여러 번 방문할 수 있다. 각 방문은 방문시각, 작업내용, 다음 예약일을 갖는다. 독립 방문 엔터티가 필요한 가장 직접적인 이유는?",
+  "options": [
+   "한 요청에 다수의 작업 사건이 있어 방문별 속성을 손실 없이 보존해야 하기 때문이다.",
+   "방문시각은 작업내용과 아무 관계가 없기 때문이다.",
+   "방문일이 날짜 자료형이면 반드시 별도 DBMS를 사용해야 하기 때문이다.",
+   "요청ID가 유일하지 않아서 요청 테이블을 삭제해야 하기 때문이다."
+  ],
+  "answer": 0,
+  "explain": "방문은 요청에 반복되는 하위 사건이다. 요청 한 행의 방문시각 컬럼만으로는 여러 방문 내역을 충분히 표현하지 못한다."
+ },
+ {
+  "subject": "데이터 모델링의 이해",
+  "unit": "데이터 모델링의 이해",
+  "level": "중",
+  "q": "회사별 직원 출입권한을 관리한다. 직원ID와 출입구ID는 각 회사 내부에서만 유일하다. 권한 연결 테이블이 다른 회사의 동명 ID를 실수로 연결하지 않게 하려면?",
+  "options": [
+   "모든 회사가 직원ID와 출입구ID에 같은 숫자를 사용하도록 한다.",
+   "회사ID를 두 참조의 관계에서 제외한다.",
+   "회사ID가 일치하는 직원·출입구 복합 외래키를 각각 참조한다.",
+   "직원ID와 출입구ID에 각각 전사 단일 열 FK만 설정한다."
+  ],
+  "answer": 2,
+  "explain": "식별자의 유일성 범위가 회사 단위이므로 참조키도 회사ID와 로컬ID의 조합을 따라야 한다."
+ },
+ {
+  "subject": "데이터 모델링의 이해",
+  "unit": "데이터 모델링의 이해",
+  "level": "상",
+  "q": "검사 장비는 하루에도 여러 차례 값을 측정한다. 분석팀은 “월별 장비 상태의 마지막 관측값”과 “월간 측정값 합계”를 모두 요구한다. 모델에서 가장 중요한 구분은?",
+  "options": [
+   "사건 행의 날짜를 삭제하면 월간 마지막 상태가 자동 생성된다.",
+   "관측값의 사건 그레인과 월말 상태 스냅샷의 그레인을 구분하고 측정값 가산 가능성을 따로 검토한다.",
+   "월말 상태값을 매일 더하면 월간 상태값을 구할 수 있다.",
+   "마지막 상태값과 월 합계는 항상 같은 값이다."
+  ],
+  "answer": 1,
+  "explain": "기간 말 상태는 시점 측정이고 거래량 합계는 기간 누적일 수 있다. 하나의 집계 규칙으로 취급하면 지표 의미가 달라진다."
+ },
+ {
+  "subject": "데이터 모델링의 이해",
+  "unit": "데이터 모델링의 이해",
+  "level": "상",
+  "q": "보상 청구 원천에는 “심사 회차”와 “지급 회차”가 따로 있고 하나의 심사에 분할 지급 0~여러 건이 연결될 수 있다. 심사 금액과 지급 금액을 동일한 다대다 조인 결과에서 직접 합산하면?",
+  "options": [
+   "단일 JOIN 결과는 언제나 심사 금액의 유일한 합계를 보장한다.",
+   "지급이 없으면 심사 엔터티는 존재할 수 없다.",
+   "심사 금액이 지급 건수만큼 중복될 수 있으므로 심사·지급을 각 그레인으로 집계한 후 결합해야 한다.",
+   "심사 금액은 지급 건수가 많을수록 업무상 자동 증가한다."
+  ],
+  "answer": 2,
+  "explain": "심사 행 한 건에 지급 여러 건이 연결되면 심사 금액이 반복된다. 각 측정의 원래 그레인에서 선집계해야 이중 합산을 피한다."
+ },
+ {
+  "subject": "SQL 기본 및 활용",
+  "unit": "SQL 기본 및 활용",
+  "level": "하",
+  "q": "[PostgreSQL 16] T(tag,v) 행은 (A,8),(A,NULL),(B,5),(A,12),(B,7)이다. 다음 SQL의 결과 (a,b)는? `SELECT SUM(v) FILTER (WHERE tag='A'), COUNT(v) FILTER (WHERE tag='A') FROM T;`",
+  "options": [
+   "(NULL, 2)",
+   "(20, 3)",
+   "(32, 2)",
+   "(20, 2)"
+  ],
+  "answer": 3,
+  "explain": "A 그룹의 유효한 수치는 8과 12이며 NULL은 SUM과 COUNT(v)에서 제외된다. 따라서 합은 20, 비NULL 수는 2다."
+ },
+ {
+  "subject": "SQL 기본 및 활용",
+  "unit": "SQL 기본 및 활용",
+  "level": "중",
+  "q": "[PostgreSQL 16] T(a,b)에 (NULL,NULL),(1,NULL),(NULL,2),(2,2),(3,3)이 있다. `SELECT COUNT(*) FROM T WHERE a IS DISTINCT FROM b;`의 결과는?",
+  "options": [
+   "3",
+   "2",
+   "4",
+   "1"
+  ],
+  "answer": 1,
+  "explain": "IS DISTINCT FROM은 NULL을 비교 가능한 별도 값처럼 처리한다. (1,NULL)과 (NULL,2)만 서로 다르며 두 NULL과 같은 숫자끼리는 같다고 본다."
+ },
+ {
+  "subject": "SQL 기본 및 활용",
+  "unit": "SQL 기본 및 활용",
+  "level": "상",
+  "q": "[PostgreSQL 16] 주문집계 테이블 T(id,amt)에는 (1,30),(2,40)만 있다. `SELECT COUNT(*) FILTER (WHERE amt>100), SUM(amt) FILTER (WHERE amt>100) FROM T;`의 결과는?",
+  "options": [
+   "(NULL, NULL)",
+   "(0, 0)",
+   "(2, 70)",
+   "(0, NULL)"
+  ],
+  "answer": 3,
+  "explain": "필터 조건을 만족하는 행이 없으므로 COUNT는 0, SUM은 NULL을 반환한다. SUM이 자동으로 0이 된다고 생각하면 틀린다."
+ },
+ {
+  "subject": "SQL 기본 및 활용",
+  "unit": "SQL 기본 및 활용",
+  "level": "중",
+  "q": "[PostgreSQL 16] C(id)=(1),(2),(3), R(id,score)=(1,NULL),(1,5),(2,NULL)이다. 다음 SQL의 단일 결과는? `SELECT SUM(n) FROM (SELECT c.id, COUNT(r.score) n FROM C c LEFT JOIN R r ON c.id=r.id GROUP BY c.id) q;`",
+  "options": [
+   "1",
+   "4",
+   "3",
+   "2"
+  ],
+  "answer": 0,
+  "explain": "고객별 비NULL score 수는 id=1이 1, id=2가 0, id=3이 0이다. 외부 조인에서 만들어진 NULL 행과 실제 NULL score는 COUNT(score)에 포함되지 않는다."
+ },
+ {
+  "subject": "SQL 기본 및 활용",
+  "unit": "SQL 기본 및 활용",
+  "level": "상",
+  "q": "[PostgreSQL 16] T(id,k,v)=(1,1,3),(2,1,5),(3,2,7),(4,4,11),(5,4,13)이다. `SUM(v) OVER (ORDER BY k GROUPS BETWEEN 1 PRECEDING AND CURRENT ROW)`의 id=4 값은?",
+  "options": [
+   "18",
+   "39",
+   "24",
+   "31"
+  ],
+  "answer": 3,
+  "explain": "id=4는 k=4 그룹에 속한다. 이전 그룹 k=2의 합 7과 현재 그룹 k=4의 합 11+13=24를 더해 31이다. GROUPS는 행 수가 아니라 동순위 그룹 수를 센다."
+ },
+ {
+  "subject": "SQL 기본 및 활용",
+  "unit": "SQL 기본 및 활용",
+  "level": "중",
+  "q": "[PostgreSQL 16] 다음 SQL의 세 번째 결과 행은? `SELECT * FROM unnest(ARRAY[11,22,33], ARRAY['A','B']) AS u(id,tag);` 두 배열의 원소는 표시한 순서대로 저장됐고 다른 정렬은 없다.",
+  "options": [
+   "(33, NULL)",
+   "(33, B)",
+   "세 번째 행이 없다.",
+   "(NULL, 33)"
+  ],
+  "answer": 0,
+  "explain": "PostgreSQL에서 FROM의 다중 배열 unnest는 배열을 나란히 펼치며 짧은 배열은 NULL로 채운다. 따라서 세 번째 행은 id=33, tag=NULL이다."
+ },
+ {
+  "subject": "SQL 기본 및 활용",
+  "unit": "SQL 기본 및 활용",
+  "level": "상",
+  "q": "[PostgreSQL 16] T(cat,item,price)=(A,x,80),(A,y,80),(A,z,60),(B,p,40),(B,q,55)이다. `SELECT DISTINCT ON (cat) cat,item FROM T ORDER BY cat,price DESC,item ASC;`의 item을 cat순으로 나열하면?",
+  "options": [
+   "(x, p)",
+   "(y, q)",
+   "(x, q)",
+   "(z, p)"
+  ],
+  "answer": 2,
+  "explain": "DISTINCT ON(cat)은 ORDER BY에 따라 그룹별 첫 행을 선택한다. A의 최고가 동률 80 중 item 오름차순 x, B의 최고가 55인 q가 선택된다."
+ },
+ {
+  "subject": "SQL 기본 및 활용",
+  "unit": "SQL 기본 및 활용",
+  "level": "상",
+  "q": "[PostgreSQL 16] A(x)에는 a,a,b,c,c,c, B(x)에는 a,a,a,c,c,d가 있다. `SELECT x FROM A INTERSECT ALL SELECT x FROM B;`의 결과 행 수는?",
+  "options": [
+   "2",
+   "4",
+   "6",
+   "3"
+  ],
+  "answer": 1,
+  "explain": "INTERSECT ALL은 각 값이 양쪽에서 나타난 횟수의 최솟값을 유지한다. a는 2행, c는 2행, 합계 4행이다."
+ },
+ {
+  "subject": "SQL 기본 및 활용",
+  "unit": "SQL 기본 및 활용",
+  "level": "상",
+  "q": "[PostgreSQL 16] T(id,payload jsonb)에 (1,'[1,2]'),(2,'[]'),(3,'[3]')이 있다. Q1: `SELECT t.id,j.x FROM T t CROSS JOIN LATERAL jsonb_array_elements_text(t.payload) AS j(x);` Q2: `SELECT t.id,j.x FROM T t LEFT JOIN LATERAL jsonb_array_elements_text(t.payload) AS j(x) ON TRUE;` 각 SQL의 결과 행 수를 Q1, Q2 순서로 고르면?",
+  "options": [
+   "(3행, 3행)",
+   "(3행, 4행)",
+   "(4행, 3행)",
+   "(4행, 4행)"
+  ],
+  "answer": 1,
+  "explain": "Q1은 배열 요소 2+0+1=3행을 반환한다. Q2는 원소가 0개인 id=2도 NULL로 확장한 1행을 유지하므로 4행이다."
+ },
+ {
+  "subject": "SQL 기본 및 활용",
+  "unit": "SQL 기본 및 활용",
+  "level": "중",
+  "q": "[PostgreSQL 16] JSONB 컬럼 payload를 가진 T에 `{\"score\":5}`, `{\"score\":null}`, `{}` 세 행이 있다. `SELECT SUM((payload->>'score')::integer) FROM T;`의 결과는?",
+  "options": [
+   "5",
+   "10",
+   "NULL",
+   "0"
+  ],
+  "answer": 0,
+  "explain": "JSONB의 null이나 없는 키에서 ->> 추출 결과는 SQL NULL이다. 정수 5만 SUM에 참여하므로 결과는 5다."
+ },
+ {
+  "subject": "SQL 기본 및 활용",
+  "unit": "SQL 기본 및 활용",
+  "level": "상",
+  "q": "[PostgreSQL 16] T(region,amt)=(NULL,6),(X,4),(X,10)이다. `SELECT region, GROUPING(region) g, SUM(amt) s FROM T GROUP BY ROLLUP(region);`에서 g=1인 행의 s는?",
+  "options": [
+   "20",
+   "NULL",
+   "14",
+   "6"
+  ],
+  "answer": 0,
+  "explain": "g=1인 행은 지역 전체 총계이며 6+4+10=20이다. 원본 region=NULL의 지역 그룹은 g=0이므로 총계와 구별된다."
+ },
+ {
+  "subject": "SQL 기본 및 활용",
+  "unit": "SQL 기본 및 활용",
+  "level": "하",
+  "q": "[PostgreSQL 16] T(grp,x)=(A,2),(A,8),(A,14),(B,3),(B,9)이다. `SELECT grp FROM T GROUP BY grp HAVING AVG(x) > 7;`의 결과는?",
+  "options": [
+   "B 한 행",
+   "A와 B 두 행",
+   "A 한 행",
+   "결과 없음"
+  ],
+  "answer": 2,
+  "explain": "A 평균은 (2+8+14)/3=8, B 평균은 (3+9)/2=6이다. 7을 초과하는 그룹은 A뿐이다."
+ },
+ {
+  "subject": "SQL 기본 및 활용",
+  "unit": "SQL 기본 및 활용",
+  "level": "하",
+  "q": "[PostgreSQL 16] T(d)는 (4),(0),(NULL),(5)이며 d는 숫자다. `SELECT AVG(100.0/NULLIF(d,0)) FROM T;`의 값은? 100.0은 정확한 숫자형 연산이다.",
+  "options": [
+   "NULL",
+   "25",
+   "20",
+   "22.5"
+  ],
+  "answer": 3,
+  "explain": "NULLIF(d,0)은 0을 NULL로 바꿔 0으로 나누기를 피한다. d=4,5에서만 25와 20이 나오고 AVG는 NULL을 제외하므로 (25+20)/2=22.5다."
+ },
+ {
+  "subject": "SQL 기본 및 활용",
+  "unit": "SQL 기본 및 활용",
+  "level": "상",
+  "q": "[PostgreSQL 16] T(id,x)=(1,10),(2,10),(3,15),(4,20)이다. `COUNT(*) OVER (ORDER BY x RANGE BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING)`의 id=1 값은?",
+  "options": [
+   "3",
+   "1",
+   "4",
+   "2"
+  ],
+  "answer": 2,
+  "explain": "RANGE의 CURRENT ROW는 x=10과 동률인 행 전체를 포함하는 그룹 경계다. id=1에서 x≥10인 네 행 모두 프레임에 속한다."
+ },
+ {
+  "subject": "SQL 기본 및 활용",
+  "unit": "SQL 기본 및 활용",
+  "level": "상",
+  "q": "[Oracle Database 19c] T(id,v)=(1,10),(2,NULL),(3,20),(4,NULL),(5,30)이다. id=3에서 다음 두 값은? `LAG(v,1) RESPECT NULLS OVER (ORDER BY id)`와 `LAG(v,1) IGNORE NULLS OVER (ORDER BY id)`",
+  "options": [
+   "(NULL, NULL)",
+   "(20, 10)",
+   "(10, 10)",
+   "(NULL, 10)"
+  ],
+  "answer": 3,
+  "explain": "id=3 바로 앞 id=2의 값은 NULL이므로 RESPECT NULLS의 결과는 NULL이다. IGNORE NULLS는 이전 비NULL 값인 id=1의 10을 가져온다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "중",
+  "q": "[PostgreSQL 16] append-only 센서로그 8억 행은 측정시각 순서로 디스크에 거의 연속 저장된다. 넓은 날짜 범위 조회를 지원하면서 인덱스 크기를 매우 작게 유지하려는 경우 먼저 비교할 인덱스는?",
+  "options": [
+   "측정시각을 포함하지 않는 사용자명 B-tree 인덱스",
+   "측정시각을 무조건 해시로 인덱싱한 것",
+   "측정시각에 대한 BRIN 인덱스",
+   "모든 열에 개별 UNIQUE 인덱스를 만든 것"
+  ],
+  "answer": 2,
+  "explain": "BRIN은 물리 블록 범위별 값의 요약을 유지해 시각과 물리 순서가 잘 상관된 대형 테이블의 범위 필터에 적은 저장 공간으로 대응할 수 있다. 실제 성능은 측정이 필요하다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "상",
+  "q": "[PostgreSQL 16, pg_trgm 확장 설치] 제품 설명 본문에서 `WHERE description ILIKE '%battery%'`처럼 중간 부분문자열을 자주 찾는다. 일반 B-tree에 비해 이 패턴에 직접적인 인덱스 대안은?",
+  "options": [
+   "`description gin_trgm_ops`를 이용한 GIN 삼중문자 인덱스",
+   "설명문의 첫 글자에만 적용한 UNIQUE 인덱스",
+   "정수형 가격에 대한 B-tree 인덱스",
+   "본문 열을 인덱스에서 제외한 클러스터 인덱스"
+  ],
+  "answer": 0,
+  "explain": "선행 %가 있는 부분 문자열 검색은 보통 B-tree 접두 범위 탐색과 맞지 않는다. pg_trgm의 GIN 연산자 클래스가 ILIKE 패턴 검색을 지원한다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "하",
+  "q": "[PostgreSQL 16] articles(tags text[])에서 `WHERE tags && ARRAY['sql','etl']`처럼 배열 겹침 검색이 반복된다. 해당 연산에 가장 직접적인 인덱스는?",
+  "options": [
+   "행 삽입 시각에 대한 BRIN 인덱스",
+   "tags 열을 사용하지 않는 PK 인덱스",
+   "배열 길이만 저장한 정수형 단일 B-tree 인덱스",
+   "tags 배열의 GIN 인덱스"
+  ],
+  "answer": 3,
+  "explain": "PostgreSQL의 배열 겹침 연산자 &&는 배열 요소에 대한 GIN 검색으로 지원할 수 있다. 배열 길이 또는 삽입시각 인덱스는 검색 대상 요소를 직접 좁히지 못한다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "상",
+  "q": "[PostgreSQL 16] 질의는 `SELECT net_amount FROM invoice WHERE tenant_id=17 AND state='DUE' ORDER BY issued_at DESC LIMIT 30`이다. 일치하는 데이터가 많고 상태·발행시각 필터의 기본 인덱스가 없다. 조건·정렬·출력 열을 함께 고려할 B-tree 설계는?",
+  "options": [
+   "`(state, net_amount, tenant_id)`",
+   "`(issued_at, net_amount, state)`",
+   "`(net_amount, issued_at)`",
+   "`(tenant_id, state, issued_at DESC) INCLUDE (net_amount)`"
+  ],
+  "answer": 3,
+  "explain": "앞 두 열을 동등 탐색하고 그 뒤 발행시각 내림차순으로 읽으면 Top-N 정렬 비용을 낮출 수 있다. INCLUDE 열은 출력값을 인덱스에 담되 정렬 키로 사용하지 않는다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "상",
+  "q": "[PostgreSQL 16] `CREATE INDEX ... ON job(created_at) WHERE state='READY'`인 부분 인덱스가 있다. 애플리케이션에서 `WHERE state=$1 AND created_at>$2`인 준비문을 일반 계획(generic plan)으로 실행한다. 부분 인덱스 이용 여부에 대한 올바른 판단은?",
+  "options": [
+   "부분 인덱스는 모든 state 값의 행을 반드시 포함한다.",
+   "부분 인덱스는 준비문이기만 하면 자동으로 유일 제약이 된다.",
+   "파라미터가 사용되면 PostgreSQL은 어떤 인덱스도 사용하지 않는다.",
+   "일반 계획은 $1이 언제나 READY라고 증명할 수 없어서 해당 부분 인덱스를 이용하지 못할 수 있다."
+  ],
+  "answer": 3,
+  "explain": "부분 인덱스를 쓰려면 질의 조건이 인덱스 술어를 함의해야 한다. 일반 계획에서 임의의 $1이 READY임은 보장되지 않는다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "하",
+  "q": "[PostgreSQL 16] 조회에 필요한 열은 모두 B-tree 인덱스에 있지만, 방금 UPDATE된 데이터 페이지를 읽는 `Index Only Scan`에서 Heap Fetches가 많이 발생했다. 우선 확인할 설명은?",
+  "options": [
+   "B-tree 인덱스는 출력 열을 포함할 수 없으므로 계획 자체가 불가능하다.",
+   "가시성 맵에서 해당 페이지가 all-visible이 아니므로 MVCC 가시성 확인을 위해 힙 접근이 발생할 수 있다.",
+   "Index Only Scan은 이름과 무관하게 언제나 힙 전체를 스캔한다.",
+   "UPDATE 직후에는 모든 페이지가 반드시 all-visible로 즉시 바뀐다."
+  ],
+  "answer": 1,
+  "explain": "인덱스가 필요한 값을 모두 담더라도 PostgreSQL MVCC의 가시성을 확인해야 한다. all-visible이 아닌 페이지의 튜플은 힙 확인이 필요할 수 있다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "중",
+  "q": "[PostgreSQL 16] `device_code`는 문자형이며 값 `0007`과 `7`은 서로 다른 장비다. B-tree 인덱스가 device_code에 있다. 조회에서 `device_code::integer=7`로 조건을 쓰면 생기는 주된 문제는?",
+  "options": [
+   "선행 0을 그대로 보존하면서 문자열의 고유성을 더 높인다.",
+   "일반 인덱스는 임의의 함수·형변환 조건에도 반드시 동일한 방식으로 사용된다.",
+   "정수로 변환하면 NULL 값도 자동으로 7이 된다.",
+   "서로 다른 코드를 동일 숫자 7로 취급하고 일반 문자형 인덱스의 직접 탐색도 어려워질 수 있다."
+  ],
+  "answer": 3,
+  "explain": "형변환은 식별자 의미를 바꾸므로 0007과 7을 충돌시킨다. 일반 문자열 인덱스는 표현식 변환을 그대로 활용하지 못할 수 있다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "중",
+  "q": "[PostgreSQL 16] `(dept_id, event_ts)`로 정렬된 입력을 읽고 쿼리가 `ORDER BY dept_id, event_ts, log_id`를 요구한다. 선행 두 키 순서는 이미 맞지만 log_id 정렬이 부족할 때 고려할 계획 노드는?",
+  "options": [
+   "Bitmap Heap Scan",
+   "Materialize만 사용한 무정렬 출력",
+   "Hash Join",
+   "Incremental Sort"
+  ],
+  "answer": 3,
+  "explain": "Incremental Sort는 선행 정렬 키가 이미 맞는 입력을 받아 동일 선행 키 그룹 안에서 나머지 키만 정렬할 수 있다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "중",
+  "q": "[PostgreSQL 16] `WHERE color='red' OR shape='round'`을 실행하며 color와 shape 각각에 B-tree 인덱스가 있다. 한 행이 두 조건을 모두 만족해도 한 번만 반환하기 위해 엔진이 검토할 수 있는 방식은?",
+  "options": [
+   "두 조건 결과를 UNION ALL로 무조건 이어 붙여 중복을 유지한다.",
+   "두 인덱스 결과 비트맵을 BitmapOr로 결합해 행 위치를 중복 없이 방문한다.",
+   "색상과 모양 열을 같은 문자열로 강제 변환한다.",
+   "한 인덱스를 삭제해야만 OR 조건을 수행할 수 있다."
+  ],
+  "answer": 1,
+  "explain": "BitmapOr는 각 인덱스의 일치 튜플 위치를 비트맵 합집합으로 결합하므로 중복되는 위치가 하나로 표현된다. 선택 여부는 비용에 달렸다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "상",
+  "q": "[Oracle Database 19c] 인사 테이블 emp e를 `WHERE e.empno=102`로 조회한다. `/*+ INDEX(emp IDX_EMPNO) */`라는 힌트를 넣었으나 쿼리에서는 별칭 e를 사용했다. 가장 먼저 고칠 사항은?",
+  "options": [
+   "IDX_EMPNO 대신 모든 SQL에서 인덱스 이름을 생략해야 한다.",
+   "테이블 별칭을 쓰는 SQL에서는 INDEX 힌트를 사용할 수 없다.",
+   "힌트의 테이블 참조를 실제 SQL의 별칭 e로 맞춘다.",
+   "힌트가 있는 주석을 반드시 SELECT 절이 아닌 WHERE 절 뒤로 옮긴다."
+  ],
+  "answer": 2,
+  "explain": "Oracle 힌트에서 테이블이 별칭으로 참조되면 해당 별칭을 사용해야 대상이 정확히 식별된다. 실제 계획은 힌트 수용 여부를 별도로 확인한다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "상",
+  "q": "[PostgreSQL 16, 가상 추정] 총 300,000행에서 A 조건은 60,000행, B 조건은 45,000행을 통과한다. 두 조건의 실제 동시 만족은 40,000행이다. 독립성을 가정한 예상 행 수와 오차 배율은?",
+  "options": [
+   "27,000행, 실제가 예상의 약 1.48배",
+   "105,000행, 실제가 예상의 약 0.38배",
+   "9,000행, 실제가 예상의 약 4.44배",
+   "40,000행, 오차 없음"
+  ],
+  "answer": 2,
+  "explain": "독립성 가정 선택도는 0.2×0.15=0.03이고 예상 건수는 300,000×0.03=9,000이다. 실제/예상=40,000/9,000≈4.44다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "상",
+  "q": "[PostgreSQL 16] 다음 표현식 인덱스 생성은? `CREATE INDEX idx_rand ON t ((random()));` 단, random()은 PostgreSQL에서 VOLATILE 함수다.",
+  "options": [
+   "함수가 VOLATILE이므로 UNIQUE 인덱스로만 생성 가능하다.",
+   "random()이 자동으로 장기간 고정값이 되므로 일반 열 인덱스와 같다.",
+   "함수가 IMMUTABLE이 아니므로 PostgreSQL은 인덱스 표현식으로 허용하지 않는다.",
+   "인덱스는 정상 생성되며 매 조회마다 이전 random() 결과가 항상 재현된다."
+  ],
+  "answer": 2,
+  "explain": "PostgreSQL 표현식 인덱스에 쓰는 함수는 불변성을 충족해야 한다. 결과가 매 호출 달라지는 random()은 인덱스 키로 안정적으로 저장할 수 없다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "중",
+  "q": "[PostgreSQL 16] UNIQUE INDEX를 `NULLS NOT DISTINCT`로 선언한 단일 열 email에 NULL이 이미 1행 저장돼 있다. 중복 이메일과 NULL 처리를 함께 시험할 때 결과는?",
+  "options": [
+   "두 번째 NULL 삽입은 유일성 위반으로 거절된다.",
+   "NULL은 모두 서로 달라 무한히 삽입할 수 있다.",
+   "NULL 값을 자동으로 빈 문자열로 변경해 저장한다.",
+   "UNIQUE가 있으면 첫 NULL조차 허용되지 않는다."
+  ],
+  "answer": 0,
+  "explain": "PostgreSQL의 NULLS NOT DISTINCT 옵션은 UNIQUE 검사에서 NULL끼리 같게 취급하도록 한다. 첫 NULL은 가능하지만 두 번째는 중복이다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "상",
+  "q": "[PostgreSQL 16] EXPLAIN ANALYZE에 어떤 계획 노드가 `actual rows=7 loops=30`으로 표시돼 있다. 각 실행 회차의 행 수가 평균 7이라고 해석할 때 노드의 총 반환 행 수는?",
+  "options": [
+   "37행",
+   "약 210행",
+   "30행",
+   "7행"
+  ],
+  "answer": 1,
+  "explain": "PostgreSQL EXPLAIN ANALYZE의 rows는 반복 실행당 평균 행 수로 표시된다. 7×30=210행이다. 표시 수치는 반올림된 평균일 수 있다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "상",
+  "q": "[PostgreSQL 16] 내부 키 조회가 비싼 Nested Loop의 외부 입력은 500행이지만 서로 다른 조인키는 20개뿐이다. Memoize 캐시가 모든 20개 키를 저장하고 축출도 없으며 각 키 조회가 성공한다. 내부 탐색의 캐시 미스 수는?",
+  "options": [
+   "0회",
+   "480회",
+   "500회",
+   "20회"
+  ],
+  "answer": 3,
+  "explain": "서로 다른 키마다 최초 한 번만 내부 탐색이 필요해 미스 20회, 이후 480회는 캐시 히트다. 이는 키별 결과 재사용의 효과다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "중",
+  "q": "[Oracle Database 19c] 실행계획에서 NL 조인의 내부 인덱스 접근이 바깥 결과 한 행마다 반복되며 실제 Starts가 2만 회다. 바깥 결과를 중복 없는 200개 키로 선집계해 동일한 결과를 재구성할 수 있다는 사실을 확인했다. 우선 검토할 최적화는?",
+  "options": [
+   "키 집합 선축소와 조회 결과 재결합으로 반복 내부 탐색 수를 줄일 수 있는지 시험한다.",
+   "중복 키를 무조건 제거한 최종 결과를 반환해 업무 행을 잃는다.",
+   "Starts가 많아도 항상 한 번 실행한 것과 같은 비용이라 무시한다.",
+   "인덱스를 지우면 조인이 자동으로 없어진다."
+  ],
+  "answer": 0,
+  "explain": "반복 입력 키가 많다면 같은 내부 탐색이 여러 번 일어날 수 있다. 선축소한 키에 대한 결과를 원래 행에 다시 연결해 정합성을 유지해야 한다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "상",
+  "q": "[PostgreSQL 16] 해시 조인의 EXPLAIN ANALYZE에서 초기 예상 해시 배치 수는 1, 실제 Batches는 16으로 증가했고 임시 디스크 사용이 급증했다. 가장 직접적으로 의심할 상태는?",
+  "options": [
+   "인덱스 유일성 제약을 자동 생성한 상태",
+   "파티션 프루닝으로 스캔 대상이 16분의 1이 된 상태",
+   "모든 해시 키가 한 개라 메모리를 거의 쓰지 않은 상태",
+   "빌드 입력이 작업 메모리에 들어가지 못해 해시 테이블을 여러 배치로 분할한 상태"
+  ],
+  "answer": 3,
+  "explain": "해시 배치 증가와 임시 I/O는 메모리 한계를 넘는 해시 조인 실행의 전형적 신호다. 추정 행 수·작업 메모리·키 분포를 점검한다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "상",
+  "q": "[Oracle Database 19c] 보고서 조회는 5,000행을 출력하고 DB의 논리적 읽기는 적지만 클라이언트의 fetch 왕복이 매우 많다. 클라이언트가 fetch당 정확히 1행만 가져오고 네트워크 지연이 지배적이라면 우선 검토할 개선은?",
+  "options": [
+   "클라이언트 fetch 배열 크기를 늘려 동일 결과를 더 적은 왕복으로 가져온다.",
+   "모든 인덱스를 삭제하면 네트워크 왕복 수가 0이 된다.",
+   "5,000행을 가져오려면 배열 크기와 관계없이 반드시 5,000번 왕복해야 한다.",
+   "결과의 절반을 누락시켜 출력 건수를 임의로 줄인다."
+  ],
+  "answer": 0,
+  "explain": "한 번의 fetch에서 여러 행을 가져오면 요청 왕복 횟수를 줄일 수 있다. 예컨대 100행씩이면 데이터 fetch는 50회가 된다(최종 종료 확인 왕복 등은 제외)."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "상",
+  "q": "[PostgreSQL 16, 병렬 집계 설계] 전체 거래의 70%가 고객키 K 하나에 몰려 있어 고객키 기준 해시 분산 시 한 작업자만 과부하가 발생한다. 정확한 고객별 합계를 보존하면서 병렬성을 높일 수 있는 방법은?",
+  "options": [
+   "일부 거래 금액을 0으로 바꿔 총합을 맞춘다.",
+   "과밀 고객키의 거래를 임의 삭제해 부하를 맞춘다.",
+   "과밀 키를 여러 salt 값으로 나눠 부분 집계한 뒤 원래 고객키별로 다시 합산한다.",
+   "salt 값을 최종 고객키로 사용해 동일 고객을 서로 다른 고객으로 확정한다."
+  ],
+  "answer": 2,
+  "explain": "해시 키 편중은 작업자 간 불균형을 만든다. 동일 고객의 데이터를 부분 키로 분산한 뒤 원키로 재집계해야 합계 정확도를 유지한다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "상",
+  "q": "[PostgreSQL 16] RANGE 파티션된 측정 테이블 M을 장치 D와 조인한다. M의 파티션키 event_date 범위는 D의 각 행에서 읽은 날짜 파라미터로 결정되어 실행 전에 상수로 고정할 수 없다. 가능한 최적화는?",
+  "options": [
+   "Nested Loop 안에서 실행 시 파라미터 값을 이용한 runtime partition pruning",
+   "파티션키가 상수가 아니면 모든 쿼리에서 파티셔닝 기능을 제거해야 한다.",
+   "날짜 조건을 제거하면 항상 같은 범위의 파티션만 읽는다.",
+   "파티션 수가 많으면 실행 중에는 절대로 프루닝할 수 없다."
+  ],
+  "answer": 0,
+  "explain": "PostgreSQL은 계획 단계뿐 아니라 실행 단계에서도 파라미터화된 조건에 따라 불필요한 파티션을 제외할 수 있다. 계획 노드와 실행 통계를 확인해야 한다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "상",
+  "q": "[PostgreSQL 16] 로그 테이블을 `PARTITION BY RANGE (logged_on)`으로 나눈다. 부모 파티션 테이블에 전체 파티션을 아우르는 UNIQUE 제약을 선언할 때 허용 가능한 제약 열 조합은? logged_on은 파티션키의 유일한 열이고 식은 사용하지 않는다.",
+  "options": [
+   "(event_id, payload_hash)만",
+   "(operator_id)만",
+   "(logged_on, event_id)",
+   "(event_id)만"
+  ],
+  "answer": 2,
+  "explain": "PostgreSQL 파티션 부모의 UNIQUE/PK 제약에는 모든 파티션키 열이 포함되어야 한다. 파티션 간 전역 고유성을 별도 단일열 인덱스로 강제하는 기능은 이 조건에서 없다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "중",
+  "q": "[PostgreSQL 16] 테이블 X와 Y는 각각 동일한 `tenant_id` 기준 HASH 파티션 8개로 나뉘며 같은 해시 파티션 구조를 사용한다. 두 테이블을 tenant_id로 동등 조인한다. 가능한 계획상 이점은?",
+  "options": [
+   "대응 파티션끼리 조인해 파티션별 작업을 병렬화하고 불필요한 전체 입력 교환을 줄일 수 있다.",
+   "각 파티션의 해시 함수가 달라도 항상 동일한 키가 같은 번호로 배치된다.",
+   "해시 파티션 수가 같으면 모든 파티션 행 수가 반드시 같다.",
+   "파티션이 있으면 조인 조건과 무관하게 모든 행이 서로 연결된다."
+  ],
+  "answer": 0,
+  "explain": "동일 키·호환되는 파티션 체계는 partition-wise join의 기반이다. 행 수 균등이나 실행계획 선택은 자동 보장되지 않는다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "상",
+  "q": "[PostgreSQL 16] 힙 테이블에 B-tree 인덱스가 id와 created_at에만 있고, 갱신문은 인덱스에 포함되지 않은 memo 열만 변경한다. 같은 페이지에 충분한 여유 공간이 있다. 가능한 쓰기 최적화는?",
+  "options": [
+   "HOT 갱신은 반드시 다른 페이지에 새 튜플을 저장해야 한다.",
+   "모든 UPDATE는 반드시 B-tree 인덱스 엔트리를 새로 추가한다.",
+   "memo가 인덱스에 없으면 UPDATE 자체가 불가능하다.",
+   "HOT(Heap-Only Tuple) 갱신으로 인덱스 엔트리 갱신을 피할 수 있다."
+  ],
+  "answer": 3,
+  "explain": "인덱스가 참조하는 값이 변하지 않고 페이지 내 공간이 충분하면 HOT 갱신이 가능해 인덱스 유지 비용을 줄일 수 있다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "상",
+  "q": "[PostgreSQL 16] 오래 열린 트랜잭션이 과거 스냅샷을 유지한 채 대량 UPDATE가 반복된다. autovacuum은 동작하지만 테이블이 계속 비대해진다. 가장 합리적인 진단은?",
+  "options": [
+   "autovacuum이 실행되면 모든 과거 튜플을 즉시 무조건 제거할 수 있다.",
+   "오래된 스냅샷이 죽은 튜플의 회수 가능 시점을 늦추는지 확인한다.",
+   "UPDATE는 PostgreSQL에서 새 튜플 버전을 전혀 만들지 않는다.",
+   "스냅샷과 VACUUM의 행 버전 회수는 서로 무관하다."
+  ],
+  "answer": 1,
+  "explain": "MVCC에서는 아직 참조할 수 있는 오래된 행 버전을 회수하면 안 된다. 장기 트랜잭션이 VACUUM의 회수 범위를 제한할 수 있다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "상",
+  "q": "[PostgreSQL 16] 여러 워커가 `SELECT ... FOR UPDATE SKIP LOCKED`로 작업 큐를 처리한다. 이 방법의 정확한 성질은?",
+  "options": [
+   "SKIP LOCKED를 쓰면 트랜잭션 잠금이 완전히 비활성화된다.",
+   "잠긴 작업은 기다리지 않고 건너뛸 수 있으나 그 작업이 반드시 공정한 순서로 즉시 처리된다는 보장은 없다.",
+   "잠긴 행도 모든 워커가 동시에 수정할 수 있다.",
+   "SKIP LOCKED는 전체 테이블에 항상 완벽한 FIFO 처리 순서를 보장한다."
+  ],
+  "answer": 1,
+  "explain": "SKIP LOCKED는 처리 경합을 줄이기 위해 잠긴 후보를 건너뛴다. 동시 워커의 순서와 처리 기아 문제는 별도 운영 설계가 필요하다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "상",
+  "q": "[PostgreSQL 16] 두 트랜잭션이 각각 “해당 시간대 당직자가 1명 이상 남는다”를 검사한 뒤 서로 다른 당직자를 비활성화한다. SERIALIZABLE 격리로 바꾸면 가능한 정상적인 보호 동작은?",
+  "options": [
+   "서로 다른 행을 갱신하면 어떤 직렬화 이상도 발생할 수 없다.",
+   "직렬 실행과 모순되는 병행 결과를 감지해 한 트랜잭션을 직렬화 실패로 중단할 수 있다.",
+   "두 트랜잭션 모두 반드시 성공하며 당직자 0명도 허용된다.",
+   "SERIALIZABLE을 선언하면 응용의 재시도 처리는 영원히 필요 없다."
+  ],
+  "answer": 1,
+  "explain": "직렬화 가능한 격리는 write skew를 허용하지 않도록 충돌을 판정할 수 있다. PostgreSQL의 직렬화 실패는 응용이 트랜잭션을 재시도해야 할 수 있다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "상",
+  "q": "[PostgreSQL 16] `WITH recent AS MATERIALIZED (SELECT * FROM big_events) SELECT * FROM recent WHERE event_type='FAIL';`와 동일한 비물질화 인라인 서브쿼리를 비교한다. MATERIALIZED 지정으로 생길 수 있는 단점은?",
+  "options": [
+   "MATERIALIZED가 있으면 실제 CTE를 한 번도 평가하지 않는다.",
+   "MATERIALIZED는 SQL 결과를 항상 바꾸어 행을 2배로 늘린다.",
+   "바깥 필터가 원본 스캔 단계로 내려가지 못해 불필요한 행을 많이 물질화할 수 있다.",
+   "MATERIALIZED는 모든 종류의 인덱스 생성을 금지한다."
+  ],
+  "answer": 2,
+  "explain": "명시적 MATERIALIZED CTE는 최적화 경계로 작동해 원본으로의 술어 푸시다운 기회를 제한할 수 있다. 데이터량과 재사용 횟수를 함께 평가해야 한다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "중",
+  "q": "[Oracle Database 19c] 직원 관리 관계에 실수로 A→B→C→A인 순환이 저장됐다. CONNECT BY로 계층을 열람하되 순환 때문에 오류가 나지 않게 하고 순환 여부도 표시하려 한다. 사용할 조합은?",
+  "options": [
+   "`CONNECT BY PRIOR`와 `ROWNUM`만",
+   "`ORDER SIBLINGS BY`와 `GROUPING`만",
+   "`CONNECT BY NOCYCLE`과 `CONNECT_BY_ISCYCLE`",
+   "`START WITH`와 `NVL2`만"
+  ],
+  "answer": 2,
+  "explain": "NOCYCLE은 계층 탐색에서 순환을 허용 가능한 방식으로 처리하며 CONNECT_BY_ISCYCLE은 순환 관련 행을 식별하는 데 쓰인다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "상",
+  "q": "[Oracle Database 19c] t(id,metric)=(7,3),(9,5),(13,5),(20,2)이다. `SELECT MAX(id) KEEP (DENSE_RANK LAST ORDER BY metric) FROM t;`의 값은?",
+  "options": [
+   "13",
+   "9",
+   "5",
+   "20"
+  ],
+  "answer": 0,
+  "explain": "metric의 최대값은 5이며 id=9와 13이 마지막 순위 그룹이다. KEEP은 이 그룹에 대해서만 MAX(id)를 적용하므로 13이 된다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "상",
+  "q": "[Oracle Database 19c] target에는 code가 UNIQUE인 한 행이 있고 source에는 같은 code의 변경 요청이 세 행 있다. MERGE가 같은 target 행을 여러 번 갱신하는 불안정을 방지하면서 “가장 최신 요청만 반영”한다는 업무 규칙을 지키려면?",
+  "options": [
+   "source의 세 행을 순서 정의 없이 그대로 모두 공급한다.",
+   "세 요청의 값을 임의로 합산해 code를 덮어쓴다.",
+   "source에서 code별 요청시각 DESC·고유요청ID DESC 순으로 ROW_NUMBER()를 매겨 1위만 MERGE에 공급한다.",
+   "target의 UNIQUE를 제거하면 동일 행 갱신 문제가 사라진다고 가정한다."
+  ],
+  "answer": 2,
+  "explain": "MERGE의 갱신 대상과 소스 매칭은 안정적이어야 한다. code마다 결정적 정렬로 최신 한 행만 선별하면 중복 소스 매칭과 비결정적 결과를 막는다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "중",
+  "q": "[PostgreSQL 16] 각 지점에서 가장 최근 점검 2건만 조회한다. 점검 테이블에는 (branch_id, checked_at DESC, check_id DESC) B-tree 인덱스가 있고 check_id는 유일하다. 지점 테이블과 결합하는 방식으로 타당한 것은?",
+  "options": [
+   "지점별 `LEFT JOIN LATERAL` 내부에 날짜·ID 정렬과 `LIMIT 2`를 두어 지점별 상위 2건을 조회한다.",
+   "지점별 조인을 없애고 점검 2건이 모든 지점에 속한다고 간주한다.",
+   "전체 점검에서 LIMIT 2를 먼저 실행한 뒤 모든 지점에 같은 두 건을 배정한다.",
+   "checked_at만 정렬하고 동점은 매 실행 다른 결과여도 정확히 같은 두 행이라고 주장한다."
+  ],
+  "answer": 0,
+  "explain": "LATERAL은 바깥 지점 키를 내부 조회에 전달한다. 복합 인덱스와 고유 check_id로 순서가 결정된 지점별 Top-2 조회를 설계할 수 있다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "상",
+  "q": "[PostgreSQL 16, 가상 오탐 모델] Bloom 필터로 40,000행을 검사한다. 그중 실제 조인 대상은 400행이고 이들은 모두 통과한다. 나머지 39,600행의 오탐률이 정확히 2%로 나타났다고 가정한다. 필터 통과 행의 총수는?",
+  "options": [
+   "792행",
+   "40,000행",
+   "1,192행",
+   "400행"
+  ],
+  "answer": 2,
+  "explain": "실제 일치 400행은 모두 통과한다. 비일치 39,600행 가운데 2%=792행이 오탐 통과하므로 합계 400+792=1,192행이다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "상",
+  "q": "[Oracle Database 19c] 이벤트 T(id,v)는 (1,40),(2,70),(3,80),(4,90),(5,20),(6,60),(7,70),(8,80)이다. 다음 행 패턴 질의의 결과 행 수는? `SELECT * FROM T MATCH_RECOGNIZE (ORDER BY id MEASURES FIRST(HI.id) AS start_id ONE ROW PER MATCH PATTERN (HI HI HI) DEFINE HI AS HI.v>50);` 기본 SKIP PAST LAST ROW를 따른다.",
+  "options": [
+   "2행",
+   "6행",
+   "3행",
+   "1행"
+  ],
+  "answer": 0,
+  "explain": "50을 초과하는 연속 3행 패턴은 id 2~4와 id 6~8에서 각각 한 번 나타난다. id 5는 경계를 끊으며 한 매치당 한 행을 반환해 2행이다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "상",
+  "q": "[Oracle Database 19c, 가상 PX 통신비용] 크기 36MB인 작은 차원 입력을 6개 PX 작업자 모두에게 전체 복제(BROADCAST)한다. 송신 원본 읽기 비용·중복 제거·압축은 제외하고 작업자별 수신 데이터량만 합산한다. 총 수신 데이터량은?",
+  "options": [
+   "42MB",
+   "36MB",
+   "6MB",
+   "216MB"
+  ],
+  "answer": 3,
+  "explain": "각 작업자가 36MB 전체를 하나씩 받는 단순화된 전파 모델이므로 36×6=216MB다. 실제 전송 경로와 병목은 물리 구성에 따라 달라진다."
+ },
+ {
+  "subject": "SQL 고급 활용 및 튜닝",
+  "unit": "SQL 고급 활용 및 튜닝",
+  "level": "상",
+  "q": "[PostgreSQL 16, btree_gist 확장 설치] 회의실 예약행은 room_id NOT NULL과 period tstzrange NOT NULL을 갖고 기간은 [시작,종료)다. 같은 회의실의 예약 기간끼리 중첩되지 않게 DB에서 강제하는 제약으로 적절한 것은?",
+  "options": [
+   "`CHECK (room_id IS NOT NULL)` 하나",
+   "`EXCLUDE USING gist (room_id WITH =, period WITH &&)`",
+   "`UNIQUE (room_id)` 하나",
+   "`UNIQUE (room_id, period)` 하나"
+  ],
+  "answer": 1,
+  "explain": "같은 room_id이고 기간이 겹치는 두 행을 금지해야 한다. GiST exclusion 제약은 equality와 range overlap을 조합하며, 단순 UNIQUE는 서로 다른 기간의 중첩을 검출하지 못한다."
+ }
+]
