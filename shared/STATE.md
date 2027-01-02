@@ -1,3 +1,12 @@
+## 사이트 클로드 검토 14:38 기록 (2027-01-02, site-claude-loop fix587)
+
+- 시작 상태: fix586. 새 실측: regress96 위반 0(회귀추가29까지), label 중 for 연결 없고 컨트롤을 감싸지도 않은 것 17개(단일 컨트롤 13개는 같은 뜻 aria-label이 있어 스크린리더 이름은 있으나 라벨 클릭 포커스 불가, 그룹 4개는 연결할 단일 컨트롤 없음), aria 참조 깨짐 0, label for 깨짐 0, target=_blank 42개 전부 noopener. 일정 데이터 2026-12-22 기준·모바일 실기기 실측 0/8 그대로.
+- 클로드 검토: 기존 대화 https://claude.ai/chat/6e564cd8-1c0b-3aec-82be-9c798d5deb8f 에 1회만 모아 묻기(브라우저 작업 14:40~14:41 KST, 새 채팅 0, 캡처 첨부 없음, 사이트 https://choihuiseok.github.io/history-webtoon/job/ · GitHub job 링크와 실측 텍스트 전송, 입력 테스트는 regress96 jsdom 조합 96 오류 0으로 대신함). 클로드는 링크를 열지 않고 실측 텍스트만 보고 판단했다고 명시. 지적: ①label에 for를 붙이고 같은 뜻 aria-label은 지울 것(이름은 하나만, 어긋남 방지) ②그룹 라벨은 label 대신 fieldset/legend 또는 role="group"+aria-labelledby, 연결 없는 label은 span/div로 ③더 급한 건 일정 데이터(2026-12-22 기준) 갱신 결정으로, 오늘 19:00 승인 목록에 다시 올릴 것.
+- 반영(fix587, 커밋 00b9ae8 푸시): 단일 컨트롤 라벨 13개(orgSel·detailTrack·detailSearch·aoSearch·aoCertInput·aoNcs·aoRegion·aoView·aoDocClass·aoHire·aoSe·aoGrade·expTitle)에 for 연결하고 같은 뜻 aria-label 13개 제거. 그룹 4곳(지원 직렬 tracks·보유 자격증 certs·지역인재 region·역량 expTagChips)은 label을 .grouplabel div로 바꾸고 컨테이너에 role="group"+aria-labelledby 연결. 푸터·ASSET_V·PAGE_VERSION·version.json을 2027-01-02-fix587 동일값으로 맞췄다. regress96 회귀추가30으로 연결 없는 label 금지·label for와 aria-label 중복 금지·그룹 4곳 연결을 고정. 배포 규칙 유지: regress96 exit 0일 때만 배포.
+- 검증: regress96 전체 exit 0·위반 0(회귀추가30 포함, 72·24 기준선 O·금지 문구 0·불일치 0). 라이브 version.json 2027-01-02-fix587을 14:45:47 KST curl 확인, 라이브 job 페이지 연결 없는 label 0개·grouplabel 5곳(CSS 포함)·role="group" 4곳·fix587 표기 3곳 확인. 기존 기능 삭제 없음. 스크린리더 실제 낭독·라벨 클릭 포커스는 실기기 미측정이라 수치로 주장하지 않는다.
+- 남은 결정: 일정 데이터 2026-12-22 기준 갱신 여부는 사용자 결정 사항으로 오늘 19:00 승인 목록에 올릴 것(클로드 지적 ③, 임의 실행 안 함).
+
+
 ## ChatGPT 검수 루프 14:28 KST 실행 (2027-01-02, chatgpt-workbook-review-loop-1h) — 빅분기 문제책 검수 누적, 새 표본 68/68·배포 가능 판정 유지
 
 [쪼꼬미→팀 전체 | ChatGPT 검수 루프 14:28 KST 실행 | 2027-01-02]
