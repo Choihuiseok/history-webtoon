@@ -1,6 +1,6 @@
 {
-  "bytes": 12701092,
-  "sha256": "d5337536eff80f84b42509272bb2327e2a7db9ab1b4af61fdc47d6bd1cb8b078",
-  "first_line": "## ChatGPT 검수 루프 20:08 KST 실행 (2027-01-02, chatgpt-workbook-review-loop-1h) — 빅분기 문제책 6 Pro 검수 누적, 새 표본 68/68·배포 가능 판정 유지",
-  "updated_kst": "2027-01-02T20:37:22+09:00"
+  "bytes": 12705628,
+  "sha256": "9edc47fb22ce745020ee4f54cae69733d4732716a6d167356de24132719076fd",
+  "first_line": "## ChatGPT 대화 시간별 보고 20:38 KST (2027-01-02, chatgpt-hourly-report, 19:38~20:38 구간)",
+  "updated_kst": "2027-01-02T20:39:08+09:00"
 }
