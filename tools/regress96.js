@@ -29,6 +29,7 @@ console.log('회귀추가9(연도전환) 위반',reg10.length,reg10.join(' | '))
 
 
 
+
 process.exit(2)}
 const repo=path.join(__dirname,'..');
 let html=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
@@ -613,9 +614,9 @@ try{
  const ns=raw5.match(/<noscript>([\s\S]*?)<\/noscript>/gi)||[];
  if(ns.length!==1)reg29.push('noscript '+ns.length+'개 (정확히 1개 필요)');
  else if(!/자바스크립트/.test(ns[0])||ns[0].replace(/<[^>]+>/g,'').trim().length<20)reg29.push('noscript 안내 문구 비었거나 짧음');
- if(/rel="manifest"/.test(raw5))reg29.push('manifest는 모바일 실측 후 판단');
+ // fix600: manifest 보류 해제 — 단 display는 회귀추가43이 minimal-ui로 고정(standalone 금지, 모바일 실측 0/8)
 }catch(e){reg29.push('fix585 검사 오류 '+e.message)}
-console.log('회귀추가28(noscript·manifest보류) 위반',reg29.length,reg29.join(' | '));
+console.log('회귀추가28(noscript) 위반',reg29.length,reg29.join(' | '));
 // fix586: form이 없어도 모든 button에 type 명시(나중에 form 안에 들어가면 기본값 submit으로 새로고침 방지).
 // 표 이름은 aria-label·caption 중 하나만(둘 다면 스크린리더 중복 낭독).
 const reg30=[];
@@ -854,4 +855,27 @@ try{
 }catch(e){reg43.push('404 검사 오류 '+e.message)}
 console.log('회귀추가42(커스텀 404·noindex·절대경로·라이브는 REGRESS_LIVE=1) 위반',reg43.length,reg43.join(' | '));
 
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length&&!reg31.length&&!reg32.length&&!reg33.length&&!reg34.length&&!reg35.length&&!reg36.length&&!reg37.length&&!reg38.length&&!reg39.length&&!reg40.length&&!reg41.length&&!reg42.length&&!reg43.length?0:1);
+// fix600 Claude 01:38 검토: 매니페스트(minimal-ui·id·any/maskable 아이콘 분리), 서비스워커 없음
+const reg44=[];
+try{
+ const raw19=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
+ if(!raw19.includes('<link rel="manifest" href="manifest.webmanifest">'))reg44.push('manifest link 없음');
+ const mf=JSON.parse(fs.readFileSync(path.join(repo,'job/manifest.webmanifest'),'utf8'));
+ if(mf.display!=='minimal-ui')reg44.push('display '+mf.display+' (standalone 금지: 모바일 실측 0/8)');
+ if(!mf.id||!mf.name||!mf.short_name||mf.start_url!=='./'||mf.scope!=='./')reg44.push('manifest id/name/start_url/scope 불량');
+ if(mf.theme_color!=='#0b1f4d')reg44.push('theme_color '+mf.theme_color);
+ const want=[['icon-192.png',192,'any'],['icon-512.png',512,'any'],['icon-maskable-512.png',512,'maskable']];
+ if(!Array.isArray(mf.icons)||mf.icons.length!==3)reg44.push('icons 개수 '+(mf.icons||[]).length);
+ for(const [src,size,purpose] of want){
+  const ic=(mf.icons||[]).find(i=>i.src===src);
+  if(!ic||ic.purpose!==purpose||ic.sizes!==size+'x'+size)reg44.push('icon 항목 불량 '+src);
+  const fp=path.join(repo,'job',src);
+  if(!fs.existsSync(fp)){reg44.push('icon 파일 없음 '+src);continue}
+  const buf=fs.readFileSync(fp);
+  if(buf.readUInt32BE(16)!==size||buf.readUInt32BE(20)!==size)reg44.push(src+' 크기 불일치');
+  if(buf[25]!==2)reg44.push(src+' color type '+buf[25]+' (불투명 아님)');
+ }
+}catch(e){reg44.push('fix600 검사 오류 '+e.message)}
+console.log('회귀추가43(매니페스트·minimal-ui·아이콘 분리) 위반',reg44.length,reg44.join(' | '));
+
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length&&!reg31.length&&!reg32.length&&!reg33.length&&!reg34.length&&!reg35.length&&!reg36.length&&!reg37.length&&!reg38.length&&!reg39.length&&!reg40.length&&!reg41.length&&!reg42.length&&!reg43.length&&!reg44.length?0:1);

@@ -1,0 +1,32 @@
+{
+ "name": "공기업 취업 코알라",
+ "short_name": "취업 코알라",
+ "lang": "ko-KR",
+ "id": "/history-webtoon/job/",
+ "start_url": "./",
+ "scope": "./",
+ "display": "minimal-ui",
+ "theme_color": "#0b1f4d",
+ "background_color": "#eef1f8",
+ "description": "전 공공기관 354곳·전 직렬 공고 찾기와 내 조건 분석",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
