@@ -662,4 +662,21 @@ try{
 }catch(e){reg32.push('fix589 검사 오류 '+e.message)}
 console.log('회귀추가31(반복 링크 이름·search 속성) 위반',reg32.length,reg32.join(' | '));
 
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length&&!reg31.length&&!reg32.length?0:1);
+// fix590 클로드 16:38 지적: 카드보기 aria-pressed(data-toggle+.on), 더 보기 aria-expanded, 글자변경 버튼(unkToggle)에 pressed/expanded 금지
+const reg33=[];
+try{
+ const raw9=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
+ if(!raw9.includes('class="chip" data-toggle aria-pressed="false" onclick="toggleExamCards(this)"'))reg33.push('카드보기 버튼 data-toggle/aria-pressed 초기값 없음');
+ if(!raw9.includes("btn.classList.toggle('on',showCards);btn.setAttribute('aria-pressed',showCards?'true':'false')"))reg33.push('toggleExamCards pressed 동기화 없음');
+ if(raw9.includes("btn.textContent=showCards?'표로 보기'"))reg33.push('카드보기 글자 변경 잔존 (pressed와 모순)');
+ if(!raw9.includes('detail-more-btn" aria-expanded="false" onclick="toggleDetailMore(this)"'))reg33.push('더 보기 aria-expanded 초기값 없음');
+ if(!raw9.includes("btn.setAttribute('aria-expanded',open?'true':'false')"))reg33.push('toggleDetailMore expanded 동기화 없음');
+ const unk=(raw9.match(/<button[^>]*id="unkToggle"[^>]*>/)||[''])[0];
+ if(!unk)reg33.push('unkToggle 버튼 없음');
+ else if(/aria-pressed|aria-expanded/.test(unk))reg33.push('unkToggle에 pressed/expanded 있음 (글자 변경과 중복)');
+ const dm=(raw9.match(/<button[^>]*detail-more-btn[^>]*>/)||[''])[0];
+ if(/aria-pressed/.test(dm))reg33.push('더 보기에 aria-pressed 있음');
+}catch(e){reg33.push('fix590 검사 오류 '+e.message)}
+console.log('회귀추가32(pressed/expanded 구분) 위반',reg33.length,reg33.join(' | '));
+
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length&&!reg31.length&&!reg32.length&&!reg33.length?0:1);
