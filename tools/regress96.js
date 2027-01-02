@@ -830,4 +830,28 @@ try{
  }
 }catch(e){reg42.push('fix599 검사 오류 '+e.message)}
 console.log('회귀추가41(twitter:image·apple-touch-icon) 위반',reg42.length,reg42.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length&&!reg31.length&&!reg32.length&&!reg33.length&&!reg34.length&&!reg35.length&&!reg36.length&&!reg37.length&&!reg38.length&&!reg39.length&&!reg40.length&&!reg41.length&&!reg42.length?0:1);
+
+// 2027-01-03 00:38 Claude 검토: 루트 404.html, job 버전·lastmod는 건드리지 않음
+const reg43=[];
+try{
+ const p404=path.join(repo,'404.html');
+ if(!fs.existsSync(p404))reg43.push('404.html 없음');
+ else{
+  const raw18=fs.readFileSync(p404,'utf8');
+  if(!raw18.includes('<html lang="ko">'))reg43.push('404 lang=ko 없음');
+  if(!raw18.includes('name="robots" content="noindex"'))reg43.push('404 noindex 없음');
+  for(const href of ['/history-webtoon/job/','/history-webtoon/study/','/history-webtoon/','https://cafe.naver.com/red9fpwu'])
+   if(!raw18.includes('href="'+href+'"'))reg43.push('404 링크 없음 '+href);
+  if(/<script|<link[^>]+rel="(?:stylesheet|icon)"|url\(|@import|http-equiv="refresh"/.test(raw18))reg43.push('404 외부 자산·자동 리다이렉트 존재');
+  if(fs.readFileSync(path.join(repo,'sitemap.xml'),'utf8').includes('404'))reg43.push('sitemap에 404 포함됨');
+ }
+ if(process.env.REGRESS_LIVE==='1'){
+  const {execFileSync}=require('child_process');
+  const out=execFileSync('curl',['-s','-w','\n%{http_code}','https://choihuiseok.github.io/history-webtoon/nonexistent-xyz/'],{encoding:'utf8',timeout:30000});
+  if(!out.trimEnd().endsWith('\n404')&&!out.includes('\n404'))reg43.push('라이브 없는 주소 HTTP 404 아님');
+  if(!out.includes('페이지를 찾을 수 없어요'))reg43.push('라이브 없는 주소에 커스텀 404 본문 없음');
+ }
+}catch(e){reg43.push('404 검사 오류 '+e.message)}
+console.log('회귀추가42(커스텀 404·noindex·절대경로·라이브는 REGRESS_LIVE=1) 위반',reg43.length,reg43.join(' | '));
+
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length&&!reg29.length&&!reg30.length&&!reg31.length&&!reg32.length&&!reg33.length&&!reg34.length&&!reg35.length&&!reg36.length&&!reg37.length&&!reg38.length&&!reg39.length&&!reg40.length&&!reg41.length&&!reg42.length&&!reg43.length?0:1);
