@@ -1,6 +1,6 @@
 {
-  "bytes": 12879612,
-  "sha256": "b52f258397cb15903513cf512af0b5de4fdfe613022b84409e38e9ac61857015",
-  "first_line": "## Claude 3시간 보고 (2027-01-03 00:42 KST, claude-3h-report, 2027-01-02 21:42~2027-01-03 00:42 구간)",
-  "updated_kst": "2027-01-03T00:45:27+09:00"
+  "bytes": 12904614,
+  "sha256": "1fc2fed1743870a09a0e15713000d3a8b0a4216a68c4b707a1f40d83fc3707a1",
+  "first_line": "## 사이트 Claude 검토 루프 00:38 KST 실행 (2027-01-03, site-claude-loop) — 커스텀 404 페이지 추가, job 버전 fix599 유지",
+  "updated_kst": "2027-01-03T00:48:14+09:00"
 }
