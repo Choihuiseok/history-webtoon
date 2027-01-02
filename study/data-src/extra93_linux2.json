@@ -1,0 +1,842 @@
+[
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "하",
+  "q": "GNU rm을 사용하는 Bash에서 현재 디렉터리의 일반 파일 이름이 정확히 -draft이다. 별칭은 없고 삭제 권한이 있다. 파일명을 옵션으로 오해하지 않도록 삭제하는 명령은?",
+  "options": [
+   "rm -draft",
+   "rm -- -draft",
+   "rm -- draft",
+   "rm -d raft"
+  ],
+  "answer": 1,
+  "explain": "정답 2번. ② --는 옵션 해석의 끝을 표시하므로 뒤의 -draft를 파일명으로 처리한다. ① -draft는 파일명 그대로가 아니라 옵션 묶음으로 해석되어 의도한 호출이 아니다. ③ draft에는 앞의 하이픈이 없어 삭제 대상 이름이 다르다. ④ -d는 옵션이고 raft는 다른 파일명이다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "하",
+  "q": "GNU coreutils 환경에서 queue.txt의 세 줄이 위에서부터 noon, dawn, dusk이며 각 줄 끝에 개행이 있다. 정렬 기준을 적용하지 않고 줄의 배치만 거꾸로 하여 dusk, dawn, noon 순으로 출력하는 명령은?",
+  "options": [
+   "head -n 1 queue.txt",
+   "cat queue.txt",
+   "tac queue.txt",
+   "sort queue.txt"
+  ],
+  "answer": 2,
+  "explain": "정답 3번. ③ tac은 입력의 줄 순서를 뒤집어 마지막 줄부터 출력한다. ① head -n 1은 첫 줄 noon만 출력한다. ② cat은 원래 순서인 noon, dawn, dusk를 유지한다. ④ sort는 내용의 정렬 순서를 적용하므로 원래 줄 배치의 단순 역순을 보장하지 않는다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "하",
+  "q": "GNU ls로 세 일반 파일의 이름을 최근 내용 수정 시각이 앞서도록 나열하려 한다. 세 파일의 수정 시각은 서로 다르며 다른 정렬 옵션은 사용하지 않는다. 알맞은 명령은?",
+  "options": [
+   "ls -t amber birch cedar",
+   "ls -U amber birch cedar",
+   "ls -r amber birch cedar",
+   "ls -S amber birch cedar"
+  ],
+  "answer": 0,
+  "explain": "정답 1번. ① -t는 수정 시각을 기준으로 최신 파일부터 정렬한다. ② -U는 목록을 정렬하지 않도록 한다. ③ -r만 사용하면 기본 이름 정렬을 역순으로 바꾸며 수정 시각을 기준으로 삼지 않는다. ④ -S는 시각이 아니라 파일 크기를 기준으로 정렬한다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "하",
+  "q": "util-linux 도구가 설치된 실습 PC에서 CPU 아키텍처, 논리 CPU 수, 코어와 소켓 관련 정보를 한꺼번에 조회하려 한다. 알맞은 명령은?",
+  "options": [
+   "lsblk",
+   "lsusb",
+   "lsmod",
+   "lscpu"
+  ],
+  "answer": 3,
+  "explain": "정답 4번. ④ lscpu는 CPU 아키텍처와 CPU 토폴로지 정보를 보여 준다. ① lsblk는 블록 저장장치의 구성을 보여 준다. ② lsusb는 USB 장치를 조회한다. ③ lsmod는 현재 적재된 커널 모듈을 조회한다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "하",
+  "q": "pciutils가 설치된 Linux에서 PCI 버스에 연결된 네트워크 컨트롤러의 장치명과 숫자형 벤더·장치 ID를 함께 확인하려 한다. 가장 직접적인 명령은?",
+  "options": [
+   "ip address show",
+   "lspci -nn",
+   "uname -r",
+   "lsusb"
+  ],
+  "answer": 1,
+  "explain": "정답 2번. ② lspci -nn은 PCI 장치 이름과 숫자 ID를 함께 표시한다. ① ip address show는 네트워크 인터페이스의 주소 정보를 보여 주며 PCI 벤더·장치 ID 목록은 제공하지 않는다. ③ uname -r은 실행 중인 커널의 릴리스를 출력한다. ④ lsusb는 USB 버스 장치를 조회하므로 PCI 장치 목록을 얻는 명령이 아니다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "Bash 5.2에서 현재 셸의 v는 cold이고 ./cfg에는 v=warm 한 줄만 있다. source ./cfg; printf \"%s\" \"$v\"를 실행했다. 출력은?",
+  "options": [
+   "v=warm",
+   "출력 없이 셸이 반드시 종료된다.",
+   "cold",
+   "warm"
+  ],
+  "answer": 3,
+  "explain": "정답 4번. ④ source는 파일 내용을 현재 셸에서 실행하므로 v가 warm으로 바뀐다. ① printf는 대입문 전체가 아니라 변수의 값만 출력한다. ② 정상적인 대입문을 source했다고 현재 셸을 종료하는 동작은 일어나지 않는다. ③ 별도 자식 셸에서만 실행한 상황이 아니므로 이전 값 cold가 유지되지 않는다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "Bash 5.2에서 set -- north \"south wing\" west; shift 2; printf \"%s|%s\" \"$#\" \"$1\"을 순서대로 실행했다. 출력은?",
+  "options": [
+   "1|wing",
+   "1|west",
+   "3|north",
+   "2|south wing"
+  ],
+  "answer": 1,
+  "explain": "정답 2번. ② 큰따옴표로 묶인 south wing은 한 인자다. shift 2가 앞의 두 인자를 제거하여 인자 하나 west가 남는다. ① 공백이 포함된 south wing은 분리되지 않으며 해당 인자 전체가 제거된다. ③ shift가 인자 목록을 바꾸므로 최초의 세 인자 상태가 유지되지 않는다. ④ 두 인자가 아니라 한 인자만 남고 첫 인자는 west이다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "Bash 5.2에서 sleep 91 &로 비동기 작업을 시작했다. 다음 작업을 시작하기 전에 방금 시작한 백그라운드 작업의 PID를 변수에 저장할 때 사용할 특수 매개변수는?",
+  "options": [
+   "$!",
+   "$#",
+   "$?",
+   "$$"
+  ],
+  "answer": 0,
+  "explain": "정답 1번. ① $!는 가장 최근에 백그라운드로 시작한 비동기 파이프라인의 프로세스 ID를 제공한다. ② $#는 위치 인자의 개수다. ③ $?는 직전 파이프라인의 종료 상태다. ④ $$는 셸 자신의 프로세스 ID에 해당한다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "Bash 5.2에서 export TOKEN=blue; export -n TOKEN을 실행했다. 이후 printf \"%s\" \"$TOKEN\"을 현재 셸에서 실행하고, 초기화 파일을 읽지 않는 새 외부 프로그램도 실행했다. 이 변수의 상태로 옳은 것은?",
+  "options": [
+   "-n을 쓰면 TOKEN이 읽기 전용 변수가 된다.",
+   "현재 셸의 TOKEN 값도 삭제된다.",
+   "현재 셸의 값 blue는 유지되지만 새 외부 프로그램의 환경에는 TOKEN을 내보내지 않는다.",
+   "현재 셸에는 없지만 자식 환경에만 blue가 남는다."
+  ],
+  "answer": 2,
+  "explain": "정답 3번. ③ export -n은 내보내기 속성을 제거하며 셸 변수의 값 자체는 지우지 않는다. ① 읽기 전용 속성을 부여하는 명령은 readonly 또는 declare -r이며 export -n이 아니다. ② 변수를 제거하려면 unset 등이 필요하다. export -n만으로 값이 삭제되지는 않는다. ④ 현재 셸에는 값이 남고 이후 새 자식에게 내보내지 않는다는 방향이 반대다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "GNU cp 환경에서 상대 경로 assets/icons/star.svg가 존재하고 stage 디렉터리는 비어 있다. cp --parents assets/icons/star.svg stage/가 성공했을 때 복사된 파일의 경로는?",
+  "options": [
+   "stage/star.svg",
+   "stage/assets/icons/star.svg",
+   "stage/icons/star.svg",
+   "assets/stage/icons/star.svg"
+  ],
+  "answer": 1,
+  "explain": "정답 2번. ② --parents는 원본에 지정한 경로 요소를 목적지 디렉터리 아래에 재현한다. ① 파일명만 목적지에 붙이는 것은 --parents를 지정하지 않은 일반적인 파일 복사 형태다. ③ --parents는 assets 요소도 포함하므로 icons만 보존하지 않는다. ④ 원본 경로 중간에 목적지를 삽입하지 않고 목적지 아래에 원본 경로를 붙인다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "GNU cut을 사용한다. 표준 입력의 세 줄은 x:91, notice, y:36이다. printf \"x:91\\nnotice\\ny:36\\n\" | cut -s -d: -f2의 출력 두 줄은?",
+  "options": [
+   "x:91과 y:36",
+   "x와 y",
+   "notice와 36",
+   "91과 36"
+  ],
+  "answer": 3,
+  "explain": "정답 4번. ④ -d:가 콜론을 구분자로 지정하고 -f2가 둘째 필드를 고른다. -s는 구분자가 없는 notice 행을 제외한다. ① 각 행 전체가 아니라 둘째 필드만 출력한다. ② x와 y는 첫째 필드이므로 -f1을 지정해야 한다. ③ notice에는 구분자가 없으므로 -s에 의해 출력에서 빠진다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "GNU head를 사용하며 list.txt는 각 줄이 개행으로 끝나는 여섯 줄 문서다. 줄 내용은 위에서부터 P, Q, R, S, T, U이다. head -n -2 list.txt의 출력은?",
+  "options": [
+   "P, Q, R, S의 네 줄",
+   "T, U의 두 줄",
+   "P, Q의 두 줄",
+   "Q, R, S, T, U의 다섯 줄"
+  ],
+  "answer": 0,
+  "explain": "정답 1번. ① GNU head에서 음수 행 수 -2는 마지막 두 줄을 제외한 나머지를 출력하도록 한다. ② 마지막 두 줄을 출력하려면 tail -n 2와 같은 동작이 필요하다. ③ 처음 두 줄만 출력하는 것은 head -n 2의 동작이다. ④ 둘째 줄부터 출력하는 tail -n +2와 혼동한 결과다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "GNU grep으로 여러 설정 파일을 검사한다. PAUSED가 들어 있는 행 내용이나 개수가 아니라, 해당 문자열이 한 번 이상 발견된 파일의 이름만 파일당 한 번 출력하려 한다. 적합한 명령은?",
+  "options": [
+   "grep -n 'PAUSED' *.cfg",
+   "grep -L 'PAUSED' *.cfg",
+   "grep -c 'PAUSED' *.cfg",
+   "grep -l 'PAUSED' *.cfg"
+  ],
+  "answer": 3,
+  "explain": "정답 4번. ④ -l은 일치하는 행이 있는 파일의 이름만 출력한다. ① -n은 일치 행과 그 행 번호를 출력한다. ② 대문자 -L은 일치하는 행이 없는 파일 이름을 출력하므로 선택 방향이 반대다. ③ -c는 파일별 일치 행 수를 출력한다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "GNU sed 환경에서 policy.txt는 mode=slow 한 줄이고 policy.txt.orig는 없다. sed -i.orig 's/slow/fast/' policy.txt가 정상 실행되었다. 결과는?",
+  "options": [
+   "policy.txt가 삭제되고 policy.txt.orig만 mode=fast로 남는다.",
+   "policy.txt는 mode=fast가 되고 policy.txt.orig에는 원래 mode=slow가 보존된다.",
+   "policy.txt와 policy.txt.orig가 모두 mode=fast가 된다.",
+   "policy.txt는 그대로이고 화면에만 mode=fast가 출력된다."
+  ],
+  "answer": 1,
+  "explain": "정답 2번. ② -i는 파일을 직접 수정하고 이어진 .orig는 수정 전 파일의 백업 접미사다. ① 원래 파일명을 유지하면서 수정하며 백업 파일을 따로 만든다. ③ 백업은 치환 후 내용이 아니라 수정 전 내용이다. ④ -i를 사용했으므로 표준 출력만 바꾸는 일반 sed 실행과 다르다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "중",
+  "q": "GNU tar 아카이브 configs.tar 안에 정확히 하나의 cfg/app.ini 항목이 있다. 디스크에 이를 풀어 새 파일을 만들지 않고 해당 항목의 내용만 표준 출력으로 확인하려 한다. 명령은?",
+  "options": [
+   "tar -cf configs.tar cfg/app.ini",
+   "tar -tf configs.tar cfg/app.ini",
+   "tar -xOf configs.tar cfg/app.ini",
+   "tar -xf configs.tar cfg/app.ini"
+  ],
+  "answer": 2,
+  "explain": "정답 3번. ③ -x는 추출, -O는 추출 내용을 표준 출력으로 보내기, -f는 아카이브 지정이다. ① -c는 새 아카이브를 만드는 동작이므로 기존 항목을 읽는 목적에 맞지 않는다. ② -t는 항목의 이름 등 목록을 조회하며 파일 내용은 출력하지 않는다. ④ -O가 없으므로 일반 추출은 항목을 파일로 복원하려고 한다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "상",
+  "q": "Bash 5.2에서 /srv/real/docs가 실제 디렉터리이고 /srv/alias는 /srv/real을 가리키는 심볼릭 링크다. cd -L /srv/alias/docs가 성공했다. 이어서 실행한 pwd -L과 pwd -P의 출력 순서로 옳은 것은?",
+  "options": [
+   "/srv/real/docs, /srv/alias/docs",
+   "둘 다 /srv/alias/docs",
+   "둘 다 /srv/real/docs",
+   "/srv/alias/docs, /srv/real/docs"
+  ],
+  "answer": 3,
+  "explain": "정답 4번. ④ -L은 논리 경로에 포함된 링크 이름을 유지하고 -P는 링크를 해석한 물리 경로를 출력한다. ① 논리 경로와 물리 경로의 순서를 거꾸로 적었다. ② pwd -P는 alias를 실제 대상 real로 해석한다. ③ cd -L로 진입한 뒤 pwd -L은 논리 경로의 alias를 유지한다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "상",
+  "q": "Bash 5.2에서 v=$(printf \"L\\nM\\n\\n\"); printf \"<%s>\" \"$v\"를 실행한다. <와 > 사이 내용에 관한 설명으로 옳은 것은?",
+  "options": [
+   "printf가 생성한 개행 세 개가 모두 보존된다.",
+   "M 뒤 개행 하나만 제거되어 개행 하나는 남는다.",
+   "L과 M 사이 개행 하나만 남고 M 뒤 개행 두 개는 제거된다.",
+   "L과 M 사이를 포함해 개행 세 개가 모두 제거된다."
+  ],
+  "answer": 2,
+  "explain": "정답 3번. ③ 명령 치환은 출력 끝의 연속된 개행을 모두 지운다. 중간 개행은 값에 남고 큰따옴표 확장이 이를 보존한다. ① 명령 치환을 거쳤으므로 출력 끝의 두 개행은 보존되지 않는다. ② 마지막 개행 하나만이 아니라 끝에 연속된 개행 전부가 제거된다. ④ 명령 치환이 제거하는 것은 끝부분의 개행이며 내부 개행을 모두 삭제하지 않는다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "상",
+  "q": "GNU find로 현재 디렉터리를 조사한다. 이름이 .git인 디렉터리는 그 안으로 내려가지 않고, 나머지 영역의 일반 파일만 출력하려 한다. 권한 오류가 없을 때 알맞은 식은?",
+  "options": [
+   "find . -type d -name .git -prune -o -type f -print",
+   "find . -type d -name .git -print -o -type f -print",
+   "find . -type f -name '*.git' -print",
+   "find . -type f -name .git -prune -o -type f -print"
+  ],
+  "answer": 0,
+  "explain": "정답 1번. ① .git 디렉터리에 도달하면 -prune으로 하위 탐색을 막고, 그 외 경로에서 -type f -print가 일반 파일을 출력한다. ② -print는 하위 탐색을 막지 않으므로 .git 내부도 탐색한다. ③ 파일명 패턴으로 일부 파일만 선택할 뿐 .git 디렉터리 전체를 가지치기하지 않는다. ④ -type f 때문에 디렉터리 .git에 -prune이 적용되지 않아 내부까지 내려간다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "상",
+  "q": "Bash 5.2에서 IFS=:; text=\"aa::bb\"; set -- $text; printf \"%s|<%s>|%s\" \"$#\" \"$2\" \"$3\"을 실행한다. 파일명 확장의 영향은 없다. 출력은?",
+  "options": [
+   "1|<>|",
+   "2|<bb>|",
+   "3|<>|bb",
+   "3|<:>|bb"
+  ],
+  "answer": 2,
+  "explain": "정답 3번. ③ IFS의 비공백 구분자 콜론이 연속되면 빈 중간 필드가 생긴다. 위치 인자는 aa, 빈 문자열, bb의 세 개다. ① $text를 따옴표 없이 확장했으므로 IFS에 따른 단어 분리가 일어난다. ② 연속된 비공백 구분자는 공백 구분자처럼 모두 합쳐져 사라지지 않는다. ④ 구분자 콜론 자체가 둘째 인자로 남는 것이 아니라 빈 문자열을 만든다."
+ },
+ {
+  "subject": "리눅스 일반",
+  "unit": "리눅스 일반",
+  "level": "상",
+  "q": "Bash 5.2에서 shopt -u lastpipe; count=0; printf \"r\\ns\\n\" | while IFS= read -r line; do count=$((count+1)); done; printf \"%s\" \"$count\"를 실행했다. 오류가 없을 때 마지막 printf의 출력은?",
+  "options": [
+   "0",
+   "2",
+   "r과 s",
+   "1"
+  ],
+  "answer": 0,
+  "explain": "정답 1번. ① lastpipe가 꺼져 있으므로 파이프라인의 while은 별도 셸 환경에서 실행된다. 그 안의 count 변경은 부모 셸의 0을 바꾸지 않는다. ② 2는 반복문이 실행된 별도 셸 안의 값이며 부모 셸에 되돌아오지 않는다. ③ 마지막 printf는 읽은 행이 아니라 부모 셸의 count를 출력한다. ④ 부모 셸의 count가 한 번만 증가하는 구조가 아니다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "GNU chmod를 사용하는 Linux의 일반 파일 bundle에 chmod 2644 bundle을 성공적으로 적용했다. 추가 ACL은 없으며 setgid 비트가 유지되었다. ls -l의 파일 종류와 권한을 나타내는 앞 10글자로 옳은 것은?",
+  "options": [
+   "drw-r-Sr--",
+   "-rwSr--r--",
+   "-rw-r-Sr--",
+   "-rw-r-sr--"
+  ],
+  "answer": 2,
+  "explain": "정답 3번. ③ 2644는 setgid와 rw-r--r--의 조합이다. 그룹 실행 권한이 없으므로 그룹 실행 위치가 대문자 S가 된다. ① bundle은 일반 파일이므로 첫 글자는 디렉터리를 뜻하는 d가 아니라 -다. ② 소유자 실행 위치의 S는 setuid 표기이며 2644가 지정한 특수 비트는 setgid다. ④ 소문자 s는 setgid와 그룹 실행 권한이 함께 있음을 뜻하지만 2644의 그룹에는 실행 권한이 없다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "하",
+  "q": "관리자가 kill -0 7301을 실행했다. 프로세스 7301이 존재하고 신호를 보낼 권한도 있다. 숫자 0을 지정한 이 호출의 동작은?",
+  "options": [
+   "실제 신호를 보내지 않고 프로세스 존재 및 신호 전송 권한을 검사한다.",
+   "프로세스에 SIGTERM을 보내 종료를 요청한다.",
+   "프로세스의 PID를 0으로 변경한다.",
+   "프로세스의 nice 값을 0으로 바꾼다."
+  ],
+  "answer": 0,
+  "explain": "정답 1번. ① 신호 번호 0은 실제 신호 전달 없이 존재 여부와 권한을 검사하는 용도다. ② SIGTERM은 번호 15이며 -0은 종료 요청을 보내지 않는다. ③ kill은 프로세스 ID를 다른 값으로 바꾸는 도구가 아니다. ④ CPU nice 값은 nice나 renice로 다루며 kill -0과 다르다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "하",
+  "q": "at 도구가 설치된 Linux에서 아직 실행되지 않은 일회성 예약 작업 29번을 취소하려 한다. 해당 작업을 제거할 권한이 있을 때 명령은?",
+  "options": [
+   "atq 29",
+   "atrm 29",
+   "crontab -r 29",
+   "kill 29"
+  ],
+  "answer": 1,
+  "explain": "정답 2번. ② atrm은 at 예약 큐에서 지정한 작업 번호를 제거한다. ① atq는 예약 작업을 조회하는 명령이며 삭제하지 않는다. ③ crontab은 반복 cron 작업표를 관리하며 at의 작업 번호를 지우는 도구가 아니다. ④ kill의 숫자는 프로세스 ID로 해석되며 아직 실행되지 않은 at 작업 번호와는 다르다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "하",
+  "q": "Debian 12에서 설치된 프로그램과 패키지 목록 정보는 유지하면서 APT가 내려받아 보관한 패키지 파일 캐시를 비우려 한다. 적절한 명령은?",
+  "options": [
+   "sudo apt remove apt",
+   "sudo apt autoremove",
+   "sudo apt update",
+   "sudo apt clean"
+  ],
+  "answer": 3,
+  "explain": "정답 4번. ④ apt clean은 내려받은 패키지 파일 캐시를 정리하며 설치된 프로그램 자체를 제거하지 않는다. ① remove apt는 APT 패키지를 제거하려는 요청이므로 캐시 정리와 다르다. ② autoremove는 더 이상 필요하지 않은 자동 설치 패키지를 제거하므로 캐시만 정리하는 동작이 아니다. ③ apt update는 저장소의 목록 정보를 갱신한다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "하",
+  "q": "GNU gzip으로 압축한 journal.gz가 손상되었는지 형식과 압축 데이터의 무결성을 시험하려 한다. 압축 해제 파일을 디스크에 생성하지 않는 명령은?",
+  "options": [
+   "gzip -t journal.gz",
+   "gzip -d journal.gz",
+   "gzip -f journal.gz",
+   "gzip -r journal.gz"
+  ],
+  "answer": 0,
+  "explain": "정답 1번. ① -t는 압축 파일을 시험하며 보통의 압축 해제 결과 파일을 만들지 않는다. ② -d는 압축 해제 동작으로, 일반적인 실행에서는 해제 파일을 만든다. ③ -f는 강제 처리 옵션이며 압축 파일 검사를 지정하지 않는다. ④ -r은 디렉터리를 재귀 처리하는 옵션이며 손상 검사 자체를 지정하지 않는다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "하",
+  "q": "systemd에서 demo.service가 masked 상태다. 서비스를 다시 시작할 수 있도록 마스킹만 해제하고, 이 명령에서 즉시 시작을 요청하지는 않으려 한다. 명령은?",
+  "options": [
+   "systemctl disable demo.service",
+   "systemctl mask demo.service",
+   "systemctl unmask demo.service",
+   "systemctl start demo.service"
+  ],
+  "answer": 2,
+  "explain": "정답 3번. ③ unmask는 마스킹을 해제하며 이 동작만으로 즉시 시작을 요청하지 않는다. ① disable은 자동 시작 연결을 해제하는 동작이며 마스킹을 푸는 명령이 아니다. ② mask는 시작을 막는 상태로 만드는 동작이라 목적과 반대다. ④ start는 시작 요청이고 마스킹된 상태에서는 정상 시작이 거부될 수 있다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "일반 사용자 sol이 소유한 파일의 그룹도 sol이 속한 team이다. 파일 모드는 0460이고 경로 탐색에는 문제가 없으며 ACL·관리자 권한은 없다. sol이 파일 내용을 쓰려고 할 때 기본 권한 검사 결과는?",
+  "options": [
+   "그룹 권한 rw-를 합쳐 쓰기가 허용된다.",
+   "소유자와 그룹 중 더 넓은 권한을 골라 쓰기가 허용된다.",
+   "기타 사용자 권한 ---만 검사하므로 읽기도 항상 거부된다.",
+   "소유자 권한 r--가 선택되므로 쓰기가 거부된다."
+  ],
+  "answer": 3,
+  "explain": "정답 4번. ④ 요청 사용자가 파일 소유자이면 소유자 권한을 적용한다. 0460의 소유자 비트는 읽기만 허용하므로 쓸 수 없다. ① 기본 권한은 소유자와 그룹 비트를 합산하지 않는다. ② 소유자 일치 시 그룹 권한으로 우회해 더 넓은 권한을 선택하지 않는다. ③ sol은 소유자이므로 기타 사용자 권한을 적용하지 않으며 읽기는 허용된다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "일반 사용자 ara에게 /work/share 디렉터리의 쓰기·탐색 권한이 있다. 상위 경로 탐색도 가능하고, 디렉터리에는 sticky bit가 없으며 ACL·불변 속성·읽기 전용 마운트도 없다. 내부 note.txt의 모드는 0444이고 다른 사용자가 소유한다. ara가 파일 이름을 정확히 알고 rm -- /work/share/note.txt로 삭제할 때 권한상 옳은 설명은?",
+  "options": [
+   "파일 자체가 읽기 전용이어도 디렉터리의 쓰기·탐색 권한으로 삭제할 수 있다.",
+   "다른 사용자가 소유한 파일은 sticky bit가 없어도 관리자만 삭제할 수 있다.",
+   "파일 자체의 실행 권한이 있어야 삭제할 수 있다.",
+   "파일에 쓰기 권한이 없으므로 어떤 경우에도 삭제할 수 없다."
+  ],
+  "answer": 0,
+  "explain": "정답 1번. ① 파일 이름을 디렉터리에서 제거하는 권한은 주로 부모 디렉터리의 쓰기와 탐색 권한으로 판단한다. 별도 제한이 없으므로 삭제 가능하다. ② 이 조건에는 다른 소유자의 파일 삭제를 제한하는 sticky bit 등이 없다. ③ 일반 파일의 실행 권한은 그 파일을 삭제하기 위한 필수 권한이 아니다. ④ 내용 수정 권한과 디렉터리 항목 삭제 권한은 구별된다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "GNU chmod 환경에서 일반 파일 plain의 모드는 0644이고 디렉터리 box의 모드도 0644다. 두 항목에 chmod a+X plain box를 성공적으로 적용했다. 특수 비트는 없다. 최종 모드 조합은?",
+  "options": [
+   "plain 0644, box 0644",
+   "plain 0755, box 0755",
+   "plain 0644, box 0755",
+   "plain 0755, box 0644"
+  ],
+  "answer": 2,
+  "explain": "정답 3번. ③ 대문자 X는 디렉터리이거나 이미 실행 비트가 있는 파일에만 실행·탐색 비트를 추가한다. plain은 그대로이고 box에는 탐색 비트가 추가된다. ① 디렉터리 box에는 대문자 X가 적용되므로 모드가 바뀐다. ② plain은 일반 파일이며 처음에 실행 비트가 없으므로 X가 실행 비트를 추가하지 않는다. ④ 디렉터리에만 적용되는 결과를 반대로 적었다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "Bash에서 기존 파일 old.txt의 모드는 0664다. umask 077로 바꾼 뒤 새 일반 파일 new.txt를 요청 모드 0666으로 만들었다. ACL과 이후 chmod는 없다. 두 파일의 모드로 옳은 것은?",
+  "options": [
+   "old.txt 0770, new.txt 0600",
+   "old.txt 0664, new.txt 0777",
+   "old.txt 0600, new.txt 0600",
+   "old.txt 0664, new.txt 0600"
+  ],
+  "answer": 3,
+  "explain": "정답 4번. ④ umask는 이후 생성 요청의 권한을 제한하며 기존 파일의 권한을 소급 변경하지 않는다. 0666에서 그룹·기타 비트가 제거되어 새 파일은 0600이다. ① 기존 파일의 모드를 0770으로 바꾸는 처리는 수행하지 않았다. ② 0666으로 요청한 일반 파일에 umask가 실행 비트를 더하지 않는다. ③ umask 변경만으로 old.txt까지 0600으로 바뀌지는 않는다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "procps-ng ps에서 모든 프로세스의 PID와 메모리 사용 비율 pmem을 표시하고, pmem 수치가 큰 프로세스가 먼저 오도록 정렬하려 한다. 알맞은 명령은?",
+  "options": [
+   "ps -p pmem -o pid",
+   "ps -eo pid,pmem --sort=-pmem",
+   "ps -eo pid,pmem --sort=pid",
+   "ps -eo pid,pmem --sort=pmem"
+  ],
+  "answer": 1,
+  "explain": "정답 2번. ② -e는 모든 프로세스, -o는 출력 열, --sort=-pmem은 메모리 비율의 내림차순 정렬이다. ① -p는 PID 목록을 받으므로 pmem을 정렬 필드로 해석하지 않는다. ③ pid 기준 정렬은 메모리 비율 크기 순서를 뜻하지 않는다. ④ 정렬 키 앞에 마이너스가 없으므로 pmem의 오름차순이다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "shadow-utils 환경에서 사용자 nuri가 로그아웃해 있다. 기존 홈 디렉터리는 /home/nuri이며 새 경로 /srv/users/nuri의 상위 디렉터리가 준비되어 있다. 계정의 홈 경로를 바꾸면서 기존 홈의 내용도 새 경로로 옮기도록 요청하는 명령은?",
+  "options": [
+   "usermod -s /srv/users/nuri nuri",
+   "usermod -G /srv/users/nuri nuri",
+   "usermod -d /srv/users/nuri -m nuri",
+   "usermod -l /srv/users/nuri nuri"
+  ],
+  "answer": 2,
+  "explain": "정답 3번. ③ -d는 새 홈 경로를 지정하고 -m은 기존 홈 내용을 새 홈으로 이동하도록 요청한다. ① -s는 로그인 셸을 바꾸는 옵션이다. ② -G는 보조 그룹 목록을 지정하는 옵션이며 디렉터리 이동과 다르다. ④ -l은 로그인 이름 변경 옵션이며 홈 내용 이동을 지정하지 않는다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "shadow-utils에서 사용자 dae가 비밀번호를 바꾼 뒤 최소 2일이 지나야 다시 바꾸도록 설정하려 한다. 비밀번호의 최대 사용 기간이나 계정 만료일을 설정하려는 것은 아니다. 명령은?",
+  "options": [
+   "chage -m 2 dae",
+   "chage -I 2 dae",
+   "chage -M 2 dae",
+   "chage -W 2 dae"
+  ],
+  "answer": 0,
+  "explain": "정답 1번. ① 소문자 -m은 비밀번호 변경 사이에 필요한 최소 일수를 설정한다. ② -I는 비밀번호 만료 후 계정이 비활성화되기까지의 기간을 설정한다. ③ 대문자 -M은 비밀번호의 최대 사용 기간을 설정한다. ④ -W는 비밀번호 만료 전 경고 일수를 설정한다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "Debian 12의 dpkg로 설치된 lab-agent를 제거하면서 패키지 관리자가 관리하는 conffile도 함께 제거하려 한다. 사용자가 별도로 만든 데이터까지 모두 지운다고 가정하지 않는다. 명령은?",
+  "options": [
+   "dpkg --status lab-agent",
+   "sudo dpkg --purge lab-agent",
+   "sudo dpkg --remove lab-agent",
+   "sudo dpkg --configure lab-agent"
+  ],
+  "answer": 1,
+  "explain": "정답 2번. ② --purge는 패키지 제거에 더해 관리 대상 설정 파일도 제거하는 동작이다. ① --status는 패키지의 상태를 조회할 뿐 제거하지 않는다. ③ --remove는 일반적으로 conffile을 남기는 제거 방식이다. ④ --configure는 패키지의 구성 단계를 수행하는 요청이다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "중",
+  "q": "RPM 기반 Linux에서 이미 설치된 패키지 editor가 선언한 필요 기능·의존 항목 목록을 조회하려 한다. 패키지 파일 목록이나 실행 스크립트 목록이 목적은 아니다. 알맞은 명령은?",
+  "options": [
+   "rpm -ql editor",
+   "rpm -q --provides editor",
+   "rpm -q --requires editor",
+   "rpm -q --scripts editor"
+  ],
+  "answer": 2,
+  "explain": "정답 3번. ③ --requires는 해당 패키지가 필요로 하는 의존 기능 목록을 조회한다. ① -l은 패키지가 설치한 파일 경로를 조회한다. ② --provides는 패키지가 제공하는 기능이며 필요로 하는 기능과 방향이 반대다. ④ --scripts는 패키지의 설치·제거 관련 스크립트를 조회한다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "상",
+  "q": "systemd 서비스의 Restart=on-failure이며 Type=simple, SuccessExitStatus·RestartForceExitStatus·RestartPreventExitStatus는 따로 지정하지 않았다. 시작 제한에 걸리지 않았고 관리자가 중지한 것도 아니다. 주 프로세스가 스스로 정상적인 종료 코드 0으로 끝났을 때 이 종료만을 이유로 자동 재시작되는가?",
+  "options": [
+   "종료 종류에 관계없이 항상 재시작한다.",
+   "재시작하지 않는다. on-failure는 이 조건의 종료 코드 0을 실패로 보지 않는다.",
+   "종료 코드 0이면 실패로 보고 재시작한다.",
+   "프로세스가 종료한 것이 아니라 일시 중지된 것으로 처리한다."
+  ],
+  "answer": 1,
+  "explain": "정답 2번. ② 정상 종료 코드 0은 성공 종료이므로 on-failure의 재시작 조건에 해당하지 않는다. ① 모든 종료 후 재시작하는 정책과 on-failure는 다르다. ③ 0은 일반적인 성공 종료 코드이며 별도 설정도 없다. ④ 프로세스의 종료와 정지 신호에 의한 일시 중지는 다른 상태다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "상",
+  "q": "systemd의 서비스에 EnvironmentFile=-/etc/lab/optional.env가 설정되어 있다. 해당 파일은 존재하지 않으며 다른 환경 파일·명령·시작 조건에는 문제가 없다. 경로 앞의 -가 이 상황에 미치는 효과는?",
+  "options": [
+   "파일을 삭제한 뒤 시작한다.",
+   "빈 optional.env 파일을 자동 생성한다.",
+   "경로를 서비스 작업 디렉터리 기준 상대 경로로 바꾼다.",
+   "파일 부재를 오류로 삼지 않고 그 환경 파일을 읽지 않은 채 시작을 진행할 수 있다."
+  ],
+  "answer": 3,
+  "explain": "정답 4번. ④ EnvironmentFile 경로 앞의 -는 지정 파일이 없을 때 이를 치명적 오류로 취급하지 않도록 한다. ① -는 삭제 지시가 아니며 파일이 있으면 정상적으로 읽는 대상이다. ② 존재하지 않는 환경 파일을 자동 생성하는 설정은 아니다. ③ /etc/lab/optional.env는 절대 경로이며 -가 상대 경로로 변환하지 않는다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "상",
+  "q": "GNU chmod를 사용하는 셸에서 umask는 0027이다. 일반 파일 note의 초기 모드는 0444이며 ACL과 특수 비트가 없다. chmod +w note처럼 권한 대상 u/g/o/a를 생략했다. 최종 모드는?",
+  "options": [
+   "0644",
+   "0600",
+   "0666",
+   "0444"
+  ],
+  "answer": 0,
+  "explain": "정답 1번. ① 대상 문자를 생략하면 umask가 가리는 비트는 추가하지 않는다. 0027은 그룹·기타 쓰기를 가리므로 소유자 쓰기만 추가되어 0644가 된다. ② +w는 기존 읽기 권한을 제거하지 않으므로 그룹과 기타 읽기가 사라지지 않는다. ③ 0666은 모든 대상의 쓰기 비트를 추가한 결과이며, 여기서는 umask 때문에 그룹과 기타 쓰기가 추가되지 않는다. ④ 소유자 쓰기는 umask에 의해 제한되지 않으므로 0444 그대로가 아니다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "상",
+  "q": "systemd에서 배포판이 제공한 timer-helper.service는 현재 disabled이며 유효한 [Install] 정보가 있다. 관리자가 systemctl enable --runtime timer-helper.service를 실행했다. --now는 지정하지 않았다. 이 명령의 효과로 옳은 것은?",
+  "options": [
+   "다음 부팅 한 번에만 서비스를 시작하도록 영구 예약한다.",
+   "재부팅 시 사라지는 런타임 활성화 설정을 만들며, 이 명령 자체로 즉시 서비스를 시작하지는 않는다.",
+   "영구 활성화 설정을 만들고 즉시 시작한다.",
+   "서비스를 일시 중지하는 신호를 보낸다."
+  ],
+  "answer": 1,
+  "explain": "정답 2번. ② --runtime은 보통 /run 아래의 임시 설정을 사용하여 재부팅 후 지속되지 않는다. enable만으로 즉시 시작하는 것도 아니다. ① 런타임 설정은 다음 부팅에 남아 한 번 실행되는 예약이 아니다. ③ 영구 설정과 즉시 시작 모두 이 호출의 효과로 볼 수 없다. ④ enable은 프로세스에 정지 신호를 보내는 명령이 아니다."
+ },
+ {
+  "subject": "리눅스 운영 및 관리",
+  "unit": "리눅스 운영 및 관리",
+  "level": "상",
+  "q": "전통적인 Vixie cron 계열의 사용자 crontab에서 명령 부분에 이스케이프하지 않은 %를 썼다. 예를 들어 0 5 * * * cat%alpha%beta가 등록되어 있다. cron이 %를 처리하는 방식으로 옳은 것은?",
+  "options": [
+   "% 앞뒤의 세 부분을 서로 독립된 명령으로 순서대로 실행한다.",
+   "%를 모두 일반 문자로 간주하여 cat%alpha%beta라는 실행 파일을 찾는다.",
+   "첫 % 뒤의 내용은 주석으로 무조건 버린다.",
+   "첫 % 앞의 cat을 명령으로 삼고, 뒤의 alpha와 beta는 %가 개행으로 바뀐 표준 입력으로 전달한다."
+  ],
+  "answer": 3,
+  "explain": "정답 4번. ④ 이 cron 형식에서 이스케이프되지 않은 %는 명령과 표준 입력을 나누며 뒤쪽 %도 개행으로 처리된다. ① 세 개의 명령으로 나누는 구분자가 아니라 하나의 명령과 그 입력을 나누는 규칙이다. ② 명령 부분의 %는 cron 자체가 특별하게 처리하므로 문자 그대로의 파일명이 되지 않는다. ③ % 뒤의 내용은 주석이 아니라 명령에 공급할 표준 입력이다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "하",
+  "q": "BIND 9의 dig를 사용하여 DNS 서버 192.0.2.60에 archive.example의 A 레코드를 질의한다. 처음부터 UDP 대신 TCP로 질의를 전송하도록 명시하는 명령은?",
+  "options": [
+   "dig @192.0.2.60 archive.example A +tcp",
+   "dig @192.0.2.60 archive.example A +notcp",
+   "dig @192.0.2.60 archive.example A +short",
+   "dig @192.0.2.60 archive.example A -4"
+  ],
+  "answer": 0,
+  "explain": "정답 1번. ① +tcp는 DNS 질의를 TCP로 보내도록 지정한다. ② +notcp는 TCP 강제 사용을 해제하는 쪽이며 목적과 반대다. ③ +short는 출력 형식을 간략히 할 뿐 TCP를 강제하지 않는다. ④ -4는 IPv4 전송을 선택하며 TCP와 UDP 중 무엇을 사용할지는 별개다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "하",
+  "q": "OpenSSH scp로 일반 파일 diary.txt를 원격 서버에 복사할 때 원본의 수정 시각·접근 시각·파일 모드를 보존하도록 요청하려 한다. 상대 파일시스템이 이를 지원할 때 추가할 옵션은?",
+  "options": [
+   "-r",
+   "-p",
+   "-q",
+   "-P"
+  ],
+  "answer": 1,
+  "explain": "정답 2번. ② 소문자 -p는 원본 시각과 파일 모드를 보존하도록 요청한다. ① -r은 디렉터리를 재귀 복사하는 옵션이다. ③ -q는 진행 표시와 일부 메시지를 줄이는 옵션이며 속성 보존을 지정하지 않는다. ④ 대문자 -P는 서버 접속 포트 지정에 사용하며 뒤에 포트 번호가 필요하다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "하",
+  "q": "OpenSSH sftp 대화형 세션에서 원격 서버의 현재 디렉터리는 그대로 두고 로컬 컴퓨터의 작업 디렉터리만 /home/ara/inbox로 바꾸려 한다. 경로가 존재할 때 입력할 명령은?",
+  "options": [
+   "cd /home/ara/inbox",
+   "mkdir /home/ara/inbox",
+   "get /home/ara/inbox",
+   "lcd /home/ara/inbox"
+  ],
+  "answer": 3,
+  "explain": "정답 4번. ④ lcd는 sftp 클라이언트의 로컬 작업 디렉터리를 바꾼다. ① cd는 원격 서버 쪽 작업 디렉터리를 바꾼다. ② mkdir는 원격 디렉터리를 생성하는 명령으로 로컬 작업 디렉터리를 변경하지 않는다. ③ get은 원격 파일을 내려받는 명령이다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "하",
+  "q": "curl 8.x에서 실습용 HTTPS 서버가 HTTP Basic 인증을 요구한다. 시험 계정 이름 labuser와 비밀번호 trial을 지정하는 curl 옵션 구문은?",
+  "options": [
+   "--referer 'labuser:trial'",
+   "--user 'labuser:trial'",
+   "--cookie 'labuser:trial'",
+   "--header 'labuser:trial'"
+  ],
+  "answer": 1,
+  "explain": "정답 2번. ② --user는 사용자 이름과 비밀번호를 콜론으로 구분해 HTTP 인증 자격 증명으로 전달하도록 지정한다. ① --referer는 Referer 요청 헤더 값을 지정한다. ③ --cookie는 쿠키 데이터를 지정하며 Basic 인증 계정을 지정하지 않는다. ④ --header에 임의의 labuser 헤더를 넣는 것은 HTTP Basic 인증 자격 증명을 설정하는 동작이 아니다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "하",
+  "q": "X.Org X11 세션에서 특정 키를 눌렀을 때 KeyPress·KeyRelease 같은 입력 이벤트가 어떻게 전달되는지 시험 창에서 관찰하려 한다. 설치된 도구 중 적합한 것은?",
+  "options": [
+   "fc-list",
+   "xrandr",
+   "xauth",
+   "xev"
+  ],
+  "answer": 3,
+  "explain": "정답 4번. ④ xev는 X 이벤트를 표시하는 도구여서 키보드와 마우스 입력 이벤트를 관찰할 수 있다. ① fc-list는 Fontconfig가 인식하는 글꼴 목록을 조회한다. ② xrandr는 화면 출력과 해상도 등의 구성을 다룬다. ③ xauth는 X 접속 인증 정보를 관리한다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "iproute2를 사용하는 Linux의 enp7s0에 주 주소(primary) 192.0.2.71/24와 보조 주소(secondary) 192.0.2.72/24가 함께 설정되어 있다. 장치와 주 주소는 유지하고 보조 주소 하나만 제거하려 한다. 명령은?",
+  "options": [
+   "ip route del default",
+   "ip address flush dev enp7s0",
+   "ip address del 192.0.2.72/24 dev enp7s0",
+   "ip link set dev enp7s0 down"
+  ],
+  "answer": 2,
+  "explain": "정답 3번. ③ address del에 보조 주소 .72와 장치를 지정하면 그 보조 주소만 제거하고 주 주소 .71은 유지한다. ① 기본 경로를 지우는 명령이며 인터페이스의 주소를 지우지 않는다. ② flush는 지정 장치의 여러 주소를 함께 제거할 수 있어 보조 주소만 지우는 목적에 맞지 않는다. ④ 장치를 down으로 바꾸면 링크의 관리 상태를 변경하므로 주소 하나만 제거하는 동작이 아니다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "iproute2 환경에서 enp6s0 장치가 MTU 1420을 지원한다. 관리자가 이 장치의 MTU만 바꾸려고 한다. 올바른 명령은?",
+  "options": [
+   "ip link set dev enp6s0 mtu 1420",
+   "ip link show dev enp6s0",
+   "ip address add 1420 dev enp6s0",
+   "ip route add mtu 1420"
+  ],
+  "answer": 0,
+  "explain": "정답 1번. ① 장치의 MTU는 ip link set의 mtu 속성으로 설정한다. ② show는 현재 정보를 조회할 뿐 MTU를 바꾸지 않는다. ③ address add는 IP 주소를 추가하는 동작이며 MTU를 지정하지 않는다. ④ 목적지 경로도 없는 이 호출은 장치 MTU를 설정하는 올바른 구문이 아니다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "NetworkManager 1.40 이상에서 측정망 연결 프로필 SensorNet의 IPv4 주소 통신은 유지하되, 이 연결을 통해 IPv4 기본 경로를 만들지 않도록 프로필을 설정하려 한다. 프로필을 수정하는 명령으로 옳은 것은?",
+  "options": [
+   "nmcli connection delete SensorNet",
+   "nmcli connection down SensorNet",
+   "nmcli connection modify SensorNet ipv4.never-default yes",
+   "nmcli connection modify SensorNet ipv4.method disabled"
+  ],
+  "answer": 2,
+  "explain": "정답 3번. ③ ipv4.never-default를 yes로 설정하면 해당 연결이 IPv4 기본 경로로 사용되지 않도록 한다. 프로필 수정의 실제 적용에는 연결 재적용 등이 별도로 필요할 수 있다. ① delete는 프로필 자체를 지우므로 요구한 조정과 다르다. ② connection down은 활성 연결을 끊으므로 기본 경로만 제한하는 프로필 설정이 아니다. ④ method disabled는 IPv4 사용 자체를 끄는 설정이므로 측정망 IPv4 통신을 유지한다는 조건에 맞지 않는다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "systemd-resolved가 동작하고 관리 도구에 의한 덮어쓰기는 없는 환경이다. enp8s0 링크에 사용할 DNS 서버 목록을 지금 192.0.2.92 하나로 지정하려 한다. resolvectl의 알맞은 호출은?",
+  "options": [
+   "resolvectl statistics",
+   "resolvectl flush-caches",
+   "resolvectl query 192.0.2.92",
+   "resolvectl dns enp8s0 192.0.2.92"
+  ],
+  "answer": 3,
+  "explain": "정답 4번. ④ dns 뒤에 링크와 서버 주소를 지정하면 해당 링크의 DNS 서버 목록을 설정한다. ① statistics는 통계를 조회할 뿐 DNS 서버 설정을 바꾸지 않는다. ② flush-caches는 저장된 캐시를 비우며 서버 목록을 지정하지 않는다. ③ query는 이름이나 주소의 해석 결과를 조회하는 동작이다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "상",
+  "q": "두 Linux 라우터가 RFC 3021 방식의 IPv4 /31 주소 사용을 지원하는 점대점 링크로 직접 연결된다. 이 링크에 198.51.100.44/31을 배정했다. 링크 양끝에 사용할 두 주소로 옳은 것은?",
+  "options": [
+   "198.51.100.43과 198.51.100.44",
+   "198.51.100.45와 198.51.100.46",
+   "198.51.100.44와 198.51.100.45",
+   "네트워크·브로드캐스트 주소를 빼면 사용할 주소가 없다."
+  ],
+  "answer": 2,
+  "explain": "정답 3번. ③ RFC 3021의 /31 점대점 링크에서는 호스트 부분 0과 1인 두 주소를 모두 끝점 주소로 사용한다. 해당 쌍은 .44와 .45다. ① .43은 이전 /31 블록에 속한다. ② .46은 다음 /31 블록에 속하므로 지정한 블록의 끝점이 아니다. ④ 일반적인 더 큰 IPv4 LAN의 두 주소 제외 규칙을 RFC 3021 점대점 /31에 그대로 적용한 오답이다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "상",
+  "q": "BIND 9의 dig에서 +norecurse를 붙여 DNS 서버에 질의했다. 서버가 이미 답을 캐시에 갖고 있을 수도 있다. 이 옵션 자체가 지정하는 내용은?",
+  "options": [
+   "질의의 RD 비트를 끄므로 재귀 해석을 요청하지 않는다.",
+   "DNS 응답의 TTL 값을 반드시 0으로 바꾼다.",
+   "서버에 저장된 DNS 캐시를 모두 지우라고 요청한다.",
+   "응답에 답이 한 개라도 포함되는 것을 금지한다."
+  ],
+  "answer": 0,
+  "explain": "정답 1번. ① +norecurse는 Recursion Desired 비트를 해제한다. 재귀 요청을 하지 않아도 서버의 캐시나 권한 데이터로 답할 수 있다. ② 질의의 재귀 요청 여부와 레코드 TTL 강제 변경은 다른 사항이다. ③ RD 비트 조정은 서버의 캐시 삭제 명령이 아니다. ④ 비재귀 질의라는 이유만으로 응답의 답 영역이 항상 비어야 하는 것은 아니다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "OpenSSH ssh를 반복문 안에서 실행한다. 원격 명령에 입력을 보낼 필요가 없으며 ssh가 반복문에 공급된 로컬 표준 입력을 읽지 않도록 /dev/null로 돌리려 한다. 적절한 옵션은?",
+  "options": [
+   "-N",
+   "-T",
+   "-n",
+   "-t"
+  ],
+  "answer": 2,
+  "explain": "정답 3번. ③ -n은 ssh의 표준 입력을 /dev/null에서 읽도록 하여 로컬 표준 입력 소비를 막는다. ① -N은 원격 명령을 실행하지 않도록 하므로 원격 명령을 실행한다는 목적에 맞지 않는다. ② -T는 의사 터미널 할당을 금지하며 표준 입력 자체를 /dev/null로 바꾸는 옵션은 아니다. ④ -t는 의사 터미널 할당을 요청하며 표준 입력을 차단하는 옵션이 아니다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "rsync 3.x에서 /source/raw 안에는 image.bin이 있고 /backup은 비어 있는 기존 디렉터리다. 다른 파일이나 필터는 없다. rsync -a /source/raw /backup/와 rsync -a /source/raw/ /backup/를 각각 비어 있는 /backup에 실행할 때 image.bin의 목적지 경로는 순서대로?",
+  "options": [
+   "/backup/raw/image.bin, /backup/image.bin",
+   "두 경우 모두 /backup/raw/image.bin",
+   "/backup/image.bin, /backup/raw/image.bin",
+   "두 경우 모두 /backup/image.bin"
+  ],
+  "answer": 0,
+  "explain": "정답 1번. ① 원본 뒤에 슬래시가 없으면 raw 디렉터리 자체를 복사하고, 있으면 그 내부 내용을 목적지에 복사한다. ② 두 번째 호출은 raw 내부 내용을 복사하므로 목적지에 raw 경로를 추가하지 않는다. ③ 원본 끝 슬래시의 의미를 반대로 적용했다. ④ 첫 번째 호출은 raw 디렉터리 자체를 복사하므로 raw 하위에 놓인다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "X.Org X11에서 eDP-1과 DP-1 출력이 연결되어 있고 두 출력이 자동 모드를 지원한다. DP-1을 활성화하여 eDP-1 오른쪽에 배치하려 한다. 알맞은 명령은?",
+  "options": [
+   "xrandr --output eDP-1 --auto --right-of DP-1",
+   "xrandr --output DP-1 --off",
+   "xrandr --output DP-1 --auto --same-as eDP-1",
+   "xrandr --output DP-1 --auto --right-of eDP-1"
+  ],
+  "answer": 3,
+  "explain": "정답 4번. ④ --output으로 DP-1을 선택하고 --right-of eDP-1로 기준 화면 오른쪽에 배치한다. ① 이 명령은 eDP-1을 DP-1 오른쪽에 두므로 배치 방향이 반대다. ② --off는 DP-1을 끄므로 활성화 요구와 반대다. ③ --same-as는 같은 위치에 겹쳐 배치하므로 오른쪽 확장 배치가 아니다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "CUPS 명령 lp가 설치되어 있고 labeler 프린터가 여러 부 인쇄를 지원한다. 안내문 guide.pdf를 labeler에 3부 인쇄하도록 하나의 작업으로 제출하는 명령은?",
+  "options": [
+   "lp -d labeler -n 1 guide.pdf",
+   "lp -d labeler -n 3 guide.pdf",
+   "lpstat -p labeler",
+   "cancel labeler-3"
+  ],
+  "answer": 1,
+  "explain": "정답 2번. ② -d는 프린터, -n은 인쇄 부수를 지정하므로 3부 작업을 제출한다. ① -n 1은 1부이므로 요청한 3부가 아니다. ③ lpstat는 상태를 조회하며 새 인쇄 작업을 제출하지 않는다. ④ cancel은 지정한 인쇄 작업을 취소하는 명령이다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "상",
+  "q": "firewalld에서 lab 구역은 존재하며 TCP 8555 포트의 허용 규칙은 아직 없다. 관리자가 이 포트를 현재 런타임에서 12분 동안만 추가 허용하고 시간이 지나면 자동으로 그 추가 규칙이 사라지게 하려 한다. 명령은?",
+  "options": [
+   "firewall-cmd --zone=lab --add-port=8555/tcp --timeout=12m",
+   "firewall-cmd --permanent --zone=lab --add-port=8555/tcp --timeout=12m",
+   "firewall-cmd --zone=lab --add-port=8555/udp --timeout=12m",
+   "firewall-cmd --zone=lab --add-port=8555/tcp"
+  ],
+  "answer": 0,
+  "explain": "정답 1번. ① 런타임 포트 추가에 --timeout=12m을 지정하면 12분 후 해당 추가 규칙이 자동 제거된다. ② --timeout과 --permanent는 함께 사용할 수 없다. ③ 8555/udp는 요청한 TCP가 아닌 UDP 포트를 허용한다. ④ 시간 제한이 없어 12분 후 자동 제거된다는 조건을 만족하지 않는다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "tcpdump가 설치되고 캡처 권한이 있다. enp9s0에서 얻는 패킷을 나중에 분석할 pcap 파일 session.pcap에 기록하려 한다. 새 패킷을 수집하면서 파일로 저장하는 옵션이 들어 있는 명령은?",
+  "options": [
+   "tcpdump -r session.pcap",
+   "tcpdump -i enp9s0 -n",
+   "tcpdump -i enp9s0 -c 1",
+   "tcpdump -i enp9s0 -w session.pcap"
+  ],
+  "answer": 3,
+  "explain": "정답 4번. ④ -i로 캡처 장치를 정하고 -w로 패킷 기록 파일을 지정한다. ① -r은 기존 캡처 파일을 읽는 옵션이며 새 라이브 캡처를 저장하지 않는다. ② -n은 주소 이름 해석을 줄이는 옵션이며 저장 파일 지정과 다르다. ③ -c 1은 캡처 수를 한 개로 제한하지만 저장 파일을 지정하지 않는다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "상",
+  "q": "curl 8.x로 HTTPS API에 application/x-www-form-urlencoded 방식의 폼 필드 note를 POST한다. note의 원래 값은 A&B이며 &가 다른 필드 구분자로 해석되지 않도록 값에 URL 인코딩을 적용해야 한다. 적절한 명령은?",
+  "options": [
+   "curl --header 'note: A&B' https://api.example/submit",
+   "curl --data-urlencode 'note=A&B' https://api.example/submit",
+   "curl --data 'note=A&B' https://api.example/submit",
+   "curl --form 'note=A&B' https://api.example/submit"
+  ],
+  "answer": 1,
+  "explain": "정답 2번. ② --data-urlencode는 지정 필드의 값을 URL 인코딩하여 앰퍼샌드가 값의 일부임을 전달한다. ① --header는 요청 헤더를 추가할 뿐 폼 본문에 note 필드를 구성하지 않는다. ③ --data는 입력을 그대로 보내므로 form-urlencoded 처리에서 &가 필드 구분자로 해석될 수 있다. ④ --form은 multipart/form-data 전송을 사용하므로 요구한 URL 인코딩 폼 방식과 다르다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "상",
+  "q": "Linux 라우터가 IPv4 데이터그램 하나를 단편화한다. 원래 IP 페이로드는 2,312바이트, 옵션 없는 IPv4 헤더는 20바이트, 출력 링크 MTU는 820바이트이며 DF=0이다. 각 단편도 20바이트 헤더를 사용하고 마지막 단편을 제외하면 MTU와 8바이트 정렬을 만족하는 최대 페이로드로 채운다. 재단편화는 없다. 생성되는 IP 단편들의 전체 길이는 순서대로?",
+  "options": [
+   "820, 820, 752바이트",
+   "800, 800, 712바이트",
+   "820, 820, 732바이트",
+   "820, 820, 712바이트"
+  ],
+  "answer": 2,
+  "explain": "정답 3번. ③ 단편 페이로드 최대값은 820-20=800바이트이며 8의 배수다. 2,312=800+800+712이므로 각 헤더를 더하면 820, 820, 732바이트다. ① 마지막 페이로드 712바이트에 헤더를 두 번 더한 값이므로 20바이트가 과다하다. ② 각 단편의 페이로드만 적었으며 모든 단편에 붙는 20바이트 헤더를 빠뜨렸다. ④ 마지막 단편의 20바이트 헤더만 누락했다."
+ },
+ {
+  "subject": "리눅스 활용",
+  "unit": "리눅스 활용",
+  "level": "중",
+  "q": "OpenSSH에서 서버로부터 데이터가 오지 않는 시간이 길어질 때 SSH 연결 내부의 응답 확인 메시지를 보내고, 응답이 계속 없으면 연결을 종료하도록 설정하려 한다. TCP 자체의 keepalive 설정과 구별되는 클라이언트 옵션 조합은?",
+  "options": [
+   "ConnectTimeout과 ConnectionAttempts",
+   "ServerAliveInterval과 ServerAliveCountMax",
+   "StrictHostKeyChecking과 UserKnownHostsFile",
+   "ForwardX11과 ForwardAgent"
+  ],
+  "answer": 1,
+  "explain": "정답 2번. ② ServerAliveInterval은 서버 응답 확인 간격을, ServerAliveCountMax는 응답 없이 보낼 확인 메시지의 한도를 제어한다. ① 이 조합은 주로 연결 수립 시 대기와 접속 시도 횟수를 다루며 연결 후 응답 확인 정책과 다르다. ③ 호스트 키 신뢰 확인과 저장 파일을 설정하는 옵션들이다. ④ X11과 인증 에이전트 전달을 제어하는 옵션들이다."
+ }
+]
