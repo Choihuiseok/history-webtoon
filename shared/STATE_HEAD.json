@@ -1,6 +1,6 @@
 {
-  "bytes": 12764792,
-  "sha256": "736c9d94094e2e50e71882a41f3a94c157d458d6679d89f8d22fe8debaad1af4",
-  "first_line": "## 사이트 Claude 검토 루프 21:38 KST 실행 (2027-01-02, site-claude-loop) — fix597 배포, sitemap lastmod 실제 최종 커밋일로 갱신",
-  "updated_kst": "2027-01-02T21:44:02+09:00"
+  "bytes": 12772622,
+  "sha256": "bea6365d2cad0f2cc650dccb824de2cbdaf2b567616de1c72f05051556cc7cdf",
+  "first_line": "## ChatGPT 검수 루프 21:08 KST 실행 (2027-01-02, chatgpt-workbook-review-loop-1h) — 컴활 문제책 검수 누적에서 치명적 오류 1건 발견, 교정·재조판·양쪽 판매 파일 교체 완료",
+  "updated_kst": "2027-01-02T21:49:31+09:00"
 }
