@@ -588,4 +588,17 @@ try{
  }
 }catch(e){reg27.push('fix583 검사 오류 '+e.message)}
 console.log('회귀추가26(theme-color·글자크기·확대금지) 위반',reg27.length,reg27.join(' | '));
-process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length?0:1);
+// fix584: 다크 배경이 없고 하드코딩 hex가 많아 color-scheme:light만 선언해 자동 다크 반전·기본 컨트롤 불일치를 막는다.
+// theme-color media 변형은 실제 다크 배경이 생긴 뒤에. 하드코딩 hex는 기준값 286을 넘으면 안 되고, 줄이면 기준값도 낮춘다.
+const reg28=[];
+try{
+ const raw4=fs.readFileSync(path.join(repo,'job/index.html'),'utf8');
+ if(!/<meta name="color-scheme" content="light">/.test(raw4))reg28.push('meta color-scheme light 없음');
+ if(!/:root\{color-scheme:light;/.test(raw4))reg28.push(':root color-scheme:light 없음');
+ if(/color-scheme:\s*light dark|color-scheme:\s*dark/.test(raw4))reg28.push('다크 배경 없이 dark 선언 있음');
+ if(/<meta name="theme-color"[^>]*media=/.test(raw4))reg28.push('theme-color media 변형은 다크 배경 도입 후');
+ const hexCount=(raw4.match(/#[0-9a-fA-F]{3,8}\b/g)||[]).length;
+ if(hexCount>286)reg28.push('하드코딩 hex '+hexCount+' > 기준 286');
+}catch(e){reg28.push('fix584 검사 오류 '+e.message)}
+console.log('회귀추가27(color-scheme·hex상한) 위반',reg28.length,reg28.join(' | '));
+process.exit(eq(counts72,BASE72)&&eq(counts24,BASE24)&&!viol.length&&!errors&&!mismatch&&!evViol.length&&!regViol.length&&!reg2.length&&!reg3.length&&!reg4.length&&!reg5.length&&!reg6.length&&!reg7.length&&!reg8.length&&!reg9.length&&!reg10.length&&!reg11.length&&!reg12.length&&!reg13.length&&!reg14.length&&!reg15.length&&!reg16.length&&!reg17.length&&!reg18.length&&!reg19.length&&!reg20.length&&!reg21.length&&!reg22.length&&!reg23.length&&!reg24.length&&!reg25.length&&!reg26.length&&!reg27.length&&!reg28.length?0:1);
