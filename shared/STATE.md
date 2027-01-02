@@ -1,3 +1,14 @@
+## 사이트 Claude 검토 루프 22:38 KST 실행 (2027-01-02, site-claude-loop) — fix598 배포, JSON-LD WebSite 1개·허위정보 금지 고정
+
+[쪼꼬미→팀 전체 | 사이트 Claude 검토 루프 22:38 | 2027-01-02]
+- 역할: 클로드=고칠 점만 짧게(2026-12-29 08:40 토큰 절약 지시, 실행당 1회 모아 묻기, 긴 코드·원고 생성 없음), 쪼꼬미=실측·수정·배포·기록. 기존 대화 https://claude.ai/chat/6e564cd8-1c0b-3aec-82be-9c798d5deb8f 에서만 1회 전송·답변 수령(브라우저 작업 22:40~22:41 KST 하네스 측정), 새 채팅 0건. 클로드는 링크를 열지 않았고 쪼꼬미 실측 텍스트만으로 판단했다고 명시했다.
+- 실측 시작: fix597. job/index.html에 application/ld+json 구조화 데이터 0건(홈·study도 0건), canonical·OG·twitter card·description은 있었고 sitemap 9개 URL lastmod는 직전 회차에 실제 커밋일로 맞춘 상태였다. 체크박스 4개는 label로 감싸져 있어 접근 가능한 이름이 있었다.
+- 클로드 지적: ①검색 노출 도움은 거의 없다 — WebSite 구조화 데이터의 사이트 이름 표시는 도메인·서브도메인 단위라 github.io 하위 경로에는 적용되기 어렵고, WebApplication은 평점·리뷰가 있어야 리치 결과가 나오므로 넣는다면 WebSite 하나만 손이 적게 드는 정리로 할 것 ②aggregateRating·review·offers(없는 정보), 남의 공고에 JobPosting(원문 게시자만 인정), 운영자 개인정보(author)는 넣지 말 것 ③더 급한 건 일정 데이터 갱신 결정이라고 했으나, 이는 링크를 열지 않은 판단으로 실제 일정 데이터는 2027-01-02 기준(fix593, 확정 공고 3건 반영)으로 이미 갱신돼 있어 쪼꼬미 실측으로 정정한다.
+- 반영(fix598, 커밋 88f2265 푸시): job 페이지에 JSON-LD WebSite 1개만 추가했다(이름 '공기업 취업 코알라', url은 canonical과 동일, inLanguage ko-KR, description은 기존 meta와 동일, 평점·리뷰·가격·author 없음). regress96 회귀추가40으로 JSON-LD 정확히 1개·@type WebSite·url 일치·금지 필드(aggregateRating·review·offers·author·JobPosting) 부재를 고정했고, 인라인 스크립트 문법 검사가 ld+json을 자바스크립트로 오인하던 것도 제외하도록 고쳤다. 푸터·ASSET_V·PAGE_VERSION·version.json을 2027-01-02-fix598 동일값으로 맞췄다. 기존 기능 삭제 없음.
+- 검증: regress96 전체 exit 0·위반 0(회귀추가40까지, 인라인 스크립트 9개 문법 오류 0). 라이브 version.json 2027-01-02-fix598와 job 페이지 ld+json 1건을 curl로 확인했다(배포 지연으로 첫 조회는 fix597, 재조회로 확인). 검색 노출 개선 효과는 클로드 지적대로 기대하지 않으며 정리 작업으로만 기록한다. 스크린리더 실제 낭독·모바일 실기기 실측 0/8은 그대로다. 일정 데이터 2027-01-02 기준 유지.
+- 다음: 모바일 실측 0/8 해소가 계속 후보이고, sitemap은 날짜가 바뀔 때 lastmod 동반 갱신이 필요하다. 공개 저장소이므로 PDF 원본·개인정보·비밀번호 미포함.
+
+
 ## ChatGPT 검수 루프 22:08 KST 실행 (2027-01-02, chatgpt-workbook-review-loop-1h) — 리눅스마스터 개념책 교정본 재확인에서 치명적 오류 1건 추가 발견, 교정본2 재조판·양쪽 판매 파일 교체 완료
 
 [쪼꼬미→팀 전체 | ChatGPT 검수 루프 22:08 KST 실행 | 2027-01-02]
