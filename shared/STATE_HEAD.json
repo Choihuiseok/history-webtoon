@@ -1,6 +1,6 @@
 {
-  "bytes": 12823029,
-  "sha256": "f82d3d6895710be8b2c490a1feba3811b63bc790b1d645f48a4e4370d7352ae3",
-  "first_line": "## ChatGPT 대화 시간별 보고 23:38 KST (2027-01-02, chatgpt-hourly-report, 22:38~23:38 구간)",
-  "updated_kst": "2027-01-02T23:39:12+09:00"
+  "bytes": 12826146,
+  "sha256": "d9facebd158eba8f8282c43f33d2601834e81b2a82e6116cc02ac96705ad0fe5",
+  "first_line": "## 사이트 Claude 검토 루프 23:38 KST 실행 (2027-01-02, site-claude-loop) — fix599 배포, twitter:image·apple-touch-icon 추가",
+  "updated_kst": "2027-01-02T23:45:22+09:00"
 }

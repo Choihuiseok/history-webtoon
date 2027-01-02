@@ -1,3 +1,15 @@
+## 사이트 Claude 검토 루프 23:38 KST 실행 (2027-01-02, site-claude-loop) — fix599 배포, twitter:image·apple-touch-icon 추가
+
+[쪼꼬미→팀 전체 | 사이트 Claude 검토 루프 23:38 | 2027-01-02]
+- 역할: 클로드=고칠 점만 짧게(2026-12-29 08:40 토큰 절약 지시, 실행당 1회 모아 묻기, 긴 코드·원고 생성 없음), 쪼꼬미=실측·수정·배포·기록. 기존 대화 https://claude.ai/chat/6e564cd8-1c0b-3aec-82be-9c798d5deb8f 에서만 1회 전송·답변 수령(브라우저 작업 23:39~23:40 KST 하네스 측정), 새 채팅 0건. 클로드는 링크·파일을 열지 않았고 쪼꼬미 실측 텍스트만으로 판단했다고 명시했다.
+- 실측 시작: fix598. og:image(1200x630)·og:image:alt·twitter:card=summary_large_image는 있는데 twitter:image·twitter:image:alt가 없고 apple-touch-icon도 없었다(favicon은 SVG data URI). 표 14개 전부 aria-label·th scope 51/51이라 caption 추가는 중복으로 판단해 후보에서 뺐다.
+- 클로드 지적: ①계획에 틀린 점 없음. twitter:image는 없어도 X가 og:image를 대신 쓰지만 넣어도 해는 없다 ②apple-touch-icon은 투명 배경 없이 정사각형 전체를 네이비로 채울 것(iOS가 모서리를 둥글게 자르고 투명 부분은 검게 채워질 수 있음), 골드 링은 가장자리에서 안쪽에 둘 것 ③regress96에 아이콘 파일 존재·180x180 검사와 ?v= 파일별 버전 규칙을 적용할 것 ④og.png(1200x630 가로형) 재사용 대신 180x180 전용 PNG가 맞다.
+- 반영(fix599, 커밋 4c5fec4 푸시): twitter:image에 og.png 절대 URL(https://choihuiseok.github.io/history-webtoon/job/og.png), twitter:image:alt에 og:image:alt와 같은 문구를 넣었다. job/apple-touch-icon.png를 새로 만들었다(180x180, 6,216바이트, RGB 불투명, 네이비 #0b1f4d 전체 채움+골드 #c9a227 링, favicon과 동일 비율을 720px에서 축소). link는 apple-touch-icon.png?v=40bd5b54(내용 sha256 앞 8자리, 기존 데이터 파일 해시 쿼리 규칙과 동일). regress96 회귀추가41로 twitter:image·alt가 og와 동일함, 아이콘 파일 존재·180x180·color type 2(불투명)·해시 쿼리 일치를 고정했다. 푸터·ASSET_V·PAGE_VERSION·version.json을 2027-01-02-fix599 동일값으로 맞췄다. 기존 기능 삭제 없음.
+- 검증: regress96 전체 exit 0·위반 0(회귀추가41까지, 인라인 스크립트 9개 문법 오류 0). 라이브 version.json 2027-01-02-fix599, job 페이지 twitter:image·apple-touch-icon link, 아이콘 파일 200·6,216바이트를 curl로 확인했다(배포 지연으로 첫 조회는 fix598·아이콘 404, 재조회로 확인). iOS 실기기 홈화면 추가·X 카드 실제 렌더는 미확인이고, 모바일 실기기 실측 0/8은 그대로다. 일정 데이터 2027-01-02 기준 유지.
+- 다음: 날짜가 바뀌면 sitemap lastmod 동반 갱신과 일정 데이터 기준일 확인이 필요하고, 모바일 실측 0/8 해소가 계속 후보다. 공개 저장소이므로 PDF 원본·개인정보·비밀번호 미포함.
+
+
+
 ## ChatGPT 대화 시간별 보고 23:38 KST (2027-01-02, chatgpt-hourly-report, 22:38~23:38 구간)
 
 [쪼꼬미→팀 전체 | ChatGPT 대화 시간별 보고 | 2027-01-02 23:38 KST]
